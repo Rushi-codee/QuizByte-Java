@@ -7,10 +7,14 @@ import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
+import androidx.recyclerview.widget.GridLayoutManager;
 
 import com.example.quizbyte.R;
+import com.example.quizbyte.data.question.Subject;
+import com.example.quizbyte.data.question.SubjectCatalog;
 import com.example.quizbyte.data.repository.AuthRepository;
 import com.example.quizbyte.databinding.ActivityHomeBinding;
+import com.example.quizbyte.ui.home.SubjectAdapter;
 import com.example.quizbyte.util.SessionManager;
 
 public class HomeActivity extends AppCompatActivity {
@@ -47,6 +51,17 @@ public class HomeActivity extends AppCompatActivity {
         });
 
         binding.logoutButton.setOnClickListener(v -> logoutToLogin());
+
+        binding.subjectsRecyclerView.setLayoutManager(new GridLayoutManager(this, 2));
+        SubjectAdapter adapter = new SubjectAdapter(SubjectCatalog.getAll(), this::openQuiz);
+        binding.subjectsRecyclerView.setAdapter(adapter);
+    }
+
+    private void openQuiz(Subject subject) {
+        Intent intent = new Intent(this, QuizActivity.class);
+        intent.putExtra(QuizActivity.EXTRA_SUBJECT_ID, subject.getId());
+        intent.putExtra(QuizActivity.EXTRA_SUBJECT_NAME, subject.getDisplayName());
+        startActivity(intent);
     }
 
     private void logoutToLogin() {
