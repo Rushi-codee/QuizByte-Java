@@ -21,9 +21,30 @@
     <string name="action_register">Register</string>
     <string name="action_back_to_login">Back to login</string>
 
-    <!-- Home placeholder -->
+    <!-- Home -->
     <string name="home_welcome">Welcome, %1$s</string>
+    <string name="home_subjects_heading">Choose a Subject</string>
     <string name="action_logout">Logout</string>
+
+    <!-- Quiz -->
+    <string name="quiz_progress_label">Question %1$d of %2$d</string>
+    <string name="quiz_next">Next</string>
+    <string name="quiz_finish">Finish</string>
+    <string name="quiz_retry">Retry</string>
+    <string name="quiz_leave_title">Leave Quiz?</string>
+    <string name="quiz_leave_message">Leave the quiz? Your progress will be lost.</string>
+    <string name="quiz_leave_stay">Stay</string>
+    <string name="quiz_leave_confirm">Leave</string>
+    <string name="quiz_error_default">Unable to load questions. Please try again.</string>
+
+    <!-- Quiz Result -->
+    <string name="result_title">Quiz Complete</string>
+    <string name="result_score">You scored %1$d / %2$d</string>
+    <string name="result_percentage">%1$d%%</string>
+    <string name="result_band_high">Great job!</string>
+    <string name="result_band_low">Keep practicing!</string>
+    <string name="result_try_again">Try again</string>
+    <string name="result_back_to_subjects">Back to subjects</string>
 
     <!-- Validation & Auth Errors -->
     <string name="error_name_required">Name is required</string>
@@ -45,4 +66,6 @@
     <string name="cd_password_input">Password input</string>
     <string name="cd_name_input">Full name input</string>
     <string name="cd_confirm_password_input">Confirm password input</string>
+    <string name="cd_subject_icon">Subject icon</string>
+    <string name="cd_quiz_progress">Quiz progress</string>
 </resources>

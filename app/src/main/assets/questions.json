@@ -1,0 +1,420 @@
+{
+  "subjects": {
+    "c": [
+      {
+        "text": "Which operator in C is used to obtain the memory address of a variable?",
+        "options": ["*", "&", "->", "::"],
+        "correctIndex": 1,
+        "explanation": "The unary & (address-of) operator returns the memory address of its operand."
+      },
+      {
+        "text": "Which standard C library function allocates memory and initializes all bytes to zero?",
+        "options": ["malloc", "calloc", "realloc", "memset"],
+        "correctIndex": 1,
+        "explanation": "calloc allocates an array of elements and zero-initializes every byte of the allocated block."
+      },
+      {
+        "text": "What character terminates a standard C string?",
+        "options": ["\\n", "\\0", "EOF", "\\t"],
+        "correctIndex": 1,
+        "explanation": "C strings are null-terminated character arrays ending with the '\\0' character."
+      },
+      {
+        "text": "Which header file declares printf and scanf?",
+        "options": ["<stdlib.h>", "<string.h>", "<stdio.h>", "<ctype.h>"],
+        "correctIndex": 2,
+        "explanation": "Standard input and output functions such as printf and scanf are declared in <stdio.h>."
+      },
+      {
+        "text": "What does the sizeof operator return in C?",
+        "options": ["The number of elements in any pointer", "The size in bytes as a size_t value", "The runtime heap usage", "The bit width of the CPU"],
+        "correctIndex": 1,
+        "explanation": "sizeof evaluates to the storage size in bytes of its operand as an unsigned size_t value."
+      }
+    ],
+    "cpp": [
+      {
+        "text": "Which C++ keyword is used in a base class to enable runtime polymorphism for a member function?",
+        "options": ["static", "virtual", "inline", "mutable"],
+        "correctIndex": 1,
+        "explanation": "Declaring a base-class member function virtual allows derived classes to override it for dynamic dispatch."
+      },
+      {
+        "text": "Which STL container guarantees contiguous storage and O(1) random access?",
+        "options": ["std::list", "std::vector", "std::set", "std::map"],
+        "correctIndex": 1,
+        "explanation": "std::vector stores its elements contiguously in memory, supporting constant-time random access."
+      },
+      {
+        "text": "What does RAII stand for in C++?",
+        "options": ["Runtime Allocation Is Immediate", "Resource Acquisition Is Initialization", "Reference Assignment In Inheritance", "Recursive Array Index Iteration"],
+        "correctIndex": 1,
+        "explanation": "RAII binds a resource's lifetime to an object's constructor and destructor so cleanup happens automatically."
+      },
+      {
+        "text": "Which smart pointer represents exclusive ownership of a dynamically allocated object?",
+        "options": ["std::shared_ptr", "std::weak_ptr", "std::unique_ptr", "std::auto_ptr"],
+        "correctIndex": 2,
+        "explanation": "std::unique_ptr enforces sole ownership and cannot be copied, only moved."
+      },
+      {
+        "text": "Which C++ cast is checked at runtime when downcasting polymorphic types?",
+        "options": ["static_cast", "reinterpret_cast", "const_cast", "dynamic_cast"],
+        "correctIndex": 3,
+        "explanation": "dynamic_cast uses RTTI at runtime to safely verify downcasts across polymorphic class hierarchies."
+      }
+    ],
+    "java": [
+      {
+        "text": "Which keyword prevents a Java class from being subclassed?",
+        "options": ["static", "final", "abstract", "sealed"],
+        "correctIndex": 1,
+        "explanation": "Marking a class final prohibits any other class from extending it."
+      },
+      {
+        "text": "Which interface does java.util.HashMap implement?",
+        "options": ["Collection", "List", "Map", "Set"],
+        "correctIndex": 2,
+        "explanation": "HashMap implements the Map interface rather than Collection."
+      },
+      {
+        "text": "What is the default value of an uninitialized boolean instance field in Java?",
+        "options": ["true", "false", "null", "0"],
+        "correctIndex": 1,
+        "explanation": "Instance fields of primitive type boolean default to false in Java."
+      },
+      {
+        "text": "Which statement about Java String objects is true?",
+        "options": ["They are mutable byte arrays", "They are immutable", "They must be freed manually", "They cannot be compared with equals"],
+        "correctIndex": 1,
+        "explanation": "Java String instances are immutable, so operations like concatenation produce new String objects."
+      },
+      {
+        "text": "Which block in a try-catch-finally construct executes regardless of whether an exception is thrown?",
+        "options": ["try", "catch", "finally", "throw"],
+        "correctIndex": 2,
+        "explanation": "The finally block runs after try and any matching catch block, even when an exception occurs."
+      }
+    ],
+    "python": [
+      {
+        "text": "Which built-in Python data type is ordered and immutable?",
+        "options": ["list", "dict", "tuple", "set"],
+        "correctIndex": 2,
+        "explanation": "A tuple preserves element order and cannot be modified after creation."
+      },
+      {
+        "text": "What does the len() function return for a Python dictionary?",
+        "options": ["The total memory size in bytes", "The number of key-value pairs", "The depth of nested keys", "The length of the longest key"],
+        "correctIndex": 1,
+        "explanation": "len(d) returns the count of key-value entries in the dictionary d."
+      },
+      {
+        "text": "Which keyword is used to define a generator function in Python?",
+        "options": ["return", "yield", "async", "lambda"],
+        "correctIndex": 1,
+        "explanation": "Using yield inside a function turns it into a generator that produces values lazily."
+      },
+      {
+        "text": "What is the result of 7 // 2 in Python 3?",
+        "options": ["3.5", "3", "4", "1"],
+        "correctIndex": 1,
+        "explanation": "The // operator performs floor division, so 7 // 2 evaluates to 3."
+      },
+      {
+        "text": "Which statement opens a file and ensures it is automatically closed afterward?",
+        "options": ["open('a.txt') as f:", "with open('a.txt') as f:", "try open('a.txt') as f:", "using open('a.txt') as f:"],
+        "correctIndex": 1,
+        "explanation": "The with context manager automatically closes the file when the block exits."
+      }
+    ],
+    "html_css": [
+      {
+        "text": "Which HTML element is most semantically appropriate for a page's primary navigation links?",
+        "options": ["<div>", "<section>", "<nav>", "<aside>"],
+        "correctIndex": 2,
+        "explanation": "The <nav> element represents a section of a page containing major navigation links."
+      },
+      {
+        "text": "Which CSS property controls the space between an element's border and its inner content?",
+        "options": ["margin", "padding", "gap", "outline"],
+        "correctIndex": 1,
+        "explanation": "Padding creates space inside the element's border around its content."
+      },
+      {
+        "text": "Which CSS layout value turns a container into a flex container?",
+        "options": ["position: flex", "display: flex", "float: flex", "align: flex"],
+        "correctIndex": 1,
+        "explanation": "Setting display: flex enables Flexbox layout for the element's direct children."
+      },
+      {
+        "text": "Which HTML attribute provides alternative text when an <img> fails to load?",
+        "options": ["title", "src", "alt", "label"],
+        "correctIndex": 2,
+        "explanation": "The alt attribute supplies accessible fallback text for images."
+      },
+      {
+        "text": "Which CSS selector has the highest specificity among the following?",
+        "options": ["div", ".card", "#header", "*"],
+        "correctIndex": 2,
+        "explanation": "An ID selector (#header) has higher specificity than class, type, or universal selectors."
+      }
+    ],
+    "javascript": [
+      {
+        "text": "Which JavaScript keyword declares a block-scoped variable that cannot be reassigned?",
+        "options": ["var", "let", "const", "static"],
+        "correctIndex": 2,
+        "explanation": "const creates a block-scoped binding whose reference cannot be reassigned."
+      },
+      {
+        "text": "What does the === operator check in JavaScript?",
+        "options": ["Value equality with type coercion", "Strict equality of both value and type", "Reference identity only for numbers", "Deep equality of objects"],
+        "correctIndex": 1,
+        "explanation": "The === operator compares both value and type without performing implicit type conversion."
+      },
+      {
+        "text": "Which Array method creates a new array containing only elements that pass a test function?",
+        "options": ["map", "reduce", "filter", "forEach"],
+        "correctIndex": 2,
+        "explanation": "Array.prototype.filter returns a new array with elements for which the predicate returns true."
+      },
+      {
+        "text": "What does typeof null evaluate to in JavaScript?",
+        "options": ["\"null\"", "\"undefined\"", "\"object\"", "\"boolean\""],
+        "correctIndex": 2,
+        "explanation": "Due to a historical quirk in JavaScript, typeof null returns \"object\"."
+      },
+      {
+        "text": "Which keyword pauses execution inside an async function until a Promise settles?",
+        "options": ["yield", "await", "defer", "sync"],
+        "correctIndex": 1,
+        "explanation": "await suspends an async function until the awaited Promise resolves or rejects."
+      }
+    ],
+    "php": [
+      {
+        "text": "Which symbol prefixes all variable names in PHP?",
+        "options": ["@", "$", "#", "&"],
+        "correctIndex": 1,
+        "explanation": "Every variable in PHP starts with a dollar sign ($)."
+      },
+      {
+        "text": "Which operator concatenates two strings in PHP?",
+        "options": ["+", ".", "&", "::"],
+        "correctIndex": 1,
+        "explanation": "PHP uses the dot (.) operator for string concatenation."
+      },
+      {
+        "text": "Which superglobal array holds HTTP POST form data in PHP?",
+        "options": ["$_GET", "$_POST", "$_REQUEST_BODY", "$_FORM"],
+        "correctIndex": 1,
+        "explanation": "$_POST contains key-value pairs submitted via HTTP POST."
+      },
+      {
+        "text": "Which function returns the number of elements in a PHP array?",
+        "options": ["length()", "size()", "count()", "total()"],
+        "correctIndex": 2,
+        "explanation": "count() returns the number of elements in an array or Countable object in PHP."
+      },
+      {
+        "text": "How does require differ from include when a file is missing in PHP?",
+        "options": ["require emits only a notice", "require triggers a fatal error and halts execution", "include halts execution immediately", "require caches output as JSON"],
+        "correctIndex": 1,
+        "explanation": "require produces a fatal E_COMPILE_ERROR if the file cannot be loaded, whereas include emits a warning."
+      }
+    ],
+    "kotlin": [
+      {
+        "text": "Which Kotlin keyword declares a read-only local variable?",
+        "options": ["var", "val", "let", "final"],
+        "correctIndex": 1,
+        "explanation": "val declares a read-only reference that can be assigned only once."
+      },
+      {
+        "text": "What does the ?. operator do in Kotlin?",
+        "options": ["Throws NullPointerException immediately", "Performs a safe call when the receiver is non-null", "Converts a nullable type to Int", "Creates a coroutine scope"],
+        "correctIndex": 1,
+        "explanation": "The safe-call operator ?. invokes the member only if the receiver is not null, otherwise returning null."
+      },
+      {
+        "text": "Which modifier automatically generates equals, hashCode, toString, and copy for a Kotlin class?",
+        "options": ["open", "sealed", "data", "inner"],
+        "correctIndex": 2,
+        "explanation": "A data class instructs the Kotlin compiler to synthesize equals, hashCode, toString, and copy."
+      },
+      {
+        "text": "Which operator provides a fallback value when the left-hand expression is null?",
+        "options": ["!!", "?:", "::", "->"],
+        "correctIndex": 1,
+        "explanation": "The Elvis operator ?: returns its left operand if non-null, or its right operand otherwise."
+      },
+      {
+        "text": "Which modifier marks a Kotlin function as capable of pausing and resuming inside a coroutine?",
+        "options": ["async", "suspend", "yield", "defer"],
+        "correctIndex": 1,
+        "explanation": "The suspend modifier indicates a function can suspend execution without blocking the thread."
+      }
+    ],
+    "swift": [
+      {
+        "text": "Which keyword declares a constant in Swift?",
+        "options": ["var", "let", "const", "val"],
+        "correctIndex": 1,
+        "explanation": "let defines an immutable constant in Swift, while var defines a mutable variable."
+      },
+      {
+        "text": "What kind of type is a Swift struct?",
+        "options": ["Reference type", "Value type", "Protocol type", "Pointer type"],
+        "correctIndex": 1,
+        "explanation": "Swift structs are value types and are copied when assigned or passed."
+      },
+      {
+        "text": "Which statement safely unwraps an optional and exits the current scope early if it is nil?",
+        "options": ["if let", "guard let", "switch let", "defer let"],
+        "correctIndex": 1,
+        "explanation": "guard let requires an else branch that exits the enclosing scope when unwrapping fails."
+      },
+      {
+        "text": "What does an Int? type represent in Swift?",
+        "options": ["An unsigned 64-bit integer", "An optional Int that may hold an Int or nil", "A lazy integer sequence", "A thread-safe atomic integer"],
+        "correctIndex": 1,
+        "explanation": "Appending ? creates an Optional type that can either wrap a value or be nil."
+      },
+      {
+        "text": "Which Swift keyword defines a blueprint of methods and properties that types can adopt?",
+        "options": ["interface", "protocol", "trait", "contract"],
+        "correctIndex": 1,
+        "explanation": "A protocol specifies requirements that classes, structs, and enums can conform to."
+      }
+    ],
+    "sql": [
+      {
+        "text": "Which SQL clause filters rows before any grouping or aggregation occurs?",
+        "options": ["HAVING", "WHERE", "GROUP BY", "ORDER BY"],
+        "correctIndex": 1,
+        "explanation": "WHERE filters individual rows prior to GROUP BY aggregation, whereas HAVING filters groups."
+      },
+      {
+        "text": "Which join returns all rows from the left table and matching rows from the right table?",
+        "options": ["INNER JOIN", "LEFT JOIN", "RIGHT JOIN", "CROSS JOIN"],
+        "correctIndex": 1,
+        "explanation": "LEFT JOIN preserves every row from the left table and fills unmatched right-side columns with NULL."
+      },
+      {
+        "text": "Which SQL keyword eliminates duplicate rows from a SELECT result set?",
+        "options": ["UNIQUE", "DISTINCT", "SINGLE", "FILTER"],
+        "correctIndex": 1,
+        "explanation": "SELECT DISTINCT removes duplicate rows from the query output."
+      },
+      {
+        "text": "Which aggregate function counts rows in a SQL query?",
+        "options": ["SUM()", "COUNT()", "TOTAL()", "LEN()"],
+        "correctIndex": 1,
+        "explanation": "COUNT() returns the number of matching rows or non-null values."
+      },
+      {
+        "text": "What constraint ensures every value in a column uniquely identifies each row and is never NULL?",
+        "options": ["FOREIGN KEY", "PRIMARY KEY", "CHECK", "DEFAULT"],
+        "correctIndex": 1,
+        "explanation": "A PRIMARY KEY enforces both uniqueness and non-nullability for the row identifier."
+      }
+    ],
+    "go": [
+      {
+        "text": "Which keyword launches a lightweight concurrent function execution in Go?",
+        "options": ["async", "go", "spawn", "thread"],
+        "correctIndex": 1,
+        "explanation": "Prefixing a function call with go starts it concurrently as a goroutine."
+      },
+      {
+        "text": "Which built-in function creates and initializes slices, maps, and channels in Go?",
+        "options": ["new", "make", "alloc", "init"],
+        "correctIndex": 1,
+        "explanation": "make allocates and initializes Go slices, maps, and channels ready for use."
+      },
+      {
+        "text": "How does Go indicate that an identifier in a package is exported?",
+        "options": ["With the export keyword", "With the public keyword", "By starting its name with an uppercase letter", "With an @Export annotation"],
+        "correctIndex": 2,
+        "explanation": "In Go, any identifier beginning with an uppercase letter is exported from its package."
+      },
+      {
+        "text": "Which statement schedules a function call to run when the surrounding function returns?",
+        "options": ["finally", "defer", "cleanup", "yield"],
+        "correctIndex": 1,
+        "explanation": "defer pushes a call onto a list executed in LIFO order right before the enclosing function returns."
+      },
+      {
+        "text": "What is the zero value of an uninitialized bool variable in Go?",
+        "options": ["nil", "false", "true", "0"],
+        "correctIndex": 1,
+        "explanation": "Uninitialized boolean variables in Go automatically receive the zero value false."
+      }
+    ],
+    "rust": [
+      {
+        "text": "Are variables in Rust mutable or immutable by default?",
+        "options": ["Mutable by default", "Immutable by default", "Thread-local by default", "Static by default"],
+        "correctIndex": 1,
+        "explanation": "Variables declared with let in Rust are immutable unless marked with mut."
+      },
+      {
+        "text": "Which Rust rule prevents data races at compile time regarding references?",
+        "options": ["Multiple mutable references are always allowed", "You can have either one mutable reference or any number of immutable references", "All references must be heap-allocated", "References cannot be passed to functions"],
+        "correctIndex": 1,
+        "explanation": "Rust's borrow checker allows either one &mut T or multiple &T references to a value at a time."
+      },
+      {
+        "text": "Which Rust enum represents a value that may be present or absent without null?",
+        "options": ["Result<T, E>", "Option<T>", "Maybe<T>", "Nullable<T>"],
+        "correctIndex": 1,
+        "explanation": "Option<T> has variants Some(T) and None to represent optional values safely."
+      },
+      {
+        "text": "What does the ? operator do when applied to a Result in a Rust function?",
+        "options": ["Panics immediately on any error", "Propagates the Err value early to the caller", "Converts Result into a raw pointer", "Retries the operation once"],
+        "correctIndex": 1,
+        "explanation": "The ? operator unwraps Ok values and returns Err early from the enclosing function."
+      },
+      {
+        "text": "Which macro prints a line of text to standard output in Rust?",
+        "options": ["print_line!", "println!", "echo!", "stdout!"],
+        "correctIndex": 1,
+        "explanation": "println! formats text and writes it to stdout followed by a newline."
+      }
+    ],
+    "csharp": [
+      {
+        "text": "Which C# keyword enables querying collections with LINQ or defining a property getter?",
+        "options": ["var", "select", "from", "using"],
+        "correctIndex": 2,
+        "explanation": "LINQ query expressions in C# begin with a from clause to specify the data source."
+      },
+      {
+        "text": "Which C# construct ensures an IDisposable object is disposed when leaving a block?",
+        "options": ["defer", "using", "finally", "auto"],
+        "correctIndex": 1,
+        "explanation": "The using statement automatically calls Dispose() on the resource at the end of its scope."
+      },
+      {
+        "text": "What is the base class of all value types (structs and enums) in .NET?",
+        "options": ["System.Object", "System.ValueType", "System.Struct", "System.Primitive"],
+        "correctIndex": 1,
+        "explanation": "All C# value types implicitly inherit from System.ValueType, which itself inherits from System.Object."
+      },
+      {
+        "text": "Which C# operator returns the left-hand operand if it is non-null, or the right-hand operand if null?",
+        "options": ["?.", "??", "::", "=>"],
+        "correctIndex": 1,
+        "explanation": "The null-coalescing operator ?? provides a fallback value when the left operand evaluates to null."
+      },
+      {
+        "text": "Which return type is standard for an asynchronous C# method that produces a string?",
+        "options": ["Future<string>", "Task<string>", "Promise<string>", "Async<string>"],
+        "correctIndex": 1,
+        "explanation": "Asynchronous methods in C# that return a value typically return Task<T>."
+      }
+    ]
+  }
+}

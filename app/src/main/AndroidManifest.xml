@@ -32,6 +32,14 @@
             android:name=".ui.HomeActivity"
             android:exported="false" />
 
+        <activity
+            android:name=".ui.QuizActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".ui.QuizResultActivity"
+            android:exported="false" />
+
     </application>
 
 </manifest>
