@@ -8,7 +8,7 @@ if (localPropsFile.exists()) {
     localPropsFile.withInputStream { stream -> localProps.load(stream) }
 }
 def geminiApiKey = localProps.getProperty("GEMINI_API_KEY", "").replace("\\", "\\\\").replace("\"", "\\\"")
-def geminiModel = localProps.getProperty("GEMINI_MODEL", "gemini-2.5-flash").replace("\\", "\\\\").replace("\"", "\\\"")
+def geminiModel = localProps.getProperty("GEMINI_MODEL", "gemini-3.8-flash").replace("\\", "\\\\").replace("\"", "\\\"")
 
 android {
     namespace 'com.example.quizbyte'
