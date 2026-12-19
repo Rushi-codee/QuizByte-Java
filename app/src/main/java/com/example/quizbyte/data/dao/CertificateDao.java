@@ -17,4 +17,10 @@ public interface CertificateDao {
 
     @Query("SELECT * FROM certificates WHERE userId = :userId ORDER BY issuedAt DESC")
     LiveData<List<Certificate>> getCertificatesForUser(int userId);
+
+    @Query("SELECT * FROM certificates WHERE id = :certificateId AND userId = :userId LIMIT 1")
+    LiveData<Certificate> getByIdForUser(int certificateId, int userId);
+
+    @Query("SELECT * FROM certificates WHERE id = :certificateId AND userId = :userId LIMIT 1")
+    Certificate getByIdForUserSync(int certificateId, int userId);
 }
