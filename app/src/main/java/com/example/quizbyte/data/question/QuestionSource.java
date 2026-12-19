@@ -9,5 +9,9 @@ public interface QuestionSource {
         void onError(String message);
     }
 
-    void getQuestions(String subjectId, int count, Callback callback);
+    void getQuestions(String subjectId,
+                      String subjectName,
+                      Difficulty difficulty,
+                      int count,
+                      Callback callback);
 }

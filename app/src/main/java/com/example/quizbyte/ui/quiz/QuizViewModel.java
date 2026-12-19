@@ -7,6 +7,7 @@ import androidx.lifecycle.AndroidViewModel;
 import androidx.lifecycle.LiveData;
 import androidx.lifecycle.MutableLiveData;
 
+import com.example.quizbyte.data.question.Difficulty;
 import com.example.quizbyte.data.question.Question;
 import com.example.quizbyte.data.question.QuestionRepository;
 import com.example.quizbyte.data.question.QuestionSource;
@@ -28,7 +29,7 @@ public class QuizViewModel extends AndroidViewModel {
     private final MutableLiveData<Boolean> quizFinished = new MutableLiveData<>(false);
 
     public QuizViewModel(@NonNull Application application) {
-        this(application, new QuestionRepository(application));
+        this(application, new QuestionRepository());
     }
 
     public QuizViewModel(@NonNull Application application, QuestionRepository questionRepository) {
@@ -64,7 +65,7 @@ public class QuizViewModel extends AndroidViewModel {
         return quizFinished;
     }
 
-    public void loadIfNeeded(String subjectId) {
+    public void loadIfNeeded(String subjectId, String subjectName, Difficulty difficulty) {
         List<Question> existing = questions.getValue();
         if (existing != null && !existing.isEmpty()) {
             return;
@@ -72,10 +73,10 @@ public class QuizViewModel extends AndroidViewModel {
         if (Boolean.TRUE.equals(loading.getValue())) {
             return;
         }
-        loadQuestions(subjectId);
+        loadQuestions(subjectId, subjectName, difficulty);
     }
 
-    public void loadQuestions(String subjectId) {
+    public void loadQuestions(String subjectId, String subjectName, Difficulty difficulty) {
         loading.setValue(true);
         error.setValue(null);
         questions.setValue(null);
@@ -84,7 +85,7 @@ public class QuizViewModel extends AndroidViewModel {
         correctCount.setValue(0);
         quizFinished.setValue(false);
 
-        questionRepository.getQuestions(subjectId, DEFAULT_QUESTION_COUNT,
+        questionRepository.getQuestions(subjectId, subjectName, difficulty, DEFAULT_QUESTION_COUNT,
                 new QuestionSource.Callback() {
                     @Override
                     public void onSuccess(List<Question> loaded) {

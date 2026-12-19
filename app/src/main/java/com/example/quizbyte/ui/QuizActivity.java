@@ -15,6 +15,7 @@ import androidx.core.view.WindowInsetsCompat;
 import androidx.lifecycle.ViewModelProvider;
 
 import com.example.quizbyte.R;
+import com.example.quizbyte.data.question.Difficulty;
 import com.example.quizbyte.data.question.Question;
 import com.example.quizbyte.databinding.ActivityQuizBinding;
 import com.example.quizbyte.ui.quiz.QuizViewModel;
@@ -27,6 +28,7 @@ public class QuizActivity extends AppCompatActivity {
 
     public static final String EXTRA_SUBJECT_ID = "extra_subject_id";
     public static final String EXTRA_SUBJECT_NAME = "extra_subject_name";
+    public static final String EXTRA_DIFFICULTY = "extra_difficulty";
 
     private static final int COLOR_CORRECT_BG = Color.parseColor("#D1FAE5");
     private static final int COLOR_CORRECT_STROKE = Color.parseColor("#1B5E20");
@@ -38,6 +40,7 @@ public class QuizActivity extends AppCompatActivity {
     private MaterialButton[] optionButtons;
     private String subjectId;
     private String subjectName;
+    private Difficulty difficulty;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -60,8 +63,10 @@ public class QuizActivity extends AppCompatActivity {
         if (subjectName == null || subjectName.isEmpty()) {
             subjectName = subjectId;
         }
+        difficulty = parseDifficulty(getIntent().getStringExtra(EXTRA_DIFFICULTY));
 
-        binding.subjectTitleText.setText(subjectName);
+        binding.subjectTitleText.setText(
+                getString(R.string.quiz_header_format, subjectName, difficulty.getDisplayName(this)));
         optionButtons = new MaterialButton[]{
                 binding.optionButton0,
                 binding.optionButton1,
@@ -75,7 +80,9 @@ public class QuizActivity extends AppCompatActivity {
         }
 
         binding.nextButton.setOnClickListener(v -> viewModel.nextQuestion());
-        binding.retryButton.setOnClickListener(v -> viewModel.loadQuestions(subjectId));
+        binding.retryButton.setOnClickListener(v ->
+                viewModel.loadQuestions(subjectId, subjectName, difficulty));
+        binding.errorBackButton.setOnClickListener(v -> finish());
 
         getOnBackPressedDispatcher().addCallback(this, new OnBackPressedCallback(true) {
             @Override
@@ -96,7 +103,7 @@ public class QuizActivity extends AppCompatActivity {
 
         viewModel = new ViewModelProvider(this).get(QuizViewModel.class);
         observeViewModel();
-        viewModel.loadIfNeeded(subjectId);
+        viewModel.loadIfNeeded(subjectId, subjectName, difficulty);
     }
 
     private void observeViewModel() {
@@ -118,11 +125,23 @@ public class QuizActivity extends AppCompatActivity {
             Intent intent = new Intent(this, QuizResultActivity.class);
             intent.putExtra(QuizResultActivity.EXTRA_SUBJECT_ID, subjectId);
             intent.putExtra(QuizResultActivity.EXTRA_SUBJECT_NAME, subjectName);
+            intent.putExtra(QuizResultActivity.EXTRA_DIFFICULTY, difficulty.name());
             intent.putExtra(QuizResultActivity.EXTRA_CORRECT_COUNT, score);
             intent.putExtra(QuizResultActivity.EXTRA_TOTAL_COUNT, total);
             startActivity(intent);
             finish();
         });
+    }
+
+    private static Difficulty parseDifficulty(String raw) {
+        if (raw == null || raw.isEmpty()) {
+            return Difficulty.MEDIUM;
+        }
+        try {
+            return Difficulty.valueOf(raw);
+        } catch (IllegalArgumentException e) {
+            return Difficulty.MEDIUM;
+        }
     }
 
     private void renderUiState() {
