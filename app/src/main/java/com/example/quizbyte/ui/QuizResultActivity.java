@@ -1,15 +1,25 @@
 package com.example.quizbyte.ui;
 
 import android.content.Intent;
+import android.content.res.ColorStateList;
 import android.os.Bundle;
+import android.view.View;
 
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.core.content.ContextCompat;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
+import androidx.lifecycle.ViewModelProvider;
 
 import com.example.quizbyte.R;
 import com.example.quizbyte.databinding.ActivityQuizResultBinding;
+import com.example.quizbyte.ui.quiz.QuizResultViewModel;
+import com.example.quizbyte.util.BadgeUiHelper;
+import com.example.quizbyte.util.SessionManager;
+import com.google.android.material.chip.Chip;
+
+import java.util.List;
 
 public class QuizResultActivity extends AppCompatActivity {
 
@@ -45,6 +55,23 @@ public class QuizResultActivity extends AppCompatActivity {
         binding.resultBandText.setText(
                 percentage >= 60 ? R.string.result_band_high : R.string.result_band_low);
 
+        SessionManager sessionManager = new SessionManager(this);
+        QuizResultViewModel viewModel = new ViewModelProvider(this).get(QuizResultViewModel.class);
+        viewModel.saveResultIfNeeded(
+                sessionManager.getUserId(),
+                subjectName != null && !subjectName.isEmpty() ? subjectName : subjectId,
+                correct,
+                total
+        );
+
+        viewModel.getNewlyAwardedBadges().observe(this, this::renderNewBadges);
+        viewModel.getSaveError().observe(this, error -> {
+            if (error != null && !error.isEmpty()) {
+                binding.saveErrorText.setText(getString(R.string.result_save_error));
+                binding.saveErrorText.setVisibility(View.VISIBLE);
+            }
+        });
+
         binding.tryAgainButton.setOnClickListener(v -> {
             Intent intent = new Intent(this, QuizActivity.class);
             intent.putExtra(QuizActivity.EXTRA_SUBJECT_ID, subjectId);
@@ -54,5 +81,27 @@ public class QuizResultActivity extends AppCompatActivity {
         });
 
         binding.backToSubjectsButton.setOnClickListener(v -> finish());
+    }
+
+    private void renderNewBadges(List<String> badgeTypes) {
+        binding.newBadgesChipGroup.removeAllViews();
+        if (badgeTypes == null || badgeTypes.isEmpty()) {
+            binding.newBadgesChipGroup.setVisibility(View.GONE);
+            return;
+        }
+        int emeraldInk = ContextCompat.getColor(this, R.color.emerald_ink);
+        int champagne = ContextCompat.getColor(this, R.color.champagne);
+
+        for (String badgeType : badgeTypes) {
+            Chip chip = new Chip(this);
+            String badgeName = BadgeUiHelper.getDisplayName(this, badgeType);
+            chip.setText(getString(R.string.result_new_badge, badgeName));
+            chip.setClickable(false);
+            chip.setCheckable(false);
+            chip.setChipBackgroundColor(ColorStateList.valueOf(emeraldInk));
+            chip.setTextColor(champagne);
+            binding.newBadgesChipGroup.addView(chip);
+        }
+        binding.newBadgesChipGroup.setVisibility(View.VISIBLE);
     }
 }
