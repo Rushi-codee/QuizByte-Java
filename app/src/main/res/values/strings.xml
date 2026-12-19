@@ -24,6 +24,9 @@
     <!-- Home -->
     <string name="home_welcome">Welcome, %1$s</string>
     <string name="home_subjects_heading">Choose a Subject</string>
+    <string name="action_history">History</string>
+    <string name="action_stats">Stats</string>
+    <string name="action_profile">Profile</string>
     <string name="action_logout">Logout</string>
 
     <!-- Quiz -->
@@ -45,6 +48,42 @@
     <string name="result_band_low">Keep practicing!</string>
     <string name="result_try_again">Try again</string>
     <string name="result_back_to_subjects">Back to subjects</string>
+    <string name="result_new_badge">New badge: %1$s</string>
+    <string name="result_save_error">Could not save quiz result.</string>
+
+    <!-- History -->
+    <string name="history_title">Quiz History</string>
+    <string name="history_empty">No quizzes completed yet. Pick a subject to start!</string>
+    <string name="history_score_format">%1$d / %2$d (%3$d%%)</string>
+
+    <!-- Stats -->
+    <string name="stats_title">Your Stats</string>
+    <string name="stats_total_quizzes">Total Quizzes</string>
+    <string name="stats_average_score">Average Score</string>
+    <string name="stats_best_score">Best Score</string>
+    <string name="stats_best_score_value">%1$d%% (%2$s)</string>
+    <string name="stats_no_best_score">No quizzes yet</string>
+    <string name="stats_percentage_format">%1$d%%</string>
+    <string name="stats_badges_heading">Badges</string>
+
+    <!-- Profile -->
+    <string name="profile_title">Profile</string>
+    <string name="profile_name_label">Name</string>
+    <string name="profile_email_label">Email</string>
+
+    <!-- Badges (keyed by badge type) -->
+    <string name="badge_FIRST_QUIZ_name">First Step</string>
+    <string name="badge_FIRST_QUIZ_desc">Complete at least 1 quiz</string>
+    <string name="badge_FIVE_QUIZZES_name">Quiz Regular</string>
+    <string name="badge_FIVE_QUIZZES_desc">Complete at least 5 quizzes</string>
+    <string name="badge_PERFECT_SCORE_name">Perfectionist</string>
+    <string name="badge_PERFECT_SCORE_desc">Score 100% on any quiz</string>
+    <string name="badge_HIGH_SCORER_name">High Scorer</string>
+    <string name="badge_HIGH_SCORER_desc">Score 80% or more on any quiz</string>
+    <string name="badge_SUBJECT_EXPLORER_name">Subject Explorer</string>
+    <string name="badge_SUBJECT_EXPLORER_desc">Take quizzes in at least 5 different subjects</string>
+    <string name="badge_STREAK_3_name">On a Streak</string>
+    <string name="badge_STREAK_3_desc">Score 60% or more on 3 quizzes in a row</string>
 
     <!-- Validation & Auth Errors -->
     <string name="error_name_required">Name is required</string>

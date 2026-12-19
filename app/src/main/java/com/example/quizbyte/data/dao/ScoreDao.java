@@ -18,6 +18,9 @@ public interface ScoreDao {
     @Query("SELECT * FROM scores WHERE userId = :userId ORDER BY takenAt DESC")
     LiveData<List<Score>> getScoresForUser(int userId);
 
+    @Query("SELECT * FROM scores WHERE userId = :userId ORDER BY takenAt DESC")
+    List<Score> getScoresForUserSync(int userId);
+
     @Query("SELECT COALESCE(AVG(percentage), 0.0) FROM scores WHERE userId = :userId")
     double getAverageForUser(int userId);
 

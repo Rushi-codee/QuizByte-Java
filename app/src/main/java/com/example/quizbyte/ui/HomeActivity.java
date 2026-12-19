@@ -51,6 +51,12 @@ public class HomeActivity extends AppCompatActivity {
         });
 
         binding.logoutButton.setOnClickListener(v -> logoutToLogin());
+        binding.historyButton.setOnClickListener(v ->
+                startActivity(new Intent(this, HistoryActivity.class)));
+        binding.statsButton.setOnClickListener(v ->
+                startActivity(new Intent(this, StatsActivity.class)));
+        binding.profileButton.setOnClickListener(v ->
+                startActivity(new Intent(this, ProfileActivity.class)));
 
         binding.subjectsRecyclerView.setLayoutManager(new GridLayoutManager(this, 2));
         SubjectAdapter adapter = new SubjectAdapter(SubjectCatalog.getAll(), this::openQuiz);
