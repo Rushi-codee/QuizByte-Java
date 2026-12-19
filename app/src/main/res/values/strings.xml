@@ -1,4 +1,48 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">QuizByte</string>
+
+    <!-- Splash -->
+    <string name="splash_logo_description">QuizByte logo</string>
+
+    <!-- Login -->
+    <string name="login_title">Welcome Back</string>
+    <string name="login_subtitle">Sign in to continue to QuizByte</string>
+    <string name="hint_email">Email</string>
+    <string name="hint_password">Password</string>
+    <string name="action_login">Login</string>
+    <string name="action_create_account">Create an account</string>
+
+    <!-- Register -->
+    <string name="register_title">Create Account</string>
+    <string name="register_subtitle">Join QuizByte and start learning</string>
+    <string name="hint_name">Full Name</string>
+    <string name="hint_confirm_password">Confirm Password</string>
+    <string name="action_register">Register</string>
+    <string name="action_back_to_login">Back to login</string>
+
+    <!-- Home placeholder -->
+    <string name="home_welcome">Welcome, %1$s</string>
+    <string name="action_logout">Logout</string>
+
+    <!-- Validation & Auth Errors -->
+    <string name="error_name_required">Name is required</string>
+    <string name="error_name_length">Name must be between 2 and 50 characters</string>
+    <string name="error_email_required">Email is required</string>
+    <string name="error_email_invalid">Enter a valid email address</string>
+    <string name="error_password_required">Password is required</string>
+    <string name="error_password_length">Password must be at least 8 characters</string>
+    <string name="error_password_complexity">Password must include at least one letter and one digit</string>
+    <string name="error_confirm_password_required">Please confirm your password</string>
+    <string name="error_passwords_mismatch">Passwords do not match</string>
+    <string name="error_invalid_credentials">Invalid email or password</string>
+    <string name="error_email_already_exists">An account with this email already exists</string>
+    <string name="error_generic_auth">Authentication failed. Please try again.</string>
+
+    <!-- Accessibility -->
+    <string name="cd_loading">Loading</string>
+    <string name="cd_email_input">Email address input</string>
+    <string name="cd_password_input">Password input</string>
+    <string name="cd_name_input">Full name input</string>
+    <string name="cd_confirm_password_input">Confirm password input</string>
 </resources>
