@@ -55,6 +55,8 @@ public class HomeActivity extends AppCompatActivity {
                 startActivity(new Intent(this, HistoryActivity.class)));
         binding.statsButton.setOnClickListener(v ->
                 startActivity(new Intent(this, StatsActivity.class)));
+        binding.certificatesButton.setOnClickListener(v ->
+                startActivity(new Intent(this, CertificatesActivity.class)));
         binding.profileButton.setOnClickListener(v ->
                 startActivity(new Intent(this, ProfileActivity.class)));
 

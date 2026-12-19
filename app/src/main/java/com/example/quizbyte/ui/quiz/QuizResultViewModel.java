@@ -7,7 +7,9 @@ import androidx.lifecycle.AndroidViewModel;
 import androidx.lifecycle.LiveData;
 import androidx.lifecycle.MutableLiveData;
 
+import com.example.quizbyte.data.entity.Certificate;
 import com.example.quizbyte.data.repository.BadgeRepository;
+import com.example.quizbyte.data.repository.CertificateRepository;
 import com.example.quizbyte.data.repository.ScoreRepository;
 
 import java.util.Collections;
@@ -17,8 +19,10 @@ public class QuizResultViewModel extends AndroidViewModel {
 
     private final ScoreRepository scoreRepository;
     private final BadgeRepository badgeRepository;
+    private final CertificateRepository certificateRepository;
     private final MutableLiveData<List<String>> newlyAwardedBadges =
             new MutableLiveData<>(Collections.emptyList());
+    private final MutableLiveData<Certificate> issuedCertificate = new MutableLiveData<>(null);
     private final MutableLiveData<String> saveError = new MutableLiveData<>(null);
     private boolean saveAttempted = false;
 
@@ -26,10 +30,15 @@ public class QuizResultViewModel extends AndroidViewModel {
         super(application);
         this.scoreRepository = new ScoreRepository(application);
         this.badgeRepository = new BadgeRepository(application);
+        this.certificateRepository = new CertificateRepository(application);
     }
 
     public LiveData<List<String>> getNewlyAwardedBadges() {
         return newlyAwardedBadges;
+    }
+
+    public LiveData<Certificate> getIssuedCertificate() {
+        return issuedCertificate;
     }
 
     public LiveData<String> getSaveError() {
@@ -42,6 +51,7 @@ public class QuizResultViewModel extends AndroidViewModel {
         }
         saveAttempted = true;
         String safeSubject = subject != null ? subject : "";
+        double percentage = total > 0 ? (correct * 100.0) / total : 0.0;
 
         scoreRepository.saveScore(userId, safeSubject, correct, total,
                 new ScoreRepository.SaveCallback() {
@@ -52,6 +62,19 @@ public class QuizResultViewModel extends AndroidViewModel {
                                     @Override
                                     public void onResult(List<String> newlyAwarded) {
                                         newlyAwardedBadges.setValue(newlyAwarded);
+                                    }
+
+                                    @Override
+                                    public void onError(String message) {
+                                        saveError.setValue(message);
+                                    }
+                                });
+
+                        certificateRepository.issueIfEligible(userId, safeSubject, percentage,
+                                new CertificateRepository.IssueCallback() {
+                                    @Override
+                                    public void onResult(Certificate certificate) {
+                                        issuedCertificate.setValue(certificate);
                                     }
 
                                     @Override

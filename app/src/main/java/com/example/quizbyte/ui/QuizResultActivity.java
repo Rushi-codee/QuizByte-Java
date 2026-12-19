@@ -65,6 +65,19 @@ public class QuizResultActivity extends AppCompatActivity {
         );
 
         viewModel.getNewlyAwardedBadges().observe(this, this::renderNewBadges);
+        viewModel.getIssuedCertificate().observe(this, certificate -> {
+            if (certificate != null && certificate.getId() > 0) {
+                binding.viewCertificateButton.setVisibility(View.VISIBLE);
+                binding.viewCertificateButton.setOnClickListener(v -> {
+                    Intent intent = new Intent(this, CertificateDetailActivity.class);
+                    intent.putExtra(CertificateDetailActivity.EXTRA_CERTIFICATE_ID,
+                            certificate.getId());
+                    startActivity(intent);
+                });
+            } else {
+                binding.viewCertificateButton.setVisibility(View.GONE);
+            }
+        });
         viewModel.getSaveError().observe(this, error -> {
             if (error != null && !error.isEmpty()) {
                 binding.saveErrorText.setText(getString(R.string.result_save_error));

@@ -79,11 +79,20 @@
             android:visibility="gone" />
 
         <com.google.android.material.button.MaterialButton
+            android:id="@+id/viewCertificateButton"
+            style="@style/Widget.QuizByte.Button"
+            android:layout_width="match_parent"
+            android:layout_height="52dp"
+            android:layout_marginTop="20dp"
+            android:text="@string/result_view_certificate"
+            android:visibility="gone" />
+
+        <com.google.android.material.button.MaterialButton
             android:id="@+id/tryAgainButton"
             style="@style/Widget.QuizByte.Button"
             android:layout_width="match_parent"
             android:layout_height="52dp"
-            android:layout_marginTop="28dp"
+            android:layout_marginTop="16dp"
             android:text="@string/result_try_again" />
 
         <com.google.android.material.button.MaterialButton
