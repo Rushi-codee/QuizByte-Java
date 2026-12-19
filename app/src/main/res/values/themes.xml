@@ -12,4 +12,15 @@
         <item name="android:windowLightStatusBar">false</item>
         <item name="android:windowLightNavigationBar" tools:targetApi="27">false</item>
     </style>
+
+    <style name="Widget.QuizByte.Button" parent="Widget.Material3.Button">
+        <item name="backgroundTint">@color/emerald_ink</item>
+        <item name="android:textColor">@color/champagne</item>
+    </style>
+
+    <style name="Widget.QuizByte.TextInputLayout" parent="Widget.Material3.TextInputLayout.OutlinedBox">
+        <item name="boxStrokeColor">@color/emerald_ink</item>
+        <item name="hintTextColor">@color/emerald_ink</item>
+        <item name="android:textColorHint">@color/emerald_ink</item>
+    </style>
 </resources>
