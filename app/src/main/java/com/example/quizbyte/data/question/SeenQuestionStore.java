@@ -31,6 +31,17 @@ public class SeenQuestionStore {
         }
     }
 
+    public void clearForUser(int userId) {
+        String prefix = userId + "_";
+        SharedPreferences.Editor editor = prefs.edit();
+        for (String key : prefs.getAll().keySet()) {
+            if (key != null && key.startsWith(prefix)) {
+                editor.remove(key);
+            }
+        }
+        editor.apply();
+    }
+
     static String buildKey(int userId, String subjectId, Difficulty difficulty) {
         String safeSubject = subjectId != null ? subjectId : "";
         String safeDiff = difficulty != null ? difficulty.getFileSuffix() : "medium";

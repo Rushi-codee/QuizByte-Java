@@ -1,239 +1,420 @@
 <?xml version="1.0" encoding="utf-8"?>
-<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/rootLayout"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/champagne"
+    android:background="@color/qb_background"
+    android:orientation="vertical"
     tools:context=".ui.QuizActivity">
 
-    <LinearLayout
-        android:id="@+id/loadingContainer"
+    <com.google.android.material.appbar.MaterialToolbar
+        android:id="@+id/topAppBar"
         android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:gravity="center"
-        android:orientation="vertical"
-        android:padding="24dp"
-        android:visibility="gone">
+        android:layout_height="wrap_content"
+        android:background="@color/emerald_ink"
+        android:minHeight="?attr/actionBarSize"
+        app:navigationContentDescription="@string/cd_back"
+        app:navigationIcon="@drawable/ic_back"
+        app:navigationIconTint="@color/champagne"
+        app:titleTextAppearance="@style/TextAppearance.QuizByte.TopBarTitle"
+        app:titleTextColor="@color/champagne" />
 
-        <com.google.android.material.progressindicator.CircularProgressIndicator
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:contentDescription="@string/cd_loading"
-            android:indeterminate="true"
-            app:indicatorColor="@color/emerald_ink" />
-
-        <TextView
-            android:id="@+id/loadingMessageText"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="14dp"
-            android:text="@string/quiz_loading"
-            android:textColor="@color/emerald_ink"
-            android:textSize="16sp" />
-
-    </LinearLayout>
-
-    <LinearLayout
-        android:id="@+id/errorContainer"
+    <FrameLayout
         android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:gravity="center"
-        android:orientation="vertical"
-        android:padding="24dp"
-        android:visibility="gone">
-
-        <TextView
-            android:id="@+id/errorMessageText"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:gravity="center"
-            android:text="@string/quiz_error_default"
-            android:textColor="@color/emerald_ink"
-            android:textSize="16sp" />
+        android:layout_height="0dp"
+        android:layout_weight="1">
 
         <LinearLayout
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="16dp"
-            android:orientation="horizontal">
+            android:id="@+id/loadingContainer"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:gravity="center"
+            android:orientation="vertical"
+            android:padding="@dimen/space_lg"
+            android:visibility="gone">
 
-            <com.google.android.material.button.MaterialButton
-                android:id="@+id/retryButton"
-                style="@style/Widget.QuizByte.Button"
+            <com.google.android.material.progressindicator.CircularProgressIndicator
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginEnd="8dp"
-                android:text="@string/quiz_retry" />
+                android:contentDescription="@string/cd_loading"
+                android:indeterminate="true"
+                app:indicatorColor="@color/qb_primary" />
 
-            <com.google.android.material.button.MaterialButton
-                android:id="@+id/errorBackButton"
-                style="@style/Widget.Material3.Button.OutlinedButton"
+            <TextView
+                android:id="@+id/loadingMessageText"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginStart="8dp"
-                android:text="@string/quiz_back"
-                android:textColor="@color/emerald_ink"
-                app:strokeColor="@color/emerald_ink" />
-
+                android:layout_marginTop="@dimen/space_md"
+                android:text="@string/quiz_loading"
+                android:textAppearance="@style/TextAppearance.QuizByte.Body" />
         </LinearLayout>
 
-    </LinearLayout>
-
-    <ScrollView
-        android:id="@+id/quizScrollView"
-        android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:fillViewport="true"
-        android:visibility="gone">
-
         <LinearLayout
+            android:id="@+id/errorContainer"
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
+            android:layout_height="match_parent"
+            android:gravity="center"
             android:orientation="vertical"
-            android:padding="20dp">
+            android:padding="@dimen/space_lg"
+            android:visibility="gone">
 
             <TextView
-                android:id="@+id/subjectTitleText"
+                android:id="@+id/errorMessageText"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:textColor="@color/emerald_ink"
-                android:textSize="22sp"
-                android:textStyle="bold" />
+                android:gravity="center"
+                android:text="@string/quiz_error_default"
+                android:textAppearance="@style/TextAppearance.QuizByte.Body" />
 
-            <TextView
-                android:id="@+id/progressLabelText"
-                android:layout_width="match_parent"
+            <LinearLayout
+                android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="6dp"
-                android:textColor="@color/emerald_ink"
-                android:textSize="14sp" />
+                android:layout_marginTop="@dimen/space_md"
+                android:orientation="horizontal">
 
-            <com.google.android.material.progressindicator.LinearProgressIndicator
-                android:id="@+id/quizProgressBar"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="8dp"
-                android:contentDescription="@string/cd_quiz_progress"
-                app:indicatorColor="@color/emerald_ink"
-                app:trackColor="@color/champagne" />
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/retryButton"
+                    style="@style/Widget.QuizByte.Button"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginEnd="@dimen/space_sm"
+                    android:text="@string/quiz_retry" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/errorBackButton"
+                    style="@style/Widget.QuizByte.OutlinedButton"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="@dimen/space_sm"
+                    android:text="@string/quiz_back" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <androidx.core.widget.NestedScrollView
+            android:id="@+id/quizScrollView"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:fillViewport="true"
+            android:visibility="gone">
 
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="14dp"
-                android:gravity="center_vertical"
-                android:orientation="horizontal">
+                android:orientation="vertical"
+                android:padding="@dimen/space_md">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:orientation="vertical">
+
+                        <com.google.android.material.chip.Chip
+                            android:id="@+id/difficultyChip"
+                            style="@style/Widget.QuizByte.Chip"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:clickable="false" />
+
+                        <TextView
+                            android:id="@+id/progressLabelText"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="@dimen/space_xs"
+                            android:textAppearance="@style/TextAppearance.QuizByte.Caption" />
+                    </LinearLayout>
+
+                    <FrameLayout
+                        android:layout_width="64dp"
+                        android:layout_height="64dp">
+
+                        <com.google.android.material.progressindicator.CircularProgressIndicator
+                            android:id="@+id/timerProgressRing"
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:contentDescription="@string/cd_question_timer"
+                            app:indicatorColor="@color/qb_primary"
+                            app:indicatorSize="60dp"
+                            app:trackColor="@color/qb_surface_subtle"
+                            app:trackThickness="5dp" />
+
+                        <TextView
+                            android:id="@+id/timerText"
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:fontFamily="sans-serif"
+                            android:gravity="center"
+                            android:textColor="@color/qb_text_primary"
+                            android:textSize="18sp"
+                            android:textStyle="bold" />
+                    </FrameLayout>
+                </LinearLayout>
 
                 <com.google.android.material.progressindicator.LinearProgressIndicator
-                    android:id="@+id/timerProgressBar"
-                    android:layout_width="0dp"
+                    android:id="@+id/quizProgressBar"
+                    android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_weight="1"
-                    android:contentDescription="@string/cd_question_timer"
-                    app:indicatorColor="@color/emerald_ink"
-                    app:trackColor="@color/champagne"
+                    android:layout_marginTop="@dimen/space_sm"
+                    android:contentDescription="@string/cd_quiz_progress"
+                    app:indicatorColor="@color/qb_primary"
+                    app:trackColor="@color/qb_surface_subtle"
                     app:trackThickness="4dp" />
 
-                <TextView
-                    android:id="@+id/timerText"
-                    android:layout_width="wrap_content"
+                <com.google.android.material.card.MaterialCardView
+                    android:id="@+id/timesUpBanner"
+                    style="@style/Widget.QuizByte.Card"
+                    android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginStart="10dp"
-                    android:textColor="@color/emerald_ink"
-                    android:textSize="15sp"
-                    android:textStyle="bold" />
+                    android:layout_marginTop="@dimen/space_sm"
+                    android:visibility="gone"
+                    app:cardBackgroundColor="@color/qb_error_surface"
+                    app:strokeColor="@color/qb_error">
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:fontFamily="sans-serif"
+                        android:gravity="center"
+                        android:padding="@dimen/space_sm"
+                        android:text="@string/quiz_times_up"
+                        android:textColor="@color/qb_error"
+                        android:textSize="14sp"
+                        android:textStyle="bold" />
+                </com.google.android.material.card.MaterialCardView>
+
+                <com.google.android.material.card.MaterialCardView
+                    style="@style/Widget.QuizByte.Card"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/space_md">
+
+                    <TextView
+                        android:id="@+id/questionText"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:lineSpacingMultiplier="1.2"
+                        android:padding="@dimen/space_lg"
+                        android:textAppearance="@style/TextAppearance.QuizByte.Title" />
+                </com.google.android.material.card.MaterialCardView>
+
+                <!-- Option A -->
+                <com.google.android.material.card.MaterialCardView
+                    android:id="@+id/optionCard0"
+                    style="@style/Widget.QuizByte.Card"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/space_md"
+                    android:clickable="true"
+                    android:focusable="true">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:gravity="center_vertical"
+                        android:minHeight="@dimen/touch_target_min"
+                        android:orientation="horizontal"
+                        android:padding="@dimen/space_md">
+
+                        <TextView
+                            android:id="@+id/optionBadge0"
+                            android:layout_width="32dp"
+                            android:layout_height="32dp"
+                            android:background="@drawable/bg_circle_champagne"
+                            android:fontFamily="sans-serif"
+                            android:gravity="center"
+                            android:text="@string/quiz_option_a"
+                            android:textColor="@color/qb_text_primary"
+                            android:textStyle="bold" />
+
+                        <TextView
+                            android:id="@+id/optionText0"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_marginHorizontal="@dimen/space_sm"
+                            android:layout_weight="1"
+                            android:textAppearance="@style/TextAppearance.QuizByte.Body" />
+
+                        <ImageView
+                            android:id="@+id/optionIcon0"
+                            android:layout_width="22dp"
+                            android:layout_height="22dp"
+                            android:visibility="gone" />
+                    </LinearLayout>
+                </com.google.android.material.card.MaterialCardView>
+
+                <!-- Option B -->
+                <com.google.android.material.card.MaterialCardView
+                    android:id="@+id/optionCard1"
+                    style="@style/Widget.QuizByte.Card"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/space_sm"
+                    android:clickable="true"
+                    android:focusable="true">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:gravity="center_vertical"
+                        android:minHeight="@dimen/touch_target_min"
+                        android:orientation="horizontal"
+                        android:padding="@dimen/space_md">
+
+                        <TextView
+                            android:id="@+id/optionBadge1"
+                            android:layout_width="32dp"
+                            android:layout_height="32dp"
+                            android:background="@drawable/bg_circle_champagne"
+                            android:fontFamily="sans-serif"
+                            android:gravity="center"
+                            android:text="@string/quiz_option_b"
+                            android:textColor="@color/qb_text_primary"
+                            android:textStyle="bold" />
+
+                        <TextView
+                            android:id="@+id/optionText1"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_marginHorizontal="@dimen/space_sm"
+                            android:layout_weight="1"
+                            android:textAppearance="@style/TextAppearance.QuizByte.Body" />
+
+                        <ImageView
+                            android:id="@+id/optionIcon1"
+                            android:layout_width="22dp"
+                            android:layout_height="22dp"
+                            android:visibility="gone" />
+                    </LinearLayout>
+                </com.google.android.material.card.MaterialCardView>
+
+                <!-- Option C -->
+                <com.google.android.material.card.MaterialCardView
+                    android:id="@+id/optionCard2"
+                    style="@style/Widget.QuizByte.Card"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/space_sm"
+                    android:clickable="true"
+                    android:focusable="true">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:gravity="center_vertical"
+                        android:minHeight="@dimen/touch_target_min"
+                        android:orientation="horizontal"
+                        android:padding="@dimen/space_md">
+
+                        <TextView
+                            android:id="@+id/optionBadge2"
+                            android:layout_width="32dp"
+                            android:layout_height="32dp"
+                            android:background="@drawable/bg_circle_champagne"
+                            android:fontFamily="sans-serif"
+                            android:gravity="center"
+                            android:text="@string/quiz_option_c"
+                            android:textColor="@color/qb_text_primary"
+                            android:textStyle="bold" />
+
+                        <TextView
+                            android:id="@+id/optionText2"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_marginHorizontal="@dimen/space_sm"
+                            android:layout_weight="1"
+                            android:textAppearance="@style/TextAppearance.QuizByte.Body" />
+
+                        <ImageView
+                            android:id="@+id/optionIcon2"
+                            android:layout_width="22dp"
+                            android:layout_height="22dp"
+                            android:visibility="gone" />
+                    </LinearLayout>
+                </com.google.android.material.card.MaterialCardView>
+
+                <!-- Option D -->
+                <com.google.android.material.card.MaterialCardView
+                    android:id="@+id/optionCard3"
+                    style="@style/Widget.QuizByte.Card"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/space_sm"
+                    android:clickable="true"
+                    android:focusable="true">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:gravity="center_vertical"
+                        android:minHeight="@dimen/touch_target_min"
+                        android:orientation="horizontal"
+                        android:padding="@dimen/space_md">
+
+                        <TextView
+                            android:id="@+id/optionBadge3"
+                            android:layout_width="32dp"
+                            android:layout_height="32dp"
+                            android:background="@drawable/bg_circle_champagne"
+                            android:fontFamily="sans-serif"
+                            android:gravity="center"
+                            android:text="@string/quiz_option_d"
+                            android:textColor="@color/qb_text_primary"
+                            android:textStyle="bold" />
+
+                        <TextView
+                            android:id="@+id/optionText3"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_marginHorizontal="@dimen/space_sm"
+                            android:layout_weight="1"
+                            android:textAppearance="@style/TextAppearance.QuizByte.Body" />
+
+                        <ImageView
+                            android:id="@+id/optionIcon3"
+                            android:layout_width="22dp"
+                            android:layout_height="22dp"
+                            android:visibility="gone" />
+                    </LinearLayout>
+                </com.google.android.material.card.MaterialCardView>
+
+                <com.google.android.material.card.MaterialCardView
+                    android:id="@+id/explanationCard"
+                    style="@style/Widget.QuizByte.Card"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/space_md"
+                    android:visibility="gone"
+                    app:cardBackgroundColor="@color/qb_surface_subtle">
+
+                    <TextView
+                        android:id="@+id/explanationText"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:padding="@dimen/space_md"
+                        android:textAppearance="@style/TextAppearance.QuizByte.Body" />
+                </com.google.android.material.card.MaterialCardView>
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/nextButton"
+                    style="@style/Widget.QuizByte.Button"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/space_md"
+                    android:layout_marginBottom="@dimen/space_md"
+                    android:visibility="gone" />
 
             </LinearLayout>
 
-            <TextView
-                android:id="@+id/timesUpText"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="8dp"
-                android:text="@string/quiz_times_up"
-                android:textColor="?attr/colorError"
-                android:textSize="14sp"
-                android:textStyle="bold"
-                android:visibility="gone" />
+        </androidx.core.widget.NestedScrollView>
 
-            <TextView
-                android:id="@+id/questionText"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="16dp"
-                android:textColor="@color/emerald_ink"
-                android:textSize="18sp"
-                android:textStyle="bold" />
+    </FrameLayout>
 
-            <com.google.android.material.button.MaterialButton
-                android:id="@+id/optionButton0"
-                style="@style/Widget.Material3.Button.OutlinedButton"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="20dp"
-                android:gravity="start|center_vertical"
-                android:minHeight="52dp"
-                android:textAllCaps="false"
-                android:textColor="@color/emerald_ink"
-                app:strokeColor="@color/emerald_ink" />
-
-            <com.google.android.material.button.MaterialButton
-                android:id="@+id/optionButton1"
-                style="@style/Widget.Material3.Button.OutlinedButton"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="12dp"
-                android:gravity="start|center_vertical"
-                android:minHeight="52dp"
-                android:textAllCaps="false"
-                android:textColor="@color/emerald_ink"
-                app:strokeColor="@color/emerald_ink" />
-
-            <com.google.android.material.button.MaterialButton
-                android:id="@+id/optionButton2"
-                style="@style/Widget.Material3.Button.OutlinedButton"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="12dp"
-                android:gravity="start|center_vertical"
-                android:minHeight="52dp"
-                android:textAllCaps="false"
-                android:textColor="@color/emerald_ink"
-                app:strokeColor="@color/emerald_ink" />
-
-            <com.google.android.material.button.MaterialButton
-                android:id="@+id/optionButton3"
-                style="@style/Widget.Material3.Button.OutlinedButton"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="12dp"
-                android:gravity="start|center_vertical"
-                android:minHeight="52dp"
-                android:textAllCaps="false"
-                android:textColor="@color/emerald_ink"
-                app:strokeColor="@color/emerald_ink" />
-
-            <TextView
-                android:id="@+id/explanationText"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="18dp"
-                android:textColor="@color/emerald_ink"
-                android:textSize="14sp"
-                android:visibility="gone" />
-
-            <com.google.android.material.button.MaterialButton
-                android:id="@+id/nextButton"
-                style="@style/Widget.QuizByte.Button"
-                android:layout_width="match_parent"
-                android:layout_height="52dp"
-                android:layout_marginTop="20dp"
-                android:text="@string/quiz_next"
-                android:visibility="gone" />
-
-        </LinearLayout>
-    </ScrollView>
-
-</FrameLayout>
+</LinearLayout>

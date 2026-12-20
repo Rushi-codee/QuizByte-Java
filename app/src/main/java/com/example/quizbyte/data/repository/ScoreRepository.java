@@ -33,6 +33,11 @@ public class ScoreRepository {
     }
 
     public void saveScore(int userId, String subject, int correct, int total, SaveCallback callback) {
+        saveScore(userId, subject, null, correct, total, callback);
+    }
+
+    public void saveScore(int userId, String subject, String difficulty, int correct, int total,
+                          SaveCallback callback) {
         double percentage = total > 0 ? (correct * 100.0) / total : 0.0;
         Score score = new Score(
                 userId,
@@ -40,7 +45,8 @@ public class ScoreRepository {
                 correct,
                 total,
                 percentage,
-                System.currentTimeMillis()
+                System.currentTimeMillis(),
+                difficulty
         );
 
         AppDatabase.databaseWriteExecutor.execute(() -> {

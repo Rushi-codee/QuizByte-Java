@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/qb_background">
+
+    <com.google.android.material.progressindicator.CircularProgressIndicator
+        android:id="@+id/certificatesLoading"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center"
+        android:contentDescription="@string/cd_loading"
+        android:indeterminate="true"
+        app:indicatorColor="@color/qb_primary" />
+
+    <LinearLayout
+        android:id="@+id/certificatesEmptyContainer"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:gravity="center"
+        android:orientation="vertical"
+        android:padding="@dimen/space_xl"
+        android:visibility="gone">
+
+        <ImageView
+            android:layout_width="56dp"
+            android:layout_height="56dp"
+            android:contentDescription="@string/nav_certificates"
+            android:src="@drawable/ic_certificate"
+            app:tint="@color/qb_text_secondary" />
+
+        <TextView
+            android:id="@+id/certificatesEmptyText"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_md"
+            android:gravity="center"
+            android:text="@string/certificates_empty"
+            android:textAppearance="@style/TextAppearance.QuizByte.Body" />
+    </LinearLayout>
+
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/certificatesRecyclerView"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:clipToPadding="false"
+        android:padding="@dimen/space_md"
+        android:visibility="gone" />
+
+</FrameLayout>

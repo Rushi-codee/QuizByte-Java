@@ -1,0 +1,359 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/rootLayout"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/qb_background"
+    android:orientation="vertical"
+    tools:context=".ui.EditProfileActivity">
+
+    <com.google.android.material.appbar.MaterialToolbar
+        android:id="@+id/topAppBar"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@color/emerald_ink"
+        android:minHeight="?attr/actionBarSize"
+        app:navigationContentDescription="@string/cd_back"
+        app:navigationIcon="@drawable/ic_back"
+        app:navigationIconTint="@color/champagne"
+        app:title="@string/edit_profile_title"
+        app:titleTextAppearance="@style/TextAppearance.QuizByte.TopBarTitle"
+        app:titleTextColor="@color/champagne" />
+
+    <androidx.core.widget.NestedScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:fillViewport="true">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="@dimen/space_md">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_horizontal"
+                android:orientation="vertical"
+                android:paddingVertical="@dimen/space_sm">
+
+                <FrameLayout
+                    android:layout_width="96dp"
+                    android:layout_height="96dp">
+
+                    <com.google.android.material.imageview.ShapeableImageView
+                        android:id="@+id/editAvatar"
+                        android:layout_width="88dp"
+                        android:layout_height="88dp"
+                        android:layout_gravity="center"
+                        android:background="@drawable/bg_profile_ring"
+                        android:contentDescription="@string/cd_profile_photo"
+                        android:scaleType="centerInside"
+                        android:src="@drawable/ic_profile"
+                        app:shapeAppearanceOverlay="@style/ShapeAppearance.Material3.Corner.Full" />
+
+                    <com.google.android.material.card.MaterialCardView
+                        android:id="@+id/avatarPencilBadge"
+                        android:layout_width="32dp"
+                        android:layout_height="32dp"
+                        android:layout_gravity="bottom|end"
+                        android:clickable="true"
+                        android:contentDescription="@string/cd_edit_photo"
+                        android:focusable="true"
+                        app:cardBackgroundColor="@color/qb_primary"
+                        app:cardCornerRadius="16dp"
+                        app:cardElevation="3dp"
+                        app:strokeWidth="0dp">
+
+                        <ImageView
+                            android:layout_width="18dp"
+                            android:layout_height="18dp"
+                            android:layout_gravity="center"
+                            android:contentDescription="@string/cd_edit_photo"
+                            android:src="@drawable/ic_camera"
+                            app:tint="@color/qb_on_primary" />
+                    </com.google.android.material.card.MaterialCardView>
+                </FrameLayout>
+
+                <TextView
+                    android:id="@+id/changePhotoLink"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/space_sm"
+                    android:background="?attr/selectableItemBackground"
+                    android:fontFamily="sans-serif"
+                    android:gravity="center"
+                    android:minHeight="@dimen/touch_target_min"
+                    android:paddingHorizontal="@dimen/space_sm"
+                    android:text="@string/edit_profile_change_photo"
+                    android:textColor="@color/qb_primary"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/removePhotoLink"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:background="?attr/selectableItemBackground"
+                    android:fontFamily="sans-serif"
+                    android:gravity="center"
+                    android:minHeight="@dimen/touch_target_min"
+                    android:paddingHorizontal="@dimen/space_sm"
+                    android:text="@string/edit_profile_remove_photo"
+                    android:textColor="@color/qb_error"
+                    android:visibility="gone" />
+            </LinearLayout>
+
+            <TextView
+                style="@style/Widget.QuizByte.SectionHeader"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_md"
+                android:text="@string/edit_profile_section_academic" />
+
+            <!-- Full Name -->
+            <com.google.android.material.textfield.TextInputLayout
+                android:id="@+id/nameInputLayout"
+                style="@style/Widget.QuizByte.TextInputLayout"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_md"
+                android:hint="@string/edit_profile_full_name">
+
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/nameEditText"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:inputType="textPersonName"
+                    android:maxLines="1"
+                    android:textAppearance="@style/TextAppearance.QuizByte.Body" />
+            </com.google.android.material.textfield.TextInputLayout>
+
+            <!-- Email (read-only) -->
+            <com.google.android.material.textfield.TextInputLayout
+                android:id="@+id/emailInputLayout"
+                style="@style/Widget.QuizByte.TextInputLayout"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_sm"
+                android:enabled="false"
+                android:hint="@string/edit_profile_email">
+
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/emailEditText"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:enabled="false"
+                    android:focusable="false"
+                    android:inputType="textEmailAddress"
+                    android:maxLines="1"
+                    android:textAppearance="@style/TextAppearance.QuizByte.Body" />
+            </com.google.android.material.textfield.TextInputLayout>
+
+            <!-- College -->
+            <com.google.android.material.textfield.TextInputLayout
+                android:id="@+id/collegeInputLayout"
+                style="@style/Widget.QuizByte.TextInputLayout"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_sm"
+                android:hint="@string/edit_profile_college">
+
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/collegeEditText"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:inputType="textCapWords"
+                    android:maxLines="1"
+                    android:textAppearance="@style/TextAppearance.QuizByte.Body" />
+            </com.google.android.material.textfield.TextInputLayout>
+
+            <!-- Branch -->
+            <com.google.android.material.textfield.TextInputLayout
+                android:id="@+id/branchInputLayout"
+                style="@style/Widget.QuizByte.TextInputLayout"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_sm"
+                android:hint="@string/edit_profile_branch">
+
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/branchEditText"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:inputType="textCapWords"
+                    android:maxLines="1"
+                    android:textAppearance="@style/TextAppearance.QuizByte.Body" />
+            </com.google.android.material.textfield.TextInputLayout>
+
+            <!-- Year of Study Dropdown -->
+            <com.google.android.material.textfield.TextInputLayout
+                android:id="@+id/yearInputLayout"
+                style="@style/Widget.QuizByte.ExposedDropdown"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_sm"
+                android:hint="@string/edit_profile_year">
+
+                <AutoCompleteTextView
+                    android:id="@+id/yearDropdown"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:inputType="none"
+                    android:textAppearance="@style/TextAppearance.QuizByte.Body" />
+            </com.google.android.material.textfield.TextInputLayout>
+
+            <!-- Country Autocomplete -->
+            <com.google.android.material.textfield.TextInputLayout
+                android:id="@+id/countryInputLayout"
+                style="@style/Widget.QuizByte.ExposedDropdown"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_sm"
+                android:hint="@string/edit_profile_country">
+
+                <AutoCompleteTextView
+                    android:id="@+id/countryAutocomplete"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:completionThreshold="1"
+                    android:inputType="textCapWords"
+                    android:maxLines="1"
+                    android:textAppearance="@style/TextAppearance.QuizByte.Body" />
+            </com.google.android.material.textfield.TextInputLayout>
+
+            <!-- Phone -->
+            <com.google.android.material.textfield.TextInputLayout
+                android:id="@+id/phoneInputLayout"
+                style="@style/Widget.QuizByte.TextInputLayout"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_sm"
+                android:hint="@string/edit_profile_phone">
+
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/phoneEditText"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:inputType="phone"
+                    android:maxLines="1"
+                    android:textAppearance="@style/TextAppearance.QuizByte.Body" />
+            </com.google.android.material.textfield.TextInputLayout>
+
+            <!-- Bio -->
+            <com.google.android.material.textfield.TextInputLayout
+                android:id="@+id/bioInputLayout"
+                style="@style/Widget.QuizByte.TextInputLayout"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_sm"
+                android:hint="@string/edit_profile_bio">
+
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/bioEditText"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="top|start"
+                    android:inputType="textMultiLine|textCapSentences"
+                    android:minLines="3"
+                    android:textAppearance="@style/TextAppearance.QuizByte.Body" />
+            </com.google.android.material.textfield.TextInputLayout>
+
+            <TextView
+                android:id="@+id/bioCounterText"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_xs"
+                android:gravity="end"
+                android:textAppearance="@style/TextAppearance.QuizByte.Caption" />
+
+            <!-- Interests -->
+            <com.google.android.material.textfield.TextInputLayout
+                android:id="@+id/interestsInputLayout"
+                style="@style/Widget.QuizByte.TextInputLayout"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_sm"
+                android:hint="@string/edit_profile_interests"
+                app:helperText="@string/edit_profile_interests_hint">
+
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/interestsEditText"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:inputType="text"
+                    android:maxLines="2"
+                    android:textAppearance="@style/TextAppearance.QuizByte.Body" />
+            </com.google.android.material.textfield.TextInputLayout>
+
+            <com.google.android.material.chip.ChipGroup
+                android:id="@+id/interestsPreviewGroup"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_xs"
+                android:visibility="gone" />
+
+            <!-- GitHub -->
+            <com.google.android.material.textfield.TextInputLayout
+                android:id="@+id/githubInputLayout"
+                style="@style/Widget.QuizByte.TextInputLayout"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_sm"
+                android:hint="@string/edit_profile_github">
+
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/githubEditText"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:inputType="textUri"
+                    android:maxLines="1"
+                    android:textAppearance="@style/TextAppearance.QuizByte.Body" />
+            </com.google.android.material.textfield.TextInputLayout>
+
+            <!-- LinkedIn -->
+            <com.google.android.material.textfield.TextInputLayout
+                android:id="@+id/linkedinInputLayout"
+                style="@style/Widget.QuizByte.TextInputLayout"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_sm"
+                android:hint="@string/edit_profile_linkedin">
+
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/linkedinEditText"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:inputType="textUri"
+                    android:maxLines="1"
+                    android:textAppearance="@style/TextAppearance.QuizByte.Body" />
+            </com.google.android.material.textfield.TextInputLayout>
+
+            <com.google.android.material.progressindicator.CircularProgressIndicator
+                android:id="@+id/saveProgress"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center_horizontal"
+                android:layout_marginTop="@dimen/space_md"
+                android:contentDescription="@string/cd_loading"
+                android:indeterminate="true"
+                android:visibility="gone"
+                app:indicatorColor="@color/qb_primary" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/saveButton"
+                style="@style/Widget.QuizByte.Button"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_lg"
+                android:layout_marginBottom="@dimen/space_md"
+                android:text="@string/edit_profile_save" />
+
+        </LinearLayout>
+
+    </androidx.core.widget.NestedScrollView>
+
+</LinearLayout>

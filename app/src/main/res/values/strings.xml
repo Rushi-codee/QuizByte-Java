@@ -71,6 +71,8 @@
     <string name="history_title">Quiz History</string>
     <string name="history_empty">No quizzes completed yet. Pick a subject to start!</string>
     <string name="history_score_format">%1$d / %2$d (%3$d%%)</string>
+    <string name="history_fraction_format">%1$d / %2$d</string>
+    <string name="history_percentage_format">%1$d%%</string>
 
     <!-- Stats -->
     <string name="stats_title">Your Stats</string>
@@ -144,4 +146,181 @@
     <string name="cd_subject_icon">Subject icon</string>
     <string name="cd_quiz_progress">Quiz progress</string>
     <string name="cd_question_timer">Question countdown timer</string>
+
+    <!-- Profile Validation & Repository -->
+    <string name="error_college_length">College or organization must be at most 100 characters</string>
+    <string name="error_branch_length">Branch must be at most 60 characters</string>
+    <string name="error_year_invalid">Select a valid year of study</string>
+    <string name="error_country_invalid">Select a valid country</string>
+    <string name="error_phone_invalid">Enter 7 to 15 digits (optional leading +)</string>
+    <string name="error_interests_count">Add at most 5 interests</string>
+    <string name="error_interest_length">Each interest must be at most 20 characters</string>
+    <string name="error_bio_length">Bio must be at most 200 characters</string>
+    <string name="error_github_url_invalid">GitHub URL must start with https://github.com/ and be at most 100 characters</string>
+    <string name="error_linkedin_url_invalid">LinkedIn URL must start with https://linkedin.com/ or https://www.linkedin.com/ and be at most 100 characters</string>
+    <string name="error_url_length">URL must be at most 100 characters</string>
+    <string name="error_current_password_required">Current password is required</string>
+    <string name="error_current_password_incorrect">Current password is incorrect</string>
+    <string name="error_account_password_incorrect">Password is incorrect</string>
+    <string name="error_profile_update_failed">Could not update profile. Please try again.</string>
+    <string name="error_password_change_failed">Could not change password. Please try again.</string>
+    <string name="error_account_delete_failed">Could not delete account. Please try again.</string>
+
+    <!-- Main Shell & Navigation -->
+    <string name="nav_home">Home</string>
+    <string name="nav_history">History</string>
+    <string name="nav_certificates">Certificates</string>
+    <string name="nav_profile">Profile</string>
+    <string name="drawer_dashboard">Dashboard</string>
+    <string name="drawer_history">Assessment History</string>
+    <string name="drawer_certificates">Certificates</string>
+    <string name="drawer_stats">Stats</string>
+    <string name="drawer_settings">Settings</string>
+    <string name="drawer_logout">Log Out</string>
+    <string name="tagline_home">Assess Your Programming Potential</string>
+    <string name="cd_open_drawer">Open navigation menu</string>
+    <string name="cd_back">Navigate back</string>
+
+    <!-- Home -->
+    <string name="home_welcome_name">Welcome, %1$s</string>
+    <string name="home_search_hint">Search 13 programming subjects</string>
+    <string name="home_catalog_header">Subjects Catalog</string>
+    <string name="home_found_count">%1$d found</string>
+    <string name="home_empty_search">No subjects found</string>
+    <string name="subject_best_score">Best: %1$d%%</string>
+    <string name="subject_not_attempted">Not Attempted</string>
+
+    <!-- Track Selection -->
+    <string name="track_title_format">%1$s Challenges</string>
+    <string name="track_heading">Select Assessment Track</string>
+    <string name="track_subtitle">Choose a challenge level that matches your current goal.</string>
+    <string name="track_easy_title">Easy Track</string>
+    <string name="track_medium_title">Medium Track</string>
+    <string name="track_hard_title">Hard Track</string>
+    <string name="track_easy_desc">%1$d seconds per question - Simple syntax foundations and definitions</string>
+    <string name="track_medium_desc">%1$d seconds per question - Reading code and applying concepts</string>
+    <string name="track_hard_desc">%1$d seconds per question - Edge cases, internals and tricky output</string>
+    <string name="track_best_score">Best: %1$d%%</string>
+    <string name="track_not_attempted">Not attempted</string>
+
+    <!-- Quiz & Result Extras -->
+    <string name="quiz_option_a">A</string>
+    <string name="quiz_option_b">B</string>
+    <string name="quiz_option_c">C</string>
+    <string name="quiz_option_d">D</string>
+    <string name="result_correct_of_total">%1$d / %2$d correct</string>
+
+    <!-- Profile -->
+    <string name="profile_member_since">Member since %1$s</string>
+    <string name="profile_level_format">Level %1$d - %2$s</string>
+    <string name="profile_level_progress">%1$d / %2$d correct answers to Level %3$d</string>
+    <string name="profile_academic_header">Academic Details</string>
+    <string name="profile_about_header">About</string>
+    <string name="profile_performance_header">Performance</string>
+    <string name="profile_badges_header">Badges</string>
+    <string name="profile_recent_header">Recent Activity</string>
+    <string name="profile_account_header">Account</string>
+    <string name="profile_not_added">Not added</string>
+    <string name="profile_college">College / Organization</string>
+    <string name="profile_branch">Branch / Department</string>
+    <string name="profile_year">Year of Study</string>
+    <string name="profile_country">Country</string>
+    <string name="profile_phone">Phone</string>
+    <string name="profile_github">GitHub</string>
+    <string name="profile_linkedin">LinkedIn</string>
+    <string name="profile_bio">Bio</string>
+    <string name="profile_interests">Interests</string>
+    <string name="profile_stat_quizzes">Quizzes Taken</string>
+    <string name="profile_stat_avg">Average Accuracy</string>
+    <string name="profile_stat_best">Best Score</string>
+    <string name="profile_stat_correct">Total Correct</string>
+    <string name="profile_stat_streak">Current Streak</string>
+    <string name="profile_stat_best_streak">Best Streak</string>
+    <string name="profile_stat_strongest">Strongest Subject</string>
+    <string name="profile_stat_certs">Certificates</string>
+    <string name="profile_days_format">%1$d days</string>
+    <string name="profile_day_single">1 day</string>
+    <string name="profile_best_with_subject">%1$d%% (%2$s)</string>
+    <string name="profile_badges_count">%1$d of %2$d earned</string>
+    <string name="profile_view_stats">Stats</string>
+    <string name="profile_view_all">View all</string>
+    <string name="profile_empty_recent">No quizzes completed yet. Pick a subject on Home to get started!</string>
+    <string name="profile_empty_welcome">Complete your first quiz to unlock stats, streaks, and badges.</string>
+    <string name="profile_edit_button">Edit profile</string>
+    <string name="profile_change_password">Change password</string>
+    <string name="profile_dash">-</string>
+    <string name="profile_link_open_error">No browser app available to open this link.</string>
+
+    <!-- Edit Profile -->
+    <string name="edit_profile_title">Preferences &amp; Profile</string>
+    <string name="edit_profile_change_photo">Change Profile Picture</string>
+    <string name="edit_profile_remove_photo">Remove photo</string>
+    <string name="edit_profile_section_academic">Edit Academic Profile</string>
+    <string name="edit_profile_full_name">Full Name</string>
+    <string name="edit_profile_email">Email</string>
+    <string name="edit_profile_college">College or Organization</string>
+    <string name="edit_profile_branch">Branch</string>
+    <string name="edit_profile_year">Year of Study</string>
+    <string name="edit_profile_country">Country</string>
+    <string name="edit_profile_phone">Phone</string>
+    <string name="edit_profile_bio">Bio</string>
+    <string name="edit_profile_interests">Interests (comma separated, max 5)</string>
+    <string name="edit_profile_interests_hint">e.g. Java, Algorithms, SQL</string>
+    <string name="edit_profile_github">GitHub URL</string>
+    <string name="edit_profile_linkedin">LinkedIn URL</string>
+    <string name="edit_profile_save">Save Changes</string>
+    <string name="edit_profile_saved">Profile updated</string>
+    <string name="edit_profile_discard_title">Discard changes?</string>
+    <string name="edit_profile_discard_message">You have unsaved changes. Leave without saving?</string>
+    <string name="edit_profile_discard_positive">Discard</string>
+    <string name="edit_profile_discard_negative">Keep editing</string>
+    <string name="edit_profile_bio_counter">%1$d / 200</string>
+
+    <!-- Change Password -->
+    <string name="change_password_title">Change Password</string>
+    <string name="change_password_current">Current Password</string>
+    <string name="change_password_new">New Password</string>
+    <string name="change_password_confirm">Confirm New Password</string>
+    <string name="change_password_submit">Update Password</string>
+    <string name="change_password_success">Password updated successfully</string>
+
+    <!-- Settings -->
+    <string name="settings_title">Settings</string>
+    <string name="settings_appearance">Appearance</string>
+    <string name="settings_theme_system">System default</string>
+    <string name="settings_theme_light">Light</string>
+    <string name="settings_theme_dark">Dark</string>
+    <string name="settings_account">Account</string>
+    <string name="settings_delete_account">Delete account</string>
+    <string name="settings_delete_title">Delete account?</string>
+    <string name="settings_delete_message">This permanently deletes your account along with all scores, badges, and certificates. Enter your password to confirm.</string>
+    <string name="settings_delete_password_hint">Enter your password</string>
+    <string name="settings_delete_confirm">Delete permanently</string>
+    <string name="settings_delete_success">Account deleted</string>
+    <string name="settings_about">About</string>
+    <string name="settings_version_format">Version %1$s</string>
+    <string name="settings_about_desc">QuizByte is a local-first programming assessment app for students and developers across 13 languages and topics.</string>
+
+    <!-- Register Optional -->
+    <string name="register_optional_header">Academic Details (Optional)</string>
+    <string name="register_college_hint">College or Organization (optional)</string>
+    <string name="register_year_hint">Year of Study (optional)</string>
+    <string name="register_country_hint">Country (optional)</string>
+
+    <!-- Stats -->
+    <string name="stats_subject_progress_title">Subject Mastery</string>
+    <string name="stats_no_subjects">Complete a quiz to see per-subject progress.</string>
+
+    <!-- Content Descriptions -->
+    <string name="cd_profile_photo">Profile photo</string>
+    <string name="cd_edit_photo">Edit profile photo</string>
+    <string name="cd_correct_icon">Correct answer</string>
+    <string name="cd_wrong_icon">Incorrect answer</string>
+    <string name="cd_trophy_icon">Achievement trophy</string>
+    <string name="cd_flame_icon">Streak flame</string>
+    <string name="cd_school_icon">Academic icon</string>
+    <string name="cd_location_icon">Location icon</string>
+    <string name="cd_link_icon">External link</string>
+    <string name="cd_lock_icon">Security lock</string>
+    <string name="cd_search_icon">Search subjects</string>
 </resources>

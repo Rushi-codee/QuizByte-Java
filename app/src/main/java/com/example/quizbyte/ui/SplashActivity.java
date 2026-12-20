@@ -15,6 +15,7 @@ import androidx.lifecycle.Observer;
 import com.example.quizbyte.data.entity.User;
 import com.example.quizbyte.data.repository.AuthRepository;
 import com.example.quizbyte.databinding.ActivitySplashBinding;
+import com.example.quizbyte.util.MotionHelper;
 import com.example.quizbyte.util.SessionManager;
 
 public class SplashActivity extends AppCompatActivity {
@@ -39,6 +40,18 @@ public class SplashActivity extends AppCompatActivity {
             return insets;
         });
 
+        if (savedInstanceState == null && MotionHelper.areAnimationsEnabled(this)) {
+            binding.splashBrandContainer.setAlpha(0f);
+            binding.splashBrandContainer.setScaleX(0.9f);
+            binding.splashBrandContainer.setScaleY(0.9f);
+            binding.splashBrandContainer.animate()
+                    .alpha(1f)
+                    .scaleX(1f)
+                    .scaleY(1f)
+                    .setDuration(280)
+                    .start();
+        }
+
         sessionManager = new SessionManager(this);
         authRepository = new AuthRepository(this);
 
@@ -61,7 +74,7 @@ public class SplashActivity extends AppCompatActivity {
             public void onChanged(User user) {
                 userLiveData.removeObserver(this);
                 if (user != null) {
-                    navigateTo(HomeActivity.class);
+                    navigateTo(MainActivity.class);
                 } else {
                     sessionManager.clear();
                     navigateTo(LoginActivity.class);

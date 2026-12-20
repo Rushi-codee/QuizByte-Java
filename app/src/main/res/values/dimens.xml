@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <dimen name="space_xs">4dp</dimen>
+    <dimen name="space_sm">8dp</dimen>
+    <dimen name="space_md">16dp</dimen>
+    <dimen name="space_lg">24dp</dimen>
+    <dimen name="space_xl">32dp</dimen>
+
+    <dimen name="card_radius">20dp</dimen>
+    <dimen name="card_elevation">3dp</dimen>
+    <dimen name="card_stroke">1dp</dimen>
+    <dimen name="button_height">52dp</dimen>
+    <dimen name="button_radius">26dp</dimen>
+    <dimen name="input_radius">16dp</dimen>
+    <dimen name="touch_target_min">48dp</dimen>
+</resources>

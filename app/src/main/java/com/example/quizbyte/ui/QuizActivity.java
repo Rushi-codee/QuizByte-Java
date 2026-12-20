@@ -1,10 +1,11 @@
 package com.example.quizbyte.ui;
 
 import android.content.Intent;
-import android.content.res.ColorStateList;
-import android.graphics.Color;
 import android.os.Bundle;
+import android.view.HapticFeedbackConstants;
 import android.view.View;
+import android.widget.ImageView;
+import android.widget.TextView;
 
 import androidx.activity.OnBackPressedCallback;
 import androidx.appcompat.app.AppCompatActivity;
@@ -19,7 +20,8 @@ import com.example.quizbyte.data.question.Difficulty;
 import com.example.quizbyte.data.question.Question;
 import com.example.quizbyte.databinding.ActivityQuizBinding;
 import com.example.quizbyte.ui.quiz.QuizViewModel;
-import com.google.android.material.button.MaterialButton;
+import com.example.quizbyte.util.MotionHelper;
+import com.google.android.material.card.MaterialCardView;
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 
 import java.util.List;
@@ -30,19 +32,16 @@ public class QuizActivity extends AppCompatActivity {
     public static final String EXTRA_SUBJECT_NAME = "extra_subject_name";
     public static final String EXTRA_DIFFICULTY = "extra_difficulty";
 
-    private static final int COLOR_CORRECT_BG = Color.parseColor("#D1FAE5");
-    private static final int COLOR_CORRECT_STROKE = Color.parseColor("#1B5E20");
-    private static final int COLOR_WRONG_BG = Color.parseColor("#FEE2E2");
-    private static final int COLOR_WRONG_STROKE = Color.parseColor("#B71C1C");
-    private static final int COLOR_TIMER_WARNING = Color.parseColor("#B71C1C");
-
     private ActivityQuizBinding binding;
     private QuizViewModel viewModel;
-    private MaterialButton[] optionButtons;
+    private MaterialCardView[] optionCards;
+    private TextView[] optionTexts;
+    private ImageView[] optionIcons;
     private String subjectId;
     private String subjectName;
     private Difficulty difficulty;
     private boolean leaveDialogVisible = false;
+    private int lastExplanationIndex = -1;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -67,19 +66,37 @@ public class QuizActivity extends AppCompatActivity {
         }
         difficulty = parseDifficulty(getIntent().getStringExtra(EXTRA_DIFFICULTY));
 
-        binding.subjectTitleText.setText(
-                getString(R.string.quiz_header_format, subjectName, difficulty.getDisplayName(this)));
+        binding.topAppBar.setTitle(subjectName);
+        binding.topAppBar.setNavigationOnClickListener(v ->
+                getOnBackPressedDispatcher().onBackPressed());
+        binding.difficultyChip.setText(difficulty.getDisplayName(this));
 
-        optionButtons = new MaterialButton[]{
-                binding.optionButton0,
-                binding.optionButton1,
-                binding.optionButton2,
-                binding.optionButton3
+        optionCards = new MaterialCardView[]{
+                binding.optionCard0,
+                binding.optionCard1,
+                binding.optionCard2,
+                binding.optionCard3
+        };
+        optionTexts = new TextView[]{
+                binding.optionText0,
+                binding.optionText1,
+                binding.optionText2,
+                binding.optionText3
+        };
+        optionIcons = new ImageView[]{
+                binding.optionIcon0,
+                binding.optionIcon1,
+                binding.optionIcon2,
+                binding.optionIcon3
         };
 
-        for (int i = 0; i < optionButtons.length; i++) {
+        for (int i = 0; i < optionCards.length; i++) {
             final int optionIndex = i;
-            optionButtons[i].setOnClickListener(v -> viewModel.selectOption(optionIndex));
+            MotionHelper.applyPressScale(optionCards[i]);
+            optionCards[i].setOnClickListener(v -> {
+                v.performHapticFeedback(HapticFeedbackConstants.VIRTUAL_KEY);
+                viewModel.selectOption(optionIndex);
+            });
         }
 
         binding.nextButton.setOnClickListener(v -> viewModel.nextQuestion());
@@ -175,14 +192,14 @@ public class QuizActivity extends AppCompatActivity {
                 : difficulty.getTimerSeconds();
 
         binding.timerText.setText(getString(R.string.quiz_timer_seconds, remaining));
-        binding.timerProgressBar.setMax(Math.max(1, total));
-        binding.timerProgressBar.setProgress(Math.max(0, remaining));
+        binding.timerProgressRing.setMax(Math.max(1, total));
+        binding.timerProgressRing.setProgress(Math.max(0, remaining));
 
-        int emeraldInk = ContextCompat.getColor(this, R.color.emerald_ink);
         boolean isWarning = Boolean.TRUE.equals(viewModel.getTimerWarning().getValue());
-        int timerColor = isWarning ? COLOR_TIMER_WARNING : emeraldInk;
+        int timerColor = ContextCompat.getColor(
+                this, isWarning ? R.color.qb_error : R.color.qb_primary);
         binding.timerText.setTextColor(timerColor);
-        binding.timerProgressBar.setIndicatorColor(timerColor);
+        binding.timerProgressRing.setIndicatorColor(timerColor);
     }
 
     private void renderUiState() {
@@ -235,56 +252,85 @@ public class QuizActivity extends AppCompatActivity {
         boolean isTimedOut = Boolean.TRUE.equals(viewModel.getTimedOut().getValue())
                 || selected == QuizViewModel.TIMED_OUT;
 
-        binding.timesUpText.setVisibility(isTimedOut ? View.VISIBLE : View.GONE);
+        binding.timesUpBanner.setVisibility(isTimedOut ? View.VISIBLE : View.GONE);
 
-        int emeraldInk = ContextCompat.getColor(this, R.color.emerald_ink);
-        int champagne = ContextCompat.getColor(this, R.color.champagne);
+        int surfaceColor = ContextCompat.getColor(this, R.color.qb_surface);
+        int outlineColor = ContextCompat.getColor(this, R.color.qb_card_outline);
+        int successBg = ContextCompat.getColor(this, R.color.qb_success_surface);
+        int successStroke = ContextCompat.getColor(this, R.color.qb_success);
+        int errorBg = ContextCompat.getColor(this, R.color.qb_error_surface);
+        int errorStroke = ContextCompat.getColor(this, R.color.qb_error);
+        int strokeDefaultPx = getResources().getDimensionPixelSize(R.dimen.card_stroke);
+        int strokeHighlightPx = Math.max(strokeDefaultPx * 2, 4);
 
         List<String> options = question.getOptions();
-        for (int i = 0; i < optionButtons.length; i++) {
-            MaterialButton btn = optionButtons[i];
-            btn.setText(options.get(i));
-            btn.setEnabled(!answered);
+        for (int i = 0; i < optionCards.length; i++) {
+            MaterialCardView card = optionCards[i];
+            TextView optionText = optionTexts[i];
+            ImageView icon = optionIcons[i];
+
+            optionText.setText(options.get(i));
+            card.setEnabled(!answered);
+            card.setClickable(!answered);
 
             if (!answered) {
-                btn.setBackgroundTintList(ColorStateList.valueOf(champagne));
-                btn.setStrokeColor(ColorStateList.valueOf(emeraldInk));
-                btn.setTextColor(emeraldInk);
+                card.setCardBackgroundColor(surfaceColor);
+                card.setStrokeColor(outlineColor);
+                card.setStrokeWidth(strokeDefaultPx);
+                icon.setVisibility(View.GONE);
             } else if (i == question.getCorrectIndex()) {
-                btn.setBackgroundTintList(ColorStateList.valueOf(COLOR_CORRECT_BG));
-                btn.setStrokeColor(ColorStateList.valueOf(COLOR_CORRECT_STROKE));
-                btn.setTextColor(COLOR_CORRECT_STROKE);
+                card.setCardBackgroundColor(successBg);
+                card.setStrokeColor(successStroke);
+                card.setStrokeWidth(strokeHighlightPx);
+                icon.setImageResource(R.drawable.ic_check);
+                icon.setColorFilter(successStroke);
+                icon.setContentDescription(getString(R.string.cd_correct_icon));
+                icon.setVisibility(View.VISIBLE);
             } else if (i == selected) {
-                btn.setBackgroundTintList(ColorStateList.valueOf(COLOR_WRONG_BG));
-                btn.setStrokeColor(ColorStateList.valueOf(COLOR_WRONG_STROKE));
-                btn.setTextColor(COLOR_WRONG_STROKE);
+                card.setCardBackgroundColor(errorBg);
+                card.setStrokeColor(errorStroke);
+                card.setStrokeWidth(strokeHighlightPx);
+                icon.setImageResource(R.drawable.ic_close);
+                icon.setColorFilter(errorStroke);
+                icon.setContentDescription(getString(R.string.cd_wrong_icon));
+                icon.setVisibility(View.VISIBLE);
             } else {
-                btn.setBackgroundTintList(ColorStateList.valueOf(champagne));
-                btn.setStrokeColor(ColorStateList.valueOf(emeraldInk));
-                btn.setTextColor(emeraldInk);
+                card.setCardBackgroundColor(surfaceColor);
+                card.setStrokeColor(outlineColor);
+                card.setStrokeWidth(strokeDefaultPx);
+                icon.setVisibility(View.GONE);
             }
         }
 
         if (answered) {
             binding.explanationText.setText(question.getExplanation());
-            binding.explanationText.setVisibility(View.VISIBLE);
-            binding.nextButton.setText(
-                    index + 1 >= total ? R.string.quiz_finish : R.string.quiz_next);
+            binding.explanationCard.setVisibility(View.VISIBLE);
             binding.nextButton.setVisibility(View.VISIBLE);
+            binding.nextButton.setText(index + 1 >= total ? R.string.quiz_finish : R.string.quiz_next);
+            if (lastExplanationIndex != index && MotionHelper.areAnimationsEnabled(this)) {
+                lastExplanationIndex = index;
+                binding.explanationCard.setAlpha(0f);
+                binding.explanationCard.setTranslationY(16f);
+                binding.explanationCard.animate()
+                        .alpha(1f)
+                        .translationY(0f)
+                        .setDuration(220)
+                        .start();
+            }
         } else {
-            binding.explanationText.setVisibility(View.GONE);
+            lastExplanationIndex = -1;
+            binding.explanationCard.setVisibility(View.GONE);
             binding.nextButton.setVisibility(View.GONE);
         }
     }
 
-    private static Difficulty parseDifficulty(String raw) {
-        if (raw == null || raw.isEmpty()) {
-            return Difficulty.MEDIUM;
+    private Difficulty parseDifficulty(String raw) {
+        if (raw != null) {
+            try {
+                return Difficulty.valueOf(raw);
+            } catch (IllegalArgumentException ignored) {
+            }
         }
-        try {
-            return Difficulty.valueOf(raw);
-        } catch (IllegalArgumentException e) {
-            return Difficulty.MEDIUM;
-        }
+        return Difficulty.MEDIUM;
     }
 }

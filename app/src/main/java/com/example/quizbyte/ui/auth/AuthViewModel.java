@@ -81,22 +81,32 @@ public class AuthViewModel extends AndroidViewModel {
     }
 
     public void register(String name, String email, String password) {
+        register(name, email, password, null, null, null);
+    }
+
+    public void register(String name,
+                         String email,
+                         String password,
+                         String college,
+                         String yearOfStudy,
+                         String country) {
         if (Boolean.TRUE.equals(loading.getValue())) {
             return;
         }
         loading.setValue(true);
-        authRepository.register(name, email, password, new AuthRepository.AuthCallback() {
-            @Override
-            public void onSuccess(int userId) {
-                loading.setValue(false);
-                authResult.setValue(new Event<>(AuthResult.success(userId)));
-            }
+        authRepository.register(name, email, password, college, yearOfStudy, country,
+                new AuthRepository.AuthCallback() {
+                    @Override
+                    public void onSuccess(int userId) {
+                        loading.setValue(false);
+                        authResult.setValue(new Event<>(AuthResult.success(userId)));
+                    }
 
-            @Override
-            public void onError(String message) {
-                loading.setValue(false);
-                authResult.setValue(new Event<>(AuthResult.error(message)));
-            }
-        });
+                    @Override
+                    public void onError(String message) {
+                        loading.setValue(false);
+                        authResult.setValue(new Event<>(AuthResult.error(message)));
+                    }
+                });
     }
 }

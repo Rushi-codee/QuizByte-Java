@@ -2,9 +2,12 @@ package com.example.quizbyte.data;
 
 import android.content.Context;
 
+import androidx.annotation.NonNull;
 import androidx.room.Database;
 import androidx.room.Room;
 import androidx.room.RoomDatabase;
+import androidx.room.migration.Migration;
+import androidx.sqlite.db.SupportSQLiteDatabase;
 
 import com.example.quizbyte.data.dao.BadgeDao;
 import com.example.quizbyte.data.dao.CertificateDao;
@@ -20,7 +23,7 @@ import java.util.concurrent.Executors;
 
 @Database(
         entities = {User.class, Score.class, Certificate.class, Badge.class},
-        version = 1,
+        version = 2,
         exportSchema = false
 )
 public abstract class AppDatabase extends RoomDatabase {
@@ -30,6 +33,23 @@ public abstract class AppDatabase extends RoomDatabase {
 
     public static final ExecutorService databaseWriteExecutor =
             Executors.newFixedThreadPool(4);
+
+    public static final Migration MIGRATION_1_2 = new Migration(1, 2) {
+        @Override
+        public void migrate(@NonNull SupportSQLiteDatabase db) {
+            db.execSQL("ALTER TABLE users ADD COLUMN college TEXT");
+            db.execSQL("ALTER TABLE users ADD COLUMN branch TEXT");
+            db.execSQL("ALTER TABLE users ADD COLUMN yearOfStudy TEXT");
+            db.execSQL("ALTER TABLE users ADD COLUMN country TEXT");
+            db.execSQL("ALTER TABLE users ADD COLUMN phone TEXT");
+            db.execSQL("ALTER TABLE users ADD COLUMN interests TEXT");
+            db.execSQL("ALTER TABLE users ADD COLUMN bio TEXT");
+            db.execSQL("ALTER TABLE users ADD COLUMN photoPath TEXT");
+            db.execSQL("ALTER TABLE users ADD COLUMN githubUrl TEXT");
+            db.execSQL("ALTER TABLE users ADD COLUMN linkedinUrl TEXT");
+            db.execSQL("ALTER TABLE scores ADD COLUMN difficulty TEXT");
+        }
+    };
 
     public abstract UserDao userDao();
 
@@ -48,6 +68,7 @@ public abstract class AppDatabase extends RoomDatabase {
                                     AppDatabase.class,
                                     DATABASE_NAME
                             )
+                            .addMigrations(MIGRATION_1_2)
                             .build();
                 }
             }

@@ -1,5 +1,6 @@
 package com.example.quizbyte.ui;
 
+import android.animation.ValueAnimator;
 import android.content.Intent;
 import android.content.res.ColorStateList;
 import android.os.Bundle;
@@ -13,9 +14,11 @@ import androidx.core.view.WindowInsetsCompat;
 import androidx.lifecycle.ViewModelProvider;
 
 import com.example.quizbyte.R;
+import com.example.quizbyte.data.question.Difficulty;
 import com.example.quizbyte.databinding.ActivityQuizResultBinding;
 import com.example.quizbyte.ui.quiz.QuizResultViewModel;
 import com.example.quizbyte.util.BadgeUiHelper;
+import com.example.quizbyte.util.MotionHelper;
 import com.example.quizbyte.util.SessionManager;
 import com.google.android.material.chip.Chip;
 
@@ -44,9 +47,11 @@ public class QuizResultActivity extends AppCompatActivity {
             return insets;
         });
 
+        binding.topAppBar.setNavigationOnClickListener(v -> finish());
+
         String subjectId = getIntent().getStringExtra(EXTRA_SUBJECT_ID);
         String subjectName = getIntent().getStringExtra(EXTRA_SUBJECT_NAME);
-        String difficulty = getIntent().getStringExtra(EXTRA_DIFFICULTY);
+        String difficultyRaw = getIntent().getStringExtra(EXTRA_DIFFICULTY);
         int correct = getIntent().getIntExtra(EXTRA_CORRECT_COUNT, 0);
         int total = getIntent().getIntExtra(EXTRA_TOTAL_COUNT, 0);
         int unanswered = getIntent().getIntExtra(EXTRA_UNANSWERED_COUNT, 0);
@@ -54,17 +59,36 @@ public class QuizResultActivity extends AppCompatActivity {
         int percentage = total > 0 ? Math.round((correct * 100f) / total) : 0;
 
         binding.resultSubjectText.setText(subjectName != null ? subjectName : "");
-        binding.resultScoreText.setText(getString(R.string.result_score, correct, total));
+        binding.resultScoreText.setText(getString(R.string.result_correct_of_total, correct, total));
         binding.resultUnansweredText.setText(getString(R.string.result_unanswered, unanswered));
-        binding.resultPercentageText.setText(getString(R.string.result_percentage, percentage));
+
+        if (difficultyRaw != null) {
+            try {
+                Difficulty diff = Difficulty.valueOf(difficultyRaw);
+                binding.resultDifficultyChip.setText(diff.getDisplayName(this));
+                binding.resultDifficultyChip.setVisibility(View.VISIBLE);
+            } catch (IllegalArgumentException e) {
+                binding.resultDifficultyChip.setVisibility(View.GONE);
+            }
+        } else {
+            binding.resultDifficultyChip.setVisibility(View.GONE);
+        }
+
+        boolean passed = percentage >= 60;
         binding.resultBandText.setText(
-                percentage >= 60 ? R.string.result_band_high : R.string.result_band_low);
+                passed ? R.string.result_band_high : R.string.result_band_low);
+        binding.resultBandIcon.setImageResource(passed ? R.drawable.ic_trophy : R.drawable.ic_flame);
+        binding.resultBandIcon.setContentDescription(getString(
+                passed ? R.string.cd_trophy_icon : R.string.cd_flame_icon));
+
+        animateScoreRing(percentage, savedInstanceState == null);
 
         SessionManager sessionManager = new SessionManager(this);
         QuizResultViewModel viewModel = new ViewModelProvider(this).get(QuizResultViewModel.class);
         viewModel.saveResultIfNeeded(
                 sessionManager.getUserId(),
                 subjectName != null && !subjectName.isEmpty() ? subjectName : subjectId,
+                difficultyRaw,
                 correct,
                 total
         );
@@ -94,8 +118,8 @@ public class QuizResultActivity extends AppCompatActivity {
             Intent intent = new Intent(this, QuizActivity.class);
             intent.putExtra(QuizActivity.EXTRA_SUBJECT_ID, subjectId);
             intent.putExtra(QuizActivity.EXTRA_SUBJECT_NAME, subjectName);
-            if (difficulty != null) {
-                intent.putExtra(QuizActivity.EXTRA_DIFFICULTY, difficulty);
+            if (difficultyRaw != null) {
+                intent.putExtra(QuizActivity.EXTRA_DIFFICULTY, difficultyRaw);
             }
             startActivity(intent);
             finish();
@@ -104,14 +128,33 @@ public class QuizResultActivity extends AppCompatActivity {
         binding.backToSubjectsButton.setOnClickListener(v -> finish());
     }
 
+    private void animateScoreRing(int targetPercentage, boolean animate) {
+        if (!animate || !MotionHelper.areAnimationsEnabled(this)) {
+            binding.resultScoreRing.setProgress(targetPercentage);
+            binding.resultPercentageText.setText(getString(R.string.result_percentage, targetPercentage));
+            return;
+        }
+        ValueAnimator animator = ValueAnimator.ofInt(0, targetPercentage);
+        animator.setDuration(800);
+        animator.addUpdateListener(anim -> {
+            if (binding == null) {
+                return;
+            }
+            int value = (int) anim.getAnimatedValue();
+            binding.resultScoreRing.setProgress(value);
+            binding.resultPercentageText.setText(getString(R.string.result_percentage, value));
+        });
+        animator.start();
+    }
+
     private void renderNewBadges(List<String> badgeTypes) {
         binding.newBadgesChipGroup.removeAllViews();
         if (badgeTypes == null || badgeTypes.isEmpty()) {
             binding.newBadgesChipGroup.setVisibility(View.GONE);
             return;
         }
-        int emeraldInk = ContextCompat.getColor(this, R.color.emerald_ink);
-        int champagne = ContextCompat.getColor(this, R.color.champagne);
+        int surfaceTint = ContextCompat.getColor(this, R.color.qb_surface_tint);
+        int textPrimary = ContextCompat.getColor(this, R.color.qb_text_primary);
 
         for (String badgeType : badgeTypes) {
             Chip chip = new Chip(this);
@@ -119,8 +162,8 @@ public class QuizResultActivity extends AppCompatActivity {
             chip.setText(getString(R.string.result_new_badge, badgeName));
             chip.setClickable(false);
             chip.setCheckable(false);
-            chip.setChipBackgroundColor(ColorStateList.valueOf(emeraldInk));
-            chip.setTextColor(champagne);
+            chip.setChipBackgroundColor(ColorStateList.valueOf(surfaceTint));
+            chip.setTextColor(textPrimary);
             binding.newBadgesChipGroup.addView(chip);
         }
         binding.newBadgesChipGroup.setVisibility(View.VISIBLE);

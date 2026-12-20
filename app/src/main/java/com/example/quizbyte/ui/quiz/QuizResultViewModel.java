@@ -46,6 +46,11 @@ public class QuizResultViewModel extends AndroidViewModel {
     }
 
     public void saveResultIfNeeded(int userId, String subject, int correct, int total) {
+        saveResultIfNeeded(userId, subject, null, correct, total);
+    }
+
+    public void saveResultIfNeeded(int userId, String subject, String difficulty,
+                                   int correct, int total) {
         if (saveAttempted || userId <= 0) {
             return;
         }
@@ -53,7 +58,7 @@ public class QuizResultViewModel extends AndroidViewModel {
         String safeSubject = subject != null ? subject : "";
         double percentage = total > 0 ? (correct * 100.0) / total : 0.0;
 
-        scoreRepository.saveScore(userId, safeSubject, correct, total,
+        scoreRepository.saveScore(userId, safeSubject, difficulty, correct, total,
                 new ScoreRepository.SaveCallback() {
                     @Override
                     public void onSuccess(long scoreId) {
