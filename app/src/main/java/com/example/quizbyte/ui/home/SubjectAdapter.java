@@ -1,12 +1,14 @@
 package com.example.quizbyte.ui.home;
 
 import android.view.LayoutInflater;
+import android.view.View;
 import android.view.ViewGroup;
 
 import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.example.quizbyte.data.question.Subject;
+import com.example.quizbyte.data.question.SubjectCatalog;
 import com.example.quizbyte.databinding.ItemSubjectBinding;
 
 import java.util.List;
@@ -59,7 +61,22 @@ public class SubjectAdapter extends RecyclerView.Adapter<SubjectAdapter.SubjectV
             binding.subjectIcon.setImageResource(subject.getIconResId());
             binding.subjectNameText.setText(subject.getDisplayName());
             binding.subjectDescriptionText.setText(subject.getDescription());
-            binding.getRoot().setOnClickListener(v -> listener.onSubjectClick(subject));
+
+            boolean available = SubjectCatalog.hasQuestions(
+                    binding.getRoot().getContext(), subject.getId());
+            if (available) {
+                binding.comingSoonText.setVisibility(View.GONE);
+                binding.getRoot().setAlpha(1.0f);
+                binding.getRoot().setClickable(true);
+                binding.getRoot().setFocusable(true);
+                binding.getRoot().setOnClickListener(v -> listener.onSubjectClick(subject));
+            } else {
+                binding.comingSoonText.setVisibility(View.VISIBLE);
+                binding.getRoot().setAlpha(0.55f);
+                binding.getRoot().setOnClickListener(null);
+                binding.getRoot().setClickable(false);
+                binding.getRoot().setFocusable(false);
+            }
         }
     }
 }

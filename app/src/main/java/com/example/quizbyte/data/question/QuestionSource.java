@@ -9,12 +9,5 @@ public interface QuestionSource {
         void onError(String message);
     }
 
-    void getQuestions(String subjectId,
-                      String subjectName,
-                      Difficulty difficulty,
-                      int count,
-                      Callback callback);
-
-    default void cancelAll() {
-    }
+    void getQuestions(String subjectId, Difficulty difficulty, int count, Callback callback);
 }

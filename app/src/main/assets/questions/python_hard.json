@@ -1,0 +1,354 @@
+{
+  "questions": [
+    {
+      "id": "py-h-001",
+      "text": "Given def f(x, lst=[]): lst.append(x); return lst, what does [f(1), f(2)] return?",
+      "options": ["[[1], [2]]", "[[1, 2], [1, 2]]", "[[1], [1, 2]]", "TypeError"],
+      "correctIndex": 1,
+      "explanation": "Default mutable arguments are evaluated once at function definition, and both list elements reference the same mutated list."
+    },
+    {
+      "id": "py-h-002",
+      "text": "Given funcs = [lambda: i for i in range(3)], what does [fn() for fn in funcs] return?",
+      "options": ["[0, 1, 2]", "[2, 2, 2]", "[0, 0, 0]", "NameError"],
+      "correctIndex": 1,
+      "explanation": "Python closures bind variables by name rather than value at creation time, so all lambdas see the final loop value 2."
+    },
+    {
+      "id": "py-h-003",
+      "text": "What is the output of bool([]) == False and [] == False?",
+      "options": ["True and True", "True and False", "False and False", "False and True"],
+      "correctIndex": 1,
+      "explanation": "bool([]) is False, but [] == False compares a list to a bool and evaluates to False."
+    },
+    {
+      "id": "py-h-004",
+      "text": "What is the result of (1 == True) and (1 is True) in Python?",
+      "options": ["True and True", "True and False", "False and False", "False and True"],
+      "correctIndex": 1,
+      "explanation": "1 == True is True because bool subclasses int, whereas 1 and True are distinct objects so 1 is True is False."
+    },
+    {
+      "id": "py-h-005",
+      "text": "What is the output of 1 < 2 == 2 in Python?",
+      "options": ["False", "True", "SyntaxError", "TypeError"],
+      "correctIndex": 1,
+      "explanation": "Chained comparisons evaluate 1 < 2 and 2 == 2, which are both True."
+    },
+    {
+      "id": "py-h-006",
+      "text": "What is the output of False == False in [False]?",
+      "options": ["True", "False", "TypeError", "SyntaxError"],
+      "correctIndex": 0,
+      "explanation": "Comparison chaining evaluates (False == False) and (False in [False]), which are both True."
+    },
+    {
+      "id": "py-h-007",
+      "text": "What happens when you execute a = (1, [2, 3]); a[1] += [4]?",
+      "options": ["Succeeds silently", "Raises TypeError, and a[1] remains [2, 3]", "Raises TypeError, but a[1] becomes [2, 3, 4]", "Creates a new tuple"],
+      "correctIndex": 2,
+      "explanation": "list.__iadd__ mutates the inner list in place before tuple item assignment raises TypeError."
+    },
+    {
+      "id": "py-h-008",
+      "text": "What does {True: \"yes\", 1: \"no\", 1.0: \"maybe\"} evaluate to?",
+      "options": ["3 keys", "{True: \"maybe\"}", "{1: \"maybe\"}", "{1.0: \"maybe\"}"],
+      "correctIndex": 1,
+      "explanation": "True, 1, and 1.0 are equal and share the same hash, so the original key True is kept with the last value \"maybe\"."
+    },
+    {
+      "id": "py-h-009",
+      "text": "What is the CPython MRO for class D(B, C) where B(A) and C(A) both inherit from A?",
+      "options": ["D, B, A, C", "D, B, C, A", "D, A, B, C", "D, C, B, A"],
+      "correctIndex": 1,
+      "explanation": "C3 linearization visits D, then B, then C, and finally the shared base A."
+    },
+    {
+      "id": "py-h-010",
+      "text": "What happens if a function contains both a return value and a finally block that also has a return?",
+      "options": ["Both values are returned as a tuple", "The finally return overrides the try return", "SyntaxError", "The try return always wins"],
+      "correctIndex": 1,
+      "explanation": "A return inside a finally block executes last and overrides any pending return value or exception."
+    },
+    {
+      "id": "py-h-011",
+      "text": "What does x = 10; def f(): print(x); x = 20; f() raise?",
+      "options": ["Prints 10", "Prints 20", "UnboundLocalError", "NameError"],
+      "correctIndex": 2,
+      "explanation": "Because x is assigned inside f, Python treats x as local throughout f, raising UnboundLocalError at print(x)."
+    },
+    {
+      "id": "py-h-012",
+      "text": "What is the difference between __new__ and __init__ in Python classes?",
+      "options": ["__init__ allocates the object; __new__ initializes it", "__new__ creates and returns the instance; __init__ initializes it", "__new__ is only called for dataclasses", "__init__ runs before __new__"],
+      "correctIndex": 1,
+      "explanation": "__new__ is the static allocator that returns a new instance, which __init__ then initializes."
+    },
+    {
+      "id": "py-h-013",
+      "text": "What makes a Python descriptor a data descriptor rather than a non-data descriptor?",
+      "options": ["It defines __get__ only", "It defines __set__ or __delete__ in addition to __get__", "It inherits from object", "It uses @staticmethod"],
+      "correctIndex": 1,
+      "explanation": "Data descriptors define __set__ and/or __delete__ and take precedence over instance __dict__ lookups."
+    },
+    {
+      "id": "py-h-014",
+      "text": "In attribute lookup obj.attr, what has higher priority than obj.__dict__?",
+      "options": ["Non-data descriptors on the class", "Data descriptors on type(obj)", "Class attributes that are integers", "__getattr__"],
+      "correctIndex": 1,
+      "explanation": "Data descriptors on the class are checked before the instance's __dict__."
+    },
+    {
+      "id": "py-h-015",
+      "text": "When is __getattr__(self, name) called on an object?",
+      "options": ["On every attribute access", "Only when normal attribute lookup fails with AttributeError", "Only when setting an attribute", "Only during __init__"],
+      "correctIndex": 1,
+      "explanation": "__getattr__ is a fallback invoked only if __getattribute__ cannot find the attribute."
+    },
+    {
+      "id": "py-h-016",
+      "text": "What is the effect of defining __slots__ = (\"x\", \"y\") on a Python class?",
+      "options": ["Makes instances immutable", "Suppresses per-instance __dict__ and restricts instance attributes to x and y", "Turns the class into a singleton", "Prevents subclassing"],
+      "correctIndex": 1,
+      "explanation": "__slots__ allocates fixed attribute storage without an instance __dict__, saving memory."
+    },
+    {
+      "id": "py-h-017",
+      "text": "What does the Python Global Interpreter Lock (GIL) in CPython serialize?",
+      "options": ["All OS processes", "Execution of Python bytecode across threads in a single process", "Asyncio coroutines across event loops", "Disk I/O operations across processes"],
+      "correctIndex": 1,
+      "explanation": "CPython's GIL allows only one thread to execute Python bytecode at a time per process."
+    },
+    {
+      "id": "py-h-018",
+      "text": "What does a = [1, 2, 3]; a[1:1] = [9, 8] produce in a?",
+      "options": ["[1, 9, 8, 3]", "[1, 9, 8, 2, 3]", "[9, 8, 1, 2, 3]", "ValueError"],
+      "correctIndex": 1,
+      "explanation": "Assigning to an empty slice [1:1] inserts the elements at index 1 without removing existing items."
+    },
+    {
+      "id": "py-h-019",
+      "text": "What does a = [1, 2]; a.append(a); len(a) evaluate to?",
+      "options": ["Infinite loop", "3", "2", "RecursionError"],
+      "correctIndex": 1,
+      "explanation": "a.append(a) appends a reference to a itself as the third element, so len(a) is 3."
+    },
+    {
+      "id": "py-h-020",
+      "text": "What does float(\"nan\") == float(\"nan\") evaluate to in Python?",
+      "options": ["True", "False", "ValueError", "None"],
+      "correctIndex": 1,
+      "explanation": "Per IEEE 754, NaN is never equal to anything, including itself."
+    },
+    {
+      "id": "py-h-021",
+      "text": "What does x = float(\"nan\"); x in [x] evaluate to in Python?",
+      "options": ["False", "True", "ValueError", "TypeError"],
+      "correctIndex": 1,
+      "explanation": "The in operator checks identity (is) before equality (==), so x in [x] is True."
+    },
+    {
+      "id": "py-h-022",
+      "text": "What does \"abc\"[:] is \"abc\" evaluate to in Python?",
+      "options": ["Always False", "True", "SyntaxError", "TypeError"],
+      "correctIndex": 1,
+      "explanation": "Full slicing of an immutable str returns the same string object reference."
+    },
+    {
+      "id": "py-h-023",
+      "text": "What does (-7) // 3 evaluate to in Python?",
+      "options": ["-2", "-3", "-2.33", "2"],
+      "correctIndex": 1,
+      "explanation": "Python's // floors toward negative infinity, so -2.33... floors to -3."
+    },
+    {
+      "id": "py-h-024",
+      "text": "What does (-7) % 3 evaluate to in Python?",
+      "options": ["-1", "2", "1", "-2"],
+      "correctIndex": 1,
+      "explanation": "In Python the remainder takes the sign of the divisor: (-3) * 3 + 2 = -7."
+    },
+    {
+      "id": "py-h-025",
+      "text": "What happens when a generator raises StopIteration inside its body in Python 3.7+ (PEP 479)?",
+      "options": ["The generator simply finishes normally", "It is converted into a RuntimeError", "It returns None", "It restarts the generator"],
+      "correctIndex": 1,
+      "explanation": "PEP 479 turns an uncaught StopIteration inside a generator into a RuntimeError."
+    },
+    {
+      "id": "py-h-026",
+      "text": "What does yield from subgen() do inside a Python generator?",
+      "options": ["Calls subgen() once and discards its values", "Delegates iteration, send(), throw(), and return value to subgen()", "Runs subgen() in a separate thread", "Converts subgen() to a list"],
+      "correctIndex": 1,
+      "explanation": "yield from transparently delegates values, exceptions, and the final StopIteration value to the subgenerator."
+    },
+    {
+      "id": "py-h-027",
+      "text": "What does functools.wraps(func) preserve on a decorator's wrapper function?",
+      "options": ["Only bytecode speed", "Metadata such as __name__, __doc__, and __wrapped__", "Local variables of func", "Thread safety"],
+      "correctIndex": 1,
+      "explanation": "@functools.wraps copies function metadata and sets __wrapped__ on the wrapper."
+    },
+    {
+      "id": "py-h-028",
+      "text": "In Python, what does \"a\" and \"b\" evaluate to?",
+      "options": ["True", "\"a\"", "\"b\"", "False"],
+      "correctIndex": 2,
+      "explanation": "and returns the first falsy operand, or the last operand if all are truthy."
+    },
+    {
+      "id": "py-h-029",
+      "text": "In Python, what does \"\" or \"fallback\" evaluate to?",
+      "options": ["True", "\"\"", "\"fallback\"", "False"],
+      "correctIndex": 2,
+      "explanation": "or returns the first truthy operand, which is \"fallback\"."
+    },
+    {
+      "id": "py-h-030",
+      "text": "What is the output of [1, 2] * 2 vs [[1]] * 2 followed by x[0].append(9) on the second?",
+      "options": ["[[1, 9], [1]]", "[[1, 9], [1, 9]]", "[[1], [1, 9]]", "TypeError"],
+      "correctIndex": 1,
+      "explanation": "Sequence repetition * 2 duplicates the reference to the same inner list [1]."
+    },
+    {
+      "id": "py-h-031",
+      "text": "What does dict.fromkeys([\"a\", \"b\"], []) do?",
+      "options": ["Gives each key a separate empty list", "Shares the exact same list object across both keys", "Raises TypeError", "Creates an empty dict"],
+      "correctIndex": 1,
+      "explanation": "dict.fromkeys uses the single default object reference for every key."
+    },
+    {
+      "id": "py-h-032",
+      "text": "When is a weakref.WeakValueDictionary entry automatically removed?",
+      "options": ["After 60 seconds", "When no strong references to the value remain and it is garbage-collected", "When the key is read", "Never"],
+      "correctIndex": 1,
+      "explanation": "WeakValueDictionary holds weak references to values, allowing GC to reclaim unreferenced values."
+    },
+    {
+      "id": "py-h-033",
+      "text": "What does nonlocal x allow inside a nested Python function?",
+      "options": ["Rebinding a module-level global variable", "Rebinding a variable from an enclosing non-global function scope", "Accessing private C attributes", "Creating a constant"],
+      "correctIndex": 1,
+      "explanation": "nonlocal lets an inner function rebind a variable defined in an enclosing function scope."
+    },
+    {
+      "id": "py-h-034",
+      "text": "What does a = [1, 2, 3]; b = a; a = a + [4] leave in b?",
+      "options": ["[1, 2, 3, 4]", "[1, 2, 3]", "[]", "None"],
+      "correctIndex": 1,
+      "explanation": "a = a + [4] creates a new list and rebinds a, leaving b pointing to [1, 2, 3]."
+    },
+    {
+      "id": "py-h-035",
+      "text": "What does a = [1, 2, 3]; b = a; a += [4] leave in b?",
+      "options": ["[1, 2, 3]", "[1, 2, 3, 4]", "[]", "TypeError"],
+      "correctIndex": 1,
+      "explanation": "For lists, += mutates in place via __iadd__, so b also sees [1, 2, 3, 4]."
+    },
+    {
+      "id": "py-h-036",
+      "text": "What does list(map(pow, [2, 3], [3, 2])) return?",
+      "options": ["[8, 9]", "[6, 6]", "[9, 8]", "TypeError"],
+      "correctIndex": 0,
+      "explanation": "map with two iterables passes paired arguments: pow(2, 3) = 8 and pow(3, 2) = 9."
+    },
+    {
+      "id": "py-h-037",
+      "text": "What happens if you modify a dict's size (add or delete keys) while iterating directly over it?",
+      "options": ["It skips the new keys", "It raises RuntimeError: dictionary changed size during iteration", "It restarts the loop", "It silently ignores the change"],
+      "correctIndex": 1,
+      "explanation": "Changing a dict's size during iteration raises RuntimeError."
+    },
+    {
+      "id": "py-h-038",
+      "text": "What does sys.getsizeof([]) measure?",
+      "options": ["The deep memory of the list and all referenced items", "Only the shallow memory footprint of the list object itself", "The disk size of the script", "The number of references to the list"],
+      "correctIndex": 1,
+      "explanation": "sys.getsizeof returns the size of the object itself without recursively summing referenced objects."
+    },
+    {
+      "id": "py-h-039",
+      "text": "What does \"abc\" == b\"abc\" evaluate to in Python 3?",
+      "options": ["True", "False", "TypeError", "SyntaxError"],
+      "correctIndex": 1,
+      "explanation": "In Python 3, str and bytes are distinct types and compare unequal with ==."
+    },
+    {
+      "id": "py-h-040",
+      "text": "What does ~5 evaluate to in Python?",
+      "options": ["-5", "-6", "4", "6"],
+      "correctIndex": 1,
+      "explanation": "Bitwise NOT ~x equals -(x + 1), so ~5 is -6."
+    },
+    {
+      "id": "py-h-041",
+      "text": "What does sorted([\"b\", \"A\", \"a\"]) return in Python?",
+      "options": ["[\"A\", \"a\", \"b\"]", "[\"a\", \"A\", \"b\"]", "[\"b\", \"A\", \"a\"]", "[\"a\", \"b\", \"A\"]"],
+      "correctIndex": 0,
+      "explanation": "String comparison uses Unicode code points, where uppercase 'A' (65) precedes lowercase 'a' (97)."
+    },
+    {
+      "id": "py-h-042",
+      "text": "Why does 0.1 + 0.2 == 0.3 evaluate to False in Python?",
+      "options": ["Python uses decimal rounding by default", "Binary IEEE 754 floats cannot represent 0.1 and 0.2 exactly", "0.3 is parsed as an integer", "+ has lower precedence than =="],
+      "correctIndex": 1,
+      "explanation": "Binary floating-point approximations of 0.1 and 0.2 sum to slightly more than 0.3."
+    },
+    {
+      "id": "py-h-043",
+      "text": "What does class A: pass; a = A(); b = A(); a == b evaluate to?",
+      "options": ["True", "False", "TypeError", "None"],
+      "correctIndex": 1,
+      "explanation": "By default, object.__eq__ compares object identity, so distinct instances are not equal."
+    },
+    {
+      "id": "py-h-044",
+      "text": "What happens to a custom class's __hash__ if you define __eq__ without defining __hash__?",
+      "options": ["__hash__ stays inherited from object", "__hash__ is automatically set to None, making instances unhashable", "Python auto-generates __hash__ from __dict__", "TypeError at class definition time"],
+      "correctIndex": 1,
+      "explanation": "Defining __eq__ without __hash__ sets __hash__ = None to preserve the hash-equality invariant."
+    },
+    {
+      "id": "py-h-045",
+      "text": "What does int(\"101\", 2) return in Python?",
+      "options": ["101", "5", "3", "ValueError"],
+      "correctIndex": 1,
+      "explanation": "Passing base 2 to int() parses \"101\" as binary, which equals 5."
+    },
+    {
+      "id": "py-h-046",
+      "text": "What does divmod(17, 5) return?",
+      "options": ["(3, 2)", "(3.4, 0)", "(2, 3)", "[3, 2]"],
+      "correctIndex": 0,
+      "explanation": "divmod(a, b) returns the tuple (a // b, a % b), which is (3, 2)."
+    },
+    {
+      "id": "py-h-047",
+      "text": "What does \"hello\"[10:20] return in Python?",
+      "options": ["IndexError", "\"\"", "None", "\"o\""],
+      "correctIndex": 1,
+      "explanation": "Out-of-bounds slice indices are clamped gracefully and return an empty string \"\"."
+    },
+    {
+      "id": "py-h-048",
+      "text": "In a context manager class, what happens if __exit__ returns True when an exception occurred in the with block?",
+      "options": ["The exception is re-raised", "The exception is suppressed and execution continues after the with block", "Python raises RuntimeError", "__enter__ is called again"],
+      "correctIndex": 1,
+      "explanation": "Returning a truthy value from __exit__ suppresses the exception raised inside the with block."
+    },
+    {
+      "id": "py-h-049",
+      "text": "What does list(itertools.islice(itertools.count(10, 5), 3)) return?",
+      "options": ["[10, 15, 20]", "[10, 11, 12]", "[5, 10, 15]", "[10, 15, 20, 25]"],
+      "correctIndex": 0,
+      "explanation": "count(10, 5) starts at 10 with step 5, and islice(..., 3) takes the first 3 items."
+    },
+    {
+      "id": "py-h-050",
+      "text": "What does any(x > 10 for x in [2, 15, 3]) do with short-circuiting?",
+      "options": ["Evaluates all elements before returning True", "Stops iterating as soon as it sees 15 and returns True", "Returns 15", "Raises StopIteration"],
+      "correctIndex": 1,
+      "explanation": "any() short-circuits on the first truthy value from the generator expression."
+    }
+  ]
+}

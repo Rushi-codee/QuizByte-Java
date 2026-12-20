@@ -28,6 +28,7 @@ public class QuizResultActivity extends AppCompatActivity {
     public static final String EXTRA_DIFFICULTY = "extra_difficulty";
     public static final String EXTRA_CORRECT_COUNT = "extra_correct_count";
     public static final String EXTRA_TOTAL_COUNT = "extra_total_count";
+    public static final String EXTRA_UNANSWERED_COUNT = "extra_unanswered_count";
 
     private ActivityQuizResultBinding binding;
 
@@ -48,11 +49,13 @@ public class QuizResultActivity extends AppCompatActivity {
         String difficulty = getIntent().getStringExtra(EXTRA_DIFFICULTY);
         int correct = getIntent().getIntExtra(EXTRA_CORRECT_COUNT, 0);
         int total = getIntent().getIntExtra(EXTRA_TOTAL_COUNT, 0);
+        int unanswered = getIntent().getIntExtra(EXTRA_UNANSWERED_COUNT, 0);
 
         int percentage = total > 0 ? Math.round((correct * 100f) / total) : 0;
 
         binding.resultSubjectText.setText(subjectName != null ? subjectName : "");
         binding.resultScoreText.setText(getString(R.string.result_score, correct, total));
+        binding.resultUnansweredText.setText(getString(R.string.result_unanswered, unanswered));
         binding.resultPercentageText.setText(getString(R.string.result_percentage, percentage));
         binding.resultBandText.setText(
                 percentage >= 60 ? R.string.result_band_high : R.string.result_band_low);

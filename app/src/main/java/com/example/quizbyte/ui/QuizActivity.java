@@ -5,7 +5,6 @@ import android.content.res.ColorStateList;
 import android.graphics.Color;
 import android.os.Bundle;
 import android.view.View;
-import android.widget.Toast;
 
 import androidx.activity.OnBackPressedCallback;
 import androidx.appcompat.app.AppCompatActivity;
@@ -35,6 +34,8 @@ public class QuizActivity extends AppCompatActivity {
     private static final int COLOR_CORRECT_STROKE = Color.parseColor("#1B5E20");
     private static final int COLOR_WRONG_BG = Color.parseColor("#FEE2E2");
     private static final int COLOR_WRONG_STROKE = Color.parseColor("#B71C1C");
+    private static final int COLOR_TIMER_WARNING = Color.parseColor("#B71C1C");
+    private static final int WARNING_THRESHOLD_SECONDS = 5;
 
     private ActivityQuizBinding binding;
     private QuizViewModel viewModel;
@@ -42,6 +43,7 @@ public class QuizActivity extends AppCompatActivity {
     private String subjectId;
     private String subjectName;
     private Difficulty difficulty;
+    private boolean leaveDialogVisible = false;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -68,6 +70,7 @@ public class QuizActivity extends AppCompatActivity {
 
         binding.subjectTitleText.setText(
                 getString(R.string.quiz_header_format, subjectName, difficulty.getDisplayName(this)));
+
         optionButtons = new MaterialButton[]{
                 binding.optionButton0,
                 binding.optionButton1,
@@ -81,8 +84,7 @@ public class QuizActivity extends AppCompatActivity {
         }
 
         binding.nextButton.setOnClickListener(v -> viewModel.nextQuestion());
-        binding.retryButton.setOnClickListener(v ->
-                viewModel.loadQuestions(subjectId, subjectName, difficulty));
+        binding.retryButton.setOnClickListener(v -> viewModel.loadQuestions(subjectId, difficulty));
         binding.errorBackButton.setOnClickListener(v -> finish());
 
         getOnBackPressedDispatcher().addCallback(this, new OnBackPressedCallback(true) {
@@ -93,33 +95,54 @@ public class QuizActivity extends AppCompatActivity {
                     finish();
                     return;
                 }
+                leaveDialogVisible = true;
+                viewModel.pauseTimer();
                 new MaterialAlertDialogBuilder(QuizActivity.this)
                         .setTitle(R.string.quiz_leave_title)
                         .setMessage(R.string.quiz_leave_message)
-                        .setNegativeButton(R.string.quiz_leave_stay, null)
+                        .setNegativeButton(R.string.quiz_leave_stay, (d, w) -> {
+                            leaveDialogVisible = false;
+                            viewModel.resumeTimer();
+                        })
                         .setPositiveButton(R.string.quiz_leave_confirm, (d, w) -> finish())
+                        .setOnCancelListener(d -> {
+                            leaveDialogVisible = false;
+                            viewModel.resumeTimer();
+                        })
                         .show();
             }
         });
 
         viewModel = new ViewModelProvider(this).get(QuizViewModel.class);
         observeViewModel();
-        viewModel.loadIfNeeded(subjectId, subjectName, difficulty);
+        viewModel.loadIfNeeded(subjectId, difficulty);
+    }
+
+    @Override
+    protected void onStart() {
+        super.onStart();
+        if (viewModel != null && !leaveDialogVisible) {
+            viewModel.resumeTimer();
+        }
+    }
+
+    @Override
+    protected void onStop() {
+        super.onStop();
+        if (viewModel != null) {
+            viewModel.pauseTimer();
+        }
     }
 
     private void observeViewModel() {
         viewModel.getLoading().observe(this, isLoading -> renderUiState());
-        viewModel.getWaitingForMore().observe(this, waiting -> renderUiState());
         viewModel.getError().observe(this, err -> renderUiState());
         viewModel.getQuestions().observe(this, list -> renderUiState());
         viewModel.getCurrentIndex().observe(this, idx -> renderUiState());
         viewModel.getSelectedOptionIndex().observe(this, sel -> renderUiState());
-
-        viewModel.getPartialLoadNotice().observe(this, event -> {
-            if (event != null && Boolean.TRUE.equals(event.getContentIfNotHandled())) {
-                Toast.makeText(this, R.string.quiz_partial_load_notice, Toast.LENGTH_LONG).show();
-            }
-        });
+        viewModel.getTimedOut().observe(this, timedOut -> renderUiState());
+        viewModel.getRemainingSeconds().observe(this, rem -> renderTimer());
+        viewModel.getTotalTimerSeconds().observe(this, total -> renderTimer());
 
         viewModel.getQuizFinished().observe(this, finished -> {
             if (!Boolean.TRUE.equals(finished)) {
@@ -128,39 +151,46 @@ public class QuizActivity extends AppCompatActivity {
             List<Question> list = viewModel.getQuestions().getValue();
             int total = list != null ? list.size() : 0;
             Integer correct = viewModel.getCorrectCount().getValue();
-            int score = correct != null ? correct : 0;
+            Integer unanswered = viewModel.getUnansweredCount().getValue();
 
             Intent intent = new Intent(this, QuizResultActivity.class);
             intent.putExtra(QuizResultActivity.EXTRA_SUBJECT_ID, subjectId);
             intent.putExtra(QuizResultActivity.EXTRA_SUBJECT_NAME, subjectName);
             intent.putExtra(QuizResultActivity.EXTRA_DIFFICULTY, difficulty.name());
-            intent.putExtra(QuizResultActivity.EXTRA_CORRECT_COUNT, score);
+            intent.putExtra(QuizResultActivity.EXTRA_CORRECT_COUNT, correct != null ? correct : 0);
             intent.putExtra(QuizResultActivity.EXTRA_TOTAL_COUNT, total);
+            intent.putExtra(QuizResultActivity.EXTRA_UNANSWERED_COUNT,
+                    unanswered != null ? unanswered : 0);
             startActivity(intent);
             finish();
         });
     }
 
-    private static Difficulty parseDifficulty(String raw) {
-        if (raw == null || raw.isEmpty()) {
-            return Difficulty.MEDIUM;
-        }
-        try {
-            return Difficulty.valueOf(raw);
-        } catch (IllegalArgumentException e) {
-            return Difficulty.MEDIUM;
-        }
+    private void renderTimer() {
+        int remaining = viewModel.getRemainingSeconds().getValue() != null
+                ? viewModel.getRemainingSeconds().getValue()
+                : 0;
+        int total = viewModel.getTotalTimerSeconds().getValue() != null
+                ? viewModel.getTotalTimerSeconds().getValue()
+                : difficulty.getTimerSeconds();
+
+        binding.timerText.setText(getString(R.string.quiz_timer_seconds, remaining));
+        binding.timerProgressBar.setMax(Math.max(1, total));
+        binding.timerProgressBar.setProgress(Math.max(0, remaining));
+
+        int emeraldInk = ContextCompat.getColor(this, R.color.emerald_ink);
+        int timerColor = remaining <= WARNING_THRESHOLD_SECONDS ? COLOR_TIMER_WARNING : emeraldInk;
+        binding.timerText.setTextColor(timerColor);
+        binding.timerProgressBar.setIndicatorColor(timerColor);
     }
 
     private void renderUiState() {
         boolean loading = Boolean.TRUE.equals(viewModel.getLoading().getValue());
-        boolean waitingForMore = Boolean.TRUE.equals(viewModel.getWaitingForMore().getValue());
         String error = viewModel.getError().getValue();
         List<Question> list = viewModel.getQuestions().getValue();
 
-        if (loading || waitingForMore) {
-            binding.loadingMessageText.setText(
-                    waitingForMore ? R.string.quiz_loading_more : R.string.quiz_generating);
+        if (loading) {
+            binding.loadingMessageText.setText(R.string.quiz_loading);
             binding.loadingContainer.setVisibility(View.VISIBLE);
             binding.errorContainer.setVisibility(View.GONE);
             binding.quizScrollView.setVisibility(View.GONE);
@@ -201,6 +231,10 @@ public class QuizActivity extends AppCompatActivity {
                 ? viewModel.getSelectedOptionIndex().getValue()
                 : QuizViewModel.NO_SELECTION;
         boolean answered = selected != QuizViewModel.NO_SELECTION;
+        boolean isTimedOut = Boolean.TRUE.equals(viewModel.getTimedOut().getValue())
+                || selected == QuizViewModel.TIMED_OUT;
+
+        binding.timesUpText.setVisibility(isTimedOut ? View.VISIBLE : View.GONE);
 
         int emeraldInk = ContextCompat.getColor(this, R.color.emerald_ink);
         int champagne = ContextCompat.getColor(this, R.color.champagne);
@@ -233,13 +267,23 @@ public class QuizActivity extends AppCompatActivity {
         if (answered) {
             binding.explanationText.setText(question.getExplanation());
             binding.explanationText.setVisibility(View.VISIBLE);
-            boolean isLastQuestion = (index + 1 >= total) && !viewModel.isExpectingMoreQuestions();
             binding.nextButton.setText(
-                    isLastQuestion ? R.string.quiz_finish : R.string.quiz_next);
+                    index + 1 >= total ? R.string.quiz_finish : R.string.quiz_next);
             binding.nextButton.setVisibility(View.VISIBLE);
         } else {
             binding.explanationText.setVisibility(View.GONE);
             binding.nextButton.setVisibility(View.GONE);
+        }
+    }
+
+    private static Difficulty parseDifficulty(String raw) {
+        if (raw == null || raw.isEmpty()) {
+            return Difficulty.MEDIUM;
+        }
+        try {
+            return Difficulty.valueOf(raw);
+        } catch (IllegalArgumentException e) {
+            return Difficulty.MEDIUM;
         }
     }
 }

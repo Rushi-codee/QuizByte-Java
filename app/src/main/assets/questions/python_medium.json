@@ -1,0 +1,354 @@
+{
+  "questions": [
+    {
+      "id": "py-m-001",
+      "text": "What is the output of [x * 2 for x in range(4) if x % 2 == 1]?",
+      "options": ["[0, 2, 4, 6]", "[2, 6]", "[1, 3]", "[0, 4]"],
+      "correctIndex": 1,
+      "explanation": "Odd values in range(4) are 1 and 3, which double to 2 and 6."
+    },
+    {
+      "id": "py-m-002",
+      "text": "What does d.get(\"missing\", 10) return when \"missing\" is not in dict d?",
+      "options": ["KeyError", "None", "10", "False"],
+      "correctIndex": 2,
+      "explanation": "dict.get(key, default) returns the provided default value when the key is absent."
+    },
+    {
+      "id": "py-m-003",
+      "text": "What is the output of \"abcdef\"[1:5:2]?",
+      "options": ["\"bd\"", "\"bce\"", "\"ac\"", "\"be\""],
+      "correctIndex": 0,
+      "explanation": "Slicing from index 1 to 5 with step 2 selects indices 1 ('b') and 3 ('d')."
+    },
+    {
+      "id": "py-m-004",
+      "text": "What does list(enumerate([\"a\", \"b\"], start=1)) produce?",
+      "options": ["[(0, \"a\"), (1, \"b\")]", "[(1, \"a\"), (2, \"b\")]", "[(\"a\", 1), (\"b\", 2)]", "[1, 2]"],
+      "correctIndex": 1,
+      "explanation": "enumerate with start=1 pairs each element with a 1-based index."
+    },
+    {
+      "id": "py-m-005",
+      "text": "What does list(zip([1, 2], [\"a\", \"b\", \"c\"])) return?",
+      "options": ["[(1, \"a\"), (2, \"b\"), (None, \"c\")]", "[(1, \"a\"), (2, \"b\")]", "ValueError", "[[1, 2], [\"a\", \"b\"]]"],
+      "correctIndex": 1,
+      "explanation": "zip() stops when the shortest input iterable is exhausted."
+    },
+    {
+      "id": "py-m-006",
+      "text": "What is the difference between list.sort() and sorted(list)?",
+      "options": ["sort() returns a new list; sorted() modifies in place", "sort() modifies in place and returns None; sorted() returns a new list", "sorted() only works on tuples", "They are identical in return value"],
+      "correctIndex": 1,
+      "explanation": "list.sort() sorts in place and returns None, whereas sorted() returns a new sorted list."
+    },
+    {
+      "id": "py-m-007",
+      "text": "Which statement about \"is\" versus \"==\" is accurate in Python?",
+      "options": ["is compares values; == compares memory identity", "is compares object identity; == compares value equality", "They behave identically for all strings and lists", "== cannot be overridden"],
+      "correctIndex": 1,
+      "explanation": "The is operator checks whether two references point to the same object, while == checks value equality."
+    },
+    {
+      "id": "py-m-008",
+      "text": "What does \"with open('data.txt', 'r') as f:\" guarantee?",
+      "options": ["The file is created if missing", "The file is closed automatically when exiting the block", "The file is locked across all processes", "The entire file is loaded into RAM at once"],
+      "correctIndex": 1,
+      "explanation": "The with context manager calls f.__exit__() to close the file even if an exception occurs."
+    },
+    {
+      "id": "py-m-009",
+      "text": "What is the type of (42) without a trailing comma?",
+      "options": ["tuple", "int", "list", "set"],
+      "correctIndex": 1,
+      "explanation": "Parentheses around a single expression without a comma just group it, yielding int."
+    },
+    {
+      "id": "py-m-010",
+      "text": "What does {1, 2, 3} & {2, 3, 4} evaluate to?",
+      "options": ["{1, 2, 3, 4}", "{2, 3}", "{1, 4}", "TypeError"],
+      "correctIndex": 1,
+      "explanation": "The & operator on sets computes their intersection."
+    },
+    {
+      "id": "py-m-011",
+      "text": "What does {1, 2, 3} - {2, 4} evaluate to?",
+      "options": ["{1, 3}", "{1, 3, 4}", "{2}", "{-1, -2}"],
+      "correctIndex": 0,
+      "explanation": "Set difference returns elements in the first set that are not in the second."
+    },
+    {
+      "id": "py-m-012",
+      "text": "What is the output of any([0, \"\", False, 5])?",
+      "options": ["False", "True", "5", "0"],
+      "correctIndex": 1,
+      "explanation": "any() returns True if at least one element in the iterable is truthy (5 is truthy)."
+    },
+    {
+      "id": "py-m-013",
+      "text": "What is the output of all([1, \"hi\", []])?",
+      "options": ["True", "False", "[]", "TypeError"],
+      "correctIndex": 1,
+      "explanation": "all() returns False because the empty list [] is falsy."
+    },
+    {
+      "id": "py-m-014",
+      "text": "In a function definition def f(*args, **kwargs):, what types are args and kwargs?",
+      "options": ["list and set", "tuple and dict", "dict and tuple", "set and list"],
+      "correctIndex": 1,
+      "explanation": "*args collects positional arguments into a tuple, and **kwargs collects keyword arguments into a dict."
+    },
+    {
+      "id": "py-m-015",
+      "text": "What does a, *b, c = [1, 2, 3, 4] assign to b?",
+      "options": ["2", "[2, 3]", "(2, 3)", "[2, 3, 4]"],
+      "correctIndex": 1,
+      "explanation": "Extended iterable unpacking assigns the middle elements as a list [2, 3] to b."
+    },
+    {
+      "id": "py-m-016",
+      "text": "When does the else block of a for-else loop execute?",
+      "options": ["Only when the loop body raises an exception", "Only when the loop finishes normally without hitting break", "Only when the iterable is empty", "Always after the loop ends"],
+      "correctIndex": 1,
+      "explanation": "A loop's else clause runs if and only if the loop completes without executing break."
+    },
+    {
+      "id": "py-m-017",
+      "text": "Which block in try-except-else-finally runs only when no exception occurred in try?",
+      "options": ["except", "else", "finally", "raise"],
+      "correctIndex": 1,
+      "explanation": "The else block after except runs only if the try block completed without raising an exception."
+    },
+    {
+      "id": "py-m-018",
+      "text": "What does collections.Counter(\"banana\")[\"a\"] return?",
+      "options": ["2", "3", "1", "KeyError"],
+      "correctIndex": 1,
+      "explanation": "Counter counts character frequencies, and 'a' appears 3 times in \"banana\"."
+    },
+    {
+      "id": "py-m-019",
+      "text": "What happens when you access a missing key in collections.defaultdict(list)?",
+      "options": ["It raises KeyError", "It returns None", "It inserts and returns a new empty list", "It returns an empty tuple"],
+      "correctIndex": 2,
+      "explanation": "defaultdict(list) calls list() to create and store a default empty list for missing keys."
+    },
+    {
+      "id": "py-m-020",
+      "text": "What does \"hello\".startswith((\"he\", \"hi\")) return?",
+      "options": ["TypeError", "True", "False", "None"],
+      "correctIndex": 1,
+      "explanation": "str.startswith accepts a tuple of prefixes and returns True if any prefix matches."
+    },
+    {
+      "id": "py-m-021",
+      "text": "What is the output of \"  a  b  \".split()?",
+      "options": ["[\"\", \"a\", \"\", \"b\", \"\"]", "[\"a\", \"b\"]", "[\"  a  b  \"]", "[\"a\", \"\", \"b\"]"],
+      "correctIndex": 1,
+      "explanation": "split() with no arguments splits on runs of arbitrary whitespace and strips leading/trailing spaces."
+    },
+    {
+      "id": "py-m-022",
+      "text": "What does d1 | d2 do for two dicts d1 and d2 in Python 3.9+?",
+      "options": ["Computes their key intersection", "Returns a new merged dict with d2 overriding duplicate keys", "Modifies d1 in place and returns None", "Raises TypeError"],
+      "correctIndex": 1,
+      "explanation": "The | union operator merges two dicts into a new dict, preferring d2 on key collisions."
+    },
+    {
+      "id": "py-m-023",
+      "text": "Which method returns a shallow copy of a list a?",
+      "options": ["a.clone()", "a.copy()", "a.dup()", "copy_deep(a)"],
+      "correctIndex": 1,
+      "explanation": "list.copy() (or a[:]) creates a shallow copy of the list."
+    },
+    {
+      "id": "py-m-024",
+      "text": "If b = a[:] for a list of lists a = [[1, 2], [3]], what happens after b[0].append(9)?",
+      "options": ["Only b changes", "Both a and b reflect [1, 2, 9] because the copy is shallow", "A TypeError is raised", "a becomes empty"],
+      "correctIndex": 1,
+      "explanation": "Slicing creates a shallow copy, so inner list objects are still shared between a and b."
+    },
+    {
+      "id": "py-m-025",
+      "text": "What does lambda x, y=3: x + y return when called as f(4)?",
+      "options": ["4", "7", "TypeError", "3"],
+      "correctIndex": 1,
+      "explanation": "Lambda functions support default parameter values, so y defaults to 3 and 4 + 3 = 7."
+    },
+    {
+      "id": "py-m-026",
+      "text": "Which built-in function applies a function to every item of an iterable lazily?",
+      "options": ["apply()", "map()", "each()", "transform()"],
+      "correctIndex": 1,
+      "explanation": "map(func, iterable) returns an iterator yielding func(item) for each element."
+    },
+    {
+      "id": "py-m-027",
+      "text": "What is the purpose of @staticmethod on a method inside a Python class?",
+      "options": ["It receives cls as the first argument", "It receives self as the first argument", "It receives neither self nor cls automatically", "It makes the method private"],
+      "correctIndex": 2,
+      "explanation": "A @staticmethod behaves like a plain function namespaced inside the class without self or cls."
+    },
+    {
+      "id": "py-m-028",
+      "text": "What is the first parameter passed to a @classmethod?",
+      "options": ["self", "cls", "super", "meta"],
+      "correctIndex": 1,
+      "explanation": "A @classmethod receives the class itself (conventionally named cls) as its first argument."
+    },
+    {
+      "id": "py-m-029",
+      "text": "What does super().__init__() do in a subclass constructor?",
+      "options": ["Deletes the parent class", "Calls the next class's __init__ in the MRO", "Creates a static copy of the subclass", "Prevents multiple inheritance"],
+      "correctIndex": 1,
+      "explanation": "super() delegates method calls according to the class's Method Resolution Order (MRO)."
+    },
+    {
+      "id": "py-m-030",
+      "text": "What does json.loads('{\"a\": 1, \"b\": true}') return in Python?",
+      "options": ["A JSON string", "{\"a\": 1, \"b\": True} as a Python dict", "A list of tuples", "A SyntaxError"],
+      "correctIndex": 1,
+      "explanation": "json.loads() parses a JSON string into native Python objects like dict and bool."
+    },
+    {
+      "id": "py-m-031",
+      "text": "What does round(2.5) return in Python 3?",
+      "options": ["3", "2", "2.0", "2.5"],
+      "correctIndex": 1,
+      "explanation": "Python 3 uses round-half-to-even (banker's rounding), so 2.5 rounds to 2."
+    },
+    {
+      "id": "py-m-032",
+      "text": "What does isinstance(True, int) evaluate to in Python?",
+      "options": ["False", "True", "TypeError", "None"],
+      "correctIndex": 1,
+      "explanation": "bool is a subclass of int in Python, so True is an instance of int."
+    },
+    {
+      "id": "py-m-033",
+      "text": "What happens when you try to use a list as a dictionary key?",
+      "options": ["It works normally", "It raises TypeError: unhashable type: 'list'", "It converts the list to a tuple", "It hashes only the first item"],
+      "correctIndex": 1,
+      "explanation": "Lists are mutable and unhashable, so they cannot be used as dict keys or set elements."
+    },
+    {
+      "id": "py-m-034",
+      "text": "What is the output of sorted([\"pear\", \"fig\", \"apple\"], key=len)?",
+      "options": ["[\"apple\", \"fig\", \"pear\"]", "[\"fig\", \"pear\", \"apple\"]", "[\"pear\", \"fig\", \"apple\"]", "[3, 4, 5]"],
+      "correctIndex": 1,
+      "explanation": "key=len sorts strings by increasing length: 3 ('fig'), 4 ('pear'), 5 ('apple')."
+    },
+    {
+      "id": "py-m-035",
+      "text": "What does d.setdefault(\"k\", []).append(1) do if \"k\" is not yet in dict d?",
+      "options": ["Raises KeyError", "Sets d[\"k\"] = [1] and returns None", "Leaves d unchanged", "Sets d[\"k\"] = 1"],
+      "correctIndex": 1,
+      "explanation": "setdefault inserts [] for \"k\" and returns that list, to which 1 is appended."
+    },
+    {
+      "id": "py-m-036",
+      "text": "What is the result of \"ab\" in \"cab\" and \"ac\" in \"cab\"?",
+      "options": ["True and True", "True and False", "False and True", "False and False"],
+      "correctIndex": 1,
+      "explanation": "The in operator checks contiguous substrings, so \"ab\" is present while \"ac\" is not."
+    },
+    {
+      "id": "py-m-037",
+      "text": "What does next(iter([]), \"done\") return?",
+      "options": ["StopIteration", "None", "\"done\"", "[]"],
+      "correctIndex": 2,
+      "explanation": "Passing a second argument to next() returns that default instead of raising StopIteration."
+    },
+    {
+      "id": "py-m-038",
+      "text": "What is the difference between a list comprehension [...] and a generator expression (...)?",
+      "options": ["Generator expressions evaluate lazily and yield items one at a time", "List comprehensions cannot use if clauses", "Generator expressions always sort their output", "There is no difference"],
+      "correctIndex": 0,
+      "explanation": "A generator expression produces values on demand without allocating the full list in memory."
+    },
+    {
+      "id": "py-m-039",
+      "text": "What does [1, 2, 3][::-1] evaluate to?",
+      "options": ["[1, 2, 3]", "[3, 2, 1]", "[3]", "[]"],
+      "correctIndex": 1,
+      "explanation": "A slice with step -1 reverses the sequence."
+    },
+    {
+      "id": "py-m-040",
+      "text": "What does \"abc\".replace(\"a\", \"z\", 1) return for \"aba\"?",
+      "options": ["\"zbz\"", "\"zba\"", "\"abz\"", "\"zzz\""],
+      "correctIndex": 1,
+      "explanation": "The third argument limits replace() to at most 1 replacement."
+    },
+    {
+      "id": "py-m-041",
+      "text": "Which module provides Path for object-oriented filesystem paths in the standard library?",
+      "options": ["os.pathlib", "pathlib", "fs", "fileutils"],
+      "correctIndex": 1,
+      "explanation": "The standard-library pathlib module defines the Path class."
+    },
+    {
+      "id": "py-m-042",
+      "text": "What does global x inside a function do?",
+      "options": ["Creates a new local variable x", "Declares that assignments to x inside the function modify the module-level x", "Deletes x after the function returns", "Makes x constant"],
+      "correctIndex": 1,
+      "explanation": "global x binds the name x inside the function to the module's global namespace."
+    },
+    {
+      "id": "py-m-043",
+      "text": "What does functools.lru_cache do when applied as a decorator?",
+      "options": ["Logs every function call", "Memoizes return values for hashable arguments", "Runs the function on a background thread", "Converts exceptions to None"],
+      "correctIndex": 1,
+      "explanation": "lru_cache caches recent function call results keyed by arguments."
+    },
+    {
+      "id": "py-m-044",
+      "text": "What does \"123\".isdigit() and \"12.3\".isdigit() evaluate to?",
+      "options": ["True and True", "True and False", "False and False", "False and True"],
+      "correctIndex": 1,
+      "explanation": "isdigit() returns True only when all characters are digits, so '.' makes \"12.3\".isdigit() False."
+    },
+    {
+      "id": "py-m-045",
+      "text": "What does {k: v for k, v in [(\"a\", 1), (\"b\", 2)]} produce?",
+      "options": ["[(\"a\", 1), (\"b\", 2)]", "{\"a\": 1, \"b\": 2}", "{\"a\", \"b\"}", "SyntaxError"],
+      "correctIndex": 1,
+      "explanation": "Dictionary comprehension builds a dict from key-value pairs."
+    },
+    {
+      "id": "py-m-046",
+      "text": "What does set([1, 2, 2, 3]) == {3, 1, 2} evaluate to?",
+      "options": ["False", "True", "TypeError", "None"],
+      "correctIndex": 1,
+      "explanation": "Sets are unordered and deduplicated, so both represent {1, 2, 3}."
+    },
+    {
+      "id": "py-m-047",
+      "text": "What is the purpose of if __name__ == \"__main__\": in a Python module?",
+      "options": ["It is required for every Python file to compile", "It runs code only when the file is executed directly, not when imported", "It defines the module's constructor", "It exports functions to other modules"],
+      "correctIndex": 1,
+      "explanation": "__name__ equals \"__main__\" only when the script is run as the main program."
+    },
+    {
+      "id": "py-m-048",
+      "text": "What does itertools.chain([1, 2], [3, 4]) yield when converted to a list?",
+      "options": ["[(1, 3), (2, 4)]", "[1, 2, 3, 4]", "[[1, 2], [3, 4]]", "[1, 3, 2, 4]"],
+      "correctIndex": 1,
+      "explanation": "itertools.chain iterates through each input iterable consecutively."
+    },
+    {
+      "id": "py-m-049",
+      "text": "What does dataclasses.dataclass automatically generate by default?",
+      "options": ["SQL queries", "__init__, __repr__, and __eq__", "HTTP endpoints", "Thread locks"],
+      "correctIndex": 1,
+      "explanation": "@dataclass synthesizes __init__, __repr__, and __eq__ from annotated fields."
+    },
+    {
+      "id": "py-m-050",
+      "text": "What does \"a,b,c\".partition(\",\") return?",
+      "options": ["[\"a\", \"b\", \"c\"]", "(\"a\", \",\", \"b,c\")", "(\"a\", \"b,c\")", "(\"a,b\", \",\", \"c\")"],
+      "correctIndex": 1,
+      "explanation": "partition(sep) splits at the first separator and returns a 3-tuple (before, sep, after)."
+    }
+  ]
+}
