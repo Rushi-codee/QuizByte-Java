@@ -21,4 +21,8 @@ public class QuestionRepository {
                              QuestionSource.Callback callback) {
         questionSource.getQuestions(subjectId, subjectName, difficulty, count, callback);
     }
+
+    public void cancelAll() {
+        questionSource.cancelAll();
+    }
 }

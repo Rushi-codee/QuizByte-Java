@@ -19,7 +19,7 @@ public final class PromptBuilder {
                 + "Rules:\n"
                 + "- Each question must have exactly 4 distinct options.\n"
                 + "- Only one option is correct, with correctIndex from 0 to 3.\n"
-                + "- Include a concise one-sentence explanation for each question.\n"
+                + "- Include a very short one-sentence explanation (max 20 words) for each question.\n"
                 + "- Questions must be technically accurate with no duplicates and no \"all of the above\" options.\n"
                 + "- Return ONLY a valid JSON object matching this exact schema:\n"
                 + "{\"questions\":[{\"text\":\"...\",\"options\":[\"...\",\"...\",\"...\",\"...\"],\"correctIndex\":0,\"explanation\":\"...\"}]}";
