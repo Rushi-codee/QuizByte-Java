@@ -10,12 +10,14 @@ import androidx.core.view.WindowInsetsCompat;
 import androidx.recyclerview.widget.GridLayoutManager;
 
 import com.example.quizbyte.R;
+import com.example.quizbyte.data.question.Difficulty;
 import com.example.quizbyte.data.question.Subject;
 import com.example.quizbyte.data.question.SubjectCatalog;
 import com.example.quizbyte.data.repository.AuthRepository;
 import com.example.quizbyte.databinding.ActivityHomeBinding;
 import com.example.quizbyte.ui.home.SubjectAdapter;
 import com.example.quizbyte.util.SessionManager;
+import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 
 public class HomeActivity extends AppCompatActivity {
 
@@ -66,10 +68,21 @@ public class HomeActivity extends AppCompatActivity {
     }
 
     private void openQuiz(Subject subject) {
-        Intent intent = new Intent(this, QuizActivity.class);
-        intent.putExtra(QuizActivity.EXTRA_SUBJECT_ID, subject.getId());
-        intent.putExtra(QuizActivity.EXTRA_SUBJECT_NAME, subject.getDisplayName());
-        startActivity(intent);
+        Difficulty[] difficulties = Difficulty.values();
+        String[] labels = new String[difficulties.length];
+        for (int i = 0; i < difficulties.length; i++) {
+            labels[i] = difficulties[i].getDisplayName(this);
+        }
+        new MaterialAlertDialogBuilder(this)
+                .setTitle(getString(R.string.difficulty_dialog_title, subject.getDisplayName()))
+                .setItems(labels, (dialog, which) -> {
+                    Intent intent = new Intent(this, QuizActivity.class);
+                    intent.putExtra(QuizActivity.EXTRA_SUBJECT_ID, subject.getId());
+                    intent.putExtra(QuizActivity.EXTRA_SUBJECT_NAME, subject.getDisplayName());
+                    intent.putExtra(QuizActivity.EXTRA_DIFFICULTY, difficulties[which].name());
+                    startActivity(intent);
+                })
+                .show();
     }
 
     private void logoutToLogin() {

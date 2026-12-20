@@ -24,6 +24,15 @@
             android:indeterminate="true"
             app:indicatorColor="@color/emerald_ink" />
 
+        <TextView
+            android:id="@+id/loadingMessageText"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="14dp"
+            android:text="@string/quiz_generating"
+            android:textColor="@color/emerald_ink"
+            android:textSize="16sp" />
+
     </LinearLayout>
 
     <LinearLayout
@@ -44,13 +53,31 @@
             android:textColor="@color/emerald_ink"
             android:textSize="16sp" />
 
-        <com.google.android.material.button.MaterialButton
-            android:id="@+id/retryButton"
-            style="@style/Widget.QuizByte.Button"
+        <LinearLayout
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="16dp"
-            android:text="@string/quiz_retry" />
+            android:orientation="horizontal">
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/retryButton"
+                style="@style/Widget.QuizByte.Button"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginEnd="8dp"
+                android:text="@string/quiz_retry" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/errorBackButton"
+                style="@style/Widget.Material3.Button.OutlinedButton"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="8dp"
+                android:text="@string/quiz_back"
+                android:textColor="@color/emerald_ink"
+                app:strokeColor="@color/emerald_ink" />
+
+        </LinearLayout>
 
     </LinearLayout>
 

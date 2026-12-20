@@ -8,6 +8,7 @@ import android.app.Application;
 
 import androidx.arch.core.executor.testing.InstantTaskExecutorRule;
 
+import com.example.quizbyte.data.question.Difficulty;
 import com.example.quizbyte.data.question.Question;
 import com.example.quizbyte.data.question.QuestionRepository;
 import com.example.quizbyte.data.question.QuestionSource;
@@ -34,12 +35,12 @@ public class QuizViewModelTest {
                         Arrays.asList("A2", "B2", "C2", "D2"), 2, "Exp 2")
         );
 
-        QuestionSource fakeSource = (subjectId, count, callback) ->
+        QuestionSource fakeSource = (subjectId, subjectName, difficulty, count, callback) ->
                 callback.onSuccess(fakeQuestions);
 
         QuizViewModel vm = new QuizViewModel(
                 new Application(), new QuestionRepository(fakeSource));
-        vm.loadQuestions("java");
+        vm.loadQuestions("java", "Java", Difficulty.MEDIUM);
 
         assertEquals(Integer.valueOf(0), vm.getCurrentIndex().getValue());
         assertEquals(Integer.valueOf(0), vm.getCorrectCount().getValue());

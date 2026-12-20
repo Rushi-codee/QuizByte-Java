@@ -32,6 +32,9 @@
 
     <!-- Quiz -->
     <string name="quiz_progress_label">Question %1$d of %2$d</string>
+    <string name="quiz_header_format">%1$s · %2$s</string>
+    <string name="quiz_generating">Generating your questions…</string>
+    <string name="quiz_back">Back</string>
     <string name="quiz_next">Next</string>
     <string name="quiz_finish">Finish</string>
     <string name="quiz_retry">Retry</string>
@@ -40,6 +43,12 @@
     <string name="quiz_leave_stay">Stay</string>
     <string name="quiz_leave_confirm">Leave</string>
     <string name="quiz_error_default">Unable to load questions. Please try again.</string>
+
+    <!-- Difficulty -->
+    <string name="difficulty_dialog_title">Choose Difficulty for %1$s</string>
+    <string name="difficulty_easy">Easy</string>
+    <string name="difficulty_medium">Medium</string>
+    <string name="difficulty_hard">Hard</string>
 
     <!-- Quiz Result -->
     <string name="result_title">Quiz Complete</string>

@@ -25,6 +25,7 @@ public class QuizResultActivity extends AppCompatActivity {
 
     public static final String EXTRA_SUBJECT_ID = "extra_subject_id";
     public static final String EXTRA_SUBJECT_NAME = "extra_subject_name";
+    public static final String EXTRA_DIFFICULTY = "extra_difficulty";
     public static final String EXTRA_CORRECT_COUNT = "extra_correct_count";
     public static final String EXTRA_TOTAL_COUNT = "extra_total_count";
 
@@ -44,6 +45,7 @@ public class QuizResultActivity extends AppCompatActivity {
 
         String subjectId = getIntent().getStringExtra(EXTRA_SUBJECT_ID);
         String subjectName = getIntent().getStringExtra(EXTRA_SUBJECT_NAME);
+        String difficulty = getIntent().getStringExtra(EXTRA_DIFFICULTY);
         int correct = getIntent().getIntExtra(EXTRA_CORRECT_COUNT, 0);
         int total = getIntent().getIntExtra(EXTRA_TOTAL_COUNT, 0);
 
@@ -89,6 +91,9 @@ public class QuizResultActivity extends AppCompatActivity {
             Intent intent = new Intent(this, QuizActivity.class);
             intent.putExtra(QuizActivity.EXTRA_SUBJECT_ID, subjectId);
             intent.putExtra(QuizActivity.EXTRA_SUBJECT_NAME, subjectName);
+            if (difficulty != null) {
+                intent.putExtra(QuizActivity.EXTRA_DIFFICULTY, difficulty);
+            }
             startActivity(intent);
             finish();
         });
