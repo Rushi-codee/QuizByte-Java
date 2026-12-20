@@ -60,7 +60,13 @@ public class AiQuestionSource implements QuestionSource {
             return;
         }
 
-        String model = BuildConfig.GEMINI_MODEL;
+        String model = BuildConfig.GEMINI_MODEL != null
+                ? BuildConfig.GEMINI_MODEL.trim().replaceFirst("^models/", "")
+                : "";
+        if (model.isEmpty()) {
+            postError(callback, "AI model not found. Check GEMINI_MODEL.");
+            return;
+        }
         String prompt = PromptBuilder.build(subjectName, difficulty, count);
 
         AppDatabase.databaseWriteExecutor.execute(() -> {
@@ -104,6 +110,9 @@ public class AiQuestionSource implements QuestionSource {
     private static String mapHttpError(int statusCode) {
         if (statusCode == 401 || statusCode == 403) {
             return "Invalid or missing AI API key.";
+        }
+        if (statusCode == 404) {
+            return "AI model not found. Check GEMINI_MODEL.";
         }
         if (statusCode == 429) {
             return "AI rate limit reached. Please wait a moment and try again.";

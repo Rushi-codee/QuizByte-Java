@@ -10,7 +10,7 @@ public interface GeminiApiService {
 
     @POST("v1beta/models/{model}:generateContent")
     Call<GeminiResponse> generateContent(
-            @Path("model") String model,
+            @Path(value = "model", encoded = true) String model,
             @Header("x-goog-api-key") String apiKey,
             @Body GeminiRequest request
     );
