@@ -1,0 +1,13 @@
+{
+  "name": "quizbyte-question-uploader",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Admin CLI to validate and upload QuizByte question bank JSON files to Cloud Firestore.",
+  "main": "upload-questions.js",
+  "scripts": {
+    "upload": "node upload-questions.js"
+  },
+  "dependencies": {
+    "firebase-admin": "^13.0.0"
+  }
+}
