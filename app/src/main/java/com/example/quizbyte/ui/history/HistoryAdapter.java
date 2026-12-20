@@ -1,13 +1,18 @@
 package com.example.quizbyte.ui.history;
 
+import android.content.Context;
+import android.content.res.ColorStateList;
 import android.view.LayoutInflater;
+import android.view.View;
 import android.view.ViewGroup;
 
 import androidx.annotation.NonNull;
+import androidx.core.content.ContextCompat;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.example.quizbyte.R;
 import com.example.quizbyte.data.entity.Score;
+import com.example.quizbyte.data.question.Difficulty;
 import com.example.quizbyte.databinding.ItemHistoryBinding;
 
 import java.text.SimpleDateFormat;
@@ -61,17 +66,53 @@ public class HistoryAdapter extends RecyclerView.Adapter<HistoryAdapter.HistoryV
         }
 
         void bind(Score score, SimpleDateFormat dateFormat) {
+            Context context = binding.getRoot().getContext();
             binding.historySubjectText.setText(score.getSubject());
             int pct = (int) Math.round(score.getPercentage());
-            binding.historyScoreText.setText(
-                    binding.getRoot().getContext().getString(
-                            R.string.history_score_format,
-                            score.getCorrectAnswers(),
-                            score.getTotalQuestions(),
-                            pct
-                    )
-            );
+
+            binding.historyScoreText.setText(context.getString(
+                    R.string.history_fraction_format,
+                    score.getCorrectAnswers(),
+                    score.getTotalQuestions()));
+
+            String diffLabel = resolveDifficulty(context, score.getDifficulty());
+            if (diffLabel != null) {
+                binding.historyDifficultyChip.setText(diffLabel);
+                binding.historyDifficultyChip.setVisibility(View.VISIBLE);
+            } else {
+                binding.historyDifficultyChip.setVisibility(View.GONE);
+            }
+
+            binding.historyPercentChip.setText(
+                    context.getString(R.string.history_percentage_format, pct));
+            int bgRes;
+            int fgRes;
+            if (pct >= 80) {
+                bgRes = R.color.qb_success_surface;
+                fgRes = R.color.qb_success;
+            } else if (pct >= 60) {
+                bgRes = R.color.qb_warning_surface;
+                fgRes = R.color.qb_warning;
+            } else {
+                bgRes = R.color.qb_error_surface;
+                fgRes = R.color.qb_error;
+            }
+            binding.historyPercentChip.setChipBackgroundColor(
+                    ColorStateList.valueOf(ContextCompat.getColor(context, bgRes)));
+            binding.historyPercentChip.setTextColor(ContextCompat.getColor(context, fgRes));
+
             binding.historyDateText.setText(dateFormat.format(new Date(score.getTakenAt())));
+        }
+
+        private static String resolveDifficulty(Context context, String raw) {
+            if (raw == null || raw.trim().isEmpty()) {
+                return null;
+            }
+            try {
+                return Difficulty.valueOf(raw).getDisplayName(context);
+            } catch (IllegalArgumentException e) {
+                return null;
+            }
         }
     }
 }

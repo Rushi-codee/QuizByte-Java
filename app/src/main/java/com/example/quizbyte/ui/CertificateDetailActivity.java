@@ -57,6 +57,8 @@ public class CertificateDetailActivity extends AppCompatActivity {
             return insets;
         });
 
+        binding.topAppBar.setNavigationOnClickListener(v -> finish());
+
         SessionManager sessionManager = new SessionManager(this);
         int userId = sessionManager.getUserId();
         if (userId == SessionManager.NO_USER_ID) {

@@ -1,26 +1,131 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources xmlns:tools="http://schemas.android.com/tools">
-    <style name="Theme.QuizByte" parent="Theme.Material3.Light.NoActionBar">
-        <item name="colorPrimary">@color/emerald_ink</item>
-        <item name="colorOnPrimary">@color/champagne</item>
-        <item name="android:colorBackground">@color/champagne</item>
-        <item name="colorSurface">@color/champagne</item>
-        <item name="colorOnBackground">@color/emerald_ink</item>
-        <item name="colorOnSurface">@color/emerald_ink</item>
+    <style name="Theme.QuizByte" parent="Theme.Material3.DayNight.NoActionBar">
+        <item name="colorPrimary">@color/qb_primary</item>
+        <item name="colorOnPrimary">@color/qb_on_primary</item>
+        <item name="android:colorBackground">@color/qb_background</item>
+        <item name="colorSurface">@color/qb_surface</item>
+        <item name="colorOnBackground">@color/qb_text_primary</item>
+        <item name="colorOnSurface">@color/qb_text_primary</item>
+        <item name="colorOnSurfaceVariant">@color/qb_text_secondary</item>
+        <item name="colorOutline">@color/qb_card_outline</item>
+        <item name="colorError">@color/qb_error</item>
         <item name="android:statusBarColor">@color/emerald_ink</item>
         <item name="android:navigationBarColor">@color/emerald_ink</item>
         <item name="android:windowLightStatusBar">false</item>
         <item name="android:windowLightNavigationBar" tools:targetApi="27">false</item>
+        <item name="materialButtonStyle">@style/Widget.QuizByte.Button</item>
+        <item name="textInputStyle">@style/Widget.QuizByte.TextInputLayout</item>
     </style>
 
-    <style name="Widget.QuizByte.Button" parent="Widget.Material3.Button">
-        <item name="backgroundTint">@color/emerald_ink</item>
+    <!-- Typography Scale -->
+    <style name="TextAppearance.QuizByte.Display" parent="TextAppearance.Material3.HeadlineLarge">
+        <item name="android:fontFamily">serif</item>
+        <item name="android:textSize">28sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textColor">@color/qb_text_primary</item>
+    </style>
+
+    <style name="TextAppearance.QuizByte.Title" parent="TextAppearance.Material3.TitleLarge">
+        <item name="android:fontFamily">serif</item>
+        <item name="android:textSize">20sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textColor">@color/qb_text_primary</item>
+    </style>
+
+    <style name="TextAppearance.QuizByte.Subtitle" parent="TextAppearance.Material3.TitleMedium">
+        <item name="android:fontFamily">serif</item>
+        <item name="android:textSize">16sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textColor">@color/qb_text_primary</item>
+    </style>
+
+    <style name="TextAppearance.QuizByte.Body" parent="TextAppearance.Material3.BodyLarge">
+        <item name="android:fontFamily">serif</item>
+        <item name="android:textSize">15sp</item>
+        <item name="android:textColor">@color/qb_text_primary</item>
+    </style>
+
+    <style name="TextAppearance.QuizByte.Caption" parent="TextAppearance.Material3.BodySmall">
+        <item name="android:fontFamily">serif</item>
+        <item name="android:textSize">13sp</item>
+        <item name="android:textColor">@color/qb_text_secondary</item>
+    </style>
+
+    <style name="TextAppearance.QuizByte.TopBarTitle" parent="TextAppearance.Material3.TitleLarge">
+        <item name="android:fontFamily">sans-serif</item>
+        <item name="android:textSize">20sp</item>
+        <item name="android:textStyle">bold</item>
         <item name="android:textColor">@color/champagne</item>
     </style>
 
+    <style name="TextAppearance.QuizByte.Button" parent="TextAppearance.Material3.LabelLarge">
+        <item name="android:fontFamily">sans-serif</item>
+        <item name="android:textSize">15sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:letterSpacing">0.02</item>
+    </style>
+
+    <!-- Reusable Component Styles -->
+    <style name="Widget.QuizByte.Button" parent="Widget.Material3.Button">
+        <item name="backgroundTint">@color/qb_primary</item>
+        <item name="android:textColor">@color/qb_on_primary</item>
+        <item name="android:textAppearance">@style/TextAppearance.QuizByte.Button</item>
+        <item name="android:minHeight">@dimen/button_height</item>
+        <item name="cornerRadius">@dimen/button_radius</item>
+        <item name="android:insetTop">0dp</item>
+        <item name="android:insetBottom">0dp</item>
+    </style>
+
+    <style name="Widget.QuizByte.OutlinedButton" parent="Widget.Material3.Button.OutlinedButton">
+        <item name="strokeColor">@color/qb_primary</item>
+        <item name="strokeWidth">1.5dp</item>
+        <item name="android:textColor">@color/qb_primary</item>
+        <item name="android:textAppearance">@style/TextAppearance.QuizByte.Button</item>
+        <item name="android:minHeight">@dimen/button_height</item>
+        <item name="cornerRadius">@dimen/button_radius</item>
+        <item name="android:insetTop">0dp</item>
+        <item name="android:insetBottom">0dp</item>
+    </style>
+
+    <style name="Widget.QuizByte.Card" parent="Widget.Material3.CardView.Elevated">
+        <item name="cardCornerRadius">@dimen/card_radius</item>
+        <item name="cardElevation">@dimen/card_elevation</item>
+        <item name="strokeWidth">@dimen/card_stroke</item>
+        <item name="strokeColor">@color/qb_card_outline</item>
+        <item name="cardBackgroundColor">@color/qb_surface</item>
+    </style>
+
+    <style name="Widget.QuizByte.Chip" parent="Widget.Material3.Chip.Assist">
+        <item name="chipBackgroundColor">@color/qb_surface_subtle</item>
+        <item name="chipStrokeColor">@color/qb_card_outline</item>
+        <item name="chipStrokeWidth">1dp</item>
+        <item name="android:textColor">@color/qb_text_primary</item>
+    </style>
+
+    <style name="Widget.QuizByte.SectionHeader" parent="Widget.AppCompat.TextView">
+        <item name="android:textAppearance">@style/TextAppearance.QuizByte.Subtitle</item>
+    </style>
+
     <style name="Widget.QuizByte.TextInputLayout" parent="Widget.Material3.TextInputLayout.OutlinedBox">
-        <item name="boxStrokeColor">@color/emerald_ink</item>
-        <item name="hintTextColor">@color/emerald_ink</item>
-        <item name="android:textColorHint">@color/emerald_ink</item>
+        <item name="boxStrokeColor">@color/qb_primary</item>
+        <item name="hintTextColor">@color/qb_primary</item>
+        <item name="android:textColorHint">@color/qb_text_secondary</item>
+        <item name="boxCornerRadiusTopStart">@dimen/input_radius</item>
+        <item name="boxCornerRadiusTopEnd">@dimen/input_radius</item>
+        <item name="boxCornerRadiusBottomStart">@dimen/input_radius</item>
+        <item name="boxCornerRadiusBottomEnd">@dimen/input_radius</item>
+        <item name="boxBackgroundColor">@color/qb_surface</item>
+    </style>
+
+    <style name="Widget.QuizByte.ExposedDropdown" parent="Widget.Material3.TextInputLayout.OutlinedBox.ExposedDropdownMenu">
+        <item name="boxStrokeColor">@color/qb_primary</item>
+        <item name="hintTextColor">@color/qb_primary</item>
+        <item name="android:textColorHint">@color/qb_text_secondary</item>
+        <item name="boxCornerRadiusTopStart">@dimen/input_radius</item>
+        <item name="boxCornerRadiusTopEnd">@dimen/input_radius</item>
+        <item name="boxCornerRadiusBottomStart">@dimen/input_radius</item>
+        <item name="boxCornerRadiusBottomEnd">@dimen/input_radius</item>
+        <item name="boxBackgroundColor">@color/qb_surface</item>
     </style>
 </resources>

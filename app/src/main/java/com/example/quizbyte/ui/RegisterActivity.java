@@ -4,6 +4,7 @@ import android.content.Intent;
 import android.os.Bundle;
 import android.view.View;
 import android.view.inputmethod.EditorInfo;
+import android.widget.ArrayAdapter;
 
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.graphics.Insets;
@@ -38,10 +39,19 @@ public class RegisterActivity extends AppCompatActivity {
         sessionManager = new SessionManager(this);
         viewModel = new ViewModelProvider(this).get(AuthViewModel.class);
 
+        binding.yearDropdown.setAdapter(new ArrayAdapter<>(
+                this,
+                android.R.layout.simple_dropdown_item_1line,
+                Validator.YEAR_OF_STUDY_OPTIONS));
+        binding.countryAutocomplete.setAdapter(new ArrayAdapter<>(
+                this,
+                android.R.layout.simple_dropdown_item_1line,
+                Validator.getCountryNames()));
+
         binding.registerButton.setOnClickListener(v -> attemptRegister());
         binding.backToLoginButton.setOnClickListener(v -> finish());
 
-        binding.confirmPasswordEditText.setOnEditorActionListener((v, actionId, event) -> {
+        binding.countryAutocomplete.setOnEditorActionListener((v, actionId, event) -> {
             if (actionId == EditorInfo.IME_ACTION_DONE) {
                 attemptRegister();
                 return true;
@@ -71,7 +81,7 @@ public class RegisterActivity extends AppCompatActivity {
             }
             if (result.isSuccess()) {
                 sessionManager.saveUserId(result.getUserId());
-                Intent intent = new Intent(this, HomeActivity.class);
+                Intent intent = new Intent(this, MainActivity.class);
                 intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
                 startActivity(intent);
                 finish();
@@ -87,6 +97,9 @@ public class RegisterActivity extends AppCompatActivity {
         binding.emailInputLayout.setError(null);
         binding.passwordInputLayout.setError(null);
         binding.confirmPasswordInputLayout.setError(null);
+        binding.collegeInputLayout.setError(null);
+        binding.yearInputLayout.setError(null);
+        binding.countryInputLayout.setError(null);
         binding.errorText.setVisibility(View.GONE);
 
         String name = binding.nameEditText.getText() != null
@@ -100,6 +113,15 @@ public class RegisterActivity extends AppCompatActivity {
                 : "";
         String confirmPassword = binding.confirmPasswordEditText.getText() != null
                 ? binding.confirmPasswordEditText.getText().toString()
+                : "";
+        String college = binding.collegeEditText.getText() != null
+                ? binding.collegeEditText.getText().toString()
+                : "";
+        String year = binding.yearDropdown.getText() != null
+                ? binding.yearDropdown.getText().toString()
+                : "";
+        String country = binding.countryAutocomplete.getText() != null
+                ? binding.countryAutocomplete.getText().toString()
                 : "";
 
         String nameError = Validator.validateName(this, name);
@@ -130,6 +152,27 @@ public class RegisterActivity extends AppCompatActivity {
             return;
         }
 
-        viewModel.register(name, email, password);
+        String collegeError = Validator.validateCollege(this, college);
+        if (collegeError != null) {
+            binding.collegeInputLayout.setError(collegeError);
+            binding.collegeEditText.requestFocus();
+            return;
+        }
+
+        String yearError = Validator.validateYearOfStudy(this, year);
+        if (yearError != null) {
+            binding.yearInputLayout.setError(yearError);
+            binding.yearDropdown.requestFocus();
+            return;
+        }
+
+        String countryError = Validator.validateCountry(this, country);
+        if (countryError != null) {
+            binding.countryInputLayout.setError(countryError);
+            binding.countryAutocomplete.requestFocus();
+            return;
+        }
+
+        viewModel.register(name, email, password, college, year, country);
     }
 }

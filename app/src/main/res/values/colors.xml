@@ -1,5 +1,30 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <!-- Brand pair -->
     <color name="emerald_ink">#064E3B</color>
     <color name="champagne">#F8E7C9</color>
+
+    <!-- Semantic tokens (Light) -->
+    <color name="qb_primary">#064E3B</color>
+    <color name="qb_on_primary">#F8E7C9</color>
+    <color name="qb_background">#FDF9F2</color>
+    <color name="qb_surface">#FFFFFF</color>
+    <color name="qb_surface_tint">#F8E7C9</color>
+    <color name="qb_surface_subtle">#F4EFE4</color>
+    <color name="qb_card_outline">#DCE4DF</color>
+    <color name="qb_text_primary">#064E3B</color>
+    <color name="qb_text_secondary">#4A655D</color>
+    <color name="qb_nav_pill">#1A064E3B</color>
+
+    <!-- Feedback & Difficulty -->
+    <color name="qb_success">#15803D</color>
+    <color name="qb_success_surface">#E8F5E9</color>
+    <color name="qb_warning">#B45309</color>
+    <color name="qb_warning_surface">#FEF3C7</color>
+    <color name="qb_error">#B91C1C</color>
+    <color name="qb_error_surface">#FEE2E2</color>
+
+    <color name="qb_diff_easy">#16A34A</color>
+    <color name="qb_diff_medium">#D97706</color>
+    <color name="qb_diff_hard">#DC2626</color>
 </resources>

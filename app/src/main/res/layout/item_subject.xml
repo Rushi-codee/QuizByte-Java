@@ -1,60 +1,65 @@
 <?xml version="1.0" encoding="utf-8"?>
 <com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/subjectCard"
+    style="@style/Widget.QuizByte.Card"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:layout_margin="6dp"
+    android:layout_margin="@dimen/space_xs"
     android:clickable="true"
-    android:focusable="true"
-    app:cardBackgroundColor="@color/champagne"
-    app:cardCornerRadius="12dp"
-    app:cardElevation="0dp"
-    app:strokeColor="@color/emerald_ink"
-    app:strokeWidth="1.5dp">
+    android:focusable="true">
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical"
-        android:padding="14dp">
-
-        <ImageView
-            android:id="@+id/subjectIcon"
-            android:layout_width="28dp"
-            android:layout_height="28dp"
-            android:contentDescription="@string/cd_subject_icon"
-            app:tint="@color/emerald_ink" />
+        android:padding="@dimen/space_md">
 
         <TextView
-            android:id="@+id/subjectNameText"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="10dp"
-            android:ellipsize="end"
-            android:maxLines="1"
-            android:textColor="@color/emerald_ink"
-            android:textSize="17sp"
+            android:id="@+id/subjectInitialBadge"
+            android:layout_width="44dp"
+            android:layout_height="44dp"
+            android:background="@drawable/bg_circle_champagne"
+            android:contentDescription="@string/cd_subject_icon"
+            android:fontFamily="serif"
+            android:gravity="center"
+            android:textColor="@color/qb_text_primary"
+            android:textSize="18sp"
             android:textStyle="bold" />
 
         <TextView
-            android:id="@+id/subjectDescriptionText"
+            android:id="@+id/subjectTitleText"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="4dp"
+            android:layout_marginTop="@dimen/space_sm"
+            android:textAppearance="@style/TextAppearance.QuizByte.Subtitle" />
+
+        <TextView
+            android:id="@+id/subjectDescText"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_xs"
             android:ellipsize="end"
             android:maxLines="2"
-            android:textColor="@color/emerald_ink"
-            android:textSize="12sp" />
+            android:textAppearance="@style/TextAppearance.QuizByte.Caption" />
+
+        <TextView
+            android:id="@+id/subjectBestScoreText"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_sm"
+            android:fontFamily="sans-serif"
+            android:textColor="@color/qb_primary"
+            android:textSize="12sp"
+            android:textStyle="bold" />
 
         <TextView
             android:id="@+id/comingSoonText"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginTop="6dp"
+            android:layout_marginTop="@dimen/space_xs"
             android:text="@string/subject_coming_soon"
-            android:textColor="@color/emerald_ink"
-            android:textSize="11sp"
-            android:textStyle="bold"
+            android:textAppearance="@style/TextAppearance.QuizByte.Caption"
             android:visibility="gone" />
 
     </LinearLayout>
