@@ -39,8 +39,21 @@ public class AuthRepository {
     }
 
     public void register(String name, String email, String password, AuthCallback callback) {
+        register(name, email, password, null, null, null, callback);
+    }
+
+    public void register(String name,
+                         String email,
+                         String password,
+                         String college,
+                         String yearOfStudy,
+                         String country,
+                         AuthCallback callback) {
         String trimmedName = name == null ? "" : name.trim();
         String normalizedEmail = Validator.normalizeEmail(email);
+        String trimmedCollege = Validator.trimToNull(college);
+        String trimmedYear = Validator.trimToNull(yearOfStudy);
+        String trimmedCountry = Validator.trimToNull(country);
 
         AppDatabase.databaseWriteExecutor.execute(() -> {
             try {
@@ -58,6 +71,9 @@ public class AuthRepository {
                         salt,
                         System.currentTimeMillis()
                 );
+                user.setCollege(trimmedCollege);
+                user.setYearOfStudy(trimmedYear);
+                user.setCountry(trimmedCountry);
 
                 long newId = userDao.insert(user);
                 if (newId > 0) {

@@ -28,6 +28,9 @@ public interface UserDao {
     @Query("SELECT * FROM users WHERE id = :id LIMIT 1")
     LiveData<User> getById(int id);
 
+    @Query("SELECT * FROM users WHERE id = :id LIMIT 1")
+    User getByIdSync(int id);
+
     @Query("SELECT COUNT(*) FROM users WHERE email = :email")
     int countByEmail(String email);
 }

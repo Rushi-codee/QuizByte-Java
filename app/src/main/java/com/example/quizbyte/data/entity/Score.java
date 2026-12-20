@@ -27,6 +27,7 @@ public class Score {
     private int totalQuestions;
     private double percentage;
     private long takenAt;
+    private String difficulty;
 
     public Score() {
     }
@@ -38,12 +39,24 @@ public class Score {
                  int totalQuestions,
                  double percentage,
                  long takenAt) {
+        this(userId, subject, correctAnswers, totalQuestions, percentage, takenAt, null);
+    }
+
+    @Ignore
+    public Score(int userId,
+                 String subject,
+                 int correctAnswers,
+                 int totalQuestions,
+                 double percentage,
+                 long takenAt,
+                 String difficulty) {
         this.userId = userId;
         this.subject = subject;
         this.correctAnswers = correctAnswers;
         this.totalQuestions = totalQuestions;
         this.percentage = percentage;
         this.takenAt = takenAt;
+        this.difficulty = difficulty;
     }
 
     public int getId() {
@@ -100,5 +113,13 @@ public class Score {
 
     public void setTakenAt(long takenAt) {
         this.takenAt = takenAt;
+    }
+
+    public String getDifficulty() {
+        return difficulty;
+    }
+
+    public void setDifficulty(String difficulty) {
+        this.difficulty = difficulty;
     }
 }

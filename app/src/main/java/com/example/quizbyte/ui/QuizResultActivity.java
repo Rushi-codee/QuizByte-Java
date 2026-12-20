@@ -65,6 +65,7 @@ public class QuizResultActivity extends AppCompatActivity {
         viewModel.saveResultIfNeeded(
                 sessionManager.getUserId(),
                 subjectName != null && !subjectName.isEmpty() ? subjectName : subjectId,
+                difficulty,
                 correct,
                 total
         );

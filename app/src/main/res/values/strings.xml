@@ -144,4 +144,23 @@
     <string name="cd_subject_icon">Subject icon</string>
     <string name="cd_quiz_progress">Quiz progress</string>
     <string name="cd_question_timer">Question countdown timer</string>
+
+    <!-- Profile Validation & Repository -->
+    <string name="error_college_length">College or organization must be at most 100 characters</string>
+    <string name="error_branch_length">Branch must be at most 60 characters</string>
+    <string name="error_year_invalid">Select a valid year of study</string>
+    <string name="error_country_invalid">Select a valid country</string>
+    <string name="error_phone_invalid">Enter 7 to 15 digits (optional leading +)</string>
+    <string name="error_interests_count">Add at most 5 interests</string>
+    <string name="error_interest_length">Each interest must be at most 20 characters</string>
+    <string name="error_bio_length">Bio must be at most 200 characters</string>
+    <string name="error_github_url_invalid">GitHub URL must start with https://github.com/ and be at most 100 characters</string>
+    <string name="error_linkedin_url_invalid">LinkedIn URL must start with https://linkedin.com/ or https://www.linkedin.com/ and be at most 100 characters</string>
+    <string name="error_url_length">URL must be at most 100 characters</string>
+    <string name="error_current_password_required">Current password is required</string>
+    <string name="error_current_password_incorrect">Current password is incorrect</string>
+    <string name="error_account_password_incorrect">Password is incorrect</string>
+    <string name="error_profile_update_failed">Could not update profile. Please try again.</string>
+    <string name="error_password_change_failed">Could not change password. Please try again.</string>
+    <string name="error_account_delete_failed">Could not delete account. Please try again.</string>
 </resources>
