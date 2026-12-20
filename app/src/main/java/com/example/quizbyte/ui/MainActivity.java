@@ -175,6 +175,7 @@ public class MainActivity extends AppCompatActivity {
     }
 
     public void performLogout() {
+        new AuthRepository(this).signOut();
         sessionManager.clear();
         goToLogin();
     }

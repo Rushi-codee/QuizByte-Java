@@ -12,14 +12,11 @@ import com.example.quizbyte.data.entity.Certificate;
 import com.example.quizbyte.data.entity.User;
 import com.example.quizbyte.data.question.SeenQuestionStore;
 import com.example.quizbyte.util.CertificateRules;
-import com.example.quizbyte.util.PasswordHasher;
 import com.example.quizbyte.util.ProfilePhotoHelper;
 import com.example.quizbyte.util.SessionManager;
 import com.example.quizbyte.util.Validator;
 
 import java.io.File;
-import java.nio.charset.StandardCharsets;
-import java.security.MessageDigest;
 import java.util.List;
 
 public class ProfileRepository {
@@ -72,6 +69,7 @@ public class ProfileRepository {
     private final CertificateDao certificateDao;
     private final SessionManager sessionManager;
     private final SeenQuestionStore seenQuestionStore;
+    private final AuthService authService;
     private final Handler mainHandler;
 
     public ProfileRepository(Context context) {
@@ -80,7 +78,8 @@ public class ProfileRepository {
                 AppDatabase.getInstance(context).userDao(),
                 AppDatabase.getInstance(context).certificateDao(),
                 new SessionManager(context),
-                new SeenQuestionStore(context)
+                new SeenQuestionStore(context),
+                new FirebaseAuthService()
         );
     }
 
@@ -88,12 +87,14 @@ public class ProfileRepository {
                              UserDao userDao,
                              CertificateDao certificateDao,
                              SessionManager sessionManager,
-                             SeenQuestionStore seenQuestionStore) {
+                             SeenQuestionStore seenQuestionStore,
+                             AuthService authService) {
         this.appContext = context.getApplicationContext();
         this.userDao = userDao;
         this.certificateDao = certificateDao;
         this.sessionManager = sessionManager;
         this.seenQuestionStore = seenQuestionStore;
+        this.authService = authService;
         this.mainHandler = new Handler(Looper.getMainLooper());
     }
 
@@ -133,79 +134,78 @@ public class ProfileRepository {
                                String currentPassword,
                                String newPassword,
                                ActionCallback callback) {
-        AppDatabase.databaseWriteExecutor.execute(() -> {
-            try {
-                User user = userDao.getByIdSync(userId);
-                if (user == null || currentPassword == null) {
-                    postError(callback,
-                            appContext.getString(R.string.error_current_password_incorrect));
-                    return;
-                }
-                if (!verifyPassword(currentPassword, user)) {
-                    postError(callback,
-                            appContext.getString(R.string.error_current_password_incorrect));
-                    return;
-                }
-                String passwordError = Validator.validatePassword(appContext, newPassword);
-                if (passwordError != null) {
-                    postError(callback, passwordError);
-                    return;
-                }
+        if (currentPassword == null || currentPassword.isEmpty()) {
+            postError(callback, appContext.getString(R.string.error_current_password_required));
+            return;
+        }
+        String passwordError = Validator.validatePassword(appContext, newPassword);
+        if (passwordError != null) {
+            postError(callback, passwordError);
+            return;
+        }
 
-                String newSalt = PasswordHasher.generateSalt();
-                String newHash = PasswordHasher.hash(newPassword, newSalt);
-                user.setSalt(newSalt);
-                user.setPasswordHash(newHash);
-                userDao.update(user);
-                postSuccess(callback);
-            } catch (Exception e) {
-                postError(callback, appContext.getString(R.string.error_password_change_failed));
-            }
-        });
+        authService.changePassword(currentPassword, newPassword,
+                new AuthService.AuthResultCallback() {
+                    @Override
+                    public void onSuccess() {
+                        postSuccess(callback);
+                    }
+
+                    @Override
+                    public void onError(int messageRes) {
+                        postError(callback, appContext.getString(messageRes));
+                    }
+                });
     }
 
     public void deleteAccount(int userId, String password, ActionCallback callback) {
-        AppDatabase.databaseWriteExecutor.execute(() -> {
-            try {
-                User user = userDao.getByIdSync(userId);
-                if (user == null || password == null || !verifyPassword(password, user)) {
-                    postError(callback,
-                            appContext.getString(R.string.error_account_password_incorrect));
-                    return;
-                }
+        if (password == null || password.isEmpty()) {
+            postError(callback, appContext.getString(R.string.error_account_password_incorrect));
+            return;
+        }
 
-                String photoPath = user.getPhotoPath();
-                List<Certificate> certificates = certificateDao.getCertificatesForUserSync(userId);
+        authService.reauthenticateAndDelete(password, new AuthService.AuthResultCallback() {
+            @Override
+            public void onSuccess() {
+                AppDatabase.databaseWriteExecutor.execute(() -> {
+                    try {
+                        User user = userDao.getByIdSync(userId);
+                        if (user != null) {
+                            String photoPath = user.getPhotoPath();
+                            List<Certificate> certificates =
+                                    certificateDao.getCertificatesForUserSync(userId);
 
-                userDao.delete(user);
+                            userDao.delete(user);
 
-                ProfilePhotoHelper.deletePhoto(appContext, userId, photoPath);
-                if (certificates != null) {
-                    File certDir = new File(appContext.getFilesDir(), "certificates");
-                    for (Certificate cert : certificates) {
-                        File pdf = new File(certDir,
-                                CertificateRules.formatCertificateId(cert.getId()) + ".pdf");
-                        if (pdf.exists()) {
-                            //noinspection ResultOfMethodCallIgnored
-                            pdf.delete();
+                            ProfilePhotoHelper.deletePhoto(appContext, userId, photoPath);
+                            if (certificates != null) {
+                                File certDir = new File(appContext.getFilesDir(), "certificates");
+                                for (Certificate cert : certificates) {
+                                    File pdf = new File(certDir,
+                                            CertificateRules.formatCertificateId(cert.getId())
+                                                    + ".pdf");
+                                    if (pdf.exists()) {
+                                        //noinspection ResultOfMethodCallIgnored
+                                        pdf.delete();
+                                    }
+                                }
+                            }
                         }
+                        sessionManager.clear();
+                        seenQuestionStore.clearForUser(userId);
+                        postSuccess(callback);
+                    } catch (Exception e) {
+                        postError(callback,
+                                appContext.getString(R.string.error_account_delete_failed));
                     }
-                }
-                sessionManager.clear();
-                seenQuestionStore.clearForUser(userId);
-                postSuccess(callback);
-            } catch (Exception e) {
-                postError(callback, appContext.getString(R.string.error_account_delete_failed));
+                });
+            }
+
+            @Override
+            public void onError(int messageRes) {
+                postError(callback, appContext.getString(messageRes));
             }
         });
-    }
-
-    private boolean verifyPassword(String rawPassword, User user) throws Exception {
-        String computed = PasswordHasher.hash(rawPassword, user.getSalt());
-        return MessageDigest.isEqual(
-                computed.getBytes(StandardCharsets.UTF_8),
-                user.getPasswordHash().getBytes(StandardCharsets.UTF_8)
-        );
     }
 
     private void postSuccess(ActionCallback callback) {
