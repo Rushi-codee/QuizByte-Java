@@ -1,27 +1,8 @@
 package com.example.quizbyte.data.entity;
 
-import androidx.room.Entity;
-import androidx.room.ForeignKey;
-import androidx.room.Ignore;
-import androidx.room.Index;
-import androidx.room.PrimaryKey;
-
-@Entity(
-        tableName = "certificates",
-        foreignKeys = @ForeignKey(
-                entity = User.class,
-                parentColumns = "id",
-                childColumns = "userId",
-                onDelete = ForeignKey.CASCADE
-        ),
-        indices = {@Index(value = {"userId"})}
-)
 public class Certificate {
 
-    @PrimaryKey(autoGenerate = true)
-    private int id;
-
-    private int userId;
+    private String id;
     private String subject;
     private double percentage;
     private long issuedAt;
@@ -29,28 +10,25 @@ public class Certificate {
     public Certificate() {
     }
 
-    @Ignore
-    public Certificate(int userId, String subject, double percentage, long issuedAt) {
-        this.userId = userId;
+    public Certificate(String subject, double percentage, long issuedAt) {
         this.subject = subject;
         this.percentage = percentage;
         this.issuedAt = issuedAt;
     }
 
-    public int getId() {
+    public Certificate(String id, String subject, double percentage, long issuedAt) {
+        this.id = id;
+        this.subject = subject;
+        this.percentage = percentage;
+        this.issuedAt = issuedAt;
+    }
+
+    public String getId() {
         return id;
     }
 
-    public void setId(int id) {
+    public void setId(String id) {
         this.id = id;
-    }
-
-    public int getUserId() {
-        return userId;
-    }
-
-    public void setUserId(int userId) {
-        this.userId = userId;
     }
 
     public String getSubject() {

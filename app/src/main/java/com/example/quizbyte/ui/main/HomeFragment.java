@@ -23,6 +23,7 @@ import com.example.quizbyte.databinding.FragmentHomeBinding;
 import com.example.quizbyte.ui.SelectTrackActivity;
 import com.example.quizbyte.ui.home.SubjectAdapter;
 import com.example.quizbyte.util.AvatarHelper;
+import com.example.quizbyte.util.ProfilePhotoHelper;
 import com.example.quizbyte.util.SessionManager;
 import com.example.quizbyte.util.SubjectSearchHelper;
 
@@ -62,22 +63,23 @@ public class HomeFragment extends Fragment {
         binding.subjectsRecyclerView.setAdapter(adapter);
 
         SessionManager sessionManager = new SessionManager(requireContext());
-        int userId = sessionManager.getUserId();
+        String uid = sessionManager.getUid();
 
         AuthRepository authRepository = new AuthRepository(requireContext());
-        authRepository.getUserById(userId).observe(getViewLifecycleOwner(), user -> {
+        authRepository.getUserByUid(uid).observe(getViewLifecycleOwner(), user -> {
             if (binding == null) {
                 return;
             }
             if (user != null) {
                 String firstName = extractFirstName(user.getName());
                 binding.welcomeText.setText(getString(R.string.home_welcome_name, firstName));
-                AvatarHelper.bindAvatar(binding.welcomeAvatar, user.getPhotoPath());
+                AvatarHelper.bindAvatar(binding.welcomeAvatar,
+                        ProfilePhotoHelper.getPhotoPath(requireContext(), uid));
             }
         });
 
         ScoreRepository scoreRepository = new ScoreRepository(requireContext());
-        scoreRepository.getScoresForUser(userId).observe(getViewLifecycleOwner(), scores -> {
+        scoreRepository.getScoresForUser(uid).observe(getViewLifecycleOwner(), scores -> {
             if (binding == null) {
                 return;
             }

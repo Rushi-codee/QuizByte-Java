@@ -4,6 +4,8 @@ import android.os.Handler;
 import android.os.Looper;
 
 import com.google.firebase.firestore.FirebaseFirestore;
+import com.google.firebase.firestore.ListenerRegistration;
+import com.google.firebase.firestore.MetadataChanges;
 
 import java.util.Map;
 
@@ -38,6 +40,27 @@ public class FirestoreProfileSource implements ProfileCloudSource {
                 })
                 .addOnFailureListener(e ->
                         mainHandler.post(() -> callback.onError("Failed to fetch profile")));
+    }
+
+    @Override
+    public CloudListenerHandle listenProfile(String uid, GetCallback callback) {
+        if (uid == null || uid.trim().isEmpty()) {
+            mainHandler.post(() -> callback.onSuccess(null));
+            return () -> {
+            };
+        }
+        ListenerRegistration registration = firestore.collection(COLLECTION_USERS)
+                .document(uid)
+                .addSnapshotListener(MetadataChanges.INCLUDE, (snapshot, error) -> {
+                    if (error != null) {
+                        mainHandler.post(() -> callback.onError("Failed to listen to profile"));
+                        return;
+                    }
+                    Map<String, Object> data =
+                            snapshot != null && snapshot.exists() ? snapshot.getData() : null;
+                    mainHandler.post(() -> callback.onSuccess(data));
+                });
+        return registration::remove;
     }
 
     @Override

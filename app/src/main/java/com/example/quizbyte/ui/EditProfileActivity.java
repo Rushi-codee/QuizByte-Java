@@ -42,7 +42,7 @@ public class EditProfileActivity extends AppCompatActivity {
 
     private ActivityEditProfileBinding binding;
     private ProfileRepository profileRepository;
-    private int userId;
+    private String uid;
     private User loadedUser;
     private boolean populated = false;
     private String currentPhotoPath;
@@ -54,7 +54,7 @@ public class EditProfileActivity extends AppCompatActivity {
                     return;
                 }
                 binding.saveProgress.setVisibility(View.VISIBLE);
-                ProfilePhotoHelper.savePhotoFromUri(this, userId, uri,
+                ProfilePhotoHelper.savePhotoFromUri(this, uid, uri,
                         new ProfilePhotoHelper.PhotoCallback() {
                             @Override
                             public void onSuccess(String filePath) {
@@ -88,7 +88,7 @@ public class EditProfileActivity extends AppCompatActivity {
         binding.topAppBar.setNavigationOnClickListener(v ->
                 getOnBackPressedDispatcher().onBackPressed());
 
-        userId = new SessionManager(this).getUserId();
+        uid = new SessionManager(this).getUid();
         profileRepository = new ProfileRepository(this);
 
         ArrayAdapter<String> yearAdapter = new ArrayAdapter<>(
@@ -160,7 +160,7 @@ public class EditProfileActivity extends AppCompatActivity {
             }
         });
 
-        new AuthRepository(this).getUserById(userId).observe(this, user -> {
+        new AuthRepository(this).getUserByUid(uid).observe(this, user -> {
             if (user == null) {
                 return;
             }
@@ -204,8 +204,8 @@ public class EditProfileActivity extends AppCompatActivity {
         binding.githubEditText.setText(user.getGithubUrl());
         binding.linkedinEditText.setText(user.getLinkedinUrl());
 
-        originalPhotoPath = user.getPhotoPath();
-        currentPhotoPath = user.getPhotoPath();
+        originalPhotoPath = ProfilePhotoHelper.getPhotoPath(this, uid);
+        currentPhotoPath = originalPhotoPath;
         AvatarHelper.bindAvatar(binding.editAvatar, currentPhotoPath);
         binding.removePhotoLink.setVisibility(
                 currentPhotoPath != null && !currentPhotoPath.isEmpty()
@@ -277,14 +277,15 @@ public class EditProfileActivity extends AppCompatActivity {
 
         setSaving(true);
         if (currentPhotoPath == null && originalPhotoPath != null) {
-            ProfilePhotoHelper.deletePhoto(this, userId, originalPhotoPath);
+            ProfilePhotoHelper.deletePhoto(this, uid, originalPhotoPath);
         }
 
         ProfileRepository.ProfileUpdate update = new ProfileRepository.ProfileUpdate(
                 name, college, branch, year, country, phone,
                 interests, bio, currentPhotoPath, github, linkedin
         );
-        profileRepository.updateProfile(userId, update,
+        long createdAt = loadedUser != null ? loadedUser.getCreatedAt() : System.currentTimeMillis();
+        profileRepository.updateProfile(uid, createdAt, update,
                 new ProfileRepository.ProfileSaveCallback() {
                     @Override
                     public void onSuccess() {

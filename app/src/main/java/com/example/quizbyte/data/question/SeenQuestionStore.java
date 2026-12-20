@@ -17,13 +17,13 @@ public class SeenQuestionStore {
                 .getSharedPreferences(PREF_NAME, Context.MODE_PRIVATE);
     }
 
-    public Set<String> getSeenIds(int userId, String subjectId, Difficulty difficulty) {
-        Set<String> stored = prefs.getStringSet(buildKey(userId, subjectId, difficulty), null);
+    public Set<String> getSeenIds(String uid, String subjectId, Difficulty difficulty) {
+        Set<String> stored = prefs.getStringSet(buildKey(uid, subjectId, difficulty), null);
         return stored != null ? new HashSet<>(stored) : new HashSet<>();
     }
 
-    public void saveSeenIds(int userId, String subjectId, Difficulty difficulty, Set<String> ids) {
-        String key = buildKey(userId, subjectId, difficulty);
+    public void saveSeenIds(String uid, String subjectId, Difficulty difficulty, Set<String> ids) {
+        String key = buildKey(uid, subjectId, difficulty);
         if (ids == null || ids.isEmpty()) {
             prefs.edit().remove(key).apply();
         } else {
@@ -31,8 +31,11 @@ public class SeenQuestionStore {
         }
     }
 
-    public void clearForUser(int userId) {
-        String prefix = userId + "_";
+    public void clearForUser(String uid) {
+        if (uid == null || uid.trim().isEmpty()) {
+            return;
+        }
+        String prefix = uid.trim() + "_";
         SharedPreferences.Editor editor = prefs.edit();
         for (String key : prefs.getAll().keySet()) {
             if (key != null && key.startsWith(prefix)) {
@@ -42,9 +45,10 @@ public class SeenQuestionStore {
         editor.apply();
     }
 
-    static String buildKey(int userId, String subjectId, Difficulty difficulty) {
+    static String buildKey(String uid, String subjectId, Difficulty difficulty) {
+        String safeUid = uid != null ? uid.trim() : "";
         String safeSubject = subjectId != null ? subjectId : "";
         String safeDiff = difficulty != null ? difficulty.getFileSuffix() : "medium";
-        return userId + "_" + safeSubject + "_" + safeDiff;
+        return safeUid + "_" + safeSubject + "_" + safeDiff;
     }
 }

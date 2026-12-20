@@ -1,34 +1,11 @@
 package com.example.quizbyte.data.entity;
 
-import androidx.annotation.NonNull;
-import androidx.room.Entity;
-import androidx.room.Ignore;
-import androidx.room.Index;
-import androidx.room.PrimaryKey;
-
-@Entity(
-        tableName = "users",
-        indices = {@Index(value = {"email"}, unique = true)}
-)
 public class User {
 
-    @PrimaryKey(autoGenerate = true)
-    private int id;
-
-    @NonNull
+    private String uid;
     private String name = "";
-
-    @NonNull
     private String email = "";
-
-    @NonNull
-    private String passwordHash = "";
-
-    @NonNull
-    private String salt = "";
-
     private long createdAt;
-
     private String college;
     private String branch;
     private String yearOfStudy;
@@ -36,68 +13,45 @@ public class User {
     private String phone;
     private String interests;
     private String bio;
-    private String photoPath;
     private String githubUrl;
     private String linkedinUrl;
 
     public User() {
     }
 
-    @Ignore
-    public User(@NonNull String name,
-                @NonNull String email,
-                @NonNull String passwordHash,
-                @NonNull String salt,
-                long createdAt) {
-        this.name = name;
-        this.email = email;
-        this.passwordHash = passwordHash;
-        this.salt = salt;
+    public User(String name, String email, long createdAt) {
+        this.name = name != null ? name : "";
+        this.email = email != null ? email : "";
         this.createdAt = createdAt;
     }
 
-    public int getId() {
-        return id;
+    public User(String uid, String name, String email, long createdAt) {
+        this(name, email, createdAt);
+        this.uid = uid;
     }
 
-    public void setId(int id) {
-        this.id = id;
+    public String getUid() {
+        return uid;
     }
 
-    @NonNull
+    public void setUid(String uid) {
+        this.uid = uid;
+    }
+
     public String getName() {
         return name;
     }
 
-    public void setName(@NonNull String name) {
-        this.name = name;
+    public void setName(String name) {
+        this.name = name != null ? name : "";
     }
 
-    @NonNull
     public String getEmail() {
         return email;
     }
 
-    public void setEmail(@NonNull String email) {
-        this.email = email;
-    }
-
-    @NonNull
-    public String getPasswordHash() {
-        return passwordHash;
-    }
-
-    public void setPasswordHash(@NonNull String passwordHash) {
-        this.passwordHash = passwordHash;
-    }
-
-    @NonNull
-    public String getSalt() {
-        return salt;
-    }
-
-    public void setSalt(@NonNull String salt) {
-        this.salt = salt;
+    public void setEmail(String email) {
+        this.email = email != null ? email : "";
     }
 
     public long getCreatedAt() {
@@ -162,14 +116,6 @@ public class User {
 
     public void setBio(String bio) {
         this.bio = bio;
-    }
-
-    public String getPhotoPath() {
-        return photoPath;
-    }
-
-    public void setPhotoPath(String photoPath) {
-        this.photoPath = photoPath;
     }
 
     public String getGithubUrl() {

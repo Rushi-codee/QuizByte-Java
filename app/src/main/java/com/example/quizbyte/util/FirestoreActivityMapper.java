@@ -78,7 +78,7 @@ public final class FirestoreActivityMapper {
         return map;
     }
 
-    public static Score scoreFromMap(int localUserId, Map<String, Object> data) {
+    public static Score scoreFromMap(Map<String, Object> data) {
         if (data == null) {
             return null;
         }
@@ -89,20 +89,24 @@ public final class FirestoreActivityMapper {
         int total = (int) longOrZero(data.get(FIELD_TOTAL_QUESTIONS));
         double pct = doubleOrZero(data.get(FIELD_PERCENTAGE));
         long takenAt = longOrZero(data.get(FIELD_TAKEN_AT));
-        return new Score(localUserId, subject, correct, total, pct, takenAt, diff);
+        Score score = new Score(subject, correct, total, pct, takenAt, diff);
+        score.setId(scoreDocId(score));
+        return score;
     }
 
-    public static Certificate certificateFromMap(int localUserId, Map<String, Object> data) {
+    public static Certificate certificateFromMap(Map<String, Object> data) {
         if (data == null) {
             return null;
         }
         String subject = stringOrEmpty(data.get(FIELD_SUBJECT));
         double pct = doubleOrZero(data.get(FIELD_PERCENTAGE));
         long issuedAt = longOrZero(data.get(FIELD_ISSUED_AT));
-        return new Certificate(localUserId, subject, pct, issuedAt);
+        Certificate cert = new Certificate(subject, pct, issuedAt);
+        cert.setId(certificateDocId(cert));
+        return cert;
     }
 
-    public static Badge badgeFromMap(int localUserId, Map<String, Object> data) {
+    public static Badge badgeFromMap(Map<String, Object> data) {
         if (data == null) {
             return null;
         }
@@ -111,7 +115,7 @@ public final class FirestoreActivityMapper {
             return null;
         }
         long earnedAt = longOrZero(data.get(FIELD_EARNED_AT));
-        return new Badge(localUserId, badgeType, earnedAt);
+        return new Badge(badgeType, earnedAt);
     }
 
     private static String shortHash(String input) {

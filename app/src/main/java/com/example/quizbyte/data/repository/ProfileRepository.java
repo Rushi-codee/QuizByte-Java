@@ -5,20 +5,15 @@ import android.os.Handler;
 import android.os.Looper;
 
 import com.example.quizbyte.R;
-import com.example.quizbyte.data.AppDatabase;
-import com.example.quizbyte.data.dao.CertificateDao;
-import com.example.quizbyte.data.dao.UserDao;
-import com.example.quizbyte.data.entity.Certificate;
 import com.example.quizbyte.data.entity.User;
 import com.example.quizbyte.data.question.SeenQuestionStore;
-import com.example.quizbyte.util.CertificateRules;
+import com.example.quizbyte.util.AppExecutors;
 import com.example.quizbyte.util.FirestoreProfileMapper;
 import com.example.quizbyte.util.ProfilePhotoHelper;
 import com.example.quizbyte.util.SessionManager;
 import com.example.quizbyte.util.Validator;
 
 import java.io.File;
-import java.util.List;
 import java.util.Map;
 import java.util.concurrent.Executor;
 
@@ -36,7 +31,7 @@ public class ProfileRepository {
     }
 
     public interface LocalSessionCleanup {
-        void clear(int userId, String photoPath, List<Certificate> certificates);
+        void clear(String uid);
     }
 
     public static class ProfileUpdate {
@@ -77,8 +72,7 @@ public class ProfileRepository {
         }
     }
 
-    private final UserDao userDao;
-    private final CertificateDao certificateDao;
+    private final Context appContext;
     private final AuthService authService;
     private final ProfileCloudSource profileCloudSource;
     private final ActivityCloudSource activityCloudSource;
@@ -89,80 +83,34 @@ public class ProfileRepository {
 
     public ProfileRepository(Context context) {
         this(
-                context,
-                AppDatabase.getInstance(context).userDao(),
-                AppDatabase.getInstance(context).certificateDao(),
-                new SessionManager(context),
-                new SeenQuestionStore(context),
+                context.getApplicationContext(),
                 new FirebaseAuthService(),
                 new FirestoreProfileSource(),
-                new FirestoreActivitySource()
-        );
-    }
-
-    public ProfileRepository(Context context,
-                             UserDao userDao,
-                             CertificateDao certificateDao,
-                             SessionManager sessionManager,
-                             SeenQuestionStore seenQuestionStore,
-                             AuthService authService,
-                             ProfileCloudSource profileCloudSource) {
-        this(context, userDao, certificateDao, sessionManager, seenQuestionStore,
-                authService, profileCloudSource, new FirestoreActivitySource());
-    }
-
-    public ProfileRepository(Context context,
-                             UserDao userDao,
-                             CertificateDao certificateDao,
-                             SessionManager sessionManager,
-                             SeenQuestionStore seenQuestionStore,
-                             AuthService authService,
-                             ProfileCloudSource profileCloudSource,
-                             ActivityCloudSource activityCloudSource) {
-        this(
-                userDao,
-                certificateDao,
-                authService,
-                profileCloudSource,
-                activityCloudSource,
-                AppDatabase.databaseWriteExecutor,
+                new FirestoreActivitySource(),
+                AppExecutors.diskIO,
                 new Handler(Looper.getMainLooper())::post,
                 context.getApplicationContext()::getString,
-                (userId, photoPath, certificates) -> {
+                uid -> {
                     Context appCtx = context.getApplicationContext();
-                    ProfilePhotoHelper.deletePhoto(appCtx, userId, photoPath);
-                    if (certificates != null) {
-                        File certDir = new File(appCtx.getFilesDir(), "certificates");
-                        for (Certificate cert : certificates) {
-                            File pdf = new File(certDir,
-                                    CertificateRules.formatCertificateId(cert.getId()) + ".pdf");
-                            if (pdf.exists()) {
+                    ProfilePhotoHelper.deletePhoto(appCtx, uid,
+                            ProfilePhotoHelper.getPhotoPath(appCtx, uid));
+                    File certDir = new File(appCtx.getFilesDir(), "certificates");
+                    File[] files = certDir.listFiles();
+                    if (files != null) {
+                        for (File f : files) {
+                            if (f.isFile() && f.getName().endsWith(".pdf")) {
                                 //noinspection ResultOfMethodCallIgnored
-                                pdf.delete();
+                                f.delete();
                             }
                         }
                     }
-                    sessionManager.clear();
-                    seenQuestionStore.clearForUser(userId);
-                    ActivitySyncManager.getInstance(appCtx).resetSession();
+                    new SessionManager(appCtx).clear();
+                    new SeenQuestionStore(appCtx).clearForUser(uid);
                 }
         );
     }
 
-    public ProfileRepository(UserDao userDao,
-                             CertificateDao certificateDao,
-                             AuthService authService,
-                             ProfileCloudSource profileCloudSource,
-                             Executor ioExecutor,
-                             Executor mainExecutor,
-                             AuthRepository.StringResolver strings,
-                             LocalSessionCleanup localCleanup) {
-        this(userDao, certificateDao, authService, profileCloudSource, null,
-                ioExecutor, mainExecutor, strings, localCleanup);
-    }
-
-    public ProfileRepository(UserDao userDao,
-                             CertificateDao certificateDao,
+    public ProfileRepository(Context appContext,
                              AuthService authService,
                              ProfileCloudSource profileCloudSource,
                              ActivityCloudSource activityCloudSource,
@@ -170,8 +118,7 @@ public class ProfileRepository {
                              Executor mainExecutor,
                              AuthRepository.StringResolver strings,
                              LocalSessionCleanup localCleanup) {
-        this.userDao = userDao;
-        this.certificateDao = certificateDao;
+        this.appContext = appContext;
         this.authService = authService;
         this.profileCloudSource = profileCloudSource;
         this.activityCloudSource = activityCloudSource;
@@ -181,67 +128,55 @@ public class ProfileRepository {
         this.localCleanup = localCleanup;
     }
 
-    public void updateProfile(int userId, ProfileUpdate update, ProfileSaveCallback callback) {
-        ioExecutor.execute(() -> {
-            try {
-                User user = userDao.getByIdSync(userId);
-                if (user == null || update == null) {
-                    mainExecutor.execute(() -> callback.onError(
-                            strings.get(R.string.error_profile_update_failed)));
-                    return;
-                }
-                String trimmedName = update.name != null ? update.name.trim() : "";
-                if (!trimmedName.isEmpty()) {
-                    user.setName(trimmedName);
-                }
-                String firebaseEmail = authService.getCurrentUserEmail();
-                if (firebaseEmail != null && !firebaseEmail.trim().isEmpty()) {
-                    user.setEmail(Validator.normalizeEmail(firebaseEmail));
-                }
-                user.setCollege(Validator.trimToNull(update.college));
-                user.setBranch(Validator.trimToNull(update.branch));
-                user.setYearOfStudy(Validator.trimToNull(update.yearOfStudy));
-                user.setCountry(Validator.trimToNull(update.country));
-                user.setPhone(Validator.trimToNull(update.phone));
-                user.setInterests(Validator.normalizeInterests(update.interests));
-                user.setBio(Validator.trimToNull(update.bio));
-                user.setPhotoPath(Validator.trimToNull(update.photoPath));
-                user.setGithubUrl(Validator.trimToNull(update.githubUrl));
-                user.setLinkedinUrl(Validator.trimToNull(update.linkedinUrl));
+    public void updateProfile(String uid, long createdAt, ProfileUpdate update,
+                              ProfileSaveCallback callback) {
+        if (uid == null || uid.trim().isEmpty() || update == null) {
+            mainExecutor.execute(() -> callback.onError(
+                    strings.get(R.string.error_profile_update_failed)));
+            return;
+        }
 
-                userDao.update(user);
+        if (appContext != null) {
+            if (update.photoPath != null && !update.photoPath.trim().isEmpty()) {
+                ProfilePhotoHelper.savePhotoPath(appContext, uid, update.photoPath);
+            } else {
+                ProfilePhotoHelper.clearPhotoPath(appContext, uid);
+            }
+        }
 
-                String uid = authService.getCurrentUserUid();
-                if (uid == null || profileCloudSource == null) {
-                    mainExecutor.execute(() -> callback.onSavedLocallySyncWarning(
-                            strings.get(R.string.profile_saved_offline_sync)));
-                    return;
-                }
+        String firebaseEmail = Validator.normalizeEmail(authService.getCurrentUserEmail());
+        User user = new User();
+        user.setUid(uid);
+        user.setName(update.name != null ? update.name.trim() : "");
+        user.setEmail(firebaseEmail);
+        user.setCreatedAt(createdAt > 0 ? createdAt : System.currentTimeMillis());
+        user.setCollege(Validator.trimToNull(update.college));
+        user.setBranch(Validator.trimToNull(update.branch));
+        user.setYearOfStudy(Validator.trimToNull(update.yearOfStudy));
+        user.setCountry(Validator.trimToNull(update.country));
+        user.setPhone(Validator.trimToNull(update.phone));
+        user.setInterests(Validator.normalizeInterests(update.interests));
+        user.setBio(Validator.trimToNull(update.bio));
+        user.setGithubUrl(Validator.trimToNull(update.githubUrl));
+        user.setLinkedinUrl(Validator.trimToNull(update.linkedinUrl));
 
-                Map<String, Object> fields =
-                        FirestoreProfileMapper.toMap(user, System.currentTimeMillis());
-                profileCloudSource.saveProfile(uid, fields,
-                        new ProfileCloudSource.OperationCallback() {
-                            @Override
-                            public void onSuccess() {
-                                mainExecutor.execute(callback::onSuccess);
-                            }
+        Map<String, Object> fields =
+                FirestoreProfileMapper.toMap(user, System.currentTimeMillis());
+        profileCloudSource.saveProfile(uid, fields, new ProfileCloudSource.OperationCallback() {
+            @Override
+            public void onSuccess() {
+                mainExecutor.execute(callback::onSuccess);
+            }
 
-                            @Override
-                            public void onError(String message) {
-                                mainExecutor.execute(() -> callback.onSavedLocallySyncWarning(
-                                        strings.get(R.string.profile_saved_offline_sync)));
-                            }
-                        });
-            } catch (Exception e) {
-                mainExecutor.execute(() -> callback.onError(
-                        strings.get(R.string.error_profile_update_failed)));
+            @Override
+            public void onError(String message) {
+                mainExecutor.execute(() -> callback.onSavedLocallySyncWarning(
+                        strings.get(R.string.profile_saved_offline_sync)));
             }
         });
     }
 
-    public void changePassword(int userId,
-                               String currentPassword,
+    public void changePassword(String currentPassword,
                                String newPassword,
                                ActionCallback callback) {
         if (currentPassword == null || currentPassword.isEmpty()) {
@@ -268,13 +203,15 @@ public class ProfileRepository {
                 });
     }
 
-    public void deleteAccount(int userId, String password, ActionCallback callback) {
+    public void deleteAccount(String uid, String password, ActionCallback callback) {
         if (password == null || password.isEmpty()) {
             postError(callback, strings.get(R.string.error_account_password_incorrect));
             return;
         }
-        String uid = authService.getCurrentUserUid();
-        if (uid == null) {
+        String effectiveUid = uid != null && !uid.trim().isEmpty()
+                ? uid
+                : authService.getCurrentUserUid();
+        if (effectiveUid == null || effectiveUid.trim().isEmpty()) {
             postError(callback, strings.get(R.string.error_account_delete_failed));
             return;
         }
@@ -283,22 +220,19 @@ public class ProfileRepository {
         authService.reauthenticate(password, new AuthService.AuthResultCallback() {
             @Override
             public void onSuccess() {
-                // 2. Delete subcollections (scores, certificates, badges) first
-                if (activityCloudSource != null) {
-                    activityCloudSource.deleteAll(uid, new ActivityCloudSource.OperationCallback() {
-                        @Override
-                        public void onSuccess() {
-                            deleteProfileDocThenAuthThenLocal(uid, userId, callback);
-                        }
+                // 2. Delete subcollections (scores, certificates, badges) in batches
+                activityCloudSource.deleteAll(effectiveUid,
+                        new ActivityCloudSource.OperationCallback() {
+                            @Override
+                            public void onSuccess() {
+                                deleteProfileDocThenAuthThenLocal(effectiveUid, callback);
+                            }
 
-                        @Override
-                        public void onError(String message) {
-                            postError(callback, strings.get(R.string.error_cloud_delete_failed));
-                        }
-                    });
-                } else {
-                    deleteProfileDocThenAuthThenLocal(uid, userId, callback);
-                }
+                            @Override
+                            public void onError(String message) {
+                                postError(callback, strings.get(R.string.error_cloud_delete_failed));
+                            }
+                        });
             }
 
             @Override
@@ -308,9 +242,7 @@ public class ProfileRepository {
         });
     }
 
-    private void deleteProfileDocThenAuthThenLocal(String uid,
-                                                   int userId,
-                                                   ActionCallback callback) {
+    private void deleteProfileDocThenAuthThenLocal(String uid, ActionCallback callback) {
         // 3. Delete users/{uid} profile document
         profileCloudSource.deleteProfile(uid, new ProfileCloudSource.OperationCallback() {
             @Override
@@ -319,8 +251,18 @@ public class ProfileRepository {
                 authService.deleteCurrentUser(new AuthService.AuthResultCallback() {
                     @Override
                     public void onSuccess() {
-                        // 5. Delete local Room data and files
-                        deleteLocalUserData(userId, callback);
+                        // 5. Clear local files, photo path, seen store, and session
+                        ioExecutor.execute(() -> {
+                            try {
+                                if (localCleanup != null) {
+                                    localCleanup.clear(uid);
+                                }
+                                postSuccess(callback);
+                            } catch (Exception e) {
+                                postError(callback,
+                                        strings.get(R.string.error_account_delete_failed));
+                            }
+                        });
                     }
 
                     @Override
@@ -333,26 +275,6 @@ public class ProfileRepository {
             @Override
             public void onError(String message) {
                 postError(callback, strings.get(R.string.error_cloud_delete_failed));
-            }
-        });
-    }
-
-    private void deleteLocalUserData(int userId, ActionCallback callback) {
-        ioExecutor.execute(() -> {
-            try {
-                User user = userDao.getByIdSync(userId);
-                String photoPath = user != null ? user.getPhotoPath() : null;
-                List<Certificate> certificates =
-                        certificateDao.getCertificatesForUserSync(userId);
-                if (user != null) {
-                    userDao.delete(user);
-                }
-                if (localCleanup != null) {
-                    localCleanup.clear(userId, photoPath, certificates);
-                }
-                postSuccess(callback);
-            } catch (Exception e) {
-                postError(callback, strings.get(R.string.error_account_delete_failed));
             }
         });
     }

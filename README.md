@@ -43,7 +43,7 @@ QuizByte is a native Android quiz app written in Java for students and programme
 | UI | XML, ViewBinding, Material Components |
 | Architecture | MVVM (ViewModel, LiveData) |
 | Backend | Firebase Authentication, Cloud Firestore |
-| Local storage | Room, SharedPreferences |
+| Local storage | SharedPreferences, Firestore offline cache |
 | PDF | `PdfDocument`, `PdfRenderer`, `FileProvider` |
 | Testing | JUnit 4 |
 

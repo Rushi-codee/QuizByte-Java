@@ -7,6 +7,8 @@ import com.google.firebase.firestore.CollectionReference;
 import com.google.firebase.firestore.DocumentReference;
 import com.google.firebase.firestore.DocumentSnapshot;
 import com.google.firebase.firestore.FirebaseFirestore;
+import com.google.firebase.firestore.ListenerRegistration;
+import com.google.firebase.firestore.MetadataChanges;
 import com.google.firebase.firestore.WriteBatch;
 
 import java.util.ArrayList;
@@ -46,6 +48,21 @@ public class FirestoreActivitySource implements ActivityCloudSource {
     @Override
     public void fetchBadges(String uid, FetchCallback callback) {
         fetchSubcollection(uid, SUB_BADGES, callback);
+    }
+
+    @Override
+    public CloudListenerHandle listenScores(String uid, FetchCallback callback) {
+        return listenSubcollection(uid, SUB_SCORES, callback);
+    }
+
+    @Override
+    public CloudListenerHandle listenCertificates(String uid, FetchCallback callback) {
+        return listenSubcollection(uid, SUB_CERTIFICATES, callback);
+    }
+
+    @Override
+    public CloudListenerHandle listenBadges(String uid, FetchCallback callback) {
+        return listenSubcollection(uid, SUB_BADGES, callback);
     }
 
     @Override
@@ -143,6 +160,33 @@ public class FirestoreActivitySource implements ActivityCloudSource {
                 })
                 .addOnFailureListener(e -> mainHandler.post(() ->
                         callback.onError("Failed to fetch cloud data")));
+    }
+
+    private CloudListenerHandle listenSubcollection(String uid,
+                                                      String sub,
+                                                      FetchCallback callback) {
+        if (uid == null || uid.trim().isEmpty()) {
+            mainHandler.post(() -> callback.onSuccess(new ArrayList<>()));
+            return () -> {
+            };
+        }
+        ListenerRegistration registration = subcollection(uid, sub)
+                .addSnapshotListener(MetadataChanges.INCLUDE, (querySnapshot, error) -> {
+                    if (error != null) {
+                        mainHandler.post(() -> callback.onError("Failed to listen to cloud data"));
+                        return;
+                    }
+                    List<Map<String, Object>> items = new ArrayList<>();
+                    if (querySnapshot != null) {
+                        for (DocumentSnapshot doc : querySnapshot.getDocuments()) {
+                            if (doc.exists() && doc.getData() != null) {
+                                items.add(doc.getData());
+                            }
+                        }
+                    }
+                    mainHandler.post(() -> callback.onSuccess(items));
+                });
+        return registration::remove;
     }
 
     private void saveDocument(String uid,

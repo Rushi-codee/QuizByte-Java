@@ -65,9 +65,9 @@ public class SelectTrackActivity extends AppCompatActivity {
         binding.mediumTrackCard.setOnClickListener(v -> startQuiz(Difficulty.MEDIUM));
         binding.hardTrackCard.setOnClickListener(v -> startQuiz(Difficulty.HARD));
 
-        int userId = new SessionManager(this).getUserId();
+        String uid = new SessionManager(this).getUid();
         ScoreRepository scoreRepository = new ScoreRepository(this);
-        scoreRepository.getScoresForUser(userId).observe(this, scores ->
+        scoreRepository.getScoresForUser(uid).observe(this, scores ->
                 renderBestScores(scores, displaySubject));
     }
 

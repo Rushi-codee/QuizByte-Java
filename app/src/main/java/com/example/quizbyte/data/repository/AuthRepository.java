@@ -7,20 +7,17 @@ import android.os.Looper;
 import androidx.lifecycle.LiveData;
 
 import com.example.quizbyte.R;
-import com.example.quizbyte.data.AppDatabase;
-import com.example.quizbyte.data.dao.UserDao;
 import com.example.quizbyte.data.entity.User;
 import com.example.quizbyte.util.FirestoreProfileMapper;
 import com.example.quizbyte.util.Validator;
 
 import java.util.Map;
-import java.util.UUID;
 import java.util.concurrent.Executor;
 
 public class AuthRepository {
 
     public interface AuthCallback {
-        void onSuccess(int userId);
+        void onSuccess(String uid);
         void onError(String message);
     }
 
@@ -32,50 +29,26 @@ public class AuthRepository {
         String get(int resId);
     }
 
-    private final UserDao userDao;
     private final AuthService authService;
     private final ProfileCloudSource profileCloudSource;
-    private final Executor ioExecutor;
     private final Executor mainExecutor;
     private final StringResolver strings;
 
     public AuthRepository(Context context) {
         this(
-                context,
-                AppDatabase.getInstance(context).userDao(),
                 new FirebaseAuthService(),
-                new FirestoreProfileSource()
-        );
-    }
-
-    public AuthRepository(Context context, UserDao userDao, AuthService authService) {
-        this(context, userDao, authService, new FirestoreProfileSource());
-    }
-
-    public AuthRepository(Context context,
-                          UserDao userDao,
-                          AuthService authService,
-                          ProfileCloudSource profileCloudSource) {
-        this(
-                userDao,
-                authService,
-                profileCloudSource,
-                AppDatabase.databaseWriteExecutor,
+                new FirestoreProfileSource(),
                 new Handler(Looper.getMainLooper())::post,
                 context.getApplicationContext()::getString
         );
     }
 
-    public AuthRepository(UserDao userDao,
-                          AuthService authService,
+    public AuthRepository(AuthService authService,
                           ProfileCloudSource profileCloudSource,
-                          Executor ioExecutor,
                           Executor mainExecutor,
                           StringResolver strings) {
-        this.userDao = userDao;
         this.authService = authService;
         this.profileCloudSource = profileCloudSource;
-        this.ioExecutor = ioExecutor;
         this.mainExecutor = mainExecutor;
         this.strings = strings;
     }
@@ -101,68 +74,30 @@ public class AuthRepository {
                 new AuthService.AuthResultCallback() {
                     @Override
                     public void onSuccess() {
-                        ioExecutor.execute(() -> {
-                            try {
-                                long now = System.currentTimeMillis();
-                                User existing = userDao.getByEmail(normalizedEmail);
-                                User syncedUser;
-                                int userId;
-                                if (existing != null) {
-                                    existing.setName(trimmedName);
-                                    existing.setCollege(trimmedCollege);
-                                    existing.setYearOfStudy(trimmedYear);
-                                    existing.setCountry(trimmedCountry);
-                                    existing.setPasswordHash(randomPlaceholder());
-                                    existing.setSalt(randomPlaceholder());
-                                    userDao.update(existing);
-                                    userId = existing.getId();
-                                    syncedUser = existing;
-                                } else {
-                                    User user = new User(
-                                            trimmedName,
-                                            normalizedEmail,
-                                            randomPlaceholder(),
-                                            randomPlaceholder(),
-                                            now
-                                    );
-                                    user.setCollege(trimmedCollege);
-                                    user.setYearOfStudy(trimmedYear);
-                                    user.setCountry(trimmedCountry);
-                                    userId = (int) userDao.insert(user);
-                                    user.setId(userId);
-                                    syncedUser = user;
-                                }
+                        String uid = authService.getCurrentUserUid();
+                        if (uid == null || uid.trim().isEmpty()) {
+                            postError(callback, strings.get(R.string.error_generic_auth));
+                            return;
+                        }
+                        long now = System.currentTimeMillis();
+                        User user = new User(uid, trimmedName, normalizedEmail, now);
+                        user.setCollege(trimmedCollege);
+                        user.setYearOfStudy(trimmedYear);
+                        user.setCountry(trimmedCountry);
 
-                                if (userId <= 0) {
-                                    postError(callback,
-                                            strings.get(R.string.error_generic_auth));
-                                    return;
-                                }
+                        Map<String, Object> fields = FirestoreProfileMapper.toMap(user, now);
+                        profileCloudSource.saveProfile(uid, fields,
+                                new ProfileCloudSource.OperationCallback() {
+                                    @Override
+                                    public void onSuccess() {
+                                        postSuccess(callback, uid);
+                                    }
 
-                                String uid = authService.getCurrentUserUid();
-                                if (uid != null && profileCloudSource != null) {
-                                    Map<String, Object> fields =
-                                            FirestoreProfileMapper.toMap(syncedUser, now);
-                                    profileCloudSource.saveProfile(uid, fields,
-                                            new ProfileCloudSource.OperationCallback() {
-                                                @Override
-                                                public void onSuccess() {
-                                                    postSuccess(callback, userId);
-                                                }
-
-                                                @Override
-                                                public void onError(String message) {
-                                                    postSuccess(callback, userId);
-                                                }
-                                            });
-                                } else {
-                                    postSuccess(callback, userId);
-                                }
-                            } catch (Exception e) {
-                                postError(callback,
-                                        strings.get(R.string.error_generic_auth));
-                            }
-                        });
+                                    @Override
+                                    public void onError(String message) {
+                                        postSuccess(callback, uid);
+                                    }
+                                });
                     }
 
                     @Override
@@ -178,52 +113,43 @@ public class AuthRepository {
         authService.signIn(normalizedEmail, password, new AuthService.AuthResultCallback() {
             @Override
             public void onSuccess() {
-                ioExecutor.execute(() -> {
-                    try {
-                        User localUser = userDao.getByEmail(normalizedEmail);
-                        if (localUser == null) {
-                            String fallbackName = resolveDisplayName(
-                                    authService.getCurrentUserDisplayName(), normalizedEmail);
-                            User created = new User(
-                                    fallbackName,
-                                    normalizedEmail,
-                                    randomPlaceholder(),
-                                    randomPlaceholder(),
-                                    System.currentTimeMillis()
-                            );
-                            int newId = (int) userDao.insert(created);
-                            if (newId <= 0) {
-                                postError(callback,
-                                        strings.get(R.string.error_generic_auth));
-                                return;
-                            }
-                            created.setId(newId);
-                            localUser = created;
+                String uid = authService.getCurrentUserUid();
+                if (uid == null || uid.trim().isEmpty()) {
+                    postError(callback, strings.get(R.string.error_generic_auth));
+                    return;
+                }
+                String firebaseEmail = Validator.normalizeEmail(authService.getCurrentUserEmail());
+                String effectiveEmail = firebaseEmail.isEmpty() ? normalizedEmail : firebaseEmail;
+
+                profileCloudSource.getProfile(uid, new ProfileCloudSource.GetCallback() {
+                    @Override
+                    public void onSuccess(Map<String, Object> data) {
+                        if (data != null) {
+                            postSuccess(callback, uid);
+                            return;
                         }
+                        long now = System.currentTimeMillis();
+                        String fallbackName = resolveDisplayName(
+                                authService.getCurrentUserDisplayName(), effectiveEmail);
+                        User initial = new User(uid, fallbackName, effectiveEmail, now);
+                        profileCloudSource.saveProfile(uid,
+                                FirestoreProfileMapper.toMap(initial, now),
+                                new ProfileCloudSource.OperationCallback() {
+                                    @Override
+                                    public void onSuccess() {
+                                        postSuccess(callback, uid);
+                                    }
 
-                        final User resolvedUser = localUser;
-                        final String uid = authService.getCurrentUserUid();
-                        final String firebaseEmail = authService.getCurrentUserEmail();
+                                    @Override
+                                    public void onError(String message) {
+                                        postSuccess(callback, uid);
+                                    }
+                                });
+                    }
 
-                        if (uid != null && profileCloudSource != null) {
-                            profileCloudSource.getProfile(uid,
-                                    new ProfileCloudSource.GetCallback() {
-                                        @Override
-                                        public void onSuccess(Map<String, Object> data) {
-                                            syncAfterLogin(uid, resolvedUser, firebaseEmail,
-                                                    data, callback);
-                                        }
-
-                                        @Override
-                                        public void onError(String message) {
-                                            postSuccess(callback, resolvedUser.getId());
-                                        }
-                                    });
-                        } else {
-                            postSuccess(callback, resolvedUser.getId());
-                        }
-                    } catch (Exception e) {
-                        postError(callback, strings.get(R.string.error_generic_auth));
+                    @Override
+                    public void onError(String message) {
+                        postSuccess(callback, uid);
                     }
                 });
             }
@@ -231,39 +157,6 @@ public class AuthRepository {
             @Override
             public void onError(int messageRes) {
                 postError(callback, strings.get(messageRes));
-            }
-        });
-    }
-
-    private void syncAfterLogin(String uid,
-                                User localUser,
-                                String firebaseEmail,
-                                Map<String, Object> cloudData,
-                                AuthCallback callback) {
-        ioExecutor.execute(() -> {
-            try {
-                if (cloudData != null) {
-                    FirestoreProfileMapper.applyToUser(cloudData, localUser, firebaseEmail);
-                    userDao.update(localUser);
-                    postSuccess(callback, localUser.getId());
-                } else {
-                    long now = System.currentTimeMillis();
-                    Map<String, Object> fields = FirestoreProfileMapper.toMap(localUser, now);
-                    profileCloudSource.saveProfile(uid, fields,
-                            new ProfileCloudSource.OperationCallback() {
-                                @Override
-                                public void onSuccess() {
-                                    postSuccess(callback, localUser.getId());
-                                }
-
-                                @Override
-                                public void onError(String message) {
-                                    postSuccess(callback, localUser.getId());
-                                }
-                            });
-                }
-            } catch (Exception e) {
-                postSuccess(callback, localUser.getId());
             }
         });
     }
@@ -289,35 +182,48 @@ public class AuthRepository {
             postError(callback, strings.get(R.string.error_generic_auth));
             return;
         }
-        String email = authService.getCurrentUserEmail();
-        String normalizedEmail = Validator.normalizeEmail(email);
-        if (normalizedEmail.isEmpty()) {
+        String uid = authService.getCurrentUserUid();
+        if (uid == null || uid.trim().isEmpty()) {
             authService.signOut();
             postError(callback, strings.get(R.string.error_generic_auth));
             return;
         }
-        ioExecutor.execute(() -> {
-            try {
-                User user = userDao.getByEmail(normalizedEmail);
-                if (user != null) {
-                    postSuccess(callback, user.getId());
-                } else {
-                    authService.signOut();
-                    postError(callback, strings.get(R.string.error_generic_auth));
-                }
-            } catch (Exception e) {
-                authService.signOut();
-                postError(callback, strings.get(R.string.error_generic_auth));
-            }
-        });
+        postSuccess(callback, uid);
     }
 
     public void signOut() {
         authService.signOut();
     }
 
-    public LiveData<User> getUserById(int userId) {
-        return userDao.getById(userId);
+    public LiveData<User> getUserByUid(String uid) {
+        return new SnapshotLiveData<>(consumer ->
+                profileCloudSource.listenProfile(uid, new ProfileCloudSource.GetCallback() {
+                    @Override
+                    public void onSuccess(Map<String, Object> data) {
+                        if (data == null) {
+                            String email = Validator.normalizeEmail(
+                                    authService.getCurrentUserEmail());
+                            if (!email.isEmpty()) {
+                                String fallbackName = resolveDisplayName(
+                                        authService.getCurrentUserDisplayName(), email);
+                                consumer.onValue(new User(
+                                        uid, fallbackName, email, System.currentTimeMillis()));
+                            } else {
+                                consumer.onValue(null);
+                            }
+                            return;
+                        }
+                        User user = new User();
+                        user.setUid(uid);
+                        FirestoreProfileMapper.applyToUser(
+                                data, user, authService.getCurrentUserEmail());
+                        consumer.onValue(user);
+                    }
+
+                    @Override
+                    public void onError(String message) {
+                    }
+                }));
     }
 
     static String resolveDisplayName(String displayName, String email) {
@@ -333,12 +239,8 @@ public class AuthRepository {
         return "Learner";
     }
 
-    private static String randomPlaceholder() {
-        return "firebase_" + UUID.randomUUID().toString();
-    }
-
-    private void postSuccess(AuthCallback callback, int userId) {
-        mainExecutor.execute(() -> callback.onSuccess(userId));
+    private void postSuccess(AuthCallback callback, String uid) {
+        mainExecutor.execute(() -> callback.onSuccess(uid));
     }
 
     private void postError(AuthCallback callback, String message) {

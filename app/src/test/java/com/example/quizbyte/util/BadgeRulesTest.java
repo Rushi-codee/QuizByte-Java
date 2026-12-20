@@ -15,7 +15,7 @@ public class BadgeRulesTest {
 
     private static Score score(String subject, double percentage, long takenAt) {
         int correct = (int) Math.round(percentage / 10.0);
-        return new Score(1, subject, correct, 10, percentage, takenAt);
+        return new Score(subject, correct, 10, percentage, takenAt);
     }
 
     @Test

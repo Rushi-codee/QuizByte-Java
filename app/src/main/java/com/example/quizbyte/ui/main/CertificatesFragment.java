@@ -42,8 +42,8 @@ public class CertificatesFragment extends Fragment {
         binding.certificatesRecyclerView.setLayoutManager(new LinearLayoutManager(requireContext()));
         binding.certificatesRecyclerView.setAdapter(adapter);
 
-        int userId = new SessionManager(requireContext()).getUserId();
-        new CertificateRepository(requireContext()).getCertificatesForUser(userId)
+        String uid = new SessionManager(requireContext()).getUid();
+        new CertificateRepository(requireContext()).getCertificatesForUser(uid)
                 .observe(getViewLifecycleOwner(), certificates -> {
                     if (binding == null) {
                         return;

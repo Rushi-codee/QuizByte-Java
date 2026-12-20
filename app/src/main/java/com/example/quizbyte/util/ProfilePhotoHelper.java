@@ -1,13 +1,12 @@
 package com.example.quizbyte.util;
 
 import android.content.Context;
+import android.content.SharedPreferences;
 import android.graphics.Bitmap;
 import android.graphics.BitmapFactory;
 import android.net.Uri;
 import android.os.Handler;
 import android.os.Looper;
-
-import com.example.quizbyte.data.AppDatabase;
 
 import java.io.File;
 import java.io.FileOutputStream;
@@ -24,21 +23,50 @@ public final class ProfilePhotoHelper {
     private static final int MAX_DIMENSION_PX = 512;
     private static final int JPEG_QUALITY = 85;
     private static final String PROFILE_DIR = "profile";
+    private static final String PREF_NAME = "quizbyte_profile_photos";
+    private static final String KEY_PREFIX = "photo_path_";
 
     private ProfilePhotoHelper() {
     }
 
-    public static File getPhotoFile(Context context, int userId) {
-        File dir = new File(context.getFilesDir(), PROFILE_DIR);
-        return new File(dir, userId + ".jpg");
+    public static void savePhotoPath(Context context, String uid, String path) {
+        if (context == null || uid == null || uid.trim().isEmpty()) {
+            return;
+        }
+        SharedPreferences prefs = context.getApplicationContext()
+                .getSharedPreferences(PREF_NAME, Context.MODE_PRIVATE);
+        if (path == null || path.trim().isEmpty()) {
+            prefs.edit().remove(KEY_PREFIX + uid.trim()).apply();
+        } else {
+            prefs.edit().putString(KEY_PREFIX + uid.trim(), path.trim()).apply();
+        }
     }
 
-    public static void savePhotoFromUri(Context context, int userId, Uri sourceUri,
+    public static String getPhotoPath(Context context, String uid) {
+        if (context == null || uid == null || uid.trim().isEmpty()) {
+            return null;
+        }
+        SharedPreferences prefs = context.getApplicationContext()
+                .getSharedPreferences(PREF_NAME, Context.MODE_PRIVATE);
+        return prefs.getString(KEY_PREFIX + uid.trim(), null);
+    }
+
+    public static void clearPhotoPath(Context context, String uid) {
+        savePhotoPath(context, uid, null);
+    }
+
+    public static File getPhotoFile(Context context, String uid) {
+        File dir = new File(context.getFilesDir(), PROFILE_DIR);
+        String safeUid = uid != null ? uid.trim() : "default";
+        return new File(dir, safeUid + ".jpg");
+    }
+
+    public static void savePhotoFromUri(Context context, String uid, Uri sourceUri,
                                           PhotoCallback callback) {
         Context appContext = context.getApplicationContext();
         Handler mainHandler = new Handler(Looper.getMainLooper());
 
-        AppDatabase.databaseWriteExecutor.execute(() -> {
+        AppExecutors.diskIO.execute(() -> {
             try {
                 Bitmap bitmap = decodeSampledBitmap(appContext, sourceUri, MAX_DIMENSION_PX);
                 if (bitmap == null) {
@@ -51,7 +79,7 @@ public final class ProfilePhotoHelper {
                     bitmap.recycle();
                 }
 
-                File outFile = getPhotoFile(appContext, userId);
+                File outFile = getPhotoFile(appContext, uid);
                 File parent = outFile.getParentFile();
                 if (parent != null && !parent.exists() && !parent.mkdirs()) {
                     scaled.recycle();
@@ -82,7 +110,7 @@ public final class ProfilePhotoHelper {
         });
     }
 
-    public static void deletePhoto(Context context, int userId, String photoPath) {
+    public static void deletePhoto(Context context, String uid, String photoPath) {
         if (photoPath != null && !photoPath.trim().isEmpty()) {
             File file = new File(photoPath);
             if (file.exists()) {
@@ -90,12 +118,13 @@ public final class ProfilePhotoHelper {
                 file.delete();
             }
         }
-        if (context != null && userId > 0) {
-            File defaultFile = getPhotoFile(context.getApplicationContext(), userId);
+        if (context != null && uid != null && !uid.trim().isEmpty()) {
+            File defaultFile = getPhotoFile(context.getApplicationContext(), uid);
             if (defaultFile.exists()) {
                 //noinspection ResultOfMethodCallIgnored
                 defaultFile.delete();
             }
+            clearPhotoPath(context, uid);
         }
     }
 

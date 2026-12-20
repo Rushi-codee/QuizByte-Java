@@ -45,24 +45,20 @@ public class QuizResultViewModel extends AndroidViewModel {
         return saveError;
     }
 
-    public void saveResultIfNeeded(int userId, String subject, int correct, int total) {
-        saveResultIfNeeded(userId, subject, null, correct, total);
-    }
-
-    public void saveResultIfNeeded(int userId, String subject, String difficulty,
+    public void saveResultIfNeeded(String uid, String subject, String difficulty,
                                    int correct, int total) {
-        if (saveAttempted || userId <= 0) {
+        if (saveAttempted || uid == null || uid.trim().isEmpty()) {
             return;
         }
         saveAttempted = true;
         String safeSubject = subject != null ? subject : "";
         double percentage = total > 0 ? (correct * 100.0) / total : 0.0;
 
-        scoreRepository.saveScore(userId, safeSubject, difficulty, correct, total,
+        scoreRepository.saveScore(uid, safeSubject, difficulty, correct, total,
                 new ScoreRepository.SaveCallback() {
                     @Override
-                    public void onSuccess(long scoreId) {
-                        badgeRepository.evaluateAndAward(userId,
+                    public void onSuccess(String scoreId) {
+                        badgeRepository.evaluateAndAward(uid,
                                 new BadgeRepository.EvaluateCallback() {
                                     @Override
                                     public void onResult(List<String> newlyAwarded) {
@@ -75,7 +71,7 @@ public class QuizResultViewModel extends AndroidViewModel {
                                     }
                                 });
 
-                        certificateRepository.issueIfEligible(userId, safeSubject, percentage,
+                        certificateRepository.issueIfEligible(uid, safeSubject, percentage,
                                 new CertificateRepository.IssueCallback() {
                                     @Override
                                     public void onResult(Certificate certificate) {

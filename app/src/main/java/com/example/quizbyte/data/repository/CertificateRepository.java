@@ -5,14 +5,16 @@ import android.os.Handler;
 import android.os.Looper;
 
 import androidx.lifecycle.LiveData;
+import androidx.lifecycle.Transformations;
 
-import com.example.quizbyte.data.AppDatabase;
-import com.example.quizbyte.data.dao.CertificateDao;
 import com.example.quizbyte.data.entity.Certificate;
 import com.example.quizbyte.util.CertificateRules;
 import com.example.quizbyte.util.FirestoreActivityMapper;
 
+import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
+import java.util.Map;
 import java.util.concurrent.Executor;
 
 public class CertificateRepository {
@@ -22,42 +24,26 @@ public class CertificateRepository {
         void onError(String message);
     }
 
-    private final CertificateDao certificateDao;
-    private final AuthService authService;
     private final ActivityCloudSource activityCloudSource;
-    private final Executor ioExecutor;
     private final Executor mainExecutor;
 
     public CertificateRepository(Context context) {
         this(
-                AppDatabase.getInstance(context).certificateDao(),
-                new FirebaseAuthService(),
                 new FirestoreActivitySource(),
-                AppDatabase.databaseWriteExecutor,
                 new Handler(Looper.getMainLooper())::post
         );
     }
 
-    public CertificateRepository(CertificateDao certificateDao) {
-        this(certificateDao, null, null,
-                AppDatabase.databaseWriteExecutor,
-                new Handler(Looper.getMainLooper())::post);
-    }
-
-    public CertificateRepository(CertificateDao certificateDao,
-                                 AuthService authService,
-                                 ActivityCloudSource activityCloudSource,
-                                 Executor ioExecutor,
-                                 Executor mainExecutor) {
-        this.certificateDao = certificateDao;
-        this.authService = authService;
+    public CertificateRepository(ActivityCloudSource activityCloudSource, Executor mainExecutor) {
         this.activityCloudSource = activityCloudSource;
-        this.ioExecutor = ioExecutor;
         this.mainExecutor = mainExecutor;
     }
 
-    public void issueIfEligible(int userId, String subject, double percentage, IssueCallback callback) {
-        if (userId <= 0 || !CertificateRules.isEligible(percentage)) {
+    public void issueIfEligible(String uid,
+                                String subject,
+                                double percentage,
+                                IssueCallback callback) {
+        if (uid == null || uid.trim().isEmpty() || !CertificateRules.isEligible(percentage)) {
             if (callback != null) {
                 mainExecutor.execute(() -> callback.onResult(null));
             }
@@ -66,53 +52,73 @@ public class CertificateRepository {
 
         String safeSubject = subject != null ? subject : "";
         Certificate certificate = new Certificate(
-                userId,
                 safeSubject,
                 percentage,
                 System.currentTimeMillis()
         );
+        String docId = FirestoreActivityMapper.certificateDocId(certificate);
+        certificate.setId(docId);
 
-        ioExecutor.execute(() -> {
-            try {
-                long newId = certificateDao.insert(certificate);
-                certificate.setId((int) newId);
-                String uid = authService != null ? authService.getCurrentUserUid() : null;
-                if (uid != null && activityCloudSource != null) {
-                    activityCloudSource.saveCertificate(
-                            uid,
-                            FirestoreActivityMapper.certificateDocId(certificate),
-                            FirestoreActivityMapper.certificateToMap(certificate),
-                            new ActivityCloudSource.OperationCallback() {
-                                @Override
-                                public void onSuccess() {
-                                }
+        activityCloudSource.saveCertificate(
+                uid,
+                docId,
+                FirestoreActivityMapper.certificateToMap(certificate),
+                new ActivityCloudSource.OperationCallback() {
+                    @Override
+                    public void onSuccess() {
+                        if (callback != null) {
+                            mainExecutor.execute(() -> callback.onResult(certificate));
+                        }
+                    }
 
-                                @Override
-                                public void onError(String message) {
+                    @Override
+                    public void onError(String message) {
+                        if (callback != null) {
+                            mainExecutor.execute(() -> callback.onError(
+                                    message != null ? message : "Failed to issue certificate"));
+                        }
+                    }
+                });
+    }
+
+    public LiveData<List<Certificate>> getCertificatesForUser(String uid) {
+        return new SnapshotLiveData<>(consumer ->
+                activityCloudSource.listenCertificates(uid,
+                        new ActivityCloudSource.FetchCallback() {
+                            @Override
+                            public void onSuccess(List<Map<String, Object>> items) {
+                                List<Certificate> list = new ArrayList<>();
+                                if (items != null) {
+                                    for (Map<String, Object> raw : items) {
+                                        Certificate parsed =
+                                                FirestoreActivityMapper.certificateFromMap(raw);
+                                        if (parsed != null) {
+                                            list.add(parsed);
+                                        }
+                                    }
                                 }
-                            });
-                }
-                if (callback != null) {
-                    mainExecutor.execute(() -> callback.onResult(certificate));
-                }
-            } catch (Exception e) {
-                if (callback != null) {
-                    mainExecutor.execute(() -> callback.onError(
-                            e.getMessage() != null ? e.getMessage() : "Failed to issue certificate"));
+                                Collections.sort(list,
+                                        (a, b) -> Long.compare(b.getIssuedAt(), a.getIssuedAt()));
+                                consumer.onValue(list);
+                            }
+
+                            @Override
+                            public void onError(String message) {
+                            }
+                        }));
+    }
+
+    public LiveData<Certificate> getCertificateByIdForUser(String certificateId, String uid) {
+        return Transformations.map(getCertificatesForUser(uid), list -> {
+            if (list == null || certificateId == null) {
+                return null;
+            }
+            for (Certificate c : list) {
+                if (certificateId.equals(c.getId())) {
+                    return c;
                 }
             }
+            return null;
         });
-    }
-
-    public LiveData<List<Certificate>> getCertificatesForUser(int userId) {
-        return certificateDao.getCertificatesForUser(userId);
-    }
-
-    public LiveData<Certificate> getCertificateByIdForUser(int certificateId, int userId) {
-        return certificateDao.getByIdForUser(certificateId, userId);
-    }
-
-    public Certificate getCertificateByIdForUserSync(int certificateId, int userId) {
-        return certificateDao.getByIdForUserSync(certificateId, userId);
     }
 }

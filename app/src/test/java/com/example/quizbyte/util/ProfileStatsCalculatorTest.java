@@ -59,8 +59,8 @@ public class ProfileStatsCalculatorTest {
     @Test
     public void strongestSubject_requiresMinimumTwoQuizzes() {
         List<Score> singlePerSubject = Arrays.asList(
-                new Score(1, "Java", 10, 10, 100.0, millisAt(2026, 3, 15, 10, 0)),
-                new Score(1, "Python", 8, 10, 80.0, millisAt(2026, 3, 15, 11, 0))
+                new Score("Java", 10, 10, 100.0, millisAt(2026, 3, 15, 10, 0)),
+                new Score("Python", 8, 10, 80.0, millisAt(2026, 3, 15, 11, 0))
         );
         ProfileStatsCalculator.ProfileStats stats1 = ProfileStatsCalculator.calculate(
                 singlePerSubject, Collections.emptyList(), clockAt(2026, 3, 15, 12, 0), ZONE);
@@ -69,9 +69,9 @@ public class ProfileStatsCalculatorTest {
         assertEquals(100.0, stats1.bestPercentage, 0.001);
 
         List<Score> withTwoPython = Arrays.asList(
-                new Score(1, "Java", 10, 10, 100.0, millisAt(2026, 3, 15, 10, 0)),
-                new Score(1, "Python", 8, 10, 80.0, millisAt(2026, 3, 15, 11, 0)),
-                new Score(1, "Python", 9, 10, 90.0, millisAt(2026, 3, 15, 11, 30))
+                new Score("Java", 10, 10, 100.0, millisAt(2026, 3, 15, 10, 0)),
+                new Score("Python", 8, 10, 80.0, millisAt(2026, 3, 15, 11, 0)),
+                new Score("Python", 9, 10, 90.0, millisAt(2026, 3, 15, 11, 30))
         );
         ProfileStatsCalculator.ProfileStats stats2 = ProfileStatsCalculator.calculate(
                 withTwoPython, Collections.emptyList(), clockAt(2026, 3, 15, 12, 0), ZONE);
@@ -83,8 +83,8 @@ public class ProfileStatsCalculatorTest {
     @Test
     public void streak_sameDayTwiceCountsAsOneDay() {
         List<Score> scores = Arrays.asList(
-                new Score(1, "C", 5, 10, 50.0, millisAt(2026, 3, 15, 9, 0)),
-                new Score(1, "C", 6, 10, 60.0, millisAt(2026, 3, 15, 21, 0))
+                new Score("C", 5, 10, 50.0, millisAt(2026, 3, 15, 9, 0)),
+                new Score("C", 6, 10, 60.0, millisAt(2026, 3, 15, 21, 0))
         );
         ProfileStatsCalculator.ProfileStats stats = ProfileStatsCalculator.calculate(
                 scores, Collections.emptyList(), clockAt(2026, 3, 15, 22, 0), ZONE);
@@ -95,9 +95,9 @@ public class ProfileStatsCalculatorTest {
     @Test
     public void streak_crossingMidnightAndMonthEnd() {
         List<Score> scores = Arrays.asList(
-                new Score(1, "Go", 7, 10, 70.0, millisAt(2026, 1, 30, 23, 50)),
-                new Score(1, "Go", 7, 10, 70.0, millisAt(2026, 1, 31, 0, 5)),
-                new Score(1, "Go", 7, 10, 70.0, millisAt(2026, 2, 1, 14, 0))
+                new Score("Go", 7, 10, 70.0, millisAt(2026, 1, 30, 23, 50)),
+                new Score("Go", 7, 10, 70.0, millisAt(2026, 1, 31, 0, 5)),
+                new Score("Go", 7, 10, 70.0, millisAt(2026, 2, 1, 14, 0))
         );
         // On Feb 2 (yesterday was Feb 1), streak of 3 is still active
         ProfileStatsCalculator.ProfileStats statsYesterday = ProfileStatsCalculator.calculate(
@@ -109,11 +109,11 @@ public class ProfileStatsCalculatorTest {
     @Test
     public void streak_gapOfOneDayResetsCurrentButPreservesBest() {
         List<Score> scores = Arrays.asList(
-                new Score(1, "Rust", 8, 10, 80.0, millisAt(2026, 3, 10, 10, 0)),
-                new Score(1, "Rust", 8, 10, 80.0, millisAt(2026, 3, 11, 10, 0)),
-                new Score(1, "Rust", 8, 10, 80.0, millisAt(2026, 3, 12, 10, 0)),
+                new Score("Rust", 8, 10, 80.0, millisAt(2026, 3, 10, 10, 0)),
+                new Score("Rust", 8, 10, 80.0, millisAt(2026, 3, 11, 10, 0)),
+                new Score("Rust", 8, 10, 80.0, millisAt(2026, 3, 12, 10, 0)),
                 // Gap on March 13
-                new Score(1, "Rust", 8, 10, 80.0, millisAt(2026, 3, 14, 10, 0))
+                new Score("Rust", 8, 10, 80.0, millisAt(2026, 3, 14, 10, 0))
         );
         // On March 16, March 14 is 2 days ago -> current streak is 0, best is 3
         ProfileStatsCalculator.ProfileStats stats = ProfileStatsCalculator.calculate(
@@ -140,10 +140,10 @@ public class ProfileStatsCalculatorTest {
 
         // 100 correct -> Level 3 (threshold 75, next threshold 150 -> 25 / 75 = 1/3)
         List<Score> scores = Collections.nCopies(10,
-                new Score(1, "SQL", 10, 10, 100.0, millisAt(2026, 3, 15, 10, 0)));
+                new Score("SQL", 10, 10, 100.0, millisAt(2026, 3, 15, 10, 0)));
         List<Badge> badges = Arrays.asList(
-                new Badge(1, BadgeRules.FIRST_QUIZ, 1L),
-                new Badge(1, BadgeRules.PERFECT_SCORE, 2L)
+                new Badge(BadgeRules.FIRST_QUIZ, 1L),
+                new Badge(BadgeRules.PERFECT_SCORE, 2L)
         );
         ProfileStatsCalculator.ProfileStats stats = ProfileStatsCalculator.calculate(
                 scores, badges, clockAt(2026, 3, 15, 12, 0), ZONE);

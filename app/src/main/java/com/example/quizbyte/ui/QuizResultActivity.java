@@ -86,7 +86,7 @@ public class QuizResultActivity extends AppCompatActivity {
         SessionManager sessionManager = new SessionManager(this);
         QuizResultViewModel viewModel = new ViewModelProvider(this).get(QuizResultViewModel.class);
         viewModel.saveResultIfNeeded(
-                sessionManager.getUserId(),
+                sessionManager.getUid(),
                 subjectName != null && !subjectName.isEmpty() ? subjectName : subjectId,
                 difficultyRaw,
                 correct,
@@ -95,7 +95,8 @@ public class QuizResultActivity extends AppCompatActivity {
 
         viewModel.getNewlyAwardedBadges().observe(this, this::renderNewBadges);
         viewModel.getIssuedCertificate().observe(this, certificate -> {
-            if (certificate != null && certificate.getId() > 0) {
+            if (certificate != null && certificate.getId() != null
+                    && !certificate.getId().isEmpty()) {
                 binding.viewCertificateButton.setVisibility(View.VISIBLE);
                 binding.viewCertificateButton.setOnClickListener(v -> {
                     Intent intent = new Intent(this, CertificateDetailActivity.class);
