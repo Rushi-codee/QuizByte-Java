@@ -1,0 +1,604 @@
+{
+  "questions": [
+    {
+      "id": "cpp-m-001",
+      "text": "In C++, what is RAII (Resource Acquisition Is Initialization)?",
+      "options": [
+        "Allocating all resources with malloc at startup",
+        "Binding resource lifetime to an object's scope so the destructor releases it automatically",
+        "Using garbage collection threads",
+        "Initializing global variables before main()"
+      ],
+      "correctIndex": 1,
+      "explanation": "RAII acquires resources in a constructor and releases them deterministically in the destructor when the object leaves scope."
+    },
+    {
+      "id": "cpp-m-002",
+      "text": "In C++, why should a polymorphic base class with `virtual` methods have a `virtual` destructor?",
+      "options": [
+        "To make the class abstract",
+        "To prevent copying",
+        "So deleting a derived object through a base pointer invokes the derived destructor first",
+        "To allow stack allocation"
+      ],
+      "correctIndex": 2,
+      "explanation": "Without a virtual destructor, deleting a derived object via a base pointer causes undefined behavior and skips the derived destructor."
+    },
+    {
+      "id": "cpp-m-003",
+      "text": "In C++, what does `std::move(x)` actually do?",
+      "options": [
+        "Immediately zeroes out x in memory",
+        "Copies x to the heap",
+        "Swaps x with a temporary",
+        "Casts x to an rvalue reference (T&&) so move constructors/assignments can be selected"
+      ],
+      "correctIndex": 3,
+      "explanation": "std::move performs an unconditional cast to an rvalue reference; the actual transfer happens in the move constructor or move assignment."
+    },
+    {
+      "id": "cpp-m-004",
+      "text": "In C++, what is the Rule of Five?",
+      "options": [
+        "If a class defines any of destructor, copy ctor, copy assign, move ctor, or move assign, it should usually define or default/delete all five",
+        "A class may have at most five member functions",
+        "Every template takes five parameters",
+        "Virtual tables have five slots"
+      ],
+      "correctIndex": 0,
+      "explanation": "Customizing one special member function for resource management typically requires explicitly handling all five copy/move/destructor operations."
+    },
+    {
+      "id": "cpp-m-005",
+      "text": "In C++, why is `std::make_unique<T>(args...)` preferred over `std::unique_ptr<T>(new T(args...))`?",
+      "options": [
+        "It returns a shared_ptr",
+        "It avoids repeating T and prevents potential memory leaks in multi-argument expressions before C++17",
+        "It allocates on the stack",
+        "It disables the destructor"
+      ],
+      "correctIndex": 1,
+      "explanation": "make_unique is exception-safe in pre-C++17 argument evaluation and eliminates bare new calls."
+    },
+    {
+      "id": "cpp-m-006",
+      "text": "In C++, what is the purpose of `std::weak_ptr<T>`?",
+      "options": [
+        "Exclusive ownership without move semantics",
+        "Thread-local pointer storage",
+        "Non-owning reference to a shared_ptr-managed object to break reference cycles",
+        "Raw pointer wrapper with no null check"
+      ],
+      "correctIndex": 2,
+      "explanation": "std::weak_ptr observes an object owned by shared_ptr without incrementing the strong reference count, breaking cyclic references."
+    },
+    {
+      "id": "cpp-m-007",
+      "text": "In C++, what does `v.emplace_back(args...)` do compared to `v.push_back(T(args...))`?",
+      "options": [
+        "Always reallocates the vector",
+        "Inserts at the beginning",
+        "Requires T to be copyable",
+        "Constructs the T element directly in place inside the vector's storage without a temporary move/copy"
+      ],
+      "correctIndex": 3,
+      "explanation": "emplace_back forwards constructor arguments directly to placement new inside the container's buffer."
+    },
+    {
+      "id": "cpp-m-008",
+      "text": "In C++, what happens when you access `m[key]` on a `std::map` or `std::unordered_map` if `key` does not exist?",
+      "options": [
+        "It inserts a new entry with key and a value-initialized default value, then returns a reference to it",
+        "It throws std::out_of_range",
+        "It returns nullptr",
+        "It leaves the map unchanged"
+      ],
+      "correctIndex": 0,
+      "explanation": "operator[] on std::map/unordered_map default-inserts a value if the key is absent; use find() or at() to avoid insertion."
+    },
+    {
+      "id": "cpp-m-009",
+      "text": "In C++, what is the difference between `v[i]` and `v.at(i)` on a `std::vector`?",
+      "options": [
+        "v[i] throws std::out_of_range; v.at(i) does not",
+        "v.at(i) performs bounds checking and throws std::out_of_range if invalid; v[i] does not bounds-check",
+        "v.at(i) returns a copy instead of a reference",
+        "They are identical"
+      ],
+      "correctIndex": 1,
+      "explanation": "at() checks bounds and throws std::out_of_range on out-of-bounds indices, whereas operator[] has undefined behavior if out of bounds."
+    },
+    {
+      "id": "cpp-m-010",
+      "text": "In C++, what does `[&]` in a lambda capture list mean?",
+      "options": [
+        "Capture all used local variables by value",
+        "Capture nothing",
+        "Capture all odr-used automatic local variables by reference",
+        "Capture only static variables"
+      ],
+      "correctIndex": 2,
+      "explanation": "The default capture [&] captures referenced local variables from the enclosing scope by reference."
+    },
+    {
+      "id": "cpp-m-011",
+      "text": "In C++, what does `[=]` in a lambda capture list mean?",
+      "options": [
+        "Capture all local variables by reference",
+        "Capture only global variables",
+        "Make the lambda mutable automatically",
+        "Capture all odr-used automatic local variables by value (copy)"
+      ],
+      "correctIndex": 3,
+      "explanation": "The default capture [=] copies referenced local variables into the lambda's closure object."
+    },
+    {
+      "id": "cpp-m-012",
+      "text": "In C++, why is `const std::string&` preferred as a read-only function parameter over `std::string`?",
+      "options": [
+        "Avoids copying the string when passing an existing std::string",
+        "Allows modifying the caller's string",
+        "Converts C strings to int",
+        "Makes the function virtual"
+      ],
+      "correctIndex": 0,
+      "explanation": "Passing by const reference avoids heap allocation and character copying when the caller passes a std::string."
+    },
+    {
+      "id": "cpp-m-013",
+      "text": "In C++17, what is `std::string_view`?",
+      "options": [
+        "An owning mutable string",
+        "A lightweight non-owning view (pointer + length) into an existing character sequence",
+        "A thread-safe string builder",
+        "A wide-character string"
+      ],
+      "correctIndex": 1,
+      "explanation": "std::string_view references an existing string literal or std::string without copying or owning its memory."
+    },
+    {
+      "id": "cpp-m-014",
+      "text": "In C++, what does `dynamic_cast<Derived*>(basePtr)` return if `basePtr` does not actually point to a `Derived` object?",
+      "options": [
+        "Throws std::bad_cast",
+        "Returns basePtr unchanged",
+        "Returns nullptr",
+        "Causes a segmentation fault"
+      ],
+      "correctIndex": 2,
+      "explanation": "dynamic_cast on a pointer returns nullptr when the runtime type check fails (whereas on a reference it throws std::bad_cast)."
+    },
+    {
+      "id": "cpp-m-015",
+      "text": "In C++, what is the output of:\nstd::vector<int> v = {1, 2, 3};\nv.reserve(10);\nstd::cout << v.size() << \" \" << v.capacity();",
+      "options": [
+        "10 10",
+        "3 3",
+        "10 3",
+        "3 10"
+      ],
+      "correctIndex": 3,
+      "explanation": "reserve(10) increases capacity to at least 10 without changing size(), which remains 3."
+    },
+    {
+      "id": "cpp-m-016",
+      "text": "In C++, what does `v.resize(5)` do on `std::vector<int> v = {1, 2};`?",
+      "options": [
+        "Changes size to 5, appending three value-initialized 0s",
+        "Only changes capacity to 5",
+        "Throws std::length_error",
+        "Removes all elements"
+      ],
+      "correctIndex": 0,
+      "explanation": "resize(5) grows the vector's actual size to 5, default-inserting zeros for the new int elements."
+    },
+    {
+      "id": "cpp-m-017",
+      "text": "In C++, what does `explicit` on a single-argument constructor prevent?",
+      "options": [
+        "Calling the constructor directly",
+        "Implicit type conversions and copy-initialization using that constructor",
+        "Inheritance",
+        "Move construction"
+      ],
+      "correctIndex": 1,
+      "explanation": "An explicit constructor cannot be invoked implicitly for conversions, requiring direct initialization."
+    },
+    {
+      "id": "cpp-m-018",
+      "text": "In C++, what does `noexcept` on a function declaration promise?",
+      "options": [
+        "The function catches all exceptions internally",
+        "The function cannot be called in try blocks",
+        "The function will not emit exceptions; if one escapes, std::terminate is called",
+        "The function runs at compile time"
+      ],
+      "correctIndex": 2,
+      "explanation": "noexcept specifies that a function does not throw; violating it calls std::terminate and enables move optimizations."
+    },
+    {
+      "id": "cpp-m-019",
+      "text": "In C++, what is the output of:\nint x = 5;\nauto f = [x]() mutable { x++; return x; };\nstd::cout << f() << \" \" << x;",
+      "options": [
+        "6 6",
+        "5 5",
+        "5 6",
+        "6 5"
+      ],
+      "correctIndex": 3,
+      "explanation": "mutable lets the lambda modify its own copied x (returning 6), while the outer x remains 5."
+    },
+    {
+      "id": "cpp-m-020",
+      "text": "In C++, what does `std::lock_guard<std::mutex> lk(mtx);` do?",
+      "options": [
+        "Locks mtx on construction and automatically unlocks it when lk goes out of scope",
+        "Tries to lock mtx without blocking",
+        "Creates a new thread",
+        "Locks mtx permanently until program exit"
+      ],
+      "correctIndex": 0,
+      "explanation": "std::lock_guard is an RAII wrapper that acquires the mutex on construction and releases it in its destructor."
+    },
+    {
+      "id": "cpp-m-021",
+      "text": "In C++17, what does `auto [a, b] = std::pair{1, \"hi\"};` use?",
+      "options": [
+        "Tuple unpacking macros",
+        "Structured bindings",
+        "Reflection",
+        "Operator overloading"
+      ],
+      "correctIndex": 1,
+      "explanation": "C++17 structured bindings decompose pairs, tuples, arrays, and structs into named variables."
+    },
+    {
+      "id": "cpp-m-022",
+      "text": "In C++, what is `std::variant<int, std::string>` (C++17)?",
+      "options": [
+        "A dynamically typed void * wrapper",
+        "A pair holding both int and std::string",
+        "A type-safe union that holds one value from a fixed set of types at a time",
+        "A thread-safe queue"
+      ],
+      "correctIndex": 2,
+      "explanation": "std::variant is a discriminated, type-safe union holding an instance of one of its alternative types."
+    },
+    {
+      "id": "cpp-m-023",
+      "text": "In C++, what is the output of:\nstruct Base { void f() { std::cout << \"B\"; } };\nstruct Der : Base { void f() { std::cout << \"D\"; } };\nBase* p = new Der();\np->f();",
+      "options": [
+        "D",
+        "BD",
+        "Compilation error",
+        "B"
+      ],
+      "correctIndex": 3,
+      "explanation": "Because Base::f is not virtual, p->f() is statically bound to Base::f and prints B."
+    },
+    {
+      "id": "cpp-m-024",
+      "text": "In C++, what does `= delete` on a member function such as `MyClass(const MyClass&) = delete;` do?",
+      "options": [
+        "Prevents copying by making any call to the copy constructor a compile-time error",
+        "Deletes the object on copy",
+        "Generates a default copy constructor",
+        "Defers the check to runtime"
+      ],
+      "correctIndex": 0,
+      "explanation": "Marking a special member function = delete explicitly forbids its use at compile time."
+    },
+    {
+      "id": "cpp-m-025",
+      "text": "In C++, what does `= default` on a constructor do?",
+      "options": [
+        "Sets all member variables to 0",
+        "Requests the compiler to generate the default implementation",
+        "Deletes the constructor",
+        "Makes the constructor private"
+      ],
+      "correctIndex": 1,
+      "explanation": "= default explicitly instructs the compiler to synthesize the special member function."
+    },
+    {
+      "id": "cpp-m-026",
+      "text": "In C++, why is member initializer list syntax `Foo(int x) : m_x(x) {}` preferred over assigning `m_x = x;` inside the constructor body?",
+      "options": [
+        "It is required for int only",
+        "It skips base class constructors",
+        "It directly initializes members instead of default-constructing and then assigning, and is required for const/reference members",
+        "It makes the constructor constexpr automatically"
+      ],
+      "correctIndex": 2,
+      "explanation": "Member initializer lists construct members directly (avoiding default-init + assignment) and are mandatory for const, reference, and non-default-constructible members."
+    },
+    {
+      "id": "cpp-m-027",
+      "text": "In C++, in what order are class data members initialized when a constructor runs?",
+      "options": [
+        "Alphabetical order",
+        "In the order listed in the constructor's initializer list",
+        "In reverse declaration order",
+        "In the order they are declared inside the class definition"
+      ],
+      "correctIndex": 3,
+      "explanation": "C++ initializes member variables strictly in their class declaration order, regardless of initializer list order."
+    },
+    {
+      "id": "cpp-m-028",
+      "text": "In C++, what does `const` at the end of a member function `int getValue() const;` mean?",
+      "options": [
+        "The method does not modify the object's non-mutable state and can be called on const objects",
+        "The return value cannot be copied",
+        "The method is evaluated at compile time",
+        "The method cannot be overridden"
+      ],
+      "correctIndex": 0,
+      "explanation": "A const-qualified member function treats *this as const, allowing it to be called on const instances."
+    },
+    {
+      "id": "cpp-m-029",
+      "text": "In C++, what does the `mutable` keyword on a class data member allow?",
+      "options": [
+        "Modifying a static variable from another file",
+        "Modifying that member even inside a const member function or on a const object",
+        "Bypassing private access",
+        "Sharing the member across threads"
+      ],
+      "correctIndex": 1,
+      "explanation": "mutable allows a non-static, non-const, non-reference member (such as a mutex or cache) to be modified in const methods."
+    },
+    {
+      "id": "cpp-m-030",
+      "text": "In C++, what is `std::erase_if` (C++20) or the erase-remove idiom used for?",
+      "options": [
+        "Sorting a vector",
+        "Clearing all memory capacity",
+        "Removing elements matching a predicate from a container",
+        "Deleting a file"
+      ],
+      "correctIndex": 2,
+      "explanation": "The erase-remove idiom (or std::erase / std::erase_if in C++20) removes matching elements and shrinks the container."
+    },
+    {
+      "id": "cpp-m-031",
+      "text": "In C++, what happens to iterators of a `std::vector` when `push_back` causes a reallocation?",
+      "options": [
+        "They automatically update to the new buffer",
+        "Only end() is invalidated",
+        "They remain valid",
+        "All iterators, pointers, and references to elements in the vector are invalidated"
+      ],
+      "correctIndex": 3,
+      "explanation": "Reallocation moves elements to a new memory buffer, invalidating all existing iterators, pointers, and references."
+    },
+    {
+      "id": "cpp-m-032",
+      "text": "In C++, which container does NOT invalidate iterators or references to existing elements upon `push_back` or `insert`?",
+      "options": [
+        "std::list",
+        "std::vector",
+        "std::string",
+        "std::deque"
+      ],
+      "correctIndex": 0,
+      "explanation": "std::list is node-based, so inserting or erasing other nodes never invalidates iterators or references to untouched nodes."
+    },
+    {
+      "id": "cpp-m-033",
+      "text": "In C++, what is the output of:\nstd::vector<int> v = {4, 1, 3, 2};\nstd::sort(v.begin(), v.end(), std::greater<int>());\nstd::cout << v[0];",
+      "options": [
+        "1",
+        "4",
+        "2",
+        "3"
+      ],
+      "correctIndex": 1,
+      "explanation": "Passing std::greater<int>() sorts the vector in descending order, placing 4 at index 0."
+    },
+    {
+      "id": "cpp-m-034",
+      "text": "In C++, what does `std::accumulate(v.begin(), v.end(), 0)` from `<numeric>` compute?",
+      "options": [
+        "The maximum element",
+        "The product of elements",
+        "The sum of all elements starting from 0",
+        "The average of elements"
+      ],
+      "correctIndex": 2,
+      "explanation": "std::accumulate folds the range using + starting from the initial value 0."
+    },
+    {
+      "id": "cpp-m-035",
+      "text": "In C++, what is object slicing?",
+      "options": [
+        "Splitting a string into substrings",
+        "Taking a subspan of an array",
+        "Deleting half of a vector",
+        "Copying a derived object by value into a base-class object, discarding derived members and vptr"
+      ],
+      "correctIndex": 3,
+      "explanation": "Assigning or passing a Derived object by value to a Base parameter slices off the Derived parts."
+    },
+    {
+      "id": "cpp-m-036",
+      "text": "In C++, what does `std::thread t(fn);` require before `t` is destroyed?",
+      "options": [
+        "Either t.join() or t.detach() must be called, otherwise std::terminate() is invoked",
+        "Nothing; destructor joins automatically",
+        "t.kill() must be called",
+        "t.wait() must be called"
+      ],
+      "correctIndex": 0,
+      "explanation": "If a std::thread is still joinable when its destructor runs, C++ calls std::terminate() (use std::jthread in C++20 for auto-join)."
+    },
+    {
+      "id": "cpp-m-037",
+      "text": "In C++, what does `std::atomic<int>` provide?",
+      "options": [
+        "A heavy OS mutex around every int",
+        "Lock-free (or synchronized) atomic operations on int safe from data races across threads",
+        "Immutable integers",
+        "Automatic heap allocation"
+      ],
+      "correctIndex": 1,
+      "explanation": "std::atomic<T> guarantees atomic reads, writes, and read-modify-write operations without data races."
+    },
+    {
+      "id": "cpp-m-038",
+      "text": "In C++, what is `std::span<int>` (C++20)?",
+      "options": [
+        "An owning resizable array",
+        "A smart pointer",
+        "A lightweight non-owning view over a contiguous sequence of objects (pointer + size)",
+        "A linked list view"
+      ],
+      "correctIndex": 2,
+      "explanation": "std::span provides a bounds-aware non-owning view over contiguous memory like std::vector, std::array, or C arrays."
+    },
+    {
+      "id": "cpp-m-039",
+      "text": "In C++, what does `static_assert(sizeof(int) >= 4, \"32-bit int required\");` check?",
+      "options": [
+        "Runtime condition when main starts",
+        "Debug-only assertion",
+        "Template instantiation at runtime",
+        "Compile-time condition that fails compilation if false"
+      ],
+      "correctIndex": 3,
+      "explanation": "static_assert evaluates a constant expression at compile time and emits the message if it is false."
+    },
+    {
+      "id": "cpp-m-040",
+      "text": "In C++, what is the difference between `struct` and `class` inheritance when no access specifier is given (`struct D : B` vs `class D : B`)?",
+      "options": [
+        "struct defaults to public inheritance; class defaults to private inheritance",
+        "Both default to public inheritance",
+        "Both default to private inheritance",
+        "struct cannot inherit from class"
+      ],
+      "correctIndex": 0,
+      "explanation": "Base class inheritance defaults to public for struct and private for class."
+    },
+    {
+      "id": "cpp-m-041",
+      "text": "In C++, what does `std::priority_queue<int>` pop first by default?",
+      "options": [
+        "The smallest element",
+        "The largest element (max-heap)",
+        "The oldest element (FIFO)",
+        "A random element"
+      ],
+      "correctIndex": 1,
+      "explanation": "By default, std::priority_queue uses std::less<T>, functioning as a max-heap where top() is the largest element."
+    },
+    {
+      "id": "cpp-m-042",
+      "text": "In C++, what does `std::lower_bound(v.begin(), v.end(), x)` on a sorted range return?",
+      "options": [
+        "The last element less than x",
+        "A boolean indicating if x exists",
+        "An iterator to the first element not less than (>=) x",
+        "The index of x as an int"
+      ],
+      "correctIndex": 2,
+      "explanation": "std::lower_bound performs binary search and returns an iterator to the first element >= x."
+    },
+    {
+      "id": "cpp-m-043",
+      "text": "In C++, what does `[[nodiscard]]` (C++17) on a function indicate?",
+      "options": [
+        "The function cannot be inlined",
+        "The function returns void",
+        "The function cannot throw",
+        "The compiler should warn if the caller ignores the return value"
+      ],
+      "correctIndex": 3,
+      "explanation": "[[nodiscard]] instructs the compiler to emit a warning when a function's return value is discarded."
+    },
+    {
+      "id": "cpp-m-044",
+      "text": "In C++, what is `std::function<int(int)>`?",
+      "options": [
+        "A polymorphic callable wrapper that can store functions, lambdas, or functors with signature int(int)",
+        "A raw C function pointer only",
+        "A compile-time macro",
+        "A coroutine handle"
+      ],
+      "correctIndex": 0,
+      "explanation": "std::function type-erases any callable object matching the specified signature."
+    },
+    {
+      "id": "cpp-m-045",
+      "text": "In C++, what does `if constexpr (std::is_integral_v<T>)` (C++17) do inside a template?",
+      "options": [
+        "Evaluates the condition at runtime",
+        "Discards the untaken branch at compile time so invalid code in that branch isn't instantiated",
+        "Throws a compile error if T is float",
+        "Forces T to be int"
+      ],
+      "correctIndex": 1,
+      "explanation": "Compile-time if constexpr discards the false branch during template instantiation."
+    },
+    {
+      "id": "cpp-m-046",
+      "text": "In C++, what is the output of:\nstd::string s = \"abc\";\ns.append(2, 'x');\nstd::cout << s;",
+      "options": [
+        "xxabc",
+        "abc2x",
+        "abcxx",
+        "abx"
+      ],
+      "correctIndex": 2,
+      "explanation": "append(2, 'x') appends two copies of 'x' to \"abc\", producing \"abcxx\"."
+    },
+    {
+      "id": "cpp-m-047",
+      "text": "In C++, what does `std::unique_ptr<int> p2 = std::move(p1);` leave `p1` as?",
+      "options": [
+        "Still owning the int",
+        "A dangling pointer",
+        "Compilation error",
+        "nullptr"
+      ],
+      "correctIndex": 3,
+      "explanation": "Moving a std::unique_ptr transfers ownership to p2 and sets p1 to nullptr."
+    },
+    {
+      "id": "cpp-m-048",
+      "text": "In C++, why is `std::endl` often slower than `'\\n'` when writing many lines to `std::cout`?",
+      "options": [
+        "std::endl writes '\\n' AND flushes the output stream buffer on every call",
+        "std::endl allocates a new string",
+        "'\\n' skips the OS completely",
+        "std::endl acquires a global lock twice"
+      ],
+      "correctIndex": 0,
+      "explanation": "std::endl inserts a newline and forces a stream flush, whereas '\\n' lets the buffer flush naturally."
+    },
+    {
+      "id": "cpp-m-049",
+      "text": "In C++, what does `decltype(expr)` yield?",
+      "options": [
+        "The size of expr in bytes",
+        "The compile-time type of expr without evaluating expr",
+        "A string name of the type",
+        "A runtime type_info object"
+      ],
+      "correctIndex": 1,
+      "explanation": "decltype inspects the declared or deduced type of an expression at compile time without evaluating it."
+    },
+    {
+      "id": "cpp-m-050",
+      "text": "In C++, what is `std::string::npos`?",
+      "options": [
+        "0",
+        "-1 as a signed int",
+        "The largest possible size_t value, returned by find() when a substring is not found",
+        "The length of the string"
+      ],
+      "correctIndex": 2,
+      "explanation": "std::string::npos is size_t(-1) and signals \"not found\" in string search methods like find()."
+    }
+  ]
+}

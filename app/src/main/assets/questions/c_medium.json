@@ -1,0 +1,604 @@
+{
+  "questions": [
+    {
+      "id": "c-m-001",
+      "text": "In C, what is the output of:\nint a[] = {10, 20, 30};\nint *p = a;\nprintf(\"%d\", *(p + 2));",
+      "options": [
+        "12",
+        "30",
+        "20",
+        "10"
+      ],
+      "correctIndex": 1,
+      "explanation": "Pointer arithmetic scales by sizeof(int), so *(p + 2) accesses a[2], which is 30."
+    },
+    {
+      "id": "c-m-002",
+      "text": "In C, what happens when an array `int arr[10]` is passed as an argument to `void foo(int arr[])`?",
+      "options": [
+        "A full copy of all 10 ints is pushed onto the stack",
+        "sizeof(arr) inside foo is 10 * sizeof(int)",
+        "arr decays to a pointer to its first element (int *)",
+        "The compiler rejects passing arrays without &"
+      ],
+      "correctIndex": 2,
+      "explanation": "Array parameters decay to pointers to the first element, so sizeof(arr) inside foo gives sizeof(int *)."
+    },
+    {
+      "id": "c-m-003",
+      "text": "In C, what is the output of:\nchar s[] = \"abc\";\nprintf(\"%zu %zu\", sizeof(s), strlen(s));",
+      "options": [
+        "3 3",
+        "4 4",
+        "3 4",
+        "4 3"
+      ],
+      "correctIndex": 3,
+      "explanation": "sizeof(s) includes the trailing '\\0' byte (4), whereas strlen(s) counts only characters before '\\0' (3)."
+    },
+    {
+      "id": "c-m-004",
+      "text": "In C, why is `fgets(buf, sizeof(buf), stdin)` preferred over `gets(buf)`?",
+      "options": [
+        "fgets bounds the number of characters read, preventing buffer overflows",
+        "gets only reads single characters",
+        "fgets automatically strips the trailing newline",
+        "gets is a C11 addition that requires threads"
+      ],
+      "correctIndex": 0,
+      "explanation": "gets() has no buffer size limit and was removed in C11, while fgets() reads at most n - 1 characters."
+    },
+    {
+      "id": "c-m-005",
+      "text": "In C, what is the difference between `const int *p` and `int * const p`?",
+      "options": [
+        "They are identical",
+        "const int *p cannot modify *p; int * const p cannot reassign p",
+        "const int *p cannot reassign p; int * const p cannot modify *p",
+        "Both forbid modifying *p and reassigning p"
+      ],
+      "correctIndex": 1,
+      "explanation": "const int *p is a mutable pointer to a const int, whereas int * const p is a const pointer to a mutable int."
+    },
+    {
+      "id": "c-m-006",
+      "text": "In C, what does `realloc(ptr, new_size)` do if it needs to move the memory block to a new address?",
+      "options": [
+        "Returns NULL and leaves ptr untouched without allocating",
+        "Zeros out the existing data",
+        "Allocates the new block, copies existing bytes up to the smaller size, and frees the old block",
+        "Appends the new block as a linked list"
+      ],
+      "correctIndex": 2,
+      "explanation": "When relocating, realloc allocates new_size bytes, copies the old contents, frees the old pointer, and returns the new pointer."
+    },
+    {
+      "id": "c-m-007",
+      "text": "In C, why is `ptr = realloc(ptr, new_size);` dangerous if `realloc` fails?",
+      "options": [
+        "realloc crashes on failure",
+        "It frees ptr twice",
+        "It corrupts the heap metadata",
+        "realloc returns NULL on failure, overwriting ptr and leaking the original block"
+      ],
+      "correctIndex": 3,
+      "explanation": "Assigning realloc's result directly to ptr overwrites the only reference to the original block if NULL is returned."
+    },
+    {
+      "id": "c-m-008",
+      "text": "In C, what is a dangling pointer?",
+      "options": [
+        "A pointer that still holds the address of memory that has been freed or gone out of scope",
+        "A pointer initialized to NULL",
+        "A void * pointer",
+        "A pointer to a static variable"
+      ],
+      "correctIndex": 0,
+      "explanation": "A dangling pointer points to deallocated heap memory or an expired stack frame, causing undefined behavior if dereferenced."
+    },
+    {
+      "id": "c-m-009",
+      "text": "In C, what does `static` on a file-scope (global) variable or function mean?",
+      "options": [
+        "It is stored on the stack",
+        "It has internal linkage, visible only within the current translation unit (.c file)",
+        "It cannot be modified",
+        "It is shared across all processes"
+      ],
+      "correctIndex": 1,
+      "explanation": "At file scope, static restricts a variable or function's linkage to its own translation unit."
+    },
+    {
+      "id": "c-m-010",
+      "text": "In C, what is the output of:\nvoid f() { static int x = 0; x++; printf(\"%d \", x); }\nint main() { f(); f(); }",
+      "options": [
+        "1 1",
+        "0 1",
+        "1 2",
+        "0 0"
+      ],
+      "correctIndex": 2,
+      "explanation": "Static local variable x is initialized once and retains its value across calls, printing 1 then 2."
+    },
+    {
+      "id": "c-m-011",
+      "text": "In C, what does `memcpy(dst, src, n)` require regarding `dst` and `src`?",
+      "options": [
+        "src must be null-terminated",
+        "dst and src must be int arrays",
+        "n must be a power of 2",
+        "The memory regions dst and src must not overlap"
+      ],
+      "correctIndex": 3,
+      "explanation": "memcpy has undefined behavior on overlapping regions; memmove must be used when regions may overlap."
+    },
+    {
+      "id": "c-m-012",
+      "text": "In C, which function safely copies bytes between overlapping memory regions?",
+      "options": [
+        "memmove",
+        "memcpy",
+        "strcpy",
+        "memset"
+      ],
+      "correctIndex": 0,
+      "explanation": "memmove behaves as if copying through a temporary buffer, making it safe for overlapping source and destination."
+    },
+    {
+      "id": "c-m-013",
+      "text": "In C, what does `memset(arr, 0, sizeof(arr))` do?",
+      "options": [
+        "Sets only the first byte to 0",
+        "Fills every byte of arr with 0",
+        "Frees arr",
+        "Fails unless arr is a char array"
+      ],
+      "correctIndex": 1,
+      "explanation": "memset writes the unsigned char value (0) into each of the sizeof(arr) bytes."
+    },
+    {
+      "id": "c-m-014",
+      "text": "In C, what is the output of:\nint x = 5, y = 10;\nint *p = &x;\n*p = y;\nprintf(\"%d\", x);",
+      "options": [
+        "5",
+        "0",
+        "10",
+        "Address of y"
+      ],
+      "correctIndex": 2,
+      "explanation": "*p = y assigns y's value (10) to the variable pointed to by p, which is x."
+    },
+    {
+      "id": "c-m-015",
+      "text": "In C, what is a `void *` pointer?",
+      "options": [
+        "A pointer that is always NULL",
+        "A pointer to a function returning void only",
+        "A pointer that can be dereferenced directly without casting",
+        "A generic data pointer that can hold any object address and must be cast before dereferencing"
+      ],
+      "correctIndex": 3,
+      "explanation": "void * can store any object pointer type, but it cannot be dereferenced or used in pointer arithmetic without casting."
+    },
+    {
+      "id": "c-m-016",
+      "text": "In C, what is the output of:\nint x = 10;\nif (x = 0) printf(\"A\"); else printf(\"B\");",
+      "options": [
+        "B",
+        "A",
+        "AB",
+        "Compilation error"
+      ],
+      "correctIndex": 0,
+      "explanation": "x = 0 assigns 0 to x and evaluates to 0 (false), so the else branch runs and prints B."
+    },
+    {
+      "id": "c-m-017",
+      "text": "In C, what is the purpose of `#ifndef HEADER_H` / `#define HEADER_H` / `#endif` in a `.h` file?",
+      "options": [
+        "To speed up linking",
+        "Include guard to prevent multiple inclusion of the header in the same translation unit",
+        "To export functions to other files",
+        "To enable C99 mode"
+      ],
+      "correctIndex": 1,
+      "explanation": "Include guards prevent redefinition errors when a header is included multiple times directly or transitively."
+    },
+    {
+      "id": "c-m-018",
+      "text": "In C, what is the output of:\nint a = 3, b = 4;\nprintf(\"%d\", a > b ? a : b);",
+      "options": [
+        "3",
+        "0",
+        "4",
+        "1"
+      ],
+      "correctIndex": 2,
+      "explanation": "a > b is false (0), so the ternary operator evaluates and returns b, which is 4."
+    },
+    {
+      "id": "c-m-019",
+      "text": "In C, what does `qsort` from `<stdlib.h>` take as its fourth argument?",
+      "options": [
+        "The sort direction flag",
+        "A swap buffer",
+        "The maximum element value",
+        "A comparator function pointer `int (*)(const void *, const void *)`"
+      ],
+      "correctIndex": 3,
+      "explanation": "qsort accepts a function pointer comparing two elements via const void * pointers."
+    },
+    {
+      "id": "c-m-020",
+      "text": "In C, what is `int (*fp)(int, int);`?",
+      "options": [
+        "A pointer to a function taking two ints and returning an int",
+        "A function returning an int pointer",
+        "An array of two int pointers",
+        "A syntax error"
+      ],
+      "correctIndex": 0,
+      "explanation": "Parentheses around *fp bind fp as a pointer to a function taking (int, int) and returning int."
+    },
+    {
+      "id": "c-m-021",
+      "text": "In C, what does `int *f(int, int);` declare (without parentheses around `*f`)?",
+      "options": [
+        "A pointer to a function returning int",
+        "A function taking two ints and returning an int *",
+        "An array of function pointers",
+        "A typedef"
+      ],
+      "correctIndex": 1,
+      "explanation": "Because () has higher precedence than *, int *f(int, int) declares a function returning int *."
+    },
+    {
+      "id": "c-m-022",
+      "text": "In C, what does `atoi(\"123abc\")` return?",
+      "options": [
+        "0",
+        "-1",
+        "123",
+        "Undefined crash"
+      ],
+      "correctIndex": 2,
+      "explanation": "atoi parses leading digits and stops at the first non-digit character, returning 123 (while strtol is preferred for error checking)."
+    },
+    {
+      "id": "c-m-023",
+      "text": "In C, why is `strtol` preferred over `atoi` for parsing integers?",
+      "options": [
+        "strtol only parses base 10",
+        "atoi allocates heap memory",
+        "strtol works without <stdlib.h>",
+        "strtol reports invalid input via endptr and overflow via errno"
+      ],
+      "correctIndex": 3,
+      "explanation": "strtol provides an end-pointer to detect unparsed characters and sets errno on overflow, unlike atoi."
+    },
+    {
+      "id": "c-m-024",
+      "text": "In C, what is struct padding?",
+      "options": [
+        "Unused bytes inserted by the compiler between/after struct members to satisfy alignment requirements",
+        "Extra bytes added by malloc for headers",
+        "Zero-termination of char arrays",
+        "Stack canary bytes"
+      ],
+      "correctIndex": 0,
+      "explanation": "Compilers insert padding bytes so each struct member and the struct itself meet hardware alignment rules."
+    },
+    {
+      "id": "c-m-025",
+      "text": "In C, what does `volatile` tell the compiler about a variable?",
+      "options": [
+        "Store it in a CPU register",
+        "Do not optimize away reads or writes because its value may change externally",
+        "Make it thread-safe with automatic mutexes",
+        "Allocate it on the heap"
+      ],
+      "correctIndex": 1,
+      "explanation": "volatile prevents the compiler from caching or eliding accesses, which is used for hardware registers and signal handlers."
+    },
+    {
+      "id": "c-m-026",
+      "text": "In C, what is the output of:\nint x = 1;\nswitch (x) {\n  case 1: printf(\"1\");\n  case 2: printf(\"2\"); break;\n}",
+      "options": [
+        "1",
+        "2",
+        "12",
+        "Nothing"
+      ],
+      "correctIndex": 2,
+      "explanation": "Because case 1 has no break, execution falls through into case 2, printing 12."
+    },
+    {
+      "id": "c-m-027",
+      "text": "In C, what does `free(NULL)` do?",
+      "options": [
+        "Causes a segmentation fault",
+        "Throws an exception",
+        "Corrupts the heap",
+        "Does nothing (guaranteed safe no-op by the C standard)"
+      ],
+      "correctIndex": 3,
+      "explanation": "The C standard guarantees that passing NULL to free() performs no operation."
+    },
+    {
+      "id": "c-m-028",
+      "text": "In C, what is the output of:\nint a = 5;\nprintf(\"%d\", a & 1);",
+      "options": [
+        "1",
+        "5",
+        "0",
+        "4"
+      ],
+      "correctIndex": 0,
+      "explanation": "5 in binary is 101, and 101 & 001 equals 1 (testing whether the least significant bit is set)."
+    },
+    {
+      "id": "c-m-029",
+      "text": "In C, what does `x ^ x` always evaluate to for any integer `x`?",
+      "options": [
+        "x",
+        "0",
+        "1",
+        "-1"
+      ],
+      "correctIndex": 1,
+      "explanation": "Bitwise XOR of any value with itself cancels every bit, yielding 0."
+    },
+    {
+      "id": "c-m-030",
+      "text": "In C, what is the output of:\nchar *s = \"hello\";\nprintf(\"%c\", *(s + 1));",
+      "options": [
+        "h",
+        "l",
+        "e",
+        "o"
+      ],
+      "correctIndex": 2,
+      "explanation": "s points to 'h', so *(s + 1) dereferences index 1, which is 'e'."
+    },
+    {
+      "id": "c-m-031",
+      "text": "In C, why is modifying a string literal like `char *s = \"hi\"; s[0] = 'H';` invalid?",
+      "options": [
+        "Strings in C are always immutable structs",
+        "s[0] is a syntax error on pointers",
+        "Compilation fails with a type error",
+        "String literals may reside in read-only memory, causing undefined behavior on write"
+      ],
+      "correctIndex": 3,
+      "explanation": "Modifying a string literal is undefined behavior and typically causes a segmentation fault on modern OSes."
+    },
+    {
+      "id": "c-m-032",
+      "text": "In C, what does `snprintf(buf, sizeof(buf), \"%s\", src)` guarantee that `sprintf` does not?",
+      "options": [
+        "Writes at most sizeof(buf) - 1 characters plus '\\0', preventing buffer overflow",
+        "Allocates buf dynamically",
+        "Ignores format specifiers",
+        "Returns a pointer to buf"
+      ],
+      "correctIndex": 0,
+      "explanation": "snprintf bounds output to the provided buffer size and always null-terminates when size > 0."
+    },
+    {
+      "id": "c-m-033",
+      "text": "In C, what does `EOF` represent when returned by `getchar()`?",
+      "options": [
+        "A char equal to 0",
+        "A negative int constant indicating end-of-file or read error",
+        "The newline character",
+        "An unsigned char 255"
+      ],
+      "correctIndex": 1,
+      "explanation": "getchar() returns int (not char) so it can represent all unsigned char values plus the negative EOF constant."
+    },
+    {
+      "id": "c-m-034",
+      "text": "In C, what is the output of:\nenum Color { RED, GREEN = 5, BLUE };\nprintf(\"%d %d\", RED, BLUE);",
+      "options": [
+        "1 6",
+        "0 2",
+        "0 6",
+        "1 2"
+      ],
+      "correctIndex": 2,
+      "explanation": "Enum values start at 0 unless specified, and subsequent enumerators increment by 1, so RED is 0 and BLUE is 6."
+    },
+    {
+      "id": "c-m-035",
+      "text": "In C, what does `assert(expr)` from `<assert.h>` do when `NDEBUG` is defined before including `<assert.h>`?",
+      "options": [
+        "Logs a warning instead of aborting",
+        "Throws a runtime exception",
+        "Causes a compile error",
+        "Expands to a no-op (disabled at compile time)"
+      ],
+      "correctIndex": 3,
+      "explanation": "Defining NDEBUG disables all assert() checks during preprocessing."
+    },
+    {
+      "id": "c-m-036",
+      "text": "In C, what is the output of:\nint a = 0, b = 5;\nif (a && ++b) {}\nprintf(\"%d\", b);",
+      "options": [
+        "5",
+        "6",
+        "0",
+        "1"
+      ],
+      "correctIndex": 0,
+      "explanation": "Logical AND && short-circuits because a is 0 (false), so ++b is never evaluated and b remains 5."
+    },
+    {
+      "id": "c-m-037",
+      "text": "In C, what does `strncat(dst, src, n)` require regarding the destination buffer `dst`?",
+      "options": [
+        "dst must be uninitialized",
+        "dst must already be null-terminated and have room for strlen(dst) + n + 1 bytes",
+        "n must be the total size of dst",
+        "dst is reallocated automatically"
+      ],
+      "correctIndex": 1,
+      "explanation": "strncat appends up to n characters from src plus a null terminator, so dst must have enough remaining capacity."
+    },
+    {
+      "id": "c-m-038",
+      "text": "In C, what does `fflush(stdout)` do?",
+      "options": [
+        "Clears the terminal screen",
+        "Closes stdout",
+        "Forces any buffered output in stdout to be written immediately",
+        "Discards unread input from stdin"
+      ],
+      "correctIndex": 2,
+      "explanation": "fflush(stdout) flushes the user-space output buffer to the underlying file descriptor."
+    },
+    {
+      "id": "c-m-039",
+      "text": "In C, what is a macro pitfall with `#define SQR(x) x * x` when called as `SQR(1 + 2)`?",
+      "options": [
+        "It fails to compile",
+        "It evaluates to 9",
+        "It causes infinite recursion",
+        "It expands to 1 + 2 * 1 + 2, evaluating to 5 instead of 9"
+      ],
+      "correctIndex": 3,
+      "explanation": "Without parentheses around parameters and the whole macro body, operator precedence produces 1 + (2 * 1) + 2 = 5."
+    },
+    {
+      "id": "c-m-040",
+      "text": "In C, what is the difference between `\"file.h\"` and `<file.h>` in `#include`?",
+      "options": [
+        "\"file.h\" searches local/project directories before system include paths; <file.h> searches system/compiler paths",
+        "<file.h> only works in C++",
+        "\"file.h\" cannot contain function declarations",
+        "There is no difference"
+      ],
+      "correctIndex": 0,
+      "explanation": "Quoted includes search implementation-defined local directories first, while angle brackets search standard include paths."
+    },
+    {
+      "id": "c-m-041",
+      "text": "In C, what is the output of:\nint x = 10;\nprintf(\"%d\", !x);",
+      "options": [
+        "-10",
+        "0",
+        "1",
+        "10"
+      ],
+      "correctIndex": 1,
+      "explanation": "Any non-zero value is truthy in C, so logical NOT !10 evaluates to 0."
+    },
+    {
+      "id": "c-m-042",
+      "text": "In C, what does `sizeof(\"abc\")` return?",
+      "options": [
+        "3",
+        "8",
+        "4",
+        "1"
+      ],
+      "correctIndex": 2,
+      "explanation": "A string literal \"abc\" has type char[4] including its null terminator, so sizeof(\"abc\") is 4."
+    },
+    {
+      "id": "c-m-043",
+      "text": "In C, what does `const` inside `void f(const char *s)` promise?",
+      "options": [
+        "The caller's string is stored in ROM",
+        "s cannot be reassigned inside f",
+        "The string is thread-safe",
+        "f will not modify the characters pointed to by s"
+      ],
+      "correctIndex": 3,
+      "explanation": "const char *s promises that the function will not alter the pointed-to characters through s."
+    },
+    {
+      "id": "c-m-044",
+      "text": "In C, what does `fseek(fp, 0, SEEK_END)` do?",
+      "options": [
+        "Moves the file position indicator to the end of the file",
+        "Truncates the file to 0 bytes",
+        "Deletes the last byte",
+        "Resets the file position to the start"
+      ],
+      "correctIndex": 0,
+      "explanation": "fseek with SEEK_END and offset 0 positions the stream at the end of the file."
+    },
+    {
+      "id": "c-m-045",
+      "text": "In C, what is the output of:\nint a[3] = {1};\nprintf(\"%d %d\", a[0], a[2]);",
+      "options": [
+        "1 garbage",
+        "1 0",
+        "0 0",
+        "1 1"
+      ],
+      "correctIndex": 1,
+      "explanation": "In a partial aggregate initializer, any unspecified elements are automatically zero-initialized."
+    },
+    {
+      "id": "c-m-046",
+      "text": "In C, what does `strchr(\"banana\", 'n')` return?",
+      "options": [
+        "The integer index 2",
+        "The count 2",
+        "A pointer to the first 'n' in \"banana\"",
+        "A newly allocated substring"
+      ],
+      "correctIndex": 2,
+      "explanation": "strchr returns a char * pointing to the first occurrence of the character, or NULL if not found."
+    },
+    {
+      "id": "c-m-047",
+      "text": "In C, what happens if a function declared to return `int` reaches its closing `}` without a `return` statement (and the caller uses the return value)?",
+      "options": [
+        "It always returns 0",
+        "It throws an exception",
+        "It fails to compile",
+        "Undefined behavior"
+      ],
+      "correctIndex": 3,
+      "explanation": "Using the return value of a non-void function (other than main) that flows off the end without returning is undefined behavior."
+    },
+    {
+      "id": "c-m-048",
+      "text": "In C, what does `int main(int argc, char *argv[])` provide?",
+      "options": [
+        "The count and array of command-line argument strings",
+        "Environment variables only",
+        "Standard input lines",
+        "Thread IDs"
+      ],
+      "correctIndex": 0,
+      "explanation": "argc is the number of command-line arguments and argv is an array of null-terminated argument strings."
+    },
+    {
+      "id": "c-m-049",
+      "text": "In C, what is `argv[0]` typically set to?",
+      "options": [
+        "The first user flag",
+        "The program name or invocation path",
+        "NULL",
+        "The process ID"
+      ],
+      "correctIndex": 1,
+      "explanation": "By convention, argv[0] holds the name used to invoke the program (or an empty string if unavailable)."
+    },
+    {
+      "id": "c-m-050",
+      "text": "In C, what does `restrict` (introduced in C99) on a pointer parameter indicate?",
+      "options": [
+        "The pointer cannot be NULL",
+        "The pointer is read-only",
+        "For its lifetime, the pointed-to object is accessed only through that pointer (no aliasing)",
+        "The pointer points to stack memory only"
+      ],
+      "correctIndex": 2,
+      "explanation": "restrict tells the compiler that the pointer does not alias other pointers, enabling better optimization."
+    }
+  ]
+}

@@ -1,0 +1,604 @@
+{
+  "questions": [
+    {
+      "id": "java-e-001",
+      "text": "In Java, what is the entry point method signature for a standard console application?",
+      "options": [
+        "public static void main(String[] args)",
+        "public void main(String args)",
+        "static int main()",
+        "private static void start(String[] args)"
+      ],
+      "correctIndex": 0,
+      "explanation": "The JVM starts execution by invoking public static void main(String[] args)."
+    },
+    {
+      "id": "java-e-002",
+      "text": "In Java, which keyword is used to create a new object instance of a class?",
+      "options": [
+        "alloc",
+        "new",
+        "create",
+        "init"
+      ],
+      "correctIndex": 1,
+      "explanation": "The new keyword allocates memory for a class instance and invokes its constructor."
+    },
+    {
+      "id": "java-e-003",
+      "text": "In Java, which primitive type stores a 64-bit signed integer?",
+      "options": [
+        "int",
+        "short",
+        "long",
+        "double"
+      ],
+      "correctIndex": 2,
+      "explanation": "A Java long is a 64-bit signed two's-complement integer, whereas int is 32-bit."
+    },
+    {
+      "id": "java-e-004",
+      "text": "In Java, which keyword prevents a variable from being reassigned, a method from being overridden, or a class from being subclassed?",
+      "options": [
+        "const",
+        "static",
+        "sealed",
+        "final"
+      ],
+      "correctIndex": 3,
+      "explanation": "The final modifier makes variables unreassignable, methods non-overridable, and classes non-extendable."
+    },
+    {
+      "id": "java-e-005",
+      "text": "In Java, which package is automatically imported into every Java source file?",
+      "options": [
+        "java.lang",
+        "java.util",
+        "java.io",
+        "java.net"
+      ],
+      "correctIndex": 0,
+      "explanation": "Classes in java.lang (such as String, Object, System, and Math) are imported implicitly."
+    },
+    {
+      "id": "java-e-006",
+      "text": "In Java, which keyword is used by a class to inherit from a superclass?",
+      "options": [
+        "implements",
+        "extends",
+        "inherits",
+        "super"
+      ],
+      "correctIndex": 1,
+      "explanation": "A class uses the extends keyword to inherit from a single superclass."
+    },
+    {
+      "id": "java-e-007",
+      "text": "In Java, which keyword is used by a class to adopt an interface?",
+      "options": [
+        "extends",
+        "uses",
+        "implements",
+        "adopts"
+      ],
+      "correctIndex": 2,
+      "explanation": "A class uses implements to provide implementations for one or more interfaces."
+    },
+    {
+      "id": "java-e-008",
+      "text": "In Java, what is the root superclass of every class?",
+      "options": [
+        "java.lang.Class",
+        "java.lang.Base",
+        "java.lang.Any",
+        "java.lang.Object"
+      ],
+      "correctIndex": 3,
+      "explanation": "Every class in Java implicitly or explicitly extends java.lang.Object."
+    },
+    {
+      "id": "java-e-009",
+      "text": "In Java, what is the default value of an uninitialized `int` instance field in a class?",
+      "options": [
+        "0",
+        "null",
+        "-1",
+        "Compilation error"
+      ],
+      "correctIndex": 0,
+      "explanation": "Numeric primitive instance fields are automatically initialized to 0 by the JVM."
+    },
+    {
+      "id": "java-e-010",
+      "text": "In Java, what is the default value of an uninitialized object reference instance field?",
+      "options": [
+        "\"\"",
+        "null",
+        "0",
+        "undefined"
+      ],
+      "correctIndex": 1,
+      "explanation": "Reference-type instance fields default to null if not explicitly initialized."
+    },
+    {
+      "id": "java-e-011",
+      "text": "In Java, what does `\"abc\".length()` return?",
+      "options": [
+        "2",
+        "4",
+        "3",
+        "0"
+      ],
+      "correctIndex": 2,
+      "explanation": "String.length() returns the number of char units in the string, which is 3 for \"abc\"."
+    },
+    {
+      "id": "java-e-012",
+      "text": "In Java, how do you obtain the number of elements in an array `int[] arr`?",
+      "options": [
+        "arr.length()",
+        "arr.size()",
+        "arr.count",
+        "arr.length"
+      ],
+      "correctIndex": 3,
+      "explanation": "Arrays expose a final length field (without parentheses), whereas Strings use length()."
+    },
+    {
+      "id": "java-e-013",
+      "text": "In Java, which statement prints text to standard output followed by a newline?",
+      "options": [
+        "System.out.println(...)",
+        "System.out.print(...)",
+        "Console.writeLine(...)",
+        "printLine(...)"
+      ],
+      "correctIndex": 0,
+      "explanation": "System.out.println writes its argument and appends a platform line separator."
+    },
+    {
+      "id": "java-e-014",
+      "text": "In Java, which keyword refers to the immediate parent class?",
+      "options": [
+        "this",
+        "super",
+        "parent",
+        "base"
+      ],
+      "correctIndex": 1,
+      "explanation": "The super keyword accesses superclass constructors, methods, or hidden fields."
+    },
+    {
+      "id": "java-e-015",
+      "text": "In Java, which keyword refers to the current object instance?",
+      "options": [
+        "self",
+        "me",
+        "this",
+        "super"
+      ],
+      "correctIndex": 2,
+      "explanation": "this references the current instance inside an instance method or constructor."
+    },
+    {
+      "id": "java-e-016",
+      "text": "In Java, which access modifier makes a member visible only within the same class?",
+      "options": [
+        "public",
+        "protected",
+        "package-private",
+        "private"
+      ],
+      "correctIndex": 3,
+      "explanation": "private members are accessible only from within the declaring class."
+    },
+    {
+      "id": "java-e-017",
+      "text": "In Java, what is the visibility of a class member when no access modifier is written?",
+      "options": [
+        "Package-private (accessible within the same package)",
+        "private",
+        "public",
+        "protected"
+      ],
+      "correctIndex": 0,
+      "explanation": "Omitting an access modifier gives package-private (default) visibility."
+    },
+    {
+      "id": "java-e-018",
+      "text": "In Java, which keyword indicates that a field or method belongs to the class itself rather than an instance?",
+      "options": [
+        "final",
+        "static",
+        "abstract",
+        "shared"
+      ],
+      "correctIndex": 1,
+      "explanation": "static members are associated with the class and shared across all instances."
+    },
+    {
+      "id": "java-e-019",
+      "text": "In Java, which keyword marks a class that cannot be instantiated directly and may contain abstract methods?",
+      "options": [
+        "virtual",
+        "interface",
+        "abstract",
+        "sealed"
+      ],
+      "correctIndex": 2,
+      "explanation": "An abstract class cannot be instantiated with new and serves as a base for subclasses."
+    },
+    {
+      "id": "java-e-020",
+      "text": "In Java, which collection class implements a resizable array-backed `List`?",
+      "options": [
+        "HashSet",
+        "HashMap",
+        "LinkedList",
+        "ArrayList"
+      ],
+      "correctIndex": 3,
+      "explanation": "ArrayList stores elements in a dynamically resizing backing array with O(1) random access."
+    },
+    {
+      "id": "java-e-021",
+      "text": "In Java, which collection stores key-value pairs with average O(1) lookup and no guaranteed iteration order?",
+      "options": [
+        "HashMap",
+        "TreeMap",
+        "ArrayList",
+        "HashSet"
+      ],
+      "correctIndex": 0,
+      "explanation": "HashMap uses a hash table to map unique keys to values with average O(1) get/put."
+    },
+    {
+      "id": "java-e-022",
+      "text": "In Java, which collection stores unique elements with no duplicates?",
+      "options": [
+        "ArrayList",
+        "HashSet",
+        "LinkedList",
+        "ArrayDeque"
+      ],
+      "correctIndex": 1,
+      "explanation": "Set implementations like HashSet reject duplicate elements based on equals() and hashCode()."
+    },
+    {
+      "id": "java-e-023",
+      "text": "In Java, which block in `try-catch-finally` always executes whether or not an exception is thrown?",
+      "options": [
+        "try",
+        "catch",
+        "finally",
+        "always"
+      ],
+      "correctIndex": 2,
+      "explanation": "The finally block executes after try/catch completes (unless the JVM exits)."
+    },
+    {
+      "id": "java-e-024",
+      "text": "In Java, which operator checks whether an object is an instance of a specific class or interface?",
+      "options": [
+        "is",
+        "typeof",
+        "as",
+        "instanceof"
+      ],
+      "correctIndex": 3,
+      "explanation": "The instanceof operator tests at runtime whether an object is an instance of a given type."
+    },
+    {
+      "id": "java-e-025",
+      "text": "In Java, what is the size of a `char` primitive?",
+      "options": [
+        "16 bits (2 bytes), unsigned UTF-16 code unit",
+        "8 bits (1 byte), signed",
+        "32 bits (4 bytes)",
+        "64 bits (8 bytes)"
+      ],
+      "correctIndex": 0,
+      "explanation": "Java's char is a 16-bit unsigned integer representing a UTF-16 code unit."
+    },
+    {
+      "id": "java-e-026",
+      "text": "In Java, are `String` objects mutable or immutable?",
+      "options": [
+        "Mutable",
+        "Immutable",
+        "Mutable only inside java.lang",
+        "Immutable only if declared final"
+      ],
+      "correctIndex": 1,
+      "explanation": "Java Strings are immutable; operations like concat or replace return new String instances."
+    },
+    {
+      "id": "java-e-027",
+      "text": "In Java, which class is recommended for building strings in a loop on a single thread?",
+      "options": [
+        "String",
+        "StringJoiner only",
+        "StringBuilder",
+        "CharSequence"
+      ],
+      "correctIndex": 2,
+      "explanation": "StringBuilder is mutable and unsynchronized, making it fast for repeated string concatenation."
+    },
+    {
+      "id": "java-e-028",
+      "text": "In Java, how should you compare the contents of two `String` objects `s1` and `s2`?",
+      "options": [
+        "s1 == s2",
+        "s1 === s2",
+        "s1.compare(s2)",
+        "s1.equals(s2)"
+      ],
+      "correctIndex": 3,
+      "explanation": "equals() compares string character contents, whereas == compares object references."
+    },
+    {
+      "id": "java-e-029",
+      "text": "In Java, what does `enum` define?",
+      "options": [
+        "A special class representing a fixed set of named constants",
+        "A list of integer macros",
+        "A mutable array of strings",
+        "An interface with no methods"
+      ],
+      "correctIndex": 0,
+      "explanation": "A Java enum is a full class type with a fixed set of singleton constant instances."
+    },
+    {
+      "id": "java-e-030",
+      "text": "In Java, which keyword is used in a method signature to declare that the method may throw a checked exception?",
+      "options": [
+        "throw",
+        "throws",
+        "catch",
+        "raises"
+      ],
+      "correctIndex": 1,
+      "explanation": "throws appears in a method declaration, while throw is used inside code to throw an exception object."
+    },
+    {
+      "id": "java-e-031",
+      "text": "In Java, what is the enhanced `for` (for-each) loop syntax for iterating over `List<String> list`?",
+      "options": [
+        "for (String s in list)",
+        "foreach (String s : list)",
+        "for (String s : list)",
+        "for (String s of list)"
+      ],
+      "correctIndex": 2,
+      "explanation": "Java's enhanced for loop uses a colon: for (Type item : collection)."
+    },
+    {
+      "id": "java-e-032",
+      "text": "In Java, what is the return type of a constructor?",
+      "options": [
+        "void",
+        "Object",
+        "The class name",
+        "Constructors have no return type"
+      ],
+      "correctIndex": 3,
+      "explanation": "Constructors have the same name as the class and specify no return type at all, not even void."
+    },
+    {
+      "id": "java-e-033",
+      "text": "In Java, which keyword (Java 10+) infers the type of a local variable from its initializer?",
+      "options": [
+        "var",
+        "auto",
+        "let",
+        "val"
+      ],
+      "correctIndex": 0,
+      "explanation": "Local variable type inference uses var (e.g., var list = new ArrayList<String>();)."
+    },
+    {
+      "id": "java-e-034",
+      "text": "In Java, which annotation indicates that a method is intended to override a superclass method?",
+      "options": [
+        "@Virtual",
+        "@Override",
+        "@Overload",
+        "@Super"
+      ],
+      "correctIndex": 1,
+      "explanation": "@Override instructs the compiler to verify that the method actually overrides a supertype method."
+    },
+    {
+      "id": "java-e-035",
+      "text": "In Java, how many classes can a single class directly `extend`?",
+      "options": [
+        "Unlimited",
+        "Two",
+        "One",
+        "Zero"
+      ],
+      "correctIndex": 2,
+      "explanation": "Java supports single class inheritance (one superclass) and multiple interface implementation."
+    },
+    {
+      "id": "java-e-036",
+      "text": "In Java, what is the wrapper class for the primitive `int`?",
+      "options": [
+        "Int",
+        "Int32",
+        "Number",
+        "Integer"
+      ],
+      "correctIndex": 3,
+      "explanation": "java.lang.Integer is the boxed wrapper class corresponding to primitive int."
+    },
+    {
+      "id": "java-e-037",
+      "text": "In Java, what does `boolean` store?",
+      "options": [
+        "true or false",
+        "0 or 1",
+        "true, false, or null",
+        "Any 8-bit integer"
+      ],
+      "correctIndex": 0,
+      "explanation": "Primitive boolean holds only true or false (unlike boxed Boolean, which can also be null)."
+    },
+    {
+      "id": "java-e-038",
+      "text": "In Java, what is the result of `10 / 4` when both operands are `int`?",
+      "options": [
+        "2.5",
+        "2",
+        "3",
+        "2.0"
+      ],
+      "correctIndex": 1,
+      "explanation": "Integer division truncates toward zero, so 10 / 4 evaluates to 2."
+    },
+    {
+      "id": "java-e-039",
+      "text": "In Java, which keyword is used to define a package at the top of a `.java` file?",
+      "options": [
+        "namespace",
+        "module",
+        "package",
+        "import"
+      ],
+      "correctIndex": 2,
+      "explanation": "The package declaration specifies the namespace to which the file's types belong."
+    },
+    {
+      "id": "java-e-040",
+      "text": "In Java, which keyword exits the current `switch` branch or loop immediately?",
+      "options": [
+        "stop",
+        "exit",
+        "continue",
+        "break"
+      ],
+      "correctIndex": 3,
+      "explanation": "The break statement exits the enclosing loop or switch statement."
+    },
+    {
+      "id": "java-e-041",
+      "text": "In Java, what does `Math.max(3, 7)` return?",
+      "options": [
+        "7",
+        "3",
+        "10",
+        "4"
+      ],
+      "correctIndex": 0,
+      "explanation": "Math.max returns the greater of its two numeric arguments."
+    },
+    {
+      "id": "java-e-042",
+      "text": "In Java, which interface must a class implement to be used in a `try-with-resources` block?",
+      "options": [
+        "Serializable",
+        "AutoCloseable",
+        "Cloneable",
+        "Iterable"
+      ],
+      "correctIndex": 1,
+      "explanation": "try-with-resources automatically calls close() on any resource implementing AutoCloseable (or Closeable)."
+    },
+    {
+      "id": "java-e-043",
+      "text": "In Java, what is the `record` keyword (standardized in Java 16) used for?",
+      "options": [
+        "Database queries",
+        "Mutable singletons",
+        "Concise immutable data-carrier classes with auto-generated constructor, accessors, equals, hashCode, and toString",
+        "Thread synchronization"
+      ],
+      "correctIndex": 2,
+      "explanation": "A record declares a shallowly immutable data class with boilerplate methods generated automatically."
+    },
+    {
+      "id": "java-e-044",
+      "text": "In Java, what does `list.isEmpty()` return when `list` has 0 elements?",
+      "options": [
+        "false",
+        "0",
+        "null",
+        "true"
+      ],
+      "correctIndex": 3,
+      "explanation": "Collection.isEmpty() returns true if the collection contains no elements."
+    },
+    {
+      "id": "java-e-045",
+      "text": "In Java, which exception is thrown when you call a method on a `null` reference?",
+      "options": [
+        "NullPointerException",
+        "IllegalArgumentException",
+        "ClassCastException",
+        "IndexOutOfBoundsException"
+      ],
+      "correctIndex": 0,
+      "explanation": "Dereferencing null in Java throws java.lang.NullPointerException."
+    },
+    {
+      "id": "java-e-046",
+      "text": "In Java, what does `\"hello\".toUpperCase()` return?",
+      "options": [
+        "\"Hello\"",
+        "\"HELLO\"",
+        "\"hello\"",
+        "null"
+      ],
+      "correctIndex": 1,
+      "explanation": "toUpperCase() returns a new String with all characters converted to uppercase."
+    },
+    {
+      "id": "java-e-047",
+      "text": "In Java, which operator is used for logical AND with short-circuit evaluation?",
+      "options": [
+        "&",
+        "AND",
+        "&&",
+        "||"
+      ],
+      "correctIndex": 2,
+      "explanation": "&& evaluates the right-hand operand only if the left-hand operand is true."
+    },
+    {
+      "id": "java-e-048",
+      "text": "In Java, what does `Integer.parseInt(\"42\")` return?",
+      "options": [
+        "\"42\"",
+        "42.0",
+        "null",
+        "42 (primitive int)"
+      ],
+      "correctIndex": 3,
+      "explanation": "Integer.parseInt parses a String and returns a primitive int."
+    },
+    {
+      "id": "java-e-049",
+      "text": "In Java, which syntax declares a varargs parameter accepting zero or more `String` arguments?",
+      "options": [
+        "String... args",
+        "String* args",
+        "vararg String args",
+        "String[]... args"
+      ],
+      "correctIndex": 0,
+      "explanation": "An ellipsis after the type (Type... name) declares a varargs parameter."
+    },
+    {
+      "id": "java-e-050",
+      "text": "In Java, what does `Arrays.sort(arr)` do to an `int[] arr`?",
+      "options": [
+        "Returns a new sorted array without modifying arr",
+        "Sorts arr in place in ascending order",
+        "Sorts arr in descending order",
+        "Throws UnsupportedOperationException"
+      ],
+      "correctIndex": 1,
+      "explanation": "Arrays.sort mutates the array in place into ascending numerical order."
+    }
+  ]
+}

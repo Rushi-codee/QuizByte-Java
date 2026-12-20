@@ -1,0 +1,604 @@
+{
+  "questions": [
+    {
+      "id": "cpp-h-001",
+      "text": "In C++, what is the output of:\nconst int& r = 42;\nstd::cout << r;",
+      "options": [
+        "Compilation error",
+        "42",
+        "Dangling reference UB",
+        "0"
+      ],
+      "correctIndex": 1,
+      "explanation": "A const lvalue reference extends the lifetime of a temporary prvalue to match the reference's scope."
+    },
+    {
+      "id": "cpp-h-002",
+      "text": "In C++, why does `std::vector<int> v(10, 1);` vs `std::vector<int> v{10, 1};` produce different sizes?",
+      "options": [
+        "Braces always fail for vector",
+        "Parentheses create 2 elements; braces create 10",
+        "Parentheses call the (count, value) constructor (size 10); braces prefer initializer_list (size 2: {10, 1})",
+        "They produce the exact same vector"
+      ],
+      "correctIndex": 2,
+      "explanation": "Brace initialization prefers std::initializer_list constructors when available, creating 2 elements {10, 1} instead of 10 ones."
+    },
+    {
+      "id": "cpp-h-003",
+      "text": "In C++, what is the \"Most Vexing Parse\" for `Timer t();`?",
+      "options": [
+        "Default-constructs a Timer",
+        "Calls operator() on Timer",
+        "Creates a lambda",
+        "Declares a function t taking no arguments and returning Timer"
+      ],
+      "correctIndex": 3,
+      "explanation": "Anything that can be parsed as a function declaration is parsed as one; use Timer t{}; or Timer t; instead."
+    },
+    {
+      "id": "cpp-h-004",
+      "text": "In C++, what does `std::forward<T>(arg)` perform inside a template taking `T&& arg`?",
+      "options": [
+        "Perfect forwarding: preserves lvalue/rvalue value category of the original argument",
+        "Always casts to an rvalue",
+        "Always copies arg",
+        "Converts arg to a pointer"
+      ],
+      "correctIndex": 0,
+      "explanation": "With forwarding references (T&&) and reference collapsing, std::forward<T> conditionally casts to rvalue only if T is not an lvalue reference."
+    },
+    {
+      "id": "cpp-h-005",
+      "text": "In C++, under reference collapsing rules, what type does `T&&` collapse to when `T` is `int&`?",
+      "options": [
+        "int&&",
+        "int&",
+        "int",
+        "const int&"
+      ],
+      "correctIndex": 1,
+      "explanation": "Whenever an lvalue reference appears in reference collapsing (& + &&, && + &, & + &), the result is an lvalue reference (int&)."
+    },
+    {
+      "id": "cpp-h-006",
+      "text": "In C++, why is `std::move` on a `const std::string s` object usually a copy rather than a move?",
+      "options": [
+        "std::move rejects const objects at compile time",
+        "std::string has no move constructor",
+        "std::move returns const std::string&&, which cannot bind to a non-const T&& move constructor and falls back to const T& copy",
+        "const objects live in ROM"
+      ],
+      "correctIndex": 2,
+      "explanation": "Move constructors take a non-const rvalue reference T&&, so a const T&& binds to the copy constructor (const T&) instead."
+    },
+    {
+      "id": "cpp-h-007",
+      "text": "In C++, what happens if a virtual function is called inside a Base class constructor?",
+      "options": [
+        "Calls the Derived override",
+        "Throws std::bad_function_call",
+        "Undefined behavior",
+        "Calls Base's version because the Derived subobject has not been constructed yet"
+      ],
+      "correctIndex": 3,
+      "explanation": "During Base construction, the dynamic type of the object is Base, so virtual dispatch resolves to Base's implementation."
+    },
+    {
+      "id": "cpp-h-008",
+      "text": "In C++, why does `std::vector<T>` require `T`'s move constructor to be `noexcept` to use it during reallocation?",
+      "options": [
+        "To preserve the strong exception guarantee (if a move throws mid-reallocation, the original vector would be corrupted)",
+        "Because vector cannot catch exceptions",
+        "Because noexcept makes sizeof(T) smaller",
+        "To allow multi-threaded push_back"
+      ],
+      "correctIndex": 0,
+      "explanation": "std::vector uses std::move_if_noexcept during reallocation so it falls back to copying if moving could throw."
+    },
+    {
+      "id": "cpp-h-009",
+      "text": "In C++, what is `sizeof('a')` in C++ (unlike C)?",
+      "options": [
+        "sizeof(int)",
+        "1",
+        "2",
+        "4"
+      ],
+      "correctIndex": 1,
+      "explanation": "In C++, character literals have type char (not int), so sizeof('a') is 1."
+    },
+    {
+      "id": "cpp-h-010",
+      "text": "In C++, what is the Small String Optimization (SSO) in `std::string`?",
+      "options": [
+        "Compressing long strings with zlib",
+        "Interning all string literals",
+        "Storing short strings directly inside the std::string object itself without heap allocation",
+        "Sharing reference-counted buffers"
+      ],
+      "correctIndex": 2,
+      "explanation": "SSO uses an internal inline buffer inside std::string for short strings to avoid dynamic heap allocation."
+    },
+    {
+      "id": "cpp-h-011",
+      "text": "In C++, what is the problem with `std::shared_ptr<int> p(new int[10]);` in C++14 and earlier?",
+      "options": [
+        "Compile error",
+        "Memory is leaked only on exceptions",
+        "It allocates 10 separate ints",
+        "Default deleter calls delete instead of delete[], causing undefined behavior"
+      ],
+      "correctIndex": 3,
+      "explanation": "Before C++17's shared_ptr<int[]> specialization, shared_ptr<int> used delete rather than delete[] unless a custom deleter was supplied."
+    },
+    {
+      "id": "cpp-h-012",
+      "text": "In C++17, what does guaranteed copy elision ensure for `T f() { return T(); } T x = f();`?",
+      "options": [
+        "T is constructed directly into x's storage without requiring T to have a copy or move constructor",
+        "T is moved once and copied once",
+        "T is allocated on the heap",
+        "Only works if T is trivially copyable"
+      ],
+      "correctIndex": 0,
+      "explanation": "C++17 prvalue semantics construct the object directly in its target location, even if copy/move constructors are deleted."
+    },
+    {
+      "id": "cpp-h-013",
+      "text": "In C++, what is CRTP (Curiously Recurring Template Pattern)?",
+      "options": [
+        "A runtime virtual table optimization",
+        "A class Derived inheriting from a template Base<Derived> for static polymorphism",
+        "Recursive template instantiation that never terminates",
+        "A smart pointer cycle"
+      ],
+      "correctIndex": 1,
+      "explanation": "CRTP passes the derived class as a template argument to its base class (class D : Base<D>) to achieve compile-time polymorphism."
+    },
+    {
+      "id": "cpp-h-014",
+      "text": "In C++, what does `std::launder` address?",
+      "options": [
+        "Memory leak detection",
+        "Thread synchronization",
+        "Obtaining a valid pointer to an object created via placement new over existing storage with const/reference members or different dynamic type",
+        "Zeroing sensitive memory"
+      ],
+      "correctIndex": 2,
+      "explanation": "std::launder acts as an optimization barrier informing the compiler that a pointer refers to a newly constructed object at that address."
+    },
+    {
+      "id": "cpp-h-015",
+      "text": "In C++, what is the output of:\nstruct A { ~A() { std::cout << \"A\"; } };\nstruct B : A { ~B() { std::cout << \"B\"; } };\nint main() { B b; }",
+      "options": [
+        "A",
+        "AB",
+        "B",
+        "BA"
+      ],
+      "correctIndex": 3,
+      "explanation": "Destructors run in reverse order of construction: derived ~B() runs first, followed by base ~A()."
+    },
+    {
+      "id": "cpp-h-016",
+      "text": "In C++, what happens if an exception is thrown from a destructor while another exception is already active during stack unwinding?",
+      "options": [
+        "std::terminate() is called immediately",
+        "The new exception replaces the old one",
+        "Both exceptions are caught together",
+        "The destructor exception is ignored"
+      ],
+      "correctIndex": 0,
+      "explanation": "Throwing an uncaught exception out of a destructor during stack unwinding invokes std::terminate()."
+    },
+    {
+      "id": "cpp-h-017",
+      "text": "In C++, why is `std::vector<bool>` notorious in the C++ standard library?",
+      "options": [
+        "It cannot be resized",
+        "It is a bit-packed specialization whose operator[] returns a proxy object instead of a real bool&",
+        "It uses 8 bytes per bool",
+        "It is not copyable"
+      ],
+      "correctIndex": 1,
+      "explanation": "std::vector<bool> packs bits and returns a proxy reference, breaking generic code expecting T& or contiguous T*."
+    },
+    {
+      "id": "cpp-h-018",
+      "text": "In C++, what is SFINAE?",
+      "options": [
+        "A runtime exception mechanism",
+        "A linker optimization",
+        "Substitution Failure Is Not An Error: invalid template substitutions remove overloads instead of failing compilation",
+        "A memory allocator"
+      ],
+      "correctIndex": 2,
+      "explanation": "SFINAE allows template overload resolution to silently discard candidates whose type substitution produces an invalid signature."
+    },
+    {
+      "id": "cpp-h-019",
+      "text": "In C++20, what feature largely replaces complex `std::enable_if` / SFINAE boilerplate for constraining templates?",
+      "options": [
+        "Macros",
+        "RTTI",
+        "std::any",
+        "Concepts (requires clauses)"
+      ],
+      "correctIndex": 3,
+      "explanation": "C++20 concepts and requires clauses express template constraints directly with clearer diagnostics."
+    },
+    {
+      "id": "cpp-h-020",
+      "text": "In C++, what is the output of:\nint x = 1;\nauto f = [&]() { return x; };\nx = 9;\nstd::cout << f();",
+      "options": [
+        "9",
+        "1",
+        "Compilation error",
+        "0"
+      ],
+      "correctIndex": 0,
+      "explanation": "Because f captures x by reference, calling f() after x = 9 observes the updated value 9."
+    },
+    {
+      "id": "cpp-h-021",
+      "text": "In C++, what does `ADL` (Argument-Dependent Lookup) do?",
+      "options": [
+        "Searches global scope first",
+        "Searches the namespaces of a function call's argument types in addition to the current scope",
+        "Resolves virtual functions at compile time",
+        "Finds template specializations in std only"
+      ],
+      "correctIndex": 1,
+      "explanation": "ADL (Koenig lookup) lets unqualified calls like swap(a, b) or operator<< find functions in the arguments' namespaces."
+    },
+    {
+      "id": "cpp-h-022",
+      "text": "In C++, what does `using std::swap; swap(a, b);` accomplish in generic template code?",
+      "options": [
+        "Forces std::swap even if T has a custom swap",
+        "Prevents ADL",
+        "Enables ADL to pick a custom swap in T's namespace, falling back to std::swap",
+        "Causes an ambiguity error"
+      ],
+      "correctIndex": 2,
+      "explanation": "Bringing std::swap into scope and calling swap unqualified lets ADL find a specialized swap for T if one exists."
+    },
+    {
+      "id": "cpp-h-023",
+      "text": "In C++, what is the difference between `struct S { int x; };` initialized with `S s;` (local) vs `S s{};`?",
+      "options": [
+        "Both zero-initialize s.x",
+        "S s; zero-initializes; S s{}; leaves uninitialized",
+        "Both leave s.x uninitialized",
+        "S s; default-initializes (x indeterminate); S s{}; value-initializes (x = 0)"
+      ],
+      "correctIndex": 3,
+      "explanation": "For a POD/aggregate without user-provided constructor, S s; leaves x uninitialized, while S s{}; zero-initializes x."
+    },
+    {
+      "id": "cpp-h-024",
+      "text": "In C++, what does `std::make_shared<T>(args...)` allocate compared to `std::shared_ptr<T>(new T(args...))`?",
+      "options": [
+        "A single combined heap allocation for both the control block and the T object",
+        "Two separate heap allocations",
+        "No heap allocation",
+        "Only the control block"
+      ],
+      "correctIndex": 0,
+      "explanation": "make_shared combines the reference-count control block and T object into one allocation, improving cache locality and speed."
+    },
+    {
+      "id": "cpp-h-025",
+      "text": "In C++, what is a subtle downside of `std::make_shared<LargeObj>()` when `std::weak_ptr`s outlive all `std::shared_ptr`s?",
+      "options": [
+        "weak_ptr cannot lock()",
+        "The memory for LargeObj (combined with the control block) cannot be freed until all weak_ptrs expire",
+        "The destructor of LargeObj is delayed",
+        "Reference counts overflow"
+      ],
+      "correctIndex": 1,
+      "explanation": "Although LargeObj's destructor runs when strong count hits 0, the shared memory block stays allocated until weak count also hits 0."
+    },
+    {
+      "id": "cpp-h-026",
+      "text": "In C++, what is the \"Static Initialization Order Fiasco\"?",
+      "options": [
+        "Local static variables are not thread-safe",
+        "constexpr variables initialize at runtime",
+        "The initialization order of non-local static/global objects across different translation units is unspecified",
+        "Static members cannot be const"
+      ],
+      "correctIndex": 2,
+      "explanation": "Global objects in different .cpp files have unspecified initialization order; Meyer's singleton (function-local static) avoids this."
+    },
+    {
+      "id": "cpp-h-027",
+      "text": "In C++11 and later, what does the standard guarantee about initializing a function-local `static` variable?",
+      "options": [
+        "It is initialized before main()",
+        "It requires manual std::mutex locking",
+        "It is re-initialized on every call",
+        "Thread-safe initialization (Magic Statics): exactly one thread initializes it while others wait"
+      ],
+      "correctIndex": 3,
+      "explanation": "Since C++11, block-scope static variable initialization is guaranteed to be thread-safe."
+    },
+    {
+      "id": "cpp-h-028",
+      "text": "In C++, what does `std::string_view sv = std::string(\"hello\");` create?",
+      "options": [
+        "A dangling string_view pointing to a destroyed temporary std::string",
+        "A valid lifetime-extended string_view",
+        "A compilation error",
+        "An owning copy of \"hello\""
+      ],
+      "correctIndex": 0,
+      "explanation": "The temporary std::string is destroyed at the semicolon, leaving sv dangling (unlike binding to a const std::string&)."
+    },
+    {
+      "id": "cpp-h-029",
+      "text": "In C++, what does `inline` on a function or variable (C++17 `inline int x = 5;`) in a header file primarily mean to the linker?",
+      "options": [
+        "The compiler must inline every call",
+        "Multiple identical definitions across translation units are permitted and merged (ODR exemption)",
+        "The symbol has internal linkage",
+        "It is stored in CPU cache"
+      ],
+      "correctIndex": 1,
+      "explanation": "inline allows a function or variable to be defined in multiple translation units (e.g., via a header) without violating the One Definition Rule."
+    },
+    {
+      "id": "cpp-h-030",
+      "text": "In C++, what is the output of:\nauto a = 1; auto b = 2.5;\nstd::cout << typeid(a + b).name() << \" \" << (a + b);",
+      "options": [
+        "int 3",
+        "double 3",
+        "double 3.5",
+        "Compilation error"
+      ],
+      "correctIndex": 2,
+      "explanation": "Usual arithmetic conversions promote int a to double before adding 2.5, yielding double 3.5."
+    },
+    {
+      "id": "cpp-h-031",
+      "text": "In C++, what does `std::atomic<int>::fetch_add(1, std::memory_order_relaxed)` guarantee?",
+      "options": [
+        "Sequential consistency across all variables",
+        "Acquire-release barrier for non-atomic writes",
+        "Mutex-like mutual exclusion for surrounding code",
+        "Atomicity of the increment itself, with no ordering constraints on other memory operations"
+      ],
+      "correctIndex": 3,
+      "explanation": "memory_order_relaxed guarantees atomicity and modification order of that atomic variable without inter-thread synchronization barriers."
+    },
+    {
+      "id": "cpp-h-032",
+      "text": "In C++, what is `std::bit_cast<uint32_t>(floatVal)` (C++20) used for?",
+      "options": [
+        "Reinterpreting the object representation bits of one trivially copyable type as another without undefined behavior",
+        "Converting float to rounded int",
+        "Dynamic polymorphic casting",
+        "Removing const"
+      ],
+      "correctIndex": 0,
+      "explanation": "std::bit_cast safely reinterprets the raw bytes between same-sized trivially copyable types without violating strict aliasing."
+    },
+    {
+      "id": "cpp-h-033",
+      "text": "In C++, why does `std::map<Key, Val>` require `Key` to have a strict weak ordering (`operator<` by default)?",
+      "options": [
+        "For hashing buckets",
+        "To maintain a balanced binary search tree and determine key equivalence via !(a < b) && !(b < a)",
+        "To sort values",
+        "To allocate contiguous memory"
+      ],
+      "correctIndex": 1,
+      "explanation": "Ordered associative containers rely on strict weak ordering for tree placement and equivalence."
+    },
+    {
+      "id": "cpp-h-034",
+      "text": "In C++, what is the Rule of Zero?",
+      "options": [
+        "Classes should have zero constructors",
+        "All functions must be noexcept",
+        "Classes that do not directly manage raw resources should define no custom destructor/copy/move, delegating to RAII members like unique_ptr/vector",
+        "Never use templates"
+      ],
+      "correctIndex": 2,
+      "explanation": "By composing RAII types (std::string, std::vector, std::unique_ptr), classes get correct copy/move/destruction automatically."
+    },
+    {
+      "id": "cpp-h-035",
+      "text": "In C++, what is `std::tie(a, b) = std::make_pair(1, 2);` doing?",
+      "options": [
+        "Creates a new pair of copies",
+        "Swaps a and b",
+        "Causes a compile error",
+        "Creates a tuple of lvalue references to assign 1 to a and 2 to b"
+      ],
+      "correctIndex": 3,
+      "explanation": "std::tie constructs a tuple of lvalue references, allowing tuple/pair assignment to unpack into existing variables."
+    },
+    {
+      "id": "cpp-h-036",
+      "text": "In C++, what does `[[fallthrough]];` (C++17) inside a `switch` case do?",
+      "options": [
+        "Documents intentional fallthrough and suppresses compiler fallthrough warnings",
+        "Breaks out of the switch",
+        "Restarts the switch",
+        "Forces a runtime check"
+      ],
+      "correctIndex": 0,
+      "explanation": "[[fallthrough]]; is a standard attribute indicating that omitting break in a switch case is intentional."
+    },
+    {
+      "id": "cpp-h-037",
+      "text": "In C++, what happens if you return a reference `int&` to a local non-static variable from a function?",
+      "options": [
+        "The variable's lifetime is extended",
+        "Undefined behavior: the reference dangles immediately when the function returns",
+        "Compilation error always",
+        "It returns a copy"
+      ],
+      "correctIndex": 1,
+      "explanation": "The local variable is destroyed upon return, leaving a dangling reference whose use is undefined behavior."
+    },
+    {
+      "id": "cpp-h-038",
+      "text": "In C++, what does `virtual void f() override final;` mean?",
+      "options": [
+        "f is pure virtual",
+        "f cannot be called",
+        "f overrides a base virtual function and cannot be overridden in any further derived class",
+        "Syntax error: override and final cannot be combined"
+      ],
+      "correctIndex": 2,
+      "explanation": "Combining override and final verifies a base virtual method is overridden and seals it against further overrides."
+    },
+    {
+      "id": "cpp-h-039",
+      "text": "In C++20, what is `std::jthread` compared to `std::thread`?",
+      "options": [
+        "A green thread",
+        "A detached-only thread",
+        "A single-core thread",
+        "A thread that automatically joins on destruction and supports cooperative stop_token cancellation"
+      ],
+      "correctIndex": 3,
+      "explanation": "std::jthread (joining thread) requests stop and calls join() in its destructor, preventing std::terminate bugs."
+    },
+    {
+      "id": "cpp-h-040",
+      "text": "In C++, what is the output of:\nint x = 10;\nint& r = x;\nr = 20;\nstd::cout << x;",
+      "options": [
+        "20",
+        "10",
+        "Compilation error",
+        "0"
+      ],
+      "correctIndex": 0,
+      "explanation": "r is an alias for x, so assigning 20 to r modifies x directly."
+    },
+    {
+      "id": "cpp-h-041",
+      "text": "In C++, what does `consteval` (C++20) enforce compared to `constexpr`?",
+      "options": [
+        "The function can run at runtime or compile time",
+        "The function is an immediate function that MUST be evaluated at compile time",
+        "The function is inline",
+        "The function is thread-safe"
+      ],
+      "correctIndex": 1,
+      "explanation": "Unlike constexpr, every call to a consteval function must produce a compile-time constant."
+    },
+    {
+      "id": "cpp-h-042",
+      "text": "In C++, what is a `std::tuple<int, double, char>`'s advantage over a `struct`?",
+      "options": [
+        "Named fields",
+        "Faster memory access",
+        "Generic index/type-based compile-time access (std::get<I>) in variadic templates",
+        "Dynamic runtime resizing"
+      ],
+      "correctIndex": 2,
+      "explanation": "std::tuple works naturally with variadic templates and structured bindings where field names are not fixed."
+    },
+    {
+      "id": "cpp-h-043",
+      "text": "In C++, what does `std::visit(visitor, var)` do on a `std::variant`?",
+      "options": [
+        "Iterates over all possible types",
+        "Converts the variant to std::any",
+        "Checks if the variant is empty",
+        "Dispatches to the overload matching the currently active type held in var"
+      ],
+      "correctIndex": 3,
+      "explanation": "std::visit invokes the callable visitor with the active alternative stored in the std::variant."
+    },
+    {
+      "id": "cpp-h-044",
+      "text": "In C++, what is the output of:\nstd::vector<int> v{1, 2, 3};\nv.clear();\nstd::cout << v.size() << \" \" << (v.capacity() >= 3);",
+      "options": [
+        "0 1",
+        "0 0",
+        "3 1",
+        "3 0"
+      ],
+      "correctIndex": 0,
+      "explanation": "clear() destroys elements and sets size() to 0, while typically leaving capacity() unchanged (>= 3)."
+    },
+    {
+      "id": "cpp-h-045",
+      "text": "In C++, what is the \"Diamond Problem\" in multiple inheritance, and how is it solved?",
+      "options": [
+        "Solved with static inheritance",
+        "Solved with `virtual` inheritance so only one shared Base subobject exists",
+        "Solved with friend classes",
+        "Impossible in C++"
+      ],
+      "correctIndex": 1,
+      "explanation": "Virtual inheritance (class B : virtual public A) ensures a single shared A subobject in the most-derived class."
+    },
+    {
+      "id": "cpp-h-046",
+      "text": "In C++, what does `operator<=>` (the spaceship operator in C++20) compute?",
+      "options": [
+        "Bitwise swap",
+        "Pointer distance",
+        "Three-way comparison returning an ordering category (less, equal/equivalent, greater)",
+        "Exponentiation"
+      ],
+      "correctIndex": 2,
+      "explanation": "The three-way comparison operator <=> can automatically synthesize ==, !=, <, <=, >, >= when defaulted."
+    },
+    {
+      "id": "cpp-h-047",
+      "text": "In C++, what is `std::unique_lock<std::mutex>` able to do that `std::lock_guard<std::mutex>` cannot?",
+      "options": [
+        "Lock multiple threads simultaneously without blocking",
+        "Skip unlocking on destruction",
+        "Avoid using a mutex",
+        "Be manually unlocked/relocked, moved, deferred, or used with std::condition_variable"
+      ],
+      "correctIndex": 3,
+      "explanation": "std::unique_lock supports deferred locking, manual unlock/lock, move ownership, and condition_variable::wait."
+    },
+    {
+      "id": "cpp-h-048",
+      "text": "In C++, why should `std::condition_variable::wait` always be used with a predicate (or `while` loop)?",
+      "options": [
+        "To guard against spurious wakeups and missed state checks",
+        "Because wait() only works once",
+        "To unlock the CPU",
+        "Because mutexes are recursive"
+      ],
+      "correctIndex": 0,
+      "explanation": "OS condition variables can wake up spuriously, so waiting with a predicate re-checks the actual condition."
+    },
+    {
+      "id": "cpp-h-049",
+      "text": "In C++, what does `std::filesystem::path` (C++17 `<filesystem>`) represent?",
+      "options": [
+        "An open file handle",
+        "A portable representation of a filesystem path with / operator joining",
+        "A network URL",
+        "A memory-mapped buffer"
+      ],
+      "correctIndex": 1,
+      "explanation": "std::filesystem::path abstracts OS path separators and file operations portably."
+    },
+    {
+      "id": "cpp-h-050",
+      "text": "In C++, what is the output of:\nint a = 5;\nint b = (a++, ++a);\nstd::cout << b;",
+      "options": [
+        "5",
+        "6",
+        "7",
+        "Undefined behavior"
+      ],
+      "correctIndex": 2,
+      "explanation": "The comma operator introduces a sequence point after its left operand: a++ makes a = 6, then ++a makes a = 7 and yields 7."
+    }
+  ]
+}

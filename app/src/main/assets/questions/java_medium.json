@@ -1,0 +1,604 @@
+{
+  "questions": [
+    {
+      "id": "java-m-001",
+      "text": "In Java, what is the contract between `equals(Object)` and `hashCode()`?",
+      "options": [
+        "If two objects have the same hashCode, they must be equal",
+        "If two objects are equal according to equals(), they must return the same hashCode()",
+        "hashCode() must return unique values for unequal objects",
+        "equals() calls hashCode() automatically"
+      ],
+      "correctIndex": 1,
+      "explanation": "Equal objects must produce identical hash codes, though unequal objects may share a hash code (collision)."
+    },
+    {
+      "id": "java-m-002",
+      "text": "In Java, what is the difference between checked and unchecked exceptions?",
+      "options": [
+        "Checked exceptions cannot be caught",
+        "Unchecked exceptions extend java.lang.Exception directly",
+        "Checked exceptions must be caught or declared with throws; unchecked exceptions (RuntimeException/Error) do not",
+        "There is no difference at compile time"
+      ],
+      "correctIndex": 2,
+      "explanation": "The compiler enforces handling or declaring checked exceptions, whereas RuntimeException and Error subclasses are unchecked."
+    },
+    {
+      "id": "java-m-003",
+      "text": "In Java, what is the output of:\nString a = \"hello\";\nString b = new String(\"hello\");\nSystem.out.println((a == b) + \" \" + a.equals(b));",
+      "options": [
+        "true true",
+        "false false",
+        "true false",
+        "false true"
+      ],
+      "correctIndex": 3,
+      "explanation": "new String(\"hello\") creates a separate heap object, so == is false, while equals() compares contents and returns true."
+    },
+    {
+      "id": "java-m-004",
+      "text": "In Java, what does `List.of(\"a\", \"b\")` (Java 9+) return?",
+      "options": [
+        "An unmodifiable List that also forbids null elements",
+        "A mutable ArrayList",
+        "A synchronized Vector",
+        "A List that allows null elements"
+      ],
+      "correctIndex": 0,
+      "explanation": "List.of() creates an unmodifiable List; calling add/set throws UnsupportedOperationException and passing null throws NullPointerException."
+    },
+    {
+      "id": "java-m-005",
+      "text": "In Java, what does `Optional.ofNullable(val).orElse(\"default\")` do when `val` is `null`?",
+      "options": [
+        "Throws NullPointerException",
+        "Returns \"default\"",
+        "Returns Optional.empty()",
+        "Throws NoSuchElementException"
+      ],
+      "correctIndex": 1,
+      "explanation": "ofNullable(null) produces an empty Optional, and orElse(\"default\") returns the fallback value."
+    },
+    {
+      "id": "java-m-006",
+      "text": "In Java, what is the difference between `orElse(compute())` and `orElseGet(() -> compute())` on a non-empty `Optional`?",
+      "options": [
+        "orElseGet throws an exception",
+        "There is no difference",
+        "orElse always evaluates compute() eagerly even when Optional is present; orElseGet invokes the Supplier lazily only if empty",
+        "orElse caches the result"
+      ],
+      "correctIndex": 2,
+      "explanation": "Arguments to orElse() are evaluated eagerly before the call, whereas orElseGet() executes its Supplier only when the Optional is empty."
+    },
+    {
+      "id": "java-m-007",
+      "text": "In Java, what does `stream.filter(x -> x > 2).map(x -> x * 10).toList()` (Java 16+) return for `List.of(1, 2, 3, 4)`?",
+      "options": [
+        "[10, 20, 30, 40]",
+        "[3, 4]",
+        "[20, 30, 40]",
+        "[30, 40]"
+      ],
+      "correctIndex": 3,
+      "explanation": "filter keeps [3, 4] and map multiplies each by 10, producing an unmodifiable list [30, 40]."
+    },
+    {
+      "id": "java-m-008",
+      "text": "In Java, what does `Collections.unmodifiableList(backingList)` do if `backingList` is later mutated?",
+      "options": [
+        "The unmodifiable view reflects the changes made through backingList",
+        "It creates an isolated immutable copy",
+        "backingList becomes immutable too",
+        "It throws ConcurrentModificationException on mutation"
+      ],
+      "correctIndex": 0,
+      "explanation": "Collections.unmodifiableList wraps the original list in a read-only view rather than copying it (unlike List.copyOf)."
+    },
+    {
+      "id": "java-m-009",
+      "text": "In Java, why does `StringBuilder` outperform `String` concatenation with `+` inside a loop?",
+      "options": [
+        "StringBuilder runs on multiple threads",
+        "String is immutable so each + in a loop allocates a new String, whereas StringBuilder appends in an internal mutable buffer",
+        "String uses disk storage",
+        "StringBuilder skips UTF-16 encoding"
+      ],
+      "correctIndex": 1,
+      "explanation": "Repeatedly concatenating immutable Strings in a loop creates O(N^2) intermediate character copies, which StringBuilder avoids."
+    },
+    {
+      "id": "java-m-010",
+      "text": "In Java, what is the difference between `StringBuffer` and `StringBuilder`?",
+      "options": [
+        "StringBuffer is immutable",
+        "StringBuilder is thread-safe",
+        "StringBuffer has synchronized methods (thread-safe); StringBuilder is unsynchronized and faster for single-threaded use",
+        "StringBuffer only works with ASCII"
+      ],
+      "correctIndex": 2,
+      "explanation": "Both share the same API, but StringBuffer synchronizes its methods whereas StringBuilder avoids synchronization overhead."
+    },
+    {
+      "id": "java-m-011",
+      "text": "In Java, what does `ConcurrentHashMap` allow that `HashMap` does not?",
+      "options": [
+        "Null keys and null values",
+        "Sorted key iteration",
+        "Guaranteed insertion order",
+        "Safe concurrent reads and updates from multiple threads without external synchronization"
+      ],
+      "correctIndex": 3,
+      "explanation": "ConcurrentHashMap is designed for thread-safe concurrent access (and forbids null keys and null values)."
+    },
+    {
+      "id": "java-m-012",
+      "text": "In Java, what happens when you modify a `ArrayList` structurally (e.g., `list.remove(x)`) inside a standard for-each loop over `list`?",
+      "options": [
+        "Throws ConcurrentModificationException",
+        "Skips the next element silently",
+        "Works safely",
+        "Throws UnsupportedOperationException"
+      ],
+      "correctIndex": 0,
+      "explanation": "ArrayList's fail-fast iterator detects structural modification outside Iterator.remove() and throws ConcurrentModificationException."
+    },
+    {
+      "id": "java-m-013",
+      "text": "In Java, what is a functional interface?",
+      "options": [
+        "An interface with no methods",
+        "An interface with exactly one abstract method (SAM), usable as a lambda target",
+        "An interface extending Function",
+        "Any abstract class"
+      ],
+      "correctIndex": 1,
+      "explanation": "A functional interface has a single abstract method (plus any number of default or static methods) and can be implemented via a lambda."
+    },
+    {
+      "id": "java-m-014",
+      "text": "In Java, what does `map.computeIfAbsent(key, k -> new ArrayList<>())` do?",
+      "options": [
+        "Always replaces the existing value",
+        "Returns null if key is absent",
+        "Returns the existing value if present, or computes, inserts, and returns the new value if absent",
+        "Throws if key is present"
+      ],
+      "correctIndex": 2,
+      "explanation": "computeIfAbsent lazily creates and stores the value only when the key is missing or mapped to null."
+    },
+    {
+      "id": "java-m-015",
+      "text": "In Java, what does `TreeMap` guarantee compared to `HashMap`?",
+      "options": [
+        "O(1) lookup",
+        "Allows null keys",
+        "Preserves insertion order",
+        "Maintains keys in sorted (natural or Comparator) order with O(log n) operations"
+      ],
+      "correctIndex": 3,
+      "explanation": "TreeMap is a Red-Black tree NavigableMap that keeps keys sorted."
+    },
+    {
+      "id": "java-m-016",
+      "text": "In Java, which `Map` implementation preserves insertion order (or access order)?",
+      "options": [
+        "LinkedHashMap",
+        "HashMap",
+        "TreeMap",
+        "ConcurrentHashMap"
+      ],
+      "correctIndex": 0,
+      "explanation": "LinkedHashMap maintains a doubly-linked list across entries to preserve insertion order (or LRU access order)."
+    },
+    {
+      "id": "java-m-017",
+      "text": "In Java, what is the `volatile` keyword used for on a shared field?",
+      "options": [
+        "Makes compound operations like count++ atomic",
+        "Ensures reads and writes go directly to main memory, guaranteeing cross-thread visibility and preventing reordering",
+        "Locks the object monitor",
+        "Prevents garbage collection"
+      ],
+      "correctIndex": 1,
+      "explanation": "volatile establishes a happens-before visibility guarantee for reads/writes of that variable, though it does not make count++ atomic."
+    },
+    {
+      "id": "java-m-018",
+      "text": "In Java, what is the difference between `Comparable<T>` and `Comparator<T>`?",
+      "options": [
+        "Comparable is in java.util; Comparator is in java.lang",
+        "Comparator defines natural ordering inside T",
+        "Comparable defines a class's natural ordering via compareTo(T); Comparator defines an external ordering via compare(T, T)",
+        "They are identical"
+      ],
+      "correctIndex": 2,
+      "explanation": "Comparable is implemented by the class itself (compareTo), while Comparator is a separate strategy (compare) allowing multiple sort orders."
+    },
+    {
+      "id": "java-m-019",
+      "text": "In Java, what does `try (var in = new FileInputStream(path)) { ... }` guarantee?",
+      "options": [
+        "FileNotFoundException is suppressed",
+        "The file is deleted afterward",
+        "The stream is buffered automatically",
+        "in.close() is called automatically when the try block exits, even if an exception occurs"
+      ],
+      "correctIndex": 3,
+      "explanation": "try-with-resources ensures every declared AutoCloseable resource is closed in reverse declaration order on exit."
+    },
+    {
+      "id": "java-m-020",
+      "text": "In Java, what is a `static` nested class (`static class Node`) vs an inner class (`class Node`)?",
+      "options": [
+        "A static nested class has no implicit reference to an outer class instance",
+        "A static nested class cannot have instance fields",
+        "An inner class cannot access private outer members",
+        "They are identical"
+      ],
+      "correctIndex": 0,
+      "explanation": "A non-static inner class holds an implicit reference to its enclosing instance, whereas a static nested class does not."
+    },
+    {
+      "id": "java-m-021",
+      "text": "In Java, what does `String.join(\"-\", \"a\", \"b\", \"c\")` return?",
+      "options": [
+        "\"-a-b-c-\"",
+        "\"a-b-c\"",
+        "\"abc\"",
+        "\"a,b,c\""
+      ],
+      "correctIndex": 1,
+      "explanation": "String.join concatenates elements with the delimiter between them, returning \"a-b-c\"."
+    },
+    {
+      "id": "java-m-022",
+      "text": "In Java 17, what does a `sealed` class or interface specify with `permits`?",
+      "options": [
+        "Which packages may import it",
+        "Which threads may instantiate it",
+        "The exact closed list of classes/interfaces allowed to extend or implement it",
+        "Which methods are final"
+      ],
+      "correctIndex": 2,
+      "explanation": "Sealed types restrict which classes or interfaces may directly extend or implement them."
+    },
+    {
+      "id": "java-m-023",
+      "text": "In Java 16+, what does pattern matching for `instanceof` (`if (obj instanceof String s)`) allow?",
+      "options": [
+        "Mutating obj's runtime class",
+        "Matching primitive types",
+        "Skipping null checks only",
+        "Declaring a typed pattern variable s in scope when the check succeeds, without an explicit cast"
+      ],
+      "correctIndex": 3,
+      "explanation": "Pattern matching for instanceof binds s directly as a String when obj is an instance of String."
+    },
+    {
+      "id": "java-m-024",
+      "text": "In Java, what is the output of:\nrecord Point(int x, int y) {}\nvar p = new Point(3, 4);\nSystem.out.println(p.x() + p.y());",
+      "options": [
+        "7",
+        "Compilation error: x() does not exist",
+        "34",
+        "0"
+      ],
+      "correctIndex": 0,
+      "explanation": "Java records generate accessor methods named after the components (p.x(), p.y()), so 3 + 4 prints 7."
+    },
+    {
+      "id": "java-m-025",
+      "text": "In Java, what is `Collectors.groupingBy(Person::city)` used for on a `Stream<Person>`?",
+      "options": [
+        "Sorting Persons by city",
+        "Collecting elements into a Map<String, List<Person>> grouped by city",
+        "Removing duplicate cities",
+        "Counting total Persons"
+      ],
+      "correctIndex": 1,
+      "explanation": "Collectors.groupingBy groups stream elements by a classifier function into a Map of lists."
+    },
+    {
+      "id": "java-m-026",
+      "text": "In Java, what is the difference between `Stream.map` and `Stream.flatMap`?",
+      "options": [
+        "map filters elements",
+        "flatMap runs in parallel automatically",
+        "map transforms 1-to-1; flatMap maps each element to a Stream and flattens all resulting streams into one",
+        "flatMap only works on Lists of Strings"
+      ],
+      "correctIndex": 2,
+      "explanation": "flatMap transforms each element into a Stream<R> and concatenates those streams into a single Stream<R>."
+    },
+    {
+      "id": "java-m-027",
+      "text": "In Java, what does `synchronized` on an instance method acquire a lock on?",
+      "options": [
+        "The Class object",
+        "A global JVM lock",
+        "Each method parameter",
+        "The this object instance's monitor"
+      ],
+      "correctIndex": 3,
+      "explanation": "An instance synchronized method acquires the intrinsic monitor lock of this (whereas a static synchronized method locks ClassName.class)."
+    },
+    {
+      "id": "java-m-028",
+      "text": "In Java, what is `ExecutorService` used for?",
+      "options": [
+        "Managing and reusing thread pools to execute Runnable/Callable tasks asynchronously",
+        "Compiling Java bytecode",
+        "Serializing objects to JSON",
+        "Handling HTTP requests"
+      ],
+      "correctIndex": 0,
+      "explanation": "ExecutorService decouples task submission from thread creation and lifecycle management."
+    },
+    {
+      "id": "java-m-029",
+      "text": "In Java, how does `Callable<V>` differ from `Runnable`?",
+      "options": [
+        "Runnable can return a value",
+        "Callable<V> returns a typed result V and can throw checked exceptions",
+        "Callable cannot be submitted to an ExecutorService",
+        "Runnable runs on a separate process"
+      ],
+      "correctIndex": 1,
+      "explanation": "Callable.call() returns a value of type V and may throw Exception, whereas Runnable.run() returns void and cannot throw checked exceptions."
+    },
+    {
+      "id": "java-m-030",
+      "text": "In Java, what does `AtomicInteger.incrementAndGet()` guarantee?",
+      "options": [
+        "Requires a synchronized block around it",
+        "Caches the value per thread",
+        "Atomically increments the value and returns the updated value without explicit locks",
+        "Throws if called from two threads"
+      ],
+      "correctIndex": 2,
+      "explanation": "AtomicInteger uses hardware CAS (Compare-And-Swap) instructions for thread-safe atomic increments."
+    },
+    {
+      "id": "java-m-031",
+      "text": "In Java, what is the output of:\nint x = 1;\nint y = switch (x) { case 1 -> 10; default -> 20; };\nSystem.out.println(y);",
+      "options": [
+        "1",
+        "20",
+        "Compilation error",
+        "10"
+      ],
+      "correctIndex": 3,
+      "explanation": "Java 14+ switch expressions with arrow labels (->) return the matching branch value without fallthrough."
+    },
+    {
+      "id": "java-m-032",
+      "text": "In Java 15+, how are text blocks (multi-line strings) delimited?",
+      "options": [
+        "Triple double quotes \"\"\"...\"\"\"",
+        "Triple single quotes '''...'''",
+        "Backticks ```...```",
+        "Raw prefix r\"...\""
+      ],
+      "correctIndex": 0,
+      "explanation": "Java text blocks open with \"\"\" followed by a newline and close with \"\"\"."
+    },
+    {
+      "id": "java-m-033",
+      "text": "In Java, what does `Arrays.asList(1, 2, 3)` return?",
+      "options": [
+        "A resizable ArrayList allowing add/remove",
+        "A fixed-size List backed by the array (set() works, add/remove throw UnsupportedOperationException)",
+        "An immutable List.of()",
+        "A HashSet"
+      ],
+      "correctIndex": 1,
+      "explanation": "Arrays.asList returns a fixed-size list view backed by the underlying array, so structural resizing is disallowed."
+    },
+    {
+      "id": "java-m-034",
+      "text": "In Java, what does `ArrayDeque` provide that makes it preferred over `java.util.Stack`?",
+      "options": [
+        "Synchronization on every method",
+        "Null element support",
+        "Faster unsynchronized LIFO stack and FIFO queue operations without Vector locking overhead",
+        "Sorted ordering"
+      ],
+      "correctIndex": 2,
+      "explanation": "ArrayDeque avoids the legacy synchronized Vector overhead of Stack and is faster for both stacks and queues."
+    },
+    {
+      "id": "java-m-035",
+      "text": "In Java, what does `Objects.requireNonNull(arg, \"msg\")` do when `arg` is `null`?",
+      "options": [
+        "Returns \"msg\"",
+        "Returns null",
+        "Throws IllegalArgumentException",
+        "Throws NullPointerException with message \"msg\""
+      ],
+      "correctIndex": 3,
+      "explanation": "Objects.requireNonNull validates non-null arguments and throws NullPointerException with the given message if null."
+    },
+    {
+      "id": "java-m-036",
+      "text": "In Java, what is method overriding vs method overloading?",
+      "options": [
+        "Overriding redefines an inherited instance method with the same signature; overloading defines multiple methods with the same name and different parameters",
+        "Overloading happens at runtime; overriding at compile time",
+        "Overriding can change parameter types",
+        "Static methods can be overridden"
+      ],
+      "correctIndex": 0,
+      "explanation": "Overriding provides a subclass implementation (runtime polymorphism), while overloading differentiates by parameter list (compile-time)."
+    },
+    {
+      "id": "java-m-037",
+      "text": "In Java, what happens if a subclass defines a `static` method with the same signature as a `static` method in its superclass?",
+      "options": [
+        "It overrides it polymorphically",
+        "It hides the superclass static method (method hiding, resolved by reference type at compile time)",
+        "Compilation error",
+        "Throws AbstractMethodError"
+      ],
+      "correctIndex": 1,
+      "explanation": "Static methods are not polymorphic; declaring the same static signature in a subclass hides rather than overrides the superclass method."
+    },
+    {
+      "id": "java-m-038",
+      "text": "In Java, what is the `default` method feature in an interface (Java 8+)?",
+      "options": [
+        "A private constructor inside an interface",
+        "A method that cannot be overridden",
+        "An instance method with a body inside an interface that implementing classes inherit unless overridden",
+        "A static utility method"
+      ],
+      "correctIndex": 2,
+      "explanation": "Default methods allow interfaces to provide concrete method implementations without breaking existing implementations."
+    },
+    {
+      "id": "java-m-039",
+      "text": "In Java, what does `PriorityQueue<Integer>` poll first by default?",
+      "options": [
+        "The largest integer",
+        "The most recently added integer",
+        "A random integer",
+        "The smallest integer (min-heap)"
+      ],
+      "correctIndex": 3,
+      "explanation": "PriorityQueue orders elements according to their natural ordering by default, acting as a min-heap."
+    },
+    {
+      "id": "java-m-040",
+      "text": "In Java, what is the output of:\nString s = \"a,b,c\";\nSystem.out.println(s.split(\",\").length);",
+      "options": [
+        "3",
+        "2",
+        "5",
+        "1"
+      ],
+      "correctIndex": 0,
+      "explanation": "split(\",\") splits \"a,b,c\" into [\"a\", \"b\", \"c\"], whose length is 3."
+    },
+    {
+      "id": "java-m-041",
+      "text": "In Java, what does `System.arraycopy` do?",
+      "options": [
+        "Creates a deep clone of objects",
+        "Copies a range of elements from a source array to a destination array natively",
+        "Sorts an array",
+        "Resizes an array in place"
+      ],
+      "correctIndex": 1,
+      "explanation": "System.arraycopy is a fast native method for copying elements between arrays (even overlapping regions of the same array)."
+    },
+    {
+      "id": "java-m-042",
+      "text": "In Java, what is `CompletableFuture.supplyAsync(...)` used for?",
+      "options": [
+        "Synchronous file I/O",
+        "Blocking the main thread",
+        "Running an asynchronous computation that produces a result and supports non-blocking chaining",
+        "Replacing Garbage Collection"
+      ],
+      "correctIndex": 2,
+      "explanation": "CompletableFuture represents a future result with fluent async composition methods like thenApply and thenCompose."
+    },
+    {
+      "id": "java-m-043",
+      "text": "In Java, what is the purpose of `@FunctionalInterface`?",
+      "options": [
+        "Required for any lambda to compile",
+        "Generates a default implementation",
+        "Makes all methods static",
+        "Optional compiler check ensuring the interface has exactly one abstract method"
+      ],
+      "correctIndex": 3,
+      "explanation": "@FunctionalInterface is an informative annotation that causes a compile error if the interface does not have exactly one abstract method."
+    },
+    {
+      "id": "java-m-044",
+      "text": "In Java, what does `Collections.binarySearch(sortedList, key)` return when `key` is NOT found?",
+      "options": [
+        "A negative value (-(insertionPoint) - 1)",
+        "null",
+        "0",
+        "Throws NoSuchElementException"
+      ],
+      "correctIndex": 0,
+      "explanation": "When absent, binarySearch returns (-(insertion point) - 1), which is always negative."
+    },
+    {
+      "id": "java-m-045",
+      "text": "In Java, what is the difference between `throw` and `throws`?",
+      "options": [
+        "They are interchangeable",
+        "throw explicitly throws an exception instance; throws declares exception types in a method signature",
+        "throws is used inside catch blocks",
+        "throw is only for unchecked exceptions"
+      ],
+      "correctIndex": 1,
+      "explanation": "throw is a statement that throws an object; throws is a clause in a method/constructor header."
+    },
+    {
+      "id": "java-m-046",
+      "text": "In Java, what does `List.copyOf(original)` (Java 10+) return?",
+      "options": [
+        "A mutable ArrayList",
+        "A synchronized view of original",
+        "An unmodifiable List copy decoupled from later mutations to original",
+        "A shallow Set"
+      ],
+      "correctIndex": 2,
+      "explanation": "List.copyOf creates an unmodifiable snapshot copy (disallowing nulls), unlike Collections.unmodifiableList."
+    },
+    {
+      "id": "java-m-047",
+      "text": "In Java, what does `String::trim` vs `String::strip` (Java 11+) differ in?",
+      "options": [
+        "trim() removes all Unicode whitespace; strip() only ASCII <= 0x20",
+        "They are identical",
+        "strip() mutates the String",
+        "strip() removes all Unicode whitespace (Character.isWhitespace); trim() only removes characters <= '\\u0020'"
+      ],
+      "correctIndex": 3,
+      "explanation": "Java 11's strip() is Unicode-aware, whereas legacy trim() only strips code points <= U+0020."
+    },
+    {
+      "id": "java-m-048",
+      "text": "In Java, what is a `WeakHashMap` primarily used for?",
+      "options": [
+        "Caches where entries can be garbage-collected automatically when their keys are no longer strongly referenced elsewhere",
+        "Thread-safe maps",
+        "Sorted maps",
+        "Maps with weak values only"
+      ],
+      "correctIndex": 0,
+      "explanation": "WeakHashMap holds weak references to its keys, allowing GC to reclaim entries once keys become unreachable."
+    },
+    {
+      "id": "java-m-049",
+      "text": "In Java, what does `ThreadLocal<T>` provide?",
+      "options": [
+        "Shared state synchronized across all threads",
+        "A variable where each thread gets its own independently initialized copy",
+        "A daemon thread pool",
+        "Lock-free IPC"
+      ],
+      "correctIndex": 1,
+      "explanation": "ThreadLocal stores per-thread values so each thread accesses its own isolated instance."
+    },
+    {
+      "id": "java-m-050",
+      "text": "In Java, what is `EnumSet` compared to `HashSet` for enum elements?",
+      "options": [
+        "Slower and uses more memory",
+        "Allows null elements",
+        "A specialized high-performance Set backed by a bit vector (long)",
+        "Preserves random order"
+      ],
+      "correctIndex": 2,
+      "explanation": "EnumSet represents enum membership as a compact bitmask, making it much faster and smaller than HashSet."
+    }
+  ]
+}

@@ -1,0 +1,604 @@
+{
+  "questions": [
+    {
+      "id": "c-h-001",
+      "text": "In C, what is the output of:\nint a[3] = {10, 20, 30};\nprintf(\"%d\", 2[a]);",
+      "options": [
+        "Compilation error",
+        "30",
+        "10",
+        "20"
+      ],
+      "correctIndex": 1,
+      "explanation": "In C, a[2] is defined as *(a + 2), which is commutative with *(2 + a), so 2[a] evaluates to 30."
+    },
+    {
+      "id": "c-h-002",
+      "text": "In C, what does `sizeof(int) > -1` evaluate to on a typical 32-bit `int` platform?",
+      "options": [
+        "1 (true)",
+        "Compilation error",
+        "0 (false)",
+        "Undefined"
+      ],
+      "correctIndex": 2,
+      "explanation": "sizeof returns size_t (unsigned), so -1 is converted to a huge unsigned value (SIZE_MAX), making 4 > SIZE_MAX false (0)."
+    },
+    {
+      "id": "c-h-003",
+      "text": "In C, why is signed integer overflow (`INT_MAX + 1`) dangerous compared to unsigned integer overflow?",
+      "options": [
+        "Unsigned overflow throws an exception",
+        "Signed overflow always wraps to 0",
+        "Both wrap modulo 2^N identically",
+        "Signed overflow is undefined behavior, allowing compilers to optimize away checks assuming it never happens"
+      ],
+      "correctIndex": 3,
+      "explanation": "Unsigned arithmetic wraps modulo 2^N, whereas signed integer overflow is undefined behavior in C."
+    },
+    {
+      "id": "c-h-004",
+      "text": "In C, what is the output of:\nchar c = 127;\nunsigned char u = 255;\nprintf(\"%d\", (int)(u + 1));",
+      "options": [
+        "256",
+        "0",
+        "-128",
+        "255"
+      ],
+      "correctIndex": 0,
+      "explanation": "Because of integer promotion, u is promoted to int before adding 1, yielding 256 rather than wrapping as unsigned char."
+    },
+    {
+      "id": "c-h-005",
+      "text": "In C, what does `sizeof('a')` evaluate to (unlike C++)?",
+      "options": [
+        "1",
+        "sizeof(int)",
+        "sizeof(short)",
+        "2"
+      ],
+      "correctIndex": 1,
+      "explanation": "In C, character literals like 'a' have type int (not char), so sizeof('a') equals sizeof(int)."
+    },
+    {
+      "id": "c-h-006",
+      "text": "In C, what does `int x = 5; printf(\"%zu\", sizeof(x++)); printf(\" %d\", x);` print?",
+      "options": [
+        "4 6 (assuming 4-byte int)",
+        "1 6",
+        "4 5 (assuming 4-byte int)",
+        "Compilation error"
+      ],
+      "correctIndex": 2,
+      "explanation": "sizeof evaluates only the type of its operand at compile time (except VLAs) and does not evaluate x++, leaving x as 5."
+    },
+    {
+      "id": "c-h-007",
+      "text": "In C, what is the strict aliasing rule?",
+      "options": [
+        "Pointers cannot be cast to void *",
+        "Two pointers cannot point to the same array",
+        "All pointers must be const",
+        "Accessing an object through a pointer of an incompatible type (other than char/unsigned char) is undefined behavior"
+      ],
+      "correctIndex": 3,
+      "explanation": "Strict aliasing lets compilers assume pointers of unrelated types do not alias, except character types and compatible/signed-unsigned variants."
+    },
+    {
+      "id": "c-h-008",
+      "text": "In C, which pointer type is explicitly permitted to inspect the raw bytes of any object without violating strict aliasing?",
+      "options": [
+        "unsigned char * (or char *)",
+        "int *",
+        "void **",
+        "uint32_t *"
+      ],
+      "correctIndex": 0,
+      "explanation": "The C standard allows accessing any object's representation through a character type (char, signed char, unsigned char)."
+    },
+    {
+      "id": "c-h-009",
+      "text": "In C, what is the output of:\nint a = 1, b = 2, c;\nc = (a++, b += 3, a + b);\nprintf(\"%d\", c);",
+      "options": [
+        "3",
+        "7",
+        "6",
+        "2"
+      ],
+      "correctIndex": 1,
+      "explanation": "The comma operator evaluates left to right and yields the rightmost expression: a becomes 2, b becomes 5, and a + b is 7."
+    },
+    {
+      "id": "c-h-010",
+      "text": "In C, what is the difference between `void f()` and `void f(void)` in C17 and earlier?",
+      "options": [
+        "They are identical in C17",
+        "void f() forbids all arguments",
+        "void f() means unspecified parameters (no prototype), while void f(void) means zero parameters",
+        "void f(void) is a syntax error"
+      ],
+      "correctIndex": 2,
+      "explanation": "Prior to C23, () in a function declaration meant an unspecified parameter list, whereas (void) explicitly meant zero parameters."
+    },
+    {
+      "id": "c-h-011",
+      "text": "In C, what happens when you subtract two pointers `p2 - p1` pointing into the same `int` array?",
+      "options": [
+        "Returns the byte difference",
+        "Compilation error",
+        "Returns a void *",
+        "Returns ptrdiff_t equal to the number of int elements between them"
+      ],
+      "correctIndex": 3,
+      "explanation": "Pointer subtraction yields a signed ptrdiff_t representing the element count difference, scaled by sizeof(*p1)."
+    },
+    {
+      "id": "c-h-012",
+      "text": "In C, is forming a pointer one element past the end of an array (`&arr[N]`) valid?",
+      "options": [
+        "Yes, forming it is valid, though dereferencing it is undefined behavior",
+        "No, forming it is immediately undefined behavior",
+        "Yes, and dereferencing it returns 0",
+        "Only for char arrays"
+      ],
+      "correctIndex": 0,
+      "explanation": "The C standard permits computing and comparing a pointer one-past-the-end of an array, as long as it is not dereferenced."
+    },
+    {
+      "id": "c-h-013",
+      "text": "In C, what is a flexible array member in a `struct` (C99)?",
+      "options": [
+        "Any array of size 0",
+        "An incomplete array `int data[];` as the last member of a struct with at least one other named member",
+        "A pointer int *data inside a struct",
+        "A VLA inside a struct"
+      ],
+      "correctIndex": 1,
+      "explanation": "C99 allows a final unsized array member `type name[];` in a struct so variable-sized data can be allocated in one malloc."
+    },
+    {
+      "id": "c-h-014",
+      "text": "In C, what does `offsetof(struct S, field)` from `<stddef.h>` return?",
+      "options": [
+        "The size of field",
+        "The alignment of S",
+        "The byte offset of field from the start of struct S",
+        "The number of fields before field"
+      ],
+      "correctIndex": 2,
+      "explanation": "offsetof evaluates to a size_t constant giving the byte offset of a member within a struct."
+    },
+    {
+      "id": "c-h-015",
+      "text": "In C, what is the output of:\nint x = 1;\nint y = x << 1 + 2;\nprintf(\"%d\", y);",
+      "options": [
+        "4",
+        "3",
+        "2",
+        "8"
+      ],
+      "correctIndex": 3,
+      "explanation": "+ has higher precedence than <<, so 1 << (1 + 2) = 1 << 3 = 8."
+    },
+    {
+      "id": "c-h-016",
+      "text": "In C, what is the output of:\nint a = 0;\nif (a == 0) ; else printf(\"X\");\nprintf(\"Y\");",
+      "options": [
+        "Y",
+        "XY",
+        "X",
+        "Compilation error"
+      ],
+      "correctIndex": 0,
+      "explanation": "The semicolon after if (a == 0) is an empty null statement; else does not run, and printf(\"Y\") executes."
+    },
+    {
+      "id": "c-h-017",
+      "text": "In C, what does `#define STR(x) #x` produce when invoked as `STR(hello)`?",
+      "options": [
+        "hello",
+        "\"hello\"",
+        "Compilation error",
+        "\"x\""
+      ],
+      "correctIndex": 1,
+      "explanation": "The # stringizing operator in a macro converts the macro argument token sequence into a string literal."
+    },
+    {
+      "id": "c-h-018",
+      "text": "In C, what does the `##` preprocessor operator do inside a macro?",
+      "options": [
+        "Stringizes an argument",
+        "Creates a comment",
+        "Token-pastes (concatenates) two tokens into a single token",
+        "Checks if a macro is defined"
+      ],
+      "correctIndex": 2,
+      "explanation": "The ## token-pasting operator merges two adjacent preprocessing tokens into one token."
+    },
+    {
+      "id": "c-h-019",
+      "text": "In C, why does `i = i++ + 1;` cause undefined behavior?",
+      "options": [
+        "Because ++ has lower precedence than +",
+        "Because + cannot take a post-increment",
+        "Because i++ returns void",
+        "Because i is modified more than once between sequence points without sequencing"
+      ],
+      "correctIndex": 3,
+      "explanation": "Modifying a scalar object twice (via i++ and =) with no sequence point between them is undefined behavior in C."
+    },
+    {
+      "id": "c-h-020",
+      "text": "In C, what is the type of `\"hello\"`?",
+      "options": [
+        "char[6]",
+        "char *",
+        "const char *",
+        "char[5]"
+      ],
+      "correctIndex": 0,
+      "explanation": "In C, a string literal \"hello\" has array type char[6] (including '\\0'), which decays to char * in most expressions."
+    },
+    {
+      "id": "c-h-021",
+      "text": "In C, what does `int (*p)[4]` declare?",
+      "options": [
+        "An array of 4 int pointers",
+        "A pointer to an array of 4 ints",
+        "A function pointer returning int[4]",
+        "A 2D array of ints"
+      ],
+      "correctIndex": 1,
+      "explanation": "Parentheses bind *p first, making p a pointer to an array of 4 ints."
+    },
+    {
+      "id": "c-h-022",
+      "text": "In C, if `int (*p)[4] = &arr;`, what does `p + 1` advance the address by?",
+      "options": [
+        "sizeof(int)",
+        "1 byte",
+        "4 * sizeof(int)",
+        "sizeof(int *)"
+      ],
+      "correctIndex": 2,
+      "explanation": "Since p points to an int[4], incrementing p advances by the size of the entire 4-int array."
+    },
+    {
+      "id": "c-h-023",
+      "text": "In C, what does `setjmp` / `longjmp` perform?",
+      "options": [
+        "Thread creation",
+        "Heap compaction",
+        "Signal masking",
+        "Non-local jump unwinding the call stack back to a saved jmp_buf context"
+      ],
+      "correctIndex": 3,
+      "explanation": "setjmp saves the execution environment in jmp_buf and longjmp restores it, jumping across function frames."
+    },
+    {
+      "id": "c-h-024",
+      "text": "In C, why must local variables modified between `setjmp` and `longjmp` be declared `volatile`?",
+      "options": [
+        "Otherwise their values are indeterminate after longjmp if kept in registers",
+        "Because setjmp cannot read stack variables",
+        "To make them global",
+        "To prevent stack overflow"
+      ],
+      "correctIndex": 0,
+      "explanation": "Non-volatile automatic variables modified after setjmp may be restored to stale register values when longjmp returns."
+    },
+    {
+      "id": "c-h-025",
+      "text": "In C, what is the output of:\nint x = 012;\nprintf(\"%d\", x);",
+      "options": [
+        "12",
+        "10",
+        "18",
+        "Compilation error"
+      ],
+      "correctIndex": 1,
+      "explanation": "A leading 0 denotes an octal literal in C, so 012 equals 1*8 + 2 = 10 in decimal."
+    },
+    {
+      "id": "c-h-026",
+      "text": "In C, what does `printf(\"%d\", 1 == 2 == 0);` print?",
+      "options": [
+        "0",
+        "Compilation error",
+        "1",
+        "2"
+      ],
+      "correctIndex": 2,
+      "explanation": "== is left-associative: (1 == 2) evaluates to 0, and then (0 == 0) evaluates to 1."
+    },
+    {
+      "id": "c-h-027",
+      "text": "In C, what does `malloc(0)` return according to the C standard?",
+      "options": [
+        "Always NULL",
+        "Always a 1-byte pointer",
+        "Undefined crash",
+        "Either NULL or a unique pointer that can be passed to free() (never dereferenced)"
+      ],
+      "correctIndex": 3,
+      "explanation": "The C standard allows malloc(0) to return either NULL or a non-null pointer that must not be dereferenced and may be freed."
+    },
+    {
+      "id": "c-h-028",
+      "text": "In C, what is a compound literal in C99, such as `(int[]){1, 2, 3}`?",
+      "options": [
+        "An unnamed object with automatic (or static at file scope) storage duration",
+        "A compile-time constant only",
+        "A heap allocation",
+        "A syntax error"
+      ],
+      "correctIndex": 0,
+      "explanation": "Compound literals create an unnamed object in the current scope (or static storage at file scope) whose address can be taken."
+    },
+    {
+      "id": "c-h-029",
+      "text": "In C, what does `_Generic` (introduced in C11) enable?",
+      "options": [
+        "Runtime reflection",
+        "Compile-time type-generic expression selection based on an argument's type",
+        "Dynamic dispatch via vtables",
+        "Heap-allocated templates"
+      ],
+      "correctIndex": 1,
+      "explanation": "_Generic selects an expression at compile time based on the type of a controlling expression."
+    },
+    {
+      "id": "c-h-030",
+      "text": "In C, what is the output of:\nint x = 2;\nprintf(\"%d\", ~0);",
+      "options": [
+        "0",
+        "1",
+        "-1 (on two's complement systems)",
+        "INT_MAX"
+      ],
+      "correctIndex": 2,
+      "explanation": "Bitwise NOT ~0 flips all bits of 0 to 1s, which represents -1 in two's complement."
+    },
+    {
+      "id": "c-h-031",
+      "text": "In C, what happens if a function returns a pointer to a local (non-static) array?",
+      "options": [
+        "It works safely because arrays are heap-allocated",
+        "Compilation fails",
+        "The array becomes static automatically",
+        "The pointer becomes dangling when the function returns, causing undefined behavior if used"
+      ],
+      "correctIndex": 3,
+      "explanation": "Automatic local variables are destroyed when the function's stack frame ends, leaving a dangling pointer."
+    },
+    {
+      "id": "c-h-032",
+      "text": "In C, what does `do { ... } while (0)` in a multi-statement macro accomplish?",
+      "options": [
+        "Allows the macro to be safely used as a single statement before a semicolon (e.g., inside an unbraced if/else)",
+        "Runs the macro infinitely",
+        "Prevents variable shadowing",
+        "Forces inline expansion"
+      ],
+      "correctIndex": 0,
+      "explanation": "Wrapping macro statements in do { ... } while (0) absorbs a trailing semicolon cleanly inside if/else blocks."
+    },
+    {
+      "id": "c-h-033",
+      "text": "In C, what is the output of:\nunsigned int u = 1;\nprintf(\"%u\", u - 2);",
+      "options": [
+        "-1",
+        "UINT_MAX",
+        "0",
+        "Undefined behavior"
+      ],
+      "correctIndex": 1,
+      "explanation": "Unsigned subtraction wraps modulo 2^N, so 1u - 2u produces UINT_MAX."
+    },
+    {
+      "id": "c-h-034",
+      "text": "In C, why is `typedef struct Node Node;` useful inside a self-referential `struct Node { struct Node *next; };`?",
+      "options": [
+        "It allows struct Node to contain a Node by value",
+        "It removes padding",
+        "It lets you write Node * instead of struct Node * while still allowing the struct tag inside the definition",
+        "It allocates memory automatically"
+      ],
+      "correctIndex": 2,
+      "explanation": "The struct tag Node is in scope inside its own body for struct Node *next, while typedef creates the shorter alias Node."
+    },
+    {
+      "id": "c-h-035",
+      "text": "In C, what does `va_start(ap, last_arg)` in `<stdarg.h>` initialize?",
+      "options": [
+        "The return value of a function",
+        "A static buffer",
+        "A thread pool",
+        "A va_list to iterate over variadic arguments following last_arg"
+      ],
+      "correctIndex": 3,
+      "explanation": "va_start initializes a va_list object so va_arg can retrieve each variadic argument after the last named parameter."
+    },
+    {
+      "id": "c-h-036",
+      "text": "In C, what is the output of:\nint a[2][3] = {{1, 2, 3}, {4, 5, 6}};\nprintf(\"%d\", *(*(a + 1) + 2));",
+      "options": [
+        "6",
+        "5",
+        "4",
+        "3"
+      ],
+      "correctIndex": 0,
+      "explanation": "*(a + 1) selects row 1 ({4, 5, 6}), and *(*(a + 1) + 2) accesses column 2 of row 1, which is 6."
+    },
+    {
+      "id": "c-h-037",
+      "text": "In C, what happens when you compare two pointers that do NOT point to elements of the same array (or one-past-end) using `<`?",
+      "options": [
+        "Always compares physical RAM addresses cleanly",
+        "Undefined behavior",
+        "Always returns 0",
+        "Compilation error"
+      ],
+      "correctIndex": 1,
+      "explanation": "Relational comparison (<, <=, >, >=) is only defined for pointers within the same array object or struct."
+    },
+    {
+      "id": "c-h-038",
+      "text": "In C, what is the result of `0x10 + 10`?",
+      "options": [
+        "20",
+        "1010",
+        "26",
+        "16"
+      ],
+      "correctIndex": 2,
+      "explanation": "0x10 is hexadecimal for 16, so 16 + 10 equals 26."
+    },
+    {
+      "id": "c-h-039",
+      "text": "In C, what does `static_assert` (`_Static_assert` in C11) check?",
+      "options": [
+        "Runtime null pointers",
+        "Heap leaks at exit",
+        "Function return values at runtime",
+        "A constant boolean expression at compile time"
+      ],
+      "correctIndex": 3,
+      "explanation": "_Static_assert verifies a compile-time constant expression and aborts compilation with a diagnostic if it is false."
+    },
+    {
+      "id": "c-h-040",
+      "text": "In C, what is the output of:\nchar a = 'A';\nprintf(\"%zu\", sizeof(+a));",
+      "options": [
+        "sizeof(int)",
+        "1",
+        "sizeof(char)",
+        "Compilation error"
+      ],
+      "correctIndex": 0,
+      "explanation": "The unary + operator applies integer promotion to char a, resulting in an int whose size is sizeof(int)."
+    },
+    {
+      "id": "c-h-041",
+      "text": "In C, why can't you take the address of a bit-field member like `&s.flag`?",
+      "options": [
+        "Bit-fields are always const",
+        "Bit-fields may not start on a byte boundary and C pointers can only address bytes",
+        "Bit-fields live in CPU registers",
+        "You can take &s.flag in C99"
+      ],
+      "correctIndex": 1,
+      "explanation": "Because bit-fields can be smaller than a byte and unaligned to byte boundaries, the & operator cannot be applied to them."
+    },
+    {
+      "id": "c-h-042",
+      "text": "In C, what does `strtok(str, delim)` do to `str`?",
+      "options": [
+        "Allocates new substrings on the heap",
+        "Leaves str unmodified",
+        "Modifies str in place by overwriting delimiter characters with '\\0' and maintains internal state",
+        "Sorts the tokens alphabetically"
+      ],
+      "correctIndex": 2,
+      "explanation": "strtok mutates the input buffer by inserting '\\0' bytes and uses static internal state (making it non-reentrant)."
+    },
+    {
+      "id": "c-h-043",
+      "text": "In C, what is a `tentative definition` at file scope, such as `int x;` appearing without an initializer?",
+      "options": [
+        "A syntax error",
+        "An extern declaration only",
+        "A local variable",
+        "Becomes a zero-initialized definition at the end of the translation unit if no other definition is seen"
+      ],
+      "correctIndex": 3,
+      "explanation": "In C, a file-scope declaration without extern or an initializer is a tentative definition, zero-initialized if no full definition follows."
+    },
+    {
+      "id": "c-h-044",
+      "text": "In C, what is the output of:\nint x = 10;\nprintf(\"%d\", (x = 5, x * 2));",
+      "options": [
+        "10",
+        "20",
+        "5",
+        "Compilation error"
+      ],
+      "correctIndex": 0,
+      "explanation": "The comma operator assigns 5 to x, then evaluates x * 2, which is 10."
+    },
+    {
+      "id": "c-h-045",
+      "text": "In C, what does `const` in `void f(int a[static 5])` (C99) tell the compiler?",
+      "options": [
+        "a is allocated statically",
+        "The caller guarantees a is non-NULL and points to at least 5 ints",
+        "a has exactly 5 bytes",
+        "a cannot be modified"
+      ],
+      "correctIndex": 1,
+      "explanation": "C99's static inside array parameter brackets promises the pointer is non-null and points to at least that many elements."
+    },
+    {
+      "id": "c-h-046",
+      "text": "In C, what is the output of:\nint a = 1, b = 1;\nprintf(\"%d\", a-- || --b);\nprintf(\" %d\", b);",
+      "options": [
+        "1 0",
+        "0 0",
+        "1 1",
+        "0 1"
+      ],
+      "correctIndex": 2,
+      "explanation": "a-- evaluates to 1 (truthy), so || short-circuits without evaluating --b; the result is 1 and b stays 1."
+    },
+    {
+      "id": "c-h-047",
+      "text": "In C, what does `aligned_alloc(alignment, size)` (C11) require about `size`?",
+      "options": [
+        "size must be 0",
+        "size must be less than alignment",
+        "No restriction on size",
+        "size must be an integral multiple of alignment"
+      ],
+      "correctIndex": 3,
+      "explanation": "In C11, aligned_alloc requires alignment to be a valid supported alignment and size to be a multiple of alignment."
+    },
+    {
+      "id": "c-h-048",
+      "text": "In C, what does `ferror(fp)` vs `feof(fp)` check on a `FILE *` stream?",
+      "options": [
+        "ferror checks the stream's error indicator; feof checks the end-of-file indicator",
+        "Both check if the file exists",
+        "feof predicts whether the next read will hit EOF",
+        "ferror clears all errors"
+      ],
+      "correctIndex": 0,
+      "explanation": "feof becomes true only after a read attempts to pass end-of-file, while ferror indicates an I/O error occurred."
+    },
+    {
+      "id": "c-h-049",
+      "text": "In C, what is the output of:\nint x = 3;\nprintf(\"%d\", x >> 1);",
+      "options": [
+        "6",
+        "1",
+        "0",
+        "2"
+      ],
+      "correctIndex": 1,
+      "explanation": "Shifting 3 (binary 11) right by 1 bit yields 1 (binary 01)."
+    },
+    {
+      "id": "c-h-050",
+      "text": "In C, why should you cast `char` to `unsigned char` before passing it to `<ctype.h>` functions like `isalpha((unsigned char)c)`?",
+      "options": [
+        "isalpha returns a char",
+        "unsigned char is faster",
+        "Passing a negative signed char (other than EOF) to ctype functions is undefined behavior",
+        "isalpha only accepts ASCII"
+      ],
+      "correctIndex": 2,
+      "explanation": "ctype.h functions accept int values representable as unsigned char or EOF; negative char values cause undefined behavior."
+    }
+  ]
+}
