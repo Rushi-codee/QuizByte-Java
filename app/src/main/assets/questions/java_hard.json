@@ -1,0 +1,604 @@
+{
+  "questions": [
+    {
+      "id": "java-h-001",
+      "text": "In Java, what is the output of:\nInteger a = 127, b = 127;\nInteger c = 128, d = 128;\nSystem.out.println((a == b) + \" \" + (c == d));",
+      "options": [
+        "true true",
+        "true false",
+        "false false",
+        "false true"
+      ],
+      "correctIndex": 1,
+      "explanation": "Integer.valueOf caches values in [-128, 127], so a and b share the same object while c and d are distinct instances."
+    },
+    {
+      "id": "java-h-002",
+      "text": "In Java, what happens when you pass `null` to an overloaded method `f(Object o)` vs `f(String s)`?",
+      "options": [
+        "Compilation error: ambiguous",
+        "Calls f(Object)",
+        "Calls f(String) because String is more specific than Object",
+        "Throws NullPointerException"
+      ],
+      "correctIndex": 2,
+      "explanation": "Java overload resolution picks the most specific applicable method, and String is a subtype of Object."
+    },
+    {
+      "id": "java-h-003",
+      "text": "In Java, what happens if a class has both `f(String s)` and `f(Integer i)` and you call `f(null)`?",
+      "options": [
+        "Calls f(String)",
+        "Calls f(Integer)",
+        "Throws NullPointerException",
+        "Compile-time error: reference to f is ambiguous"
+      ],
+      "correctIndex": 3,
+      "explanation": "Because neither String nor Integer is a subtype of the other, calling f(null) is ambiguous at compile time."
+    },
+    {
+      "id": "java-h-004",
+      "text": "In Java, what is the output of:\nint x = 1;\nint f() { try { return x; } finally { x = 2; } }\nSystem.out.println(f() + \" \" + x);",
+      "options": [
+        "1 2",
+        "2 2",
+        "1 1",
+        "2 1"
+      ],
+      "correctIndex": 0,
+      "explanation": "The return value 1 is saved before finally runs; finally updates x to 2, so f() returns 1 and x becomes 2."
+    },
+    {
+      "id": "java-h-005",
+      "text": "In Java, what happens if a `finally` block executes its own `return` statement?",
+      "options": [
+        "Compilation error",
+        "It overrides any return value or thrown exception from the try/catch blocks",
+        "It is ignored if try already returned",
+        "Both values are returned"
+      ],
+      "correctIndex": 1,
+      "explanation": "A return inside finally abruptly completes and discards any pending return value or exception from try/catch."
+    },
+    {
+      "id": "java-h-006",
+      "text": "In Java generics, why does `List<String>` NOT extend `List<Object>`?",
+      "options": [
+        "String does not extend Object",
+        "Generics are covariant",
+        "Generics are invariant to prevent inserting an Integer into a List<String> via a List<Object> reference",
+        "Only arrays are invariant"
+      ],
+      "correctIndex": 2,
+      "explanation": "Generic type parameters are invariant; otherwise, heap pollution would allow adding an Integer to a List<String>."
+    },
+    {
+      "id": "java-h-007",
+      "text": "In Java, why does `Object[] arr = new String[2]; arr[0] = 42;` compile yet fail at runtime?",
+      "options": [
+        "Arrays are invariant",
+        "42 is autoboxed to String",
+        "It throws ClassCastException",
+        "Java arrays are covariant, so the assignment throws ArrayStoreException at runtime"
+      ],
+      "correctIndex": 3,
+      "explanation": "Arrays carry their runtime element type, so storing an Integer into a String[] throws ArrayStoreException."
+    },
+    {
+      "id": "java-h-008",
+      "text": "In Java generics, what does the PECS mnemonic (`Producer Extends, Consumer Super`) mean for `List<? extends Number>`?",
+      "options": [
+        "You can safely read Number elements from it, but cannot add (except null)",
+        "You can add any Number to it, but only read Object",
+        "You can both add and read Numbers",
+        "It only accepts exact List<Number>"
+      ],
+      "correctIndex": 0,
+      "explanation": "An upper-bounded wildcard ? extends T is a producer: reading yields T, while adding is disallowed because the concrete subtype is unknown."
+    },
+    {
+      "id": "java-h-009",
+      "text": "In Java, what is type erasure in generics?",
+      "options": [
+        "Removing unused generic classes at runtime",
+        "Replacing generic type parameters with their bounds (or Object) in bytecode and inserting casts",
+        "Deleting null values from collections",
+        "Converting primitives to wrappers at compile time"
+      ],
+      "correctIndex": 1,
+      "explanation": "The Java compiler erases generic type arguments in bytecode (e.g., List<String> becomes List), enforcing type safety at compile time."
+    },
+    {
+      "id": "java-h-010",
+      "text": "In Java, what is the output of:\nString s = \"a\" + \"b\";\nString t = \"ab\";\nSystem.out.println(s == t);",
+      "options": [
+        "false",
+        "Compilation error",
+        "true",
+        "NullPointerException"
+      ],
+      "correctIndex": 2,
+      "explanation": "\"a\" + \"b\" is a compile-time constant expression interned in the string pool, so s and t reference the same pooled String."
+    },
+    {
+      "id": "java-h-011",
+      "text": "In Java, what is the output of:\nString a = \"a\";\nString s = a + \"b\";\nSystem.out.println(s == \"ab\");",
+      "options": [
+        "true",
+        "Compilation error",
+        "NullPointerException",
+        "false"
+      ],
+      "correctIndex": 3,
+      "explanation": "Because a is a non-constant variable, a + \"b\" is evaluated at runtime creating a new String object not pooled with \"ab\"."
+    },
+    {
+      "id": "java-h-012",
+      "text": "In Java, why is `Double-Checked Locking` for a lazy singleton broken WITHOUT `volatile` on the instance field?",
+      "options": [
+        "Another thread could observe a non-null reference to a partially constructed object due to instruction reordering",
+        "synchronized does not work on static methods",
+        "volatile prevents deadlocks",
+        "The JVM caches local variables forever"
+      ],
+      "correctIndex": 0,
+      "explanation": "Without volatile, writes initializing the object and writing the reference can reorder, exposing a half-initialized object."
+    },
+    {
+      "id": "java-h-013",
+      "text": "In Java, what happens when a `HashMap` key's mutable field used in `hashCode()` is modified AFTER the key is inserted?",
+      "options": [
+        "HashMap automatically rehashes the key",
+        "The entry becomes unreachable by get()/remove() because the bucket lookup uses the new hashCode",
+        "Throws ConcurrentModificationException",
+        "The key is removed automatically"
+      ],
+      "correctIndex": 1,
+      "explanation": "Mutating fields affecting hashCode/equals after insertion breaks lookup in hash-based collections, causing a logical leak."
+    },
+    {
+      "id": "java-h-014",
+      "text": "In Java, what is the output of:\nbyte b = 127;\nb++;\nSystem.out.println(b);",
+      "options": [
+        "128",
+        "ArithmeticException",
+        "-128",
+        "0"
+      ],
+      "correctIndex": 2,
+      "explanation": "Compound/increment operators on byte perform an implicit narrowing cast, wrapping 127 + 1 to -128 in two's complement."
+    },
+    {
+      "id": "java-h-015",
+      "text": "In Java, why does `byte b = 1; b = b + 1;` fail to compile while `b += 1;` compiles?",
+      "options": [
+        "b + 1 overflows byte",
+        "+= works only on primitives",
+        "b is final",
+        "b + 1 promotes to int, whereas compound assignment += includes an implicit cast back to byte"
+      ],
+      "correctIndex": 3,
+      "explanation": "Binary + promotes byte to int; b += 1 is equivalent to b = (byte)(b + 1)."
+    },
+    {
+      "id": "java-h-016",
+      "text": "In Java, what happens when `try-with-resources` throws an exception in BOTH the `try` block AND `close()`?",
+      "options": [
+        "The try exception is thrown, and the close() exception is attached to it as a suppressed exception",
+        "The close() exception replaces the try exception",
+        "Both exceptions are swallowed",
+        "Only close() exception is logged"
+      ],
+      "correctIndex": 0,
+      "explanation": "try-with-resources preserves the primary exception from try and attaches close() exceptions via addSuppressed()."
+    },
+    {
+      "id": "java-h-017",
+      "text": "In Java, what is the difference between `Thread.sleep(1000)` and `obj.wait(1000)` regarding monitor locks?",
+      "options": [
+        "sleep releases all locks; wait keeps them",
+        "wait(1000) releases obj's monitor lock while waiting; sleep(1000) keeps all held locks",
+        "Neither requires holding a lock",
+        "Both release all held locks"
+      ],
+      "correctIndex": 1,
+      "explanation": "wait() must be called inside synchronized(obj) and releases obj's monitor, whereas Thread.sleep() retains all locks."
+    },
+    {
+      "id": "java-h-018",
+      "text": "In Java, why should `obj.wait()` always be inside a `while (!condition)` loop rather than `if (!condition)`?",
+      "options": [
+        "wait() only sleeps for 1 ms",
+        "if statements cannot be inside synchronized blocks",
+        "To handle spurious wakeups and cases where another thread changed state before the awakened thread re-acquires the lock",
+        "notifyAll() throws an exception otherwise"
+      ],
+      "correctIndex": 2,
+      "explanation": "Spurious wakeups and lock contention between notify and re-acquiring the monitor require re-checking the condition in a while loop."
+    },
+    {
+      "id": "java-h-019",
+      "text": "In Java, what is the output of:\nSystem.out.println(0.1 + 0.2 == 0.3);",
+      "options": [
+        "true",
+        "Compilation error",
+        "ArithmeticException",
+        "false"
+      ],
+      "correctIndex": 3,
+      "explanation": "IEEE 754 binary floating-point cannot represent 0.1 or 0.2 exactly, so 0.1 + 0.2 is 0.30000000000000004."
+    },
+    {
+      "id": "java-h-020",
+      "text": "In Java, what is `Double.NaN == Double.NaN`?",
+      "options": [
+        "false",
+        "true",
+        "ArithmeticException",
+        "NullPointerException"
+      ],
+      "correctIndex": 0,
+      "explanation": "Per IEEE 754, NaN is unordered and never equal to anything, including itself; use Double.isNaN()."
+    },
+    {
+      "id": "java-h-021",
+      "text": "In Java, what does `Arrays.asList(new int[]{1, 2, 3}).size()` return?",
+      "options": [
+        "3",
+        "1",
+        "Compilation error",
+        "0"
+      ],
+      "correctIndex": 1,
+      "explanation": "Because int[] is a single Object (not Integer[]), Arrays.asList treats the entire int[] as 1 element of type List<int[]>."
+    },
+    {
+      "id": "java-h-022",
+      "text": "In Java, what is the initialization order of a class's static blocks, instance initializer blocks, and constructor when instantiated for the first time?",
+      "options": [
+        "Constructor -> instance blocks -> static blocks",
+        "Instance blocks -> static blocks -> constructor",
+        "Static blocks (once at class load) -> instance blocks -> constructor",
+        "Static blocks -> constructor -> instance blocks"
+      ],
+      "correctIndex": 2,
+      "explanation": "Static initializers run once when the class is initialized; then each new instance runs instance initializers before the constructor body."
+    },
+    {
+      "id": "java-h-023",
+      "text": "In Java, what happens if a constructor calls an overridable (non-final, non-private) method that a subclass overrides?",
+      "options": [
+        "Calls the superclass method",
+        "Compilation error",
+        "Throws IllegalStateException",
+        "Calls the subclass override while subclass fields are still uninitialized (default values)"
+      ],
+      "correctIndex": 3,
+      "explanation": "Dynamic dispatch invokes the subclass override before the subclass constructor and field initializers have run."
+    },
+    {
+      "id": "java-h-024",
+      "text": "In Java, what is the output of:\nString s = \"a,,b,\";\nSystem.out.println(s.split(\",\").length);",
+      "options": [
+        "3",
+        "4",
+        "2",
+        "5"
+      ],
+      "correctIndex": 0,
+      "explanation": "One-arg split(\",\") discards trailing empty strings, producing [\"a\", \"\", \"b\"] of length 3 (use split(\",\", -1) to keep trailing empties)."
+    },
+    {
+      "id": "java-h-025",
+      "text": "In Java, what does `Stream.of(1, 2, 3)` reused twice (two terminal operations on the same `Stream` reference) cause?",
+      "options": [
+        "Re-runs from the beginning",
+        "Throws IllegalStateException: stream has already been operated upon or closed",
+        "Returns an empty stream the second time",
+        "Compilation error"
+      ],
+      "correctIndex": 1,
+      "explanation": "Java Streams are single-use; invoking a second terminal operation on an already consumed stream throws IllegalStateException."
+    },
+    {
+      "id": "java-h-026",
+      "text": "In Java, why is `ForkJoinPool.commonPool()` risky for blocking I/O inside `parallelStream()`?",
+      "options": [
+        "parallelStream() runs sequentially",
+        "commonPool() only has 1 thread",
+        "Blocking CPU-sized commonPool threads starves other parallel streams and CompletableFuture tasks across the JVM",
+        "parallelStream() throws IOException"
+      ],
+      "correctIndex": 2,
+      "explanation": "The shared commonPool is sized to CPU cores - 1; blocking its threads stalls unrelated parallel tasks."
+    },
+    {
+      "id": "java-h-027",
+      "text": "In Java, what is a `PhantomReference` primarily used for?",
+      "options": [
+        "Caching images in memory",
+        "Recovering a dead object via get()",
+        "Thread-local storage",
+        "Post-mortem cleanup actions after an object is finalized/unreachable (with get() always returning null)"
+      ],
+      "correctIndex": 3,
+      "explanation": "PhantomReference.get() always returns null; it is enqueued on a ReferenceQueue to schedule off-heap/native cleanup (used by java.lang.ref.Cleaner)."
+    },
+    {
+      "id": "java-h-028",
+      "text": "In Java, what happens when a `record` class has a compact constructor `public Range { if (lo > hi) throw ...; }`?",
+      "options": [
+        "The compiler inserts field assignments (`this.lo = lo; this.hi = hi;`) at the end of the compact constructor",
+        "You must assign this.lo = lo manually",
+        "Compact constructors cannot validate parameters",
+        "Fields become mutable"
+      ],
+      "correctIndex": 0,
+      "explanation": "In a record's compact constructor, you validate or normalize parameters and the compiler appends the canonical field assignments."
+    },
+    {
+      "id": "java-h-029",
+      "text": "In Java, can a `record` extend another class?",
+      "options": [
+        "Yes, any non-final class",
+        "No, because every record implicitly extends java.lang.Record (though it can implement interfaces)",
+        "Yes, only Object or AbstractList",
+        "No, and it cannot implement interfaces either"
+      ],
+      "correctIndex": 1,
+      "explanation": "All records implicitly extend java.lang.Record and are implicitly final, so they cannot extend another class, though they can implement interfaces."
+    },
+    {
+      "id": "java-h-030",
+      "text": "In Java, what is the output of:\nint i = 0;\nSystem.out.println(i++ + ++i);",
+      "options": [
+        "1",
+        "3",
+        "2",
+        "Undefined behavior"
+      ],
+      "correctIndex": 2,
+      "explanation": "Java evaluates operands strictly left to right: i++ yields 0 (i becomes 1), then ++i makes i = 2 and yields 2, so 0 + 2 = 2."
+    },
+    {
+      "id": "java-h-031",
+      "text": "In Java, what is the difference between `HashMap` bucket collision handling in Java 8+ vs Java 7?",
+      "options": [
+        "Java 8 uses open addressing",
+        "Java 7 used Red-Black trees",
+        "There is no change",
+        "Java 8+ converts a bucket's linked list into a balanced tree when bucket size reaches TREEIFY_THRESHOLD (8) and capacity >= 64"
+      ],
+      "correctIndex": 3,
+      "explanation": "Java 8 improved HashMap worst-case lookup from O(n) to O(log n) by treeifying long collision chains."
+    },
+    {
+      "id": "java-h-032",
+      "text": "In Java, what does `CompletableFuture::thenApply` vs `thenCompose` do?",
+      "options": [
+        "thenApply transforms a value synchronously (like map); thenCompose flattens a function returning another CompletableFuture (like flatMap)",
+        "thenCompose runs on the calling thread only",
+        "thenApply only handles exceptions",
+        "They are identical"
+      ],
+      "correctIndex": 0,
+      "explanation": "thenApply maps T -> U, whereas thenCompose chains T -> CompletableFuture<U> without nesting."
+    },
+    {
+      "id": "java-h-033",
+      "text": "In Java, what happens to a daemon thread (`t.setDaemon(true)`) when all non-daemon (user) threads finish?",
+      "options": [
+        "The JVM waits for daemon threads to finish",
+        "The JVM exits immediately without waiting for daemon threads (and their finally blocks may not run)",
+        "Daemon threads are promoted to user threads",
+        "Throws IllegalThreadStateException"
+      ],
+      "correctIndex": 1,
+      "explanation": "The JVM terminates once only daemon threads remain, abruptly stopping them."
+    },
+    {
+      "id": "java-h-034",
+      "text": "In Java, what does `ReentrantLock.tryLock()` do compared to `synchronized`?",
+      "options": [
+        "Always blocks forever",
+        "Locks across multiple JVMs",
+        "Attempts to acquire the lock without blocking and returns boolean immediately (plus supports timed/interruptible locking)",
+        "Automatically unlocks without finally"
+      ],
+      "correctIndex": 2,
+      "explanation": "ReentrantLock provides non-blocking tryLock(), timed waits, interruptible lockInterruptibly(), and fairness options."
+    },
+    {
+      "id": "java-h-035",
+      "text": "In Java, what is the output of:\nvar list = new ArrayList<>(List.of(1, 2, 3));\nlist.remove(1);\nSystem.out.println(list);",
+      "options": [
+        "[2, 3]",
+        "[1, 2]",
+        "UnsupportedOperationException",
+        "[1, 3]"
+      ],
+      "correctIndex": 3,
+      "explanation": "Passing primitive int 1 calls List.remove(int index), removing the element at index 1 (which is 2), leaving [1, 3]."
+    },
+    {
+      "id": "java-h-036",
+      "text": "In Java, what does `Class.forName(\"com.example.Foo\")` do by default that `ClassLoader.loadClass(...)` does not?",
+      "options": [
+        "Initializes the class (runs static initializers)",
+        "Compiles the .java file",
+        "Creates an instance via newInstance()",
+        "Loads the class without linking"
+      ],
+      "correctIndex": 0,
+      "explanation": "Class.forName(name) loads, links, and initializes the class (running static blocks), whereas loadClass defers initialization until first active use."
+    },
+    {
+      "id": "java-h-037",
+      "text": "In Java, what is a `synthetic` or `bridge` method generated by `javac`?",
+      "options": [
+        "A JNI native wrapper",
+        "A compiler-generated method to preserve polymorphism across generic type erasure or covariant return types",
+        "A default interface method",
+        "A method generated by Lombok"
+      ],
+      "correctIndex": 1,
+      "explanation": "javac emits bridge methods so overridden generic/covariant methods dispatch properly at the JVM bytecode level after erasure."
+    },
+    {
+      "id": "java-h-038",
+      "text": "In Java, what does `System.identityHashCode(obj)` return?",
+      "options": [
+        "Always obj.hashCode()",
+        "The memory address as a long",
+        "The default Object.hashCode() value regardless of whether obj's class overrides hashCode()",
+        "0 if obj is a String"
+      ],
+      "correctIndex": 2,
+      "explanation": "System.identityHashCode returns the same hash code that Object.hashCode() would return, ignoring any class override."
+    },
+    {
+      "id": "java-h-039",
+      "text": "In Java, why does `String::intern` need care if called on millions of arbitrary user strings?",
+      "options": [
+        "intern() throws OutOfMemoryError after 1000 strings",
+        "intern() returns null on duplicates",
+        "intern() mutates the String",
+        "It adds entries to the JVM string table, increasing memory/GC pressure and lookup contention"
+      ],
+      "correctIndex": 3,
+      "explanation": "Overusing intern() on unbounded dynamic strings bloats the JVM's fixed-bucket StringTable."
+    },
+    {
+      "id": "java-h-040",
+      "text": "In Java, what is the output of:\nObject o = true ? Integer.valueOf(1) : Double.valueOf(2.0);\nSystem.out.println(o);",
+      "options": [
+        "1.0",
+        "1",
+        "2.0",
+        "Compilation error"
+      ],
+      "correctIndex": 0,
+      "explanation": "Binary numeric promotion in the ternary operator unboxes Integer(1) and Double(2.0) to double, boxing the result as Double(1.0)."
+    },
+    {
+      "id": "java-h-041",
+      "text": "In Java, what does `CopyOnWriteArrayList` do on every write (`add`/`set`/`remove`)?",
+      "options": [
+        "Locks readers out during writes",
+        "Creates a fresh copy of the entire underlying array, allowing lock-free snapshot iteration",
+        "Throws ConcurrentModificationException on iteration",
+        "Sorts the array"
+      ],
+      "correctIndex": 1,
+      "explanation": "CopyOnWriteArrayList copies its backing array on mutation so iterators traverse an immutable snapshot without ConcurrentModificationException."
+    },
+    {
+      "id": "java-h-042",
+      "text": "In Java, what is the difference between `Callable` submitted with `executor.submit(task)` vs `executor.execute(runnable)` on uncaught exceptions?",
+      "options": [
+        "Both pass exceptions to UncaughtExceptionHandler",
+        "execute() wraps exceptions in Future",
+        "submit() captures exceptions inside the returned Future (thrown on future.get()); execute() lets UncaughtExceptionHandler handle them",
+        "Neither can throw exceptions"
+      ],
+      "correctIndex": 2,
+      "explanation": "submit() wraps the task in a FutureTask that swallows exceptions until Future.get() is called, unlike execute()."
+    },
+    {
+      "id": "java-h-043",
+      "text": "In Java, what does `List.of(1, 2).contains(null)` do?",
+      "options": [
+        "Returns false",
+        "Returns true",
+        "Throws IllegalArgumentException",
+        "Throws NullPointerException"
+      ],
+      "correctIndex": 3,
+      "explanation": "Java 9+ unmodifiable collections (List.of, Set.of, Map.of) forbid nulls even in lookup methods like contains(null), throwing NullPointerException."
+    },
+    {
+      "id": "java-h-044",
+      "text": "In Java, what is a `static` import (`import static java.lang.Math.*;`) used for?",
+      "options": [
+        "Allows using static members like sqrt() and PI without qualifying them with Math.",
+        "Loads the class eagerly at startup",
+        "Makes imported methods inline",
+        "Imports private static fields"
+      ],
+      "correctIndex": 0,
+      "explanation": "import static brings static fields and methods of a type into scope without class-name qualification."
+    },
+    {
+      "id": "java-h-045",
+      "text": "In Java, what does `BigDecimal.valueOf(0.1)` do differently from `new BigDecimal(0.1)`?",
+      "options": [
+        "They produce the exact same scale and value",
+        "BigDecimal.valueOf(0.1) converts via Double.toString (exact \"0.1\"), while new BigDecimal(0.1) preserves the imprecise binary float 0.10000000000000000555...",
+        "new BigDecimal(0.1) is exact",
+        "BigDecimal.valueOf throws NumberFormatException"
+      ],
+      "correctIndex": 1,
+      "explanation": "new BigDecimal(double) exposes the exact IEEE 754 binary approximation, whereas BigDecimal.valueOf(double) uses the canonical string representation."
+    },
+    {
+      "id": "java-h-046",
+      "text": "In Java, what happens when a `CompletableFuture` throws an exception in a stage and you attach `.exceptionally(ex -> fallback)`?",
+      "options": [
+        "The exception is rethrown immediately",
+        "The pipeline hangs",
+        "It recovers from the exception by returning the fallback value for downstream stages",
+        "It cancels all other threads"
+      ],
+      "correctIndex": 2,
+      "explanation": "exceptionally() acts like a catch block for async CompletableFuture chains, supplying a recovery value."
+    },
+    {
+      "id": "java-h-047",
+      "text": "In Java, what is the output of:\nint[] a = {1, 2};\nint[] b = {1, 2};\nSystem.out.println(a.equals(b));",
+      "options": [
+        "true",
+        "Compilation error",
+        "ClassCastException",
+        "false"
+      ],
+      "correctIndex": 3,
+      "explanation": "Java arrays inherit Object.equals() (reference equality), so Arrays.equals(a, b) must be used to compare contents."
+    },
+    {
+      "id": "java-h-048",
+      "text": "In Java, what does `Collections.synchronizedList(list)` require when iterating over it?",
+      "options": [
+        "Manual synchronization on the returned list inside a synchronized(syncList) block",
+        "Nothing; iteration is automatically atomic",
+        "Calling list.lock()",
+        "Using ArrayList instead"
+      ],
+      "correctIndex": 0,
+      "explanation": "Individual method calls are synchronized, but iterating requires holding the lock on the synchronized wrapper to avoid ConcurrentModificationException."
+    },
+    {
+      "id": "java-h-049",
+      "text": "In Java, what is the output of:\nString s = \"hi\";\ns.concat(\"!\");\nSystem.out.println(s);",
+      "options": [
+        "hi!",
+        "hi",
+        "!",
+        "null"
+      ],
+      "correctIndex": 1,
+      "explanation": "Strings are immutable and s.concat(\"!\") returns a new String that is discarded, so s remains \"hi\"."
+    },
+    {
+      "id": "java-h-050",
+      "text": "In Java, what happens when a `Thread` is interrupted via `t.interrupt()` while it is NOT sleeping or waiting?",
+      "options": [
+        "Throws InterruptedException immediately",
+        "Kills the thread immediately",
+        "Sets the thread's interrupt flag to true, which code can inspect via isInterrupted()",
+        "Does nothing"
+      ],
+      "correctIndex": 2,
+      "explanation": "interrupt() sets the interrupt status flag; blocking methods like sleep/wait throw InterruptedException and clear the flag."
+    }
+  ]
+}

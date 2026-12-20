@@ -1,0 +1,604 @@
+{
+  "questions": [
+    {
+      "id": "c-e-001",
+      "text": "In C, which header file must be included to use `printf` and `scanf`?",
+      "options": [
+        "<stdio.h>",
+        "<stdlib.h>",
+        "<string.h>",
+        "<ctype.h>"
+      ],
+      "correctIndex": 0,
+      "explanation": "Standard input and output functions like printf and scanf are declared in <stdio.h>."
+    },
+    {
+      "id": "c-e-002",
+      "text": "In C, what is the entry point function of every standalone program?",
+      "options": [
+        "start()",
+        "main()",
+        "init()",
+        "run()"
+      ],
+      "correctIndex": 1,
+      "explanation": "Execution of a C program begins in the main() function."
+    },
+    {
+      "id": "c-e-003",
+      "text": "In C, which format specifier is used in `printf` to print a signed `int`?",
+      "options": [
+        "%f",
+        "%c",
+        "%d",
+        "%s"
+      ],
+      "correctIndex": 2,
+      "explanation": "The %d (or %i) format specifier formats a signed decimal integer."
+    },
+    {
+      "id": "c-e-004",
+      "text": "In C, what character marks the end of a C-style string?",
+      "options": [
+        "\\n",
+        "EOF",
+        "\\t",
+        "\\0"
+      ],
+      "correctIndex": 3,
+      "explanation": "C strings are terminated by the null character '\\0' (ASCII 0)."
+    },
+    {
+      "id": "c-e-005",
+      "text": "In C, which operator returns the memory address of a variable?",
+      "options": [
+        "&",
+        "*",
+        "->",
+        "%"
+      ],
+      "correctIndex": 0,
+      "explanation": "The unary address-of operator & yields the memory address of its operand."
+    },
+    {
+      "id": "c-e-006",
+      "text": "In C, which operator dereferences a pointer to access the value it points to?",
+      "options": [
+        "&",
+        "*",
+        "::",
+        "."
+      ],
+      "correctIndex": 1,
+      "explanation": "The unary indirection operator * accesses the object at the address stored in a pointer."
+    },
+    {
+      "id": "c-e-007",
+      "text": "In C, which keyword is used to define a constant variable whose value cannot be modified directly?",
+      "options": [
+        "final",
+        "static",
+        "const",
+        "readonly"
+      ],
+      "correctIndex": 2,
+      "explanation": "The const qualifier marks an object as read-only after initialization."
+    },
+    {
+      "id": "c-e-008",
+      "text": "In C, what is the index of the first element in an array?",
+      "options": [
+        "1",
+        "-1",
+        "Depends on the type",
+        "0"
+      ],
+      "correctIndex": 3,
+      "explanation": "C arrays are zero-indexed, so the first element is always at index 0."
+    },
+    {
+      "id": "c-e-009",
+      "text": "In C, which operator returns the size in bytes of a type or expression?",
+      "options": [
+        "sizeof",
+        "length",
+        "bytesof",
+        "count"
+      ],
+      "correctIndex": 0,
+      "explanation": "The sizeof operator evaluates to the storage size in bytes of its operand."
+    },
+    {
+      "id": "c-e-010",
+      "text": "In C, which header file declares `malloc`, `calloc`, and `free`?",
+      "options": [
+        "<stdio.h>",
+        "<stdlib.h>",
+        "<malloc.h>",
+        "<memory.h>"
+      ],
+      "correctIndex": 1,
+      "explanation": "Dynamic memory allocation functions malloc, calloc, realloc, and free are declared in <stdlib.h>."
+    },
+    {
+      "id": "c-e-011",
+      "text": "In C, what does the `break` statement do inside a `for` or `while` loop?",
+      "options": [
+        "Skips only the current iteration",
+        "Restarts the loop from the beginning",
+        "Immediately exits the innermost enclosing loop",
+        "Terminates the entire program"
+      ],
+      "correctIndex": 2,
+      "explanation": "The break statement terminates the innermost enclosing loop or switch statement."
+    },
+    {
+      "id": "c-e-012",
+      "text": "In C, what does the `continue` statement do inside a loop?",
+      "options": [
+        "Exits the loop immediately",
+        "Pauses the loop",
+        "Repeats the previous iteration",
+        "Skips the rest of the current iteration and jumps to the next iteration"
+      ],
+      "correctIndex": 3,
+      "explanation": "The continue statement skips the remaining body of the current loop iteration and proceeds to the next."
+    },
+    {
+      "id": "c-e-013",
+      "text": "In C, which loop always executes its body at least once?",
+      "options": [
+        "do-while",
+        "while",
+        "for",
+        "switch"
+      ],
+      "correctIndex": 0,
+      "explanation": "A do-while loop checks its condition after executing the loop body, guaranteeing at least one execution."
+    },
+    {
+      "id": "c-e-014",
+      "text": "In C, which keyword defines a user-defined composite data type that groups variables under one name?",
+      "options": [
+        "class",
+        "struct",
+        "record",
+        "object"
+      ],
+      "correctIndex": 1,
+      "explanation": "The struct keyword defines a structure containing one or more member variables."
+    },
+    {
+      "id": "c-e-015",
+      "text": "In C, which operator accesses a struct member through a pointer to that struct?",
+      "options": [
+        ".",
+        "::",
+        "->",
+        "*"
+      ],
+      "correctIndex": 2,
+      "explanation": "The arrow operator -> dereferences a struct pointer and accesses the named member."
+    },
+    {
+      "id": "c-e-016",
+      "text": "In C, what is the standard size of `char` in bytes?",
+      "options": [
+        "2 bytes",
+        "4 bytes",
+        "8 bytes",
+        "1 byte"
+      ],
+      "correctIndex": 3,
+      "explanation": "By definition in the C standard, sizeof(char) is always 1 byte."
+    },
+    {
+      "id": "c-e-017",
+      "text": "In C, what does `strlen(\"hello\")` return?",
+      "options": [
+        "5",
+        "6",
+        "4",
+        "0"
+      ],
+      "correctIndex": 0,
+      "explanation": "strlen counts the characters before the terminating '\\0' null byte, which is 5 for \"hello\"."
+    },
+    {
+      "id": "c-e-018",
+      "text": "In C, which function releases dynamically allocated memory?",
+      "options": [
+        "delete()",
+        "free()",
+        "release()",
+        "dealloc()"
+      ],
+      "correctIndex": 1,
+      "explanation": "free() deallocates memory previously allocated by malloc, calloc, or realloc."
+    },
+    {
+      "id": "c-e-019",
+      "text": "In C, which preprocessor directive is used to define a macro or constant?",
+      "options": [
+        "#include",
+        "#macro",
+        "#define",
+        "#const"
+      ],
+      "correctIndex": 2,
+      "explanation": "#define creates an object-like or function-like preprocessor macro."
+    },
+    {
+      "id": "c-e-020",
+      "text": "In C, what is the return type of a function that returns no value?",
+      "options": [
+        "null",
+        "empty",
+        "none",
+        "void"
+      ],
+      "correctIndex": 3,
+      "explanation": "The void keyword specifies that a function does not return a value."
+    },
+    {
+      "id": "c-e-021",
+      "text": "In C, which operator performs bitwise AND?",
+      "options": [
+        "&",
+        "&&",
+        "|",
+        "^"
+      ],
+      "correctIndex": 0,
+      "explanation": "The single & operator performs bitwise AND, whereas && performs logical AND."
+    },
+    {
+      "id": "c-e-022",
+      "text": "In C, which operator performs logical OR?",
+      "options": [
+        "|",
+        "||",
+        "OR",
+        "^^"
+      ],
+      "correctIndex": 1,
+      "explanation": "The || operator performs short-circuit logical OR."
+    },
+    {
+      "id": "c-e-023",
+      "text": "In C, what does the `%` operator compute on integers?",
+      "options": [
+        "Percentage",
+        "Integer quotient",
+        "Remainder of division",
+        "Exponentiation"
+      ],
+      "correctIndex": 2,
+      "explanation": "The modulo operator % yields the remainder after integer division."
+    },
+    {
+      "id": "c-e-024",
+      "text": "In C, what is the result of integer division `7 / 2`?",
+      "options": [
+        "3.5",
+        "4",
+        "3.0",
+        "3"
+      ],
+      "correctIndex": 3,
+      "explanation": "Dividing two integers in C performs truncating integer division, yielding 3."
+    },
+    {
+      "id": "c-e-025",
+      "text": "In C, which keyword creates a type alias for an existing type?",
+      "options": [
+        "typedef",
+        "typealias",
+        "using",
+        "alias"
+      ],
+      "correctIndex": 0,
+      "explanation": "The typedef keyword introduces an alternative name for an existing type."
+    },
+    {
+      "id": "c-e-026",
+      "text": "In C, which statement is used to test an integer or character expression against multiple constant cases?",
+      "options": [
+        "when",
+        "switch",
+        "match",
+        "select"
+      ],
+      "correctIndex": 1,
+      "explanation": "The switch statement branches based on the value of an integral expression."
+    },
+    {
+      "id": "c-e-027",
+      "text": "In C, how is a single-line comment written in C99 and later?",
+      "options": [
+        "# comment",
+        "-- comment",
+        "// comment",
+        "<!-- comment -->"
+      ],
+      "correctIndex": 2,
+      "explanation": "C99 introduced // for single-line comments alongside /* ... */ block comments."
+    },
+    {
+      "id": "c-e-028",
+      "text": "In C, what value does `NULL` represent for pointers?",
+      "options": [
+        "An uninitialized random address",
+        "Address 1",
+        "An empty string",
+        "A null pointer constant pointing to nothing"
+      ],
+      "correctIndex": 3,
+      "explanation": "NULL is a null pointer constant guaranteed not to point to any valid object or function."
+    },
+    {
+      "id": "c-e-029",
+      "text": "In C, which header file declares `strcpy`, `strcmp`, and `strlen`?",
+      "options": [
+        "<string.h>",
+        "<stdio.h>",
+        "<stdlib.h>",
+        "<strings.h>"
+      ],
+      "correctIndex": 0,
+      "explanation": "C string manipulation functions like strcpy, strcmp, and strlen are declared in <string.h>."
+    },
+    {
+      "id": "c-e-030",
+      "text": "In C, what does `strcmp(\"abc\", \"abc\")` return?",
+      "options": [
+        "1",
+        "0",
+        "-1",
+        "true"
+      ],
+      "correctIndex": 1,
+      "explanation": "strcmp returns 0 when two strings are identical."
+    },
+    {
+      "id": "c-e-031",
+      "text": "In C, which keyword defines a set of named integer constants?",
+      "options": [
+        "const",
+        "struct",
+        "enum",
+        "union"
+      ],
+      "correctIndex": 2,
+      "explanation": "The enum keyword defines an enumeration of named integer constants."
+    },
+    {
+      "id": "c-e-032",
+      "text": "In C, what is the key feature of a `union` compared to a `struct`?",
+      "options": [
+        "All members are stored sequentially",
+        "Members cannot be pointers",
+        "A union cannot have more than two members",
+        "All members share the same memory location"
+      ],
+      "correctIndex": 3,
+      "explanation": "In a union, all members overlap at the same starting address, so only one member can hold a value at a time."
+    },
+    {
+      "id": "c-e-033",
+      "text": "In C, what does `x++` do when used in an expression like `y = x++`?",
+      "options": [
+        "Assigns x's current value to y, then increments x",
+        "Increments x first, then assigns to y",
+        "Adds 2 to x",
+        "Leaves x unchanged"
+      ],
+      "correctIndex": 0,
+      "explanation": "The post-increment operator x++ yields the original value of x and then increments x."
+    },
+    {
+      "id": "c-e-034",
+      "text": "In C, what does `return 0;` at the end of `main()` conventionally indicate to the operating system?",
+      "options": [
+        "An error occurred",
+        "The program terminated successfully",
+        "Memory was leaked",
+        "The program should restart"
+      ],
+      "correctIndex": 1,
+      "explanation": "Returning 0 (or EXIT_SUCCESS) from main signals successful program execution."
+    },
+    {
+      "id": "c-e-035",
+      "text": "In C, which format specifier is used in `printf` to print a single `char`?",
+      "options": [
+        "%s",
+        "%d",
+        "%c",
+        "%f"
+      ],
+      "correctIndex": 2,
+      "explanation": "The %c specifier prints a single character."
+    },
+    {
+      "id": "c-e-036",
+      "text": "In C, which operator checks equality between two values?",
+      "options": [
+        "=",
+        "===",
+        "eq",
+        "=="
+      ],
+      "correctIndex": 3,
+      "explanation": "== tests for equality, whereas = is the assignment operator."
+    },
+    {
+      "id": "c-e-037",
+      "text": "In C, what does `fopen(\"data.txt\", \"r\")` do?",
+      "options": [
+        "Opens data.txt for reading",
+        "Creates and truncates data.txt for writing",
+        "Appends to data.txt",
+        "Deletes data.txt"
+      ],
+      "correctIndex": 0,
+      "explanation": "Mode \"r\" opens an existing file for reading and returns NULL if it does not exist."
+    },
+    {
+      "id": "c-e-038",
+      "text": "In C, which function closes an open `FILE *` stream?",
+      "options": [
+        "close()",
+        "fclose()",
+        "endfile()",
+        "free()"
+      ],
+      "correctIndex": 1,
+      "explanation": "fclose() flushes buffers and closes a FILE stream opened by fopen()."
+    },
+    {
+      "id": "c-e-039",
+      "text": "In C, what is the ternary conditional operator?",
+      "options": [
+        "??",
+        "if-else",
+        "? :",
+        "::"
+      ],
+      "correctIndex": 2,
+      "explanation": "The conditional operator condition ? expr1 : expr2 evaluates expr1 if true and expr2 if false."
+    },
+    {
+      "id": "c-e-040",
+      "text": "In C, which storage-class specifier preserves a local variable's value across multiple calls to the same function?",
+      "options": [
+        "auto",
+        "register",
+        "extern",
+        "static"
+      ],
+      "correctIndex": 3,
+      "explanation": "A static local variable has static storage duration, retaining its value between function calls."
+    },
+    {
+      "id": "c-e-041",
+      "text": "In C, which keyword declares a variable or function that is defined in another translation unit?",
+      "options": [
+        "extern",
+        "static",
+        "global",
+        "import"
+      ],
+      "correctIndex": 0,
+      "explanation": "extern declares a symbol with external linkage without defining storage for it."
+    },
+    {
+      "id": "c-e-042",
+      "text": "In C, what is `int *p;` declaring?",
+      "options": [
+        "An integer variable named p",
+        "A pointer to an int",
+        "An array of ints",
+        "A function returning int"
+      ],
+      "correctIndex": 1,
+      "explanation": "int *p declares p as a pointer capable of storing the memory address of an int."
+    },
+    {
+      "id": "c-e-043",
+      "text": "In C, which header file defines `bool`, `true`, and `false` in C99?",
+      "options": [
+        "<bool.h>",
+        "<stdlib.h>",
+        "<stdbool.h>",
+        "<stdint.h>"
+      ],
+      "correctIndex": 2,
+      "explanation": "The <stdbool.h> header defines the bool macro along with true and false."
+    },
+    {
+      "id": "c-e-044",
+      "text": "In C, which header file provides fixed-width integer types like `int32_t` and `uint64_t`?",
+      "options": [
+        "<limits.h>",
+        "<stdlib.h>",
+        "<types.h>",
+        "<stdint.h>"
+      ],
+      "correctIndex": 3,
+      "explanation": "<stdint.h> defines exact-width integer types such as int8_t, int32_t, and uint64_t."
+    },
+    {
+      "id": "c-e-045",
+      "text": "In C, what does `calloc(n, size)` do differently from `malloc(n * size)`?",
+      "options": [
+        "Initializes the allocated memory to zero",
+        "Allocates memory on the stack",
+        "Automatically frees memory at scope exit",
+        "Cannot return NULL"
+      ],
+      "correctIndex": 0,
+      "explanation": "calloc allocates memory for an array of n elements and zero-initializes all bytes."
+    },
+    {
+      "id": "c-e-046",
+      "text": "In C, which bitwise operator shifts bits to the left?",
+      "options": [
+        ">>",
+        "<<",
+        "<<<",
+        "^"
+      ],
+      "correctIndex": 1,
+      "explanation": "The << operator shifts the bits of its left operand to the left by the specified number of positions."
+    },
+    {
+      "id": "c-e-047",
+      "text": "In C, what is a function prototype?",
+      "options": [
+        "The body of a function",
+        "A macro wrapping a function",
+        "A declaration specifying a function's name, return type, and parameter types before its definition",
+        "A pointer to main()"
+      ],
+      "correctIndex": 2,
+      "explanation": "A function prototype informs the compiler of a function's signature before it is called or defined."
+    },
+    {
+      "id": "c-e-048",
+      "text": "In C, how are function arguments passed by default?",
+      "options": [
+        "By reference",
+        "By name",
+        "By pointer automatically",
+        "By value"
+      ],
+      "correctIndex": 3,
+      "explanation": "C always passes arguments by value, copying the argument (including pointer addresses) into the parameter."
+    },
+    {
+      "id": "c-e-049",
+      "text": "In C, which format specifier is used in `printf` to print a `double`?",
+      "options": [
+        "%f",
+        "%d",
+        "%c",
+        "%p"
+      ],
+      "correctIndex": 0,
+      "explanation": "In printf, float arguments are promoted to double and printed with %f (or %lf in C99+)."
+    },
+    {
+      "id": "c-e-050",
+      "text": "In C, which format specifier prints a pointer address in `printf`?",
+      "options": [
+        "%x",
+        "%p",
+        "%a",
+        "%u"
+      ],
+      "correctIndex": 1,
+      "explanation": "The %p format specifier prints a void * pointer address in an implementation-defined format."
+    }
+  ]
+}

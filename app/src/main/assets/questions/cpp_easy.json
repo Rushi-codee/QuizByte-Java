@@ -1,0 +1,604 @@
+{
+  "questions": [
+    {
+      "id": "cpp-e-001",
+      "text": "In C++, which header file must be included to use `std::cout` and `std::cin`?",
+      "options": [
+        "<iostream>",
+        "<stdio.h>",
+        "<stream>",
+        "<cstdio>"
+      ],
+      "correctIndex": 0,
+      "explanation": "Standard stream objects std::cout and std::cin are declared in <iostream>."
+    },
+    {
+      "id": "cpp-e-002",
+      "text": "In C++, which operator is used with `std::cout` to send output to the console?",
+      "options": [
+        ">>",
+        "<<",
+        "->",
+        "::"
+      ],
+      "correctIndex": 1,
+      "explanation": "The stream insertion operator << writes data to std::cout."
+    },
+    {
+      "id": "cpp-e-003",
+      "text": "In C++, what is the default access specifier for members of a `class`?",
+      "options": [
+        "public",
+        "protected",
+        "private",
+        "internal"
+      ],
+      "correctIndex": 2,
+      "explanation": "Members of a class are private by default unless an access specifier states otherwise."
+    },
+    {
+      "id": "cpp-e-004",
+      "text": "In C++, what is the default access specifier for members of a `struct`?",
+      "options": [
+        "private",
+        "protected",
+        "internal",
+        "public"
+      ],
+      "correctIndex": 3,
+      "explanation": "Unlike a class, members of a struct are public by default."
+    },
+    {
+      "id": "cpp-e-005",
+      "text": "In C++, which keyword deduces a variable's type from its initializer at compile time?",
+      "options": [
+        "auto",
+        "var",
+        "let",
+        "decl"
+      ],
+      "correctIndex": 0,
+      "explanation": "The auto keyword instructs the compiler to deduce the variable's type from its initializer."
+    },
+    {
+      "id": "cpp-e-006",
+      "text": "In C++, which container in the STL represents a dynamic contiguous array?",
+      "options": [
+        "std::list",
+        "std::vector",
+        "std::set",
+        "std::deque"
+      ],
+      "correctIndex": 1,
+      "explanation": "std::vector stores elements contiguously in memory and resizes dynamically."
+    },
+    {
+      "id": "cpp-e-007",
+      "text": "In C++, which header provides `std::string`?",
+      "options": [
+        "<cstring>",
+        "<str>",
+        "<string>",
+        "<text>"
+      ],
+      "correctIndex": 2,
+      "explanation": "The std::string class template specialization is defined in <string>."
+    },
+    {
+      "id": "cpp-e-008",
+      "text": "In C++, what is the null pointer literal introduced in C++11?",
+      "options": [
+        "NULL",
+        "nil",
+        "none",
+        "nullptr"
+      ],
+      "correctIndex": 3,
+      "explanation": "nullptr is a type-safe null pointer literal of type std::nullptr_t."
+    },
+    {
+      "id": "cpp-e-009",
+      "text": "In C++, which operator is called the scope resolution operator?",
+      "options": [
+        "::",
+        "->",
+        ".",
+        ":"
+      ],
+      "correctIndex": 0,
+      "explanation": "The :: operator qualifies names inside namespaces, classes, or enums."
+    },
+    {
+      "id": "cpp-e-010",
+      "text": "In C++, which keyword is used to declare a reference variable?",
+      "options": [
+        "*",
+        "&",
+        "ref",
+        "@"
+      ],
+      "correctIndex": 1,
+      "explanation": "An ampersand & in a type declaration (e.g., int& r = x;) declares an lvalue reference."
+    },
+    {
+      "id": "cpp-e-011",
+      "text": "In C++, what symbol prefixes a class destructor name?",
+      "options": [
+        "!",
+        "@",
+        "~",
+        "-"
+      ],
+      "correctIndex": 2,
+      "explanation": "A destructor has the same name as its class prefixed with a tilde ~."
+    },
+    {
+      "id": "cpp-e-012",
+      "text": "In C++, which keyword is used to dynamically allocate an object on the heap?",
+      "options": [
+        "alloc",
+        "create",
+        "make",
+        "new"
+      ],
+      "correctIndex": 3,
+      "explanation": "The new operator allocates memory and constructs an object on the free store."
+    },
+    {
+      "id": "cpp-e-013",
+      "text": "In C++, which operator frees memory allocated with `new` (single object)?",
+      "options": [
+        "delete",
+        "free",
+        "delete[]",
+        "remove"
+      ],
+      "correctIndex": 0,
+      "explanation": "delete invokes the destructor and deallocates a single object allocated with new."
+    },
+    {
+      "id": "cpp-e-014",
+      "text": "In C++, which operator frees memory allocated with `new[]`?",
+      "options": [
+        "delete",
+        "delete[]",
+        "free[]",
+        "clear"
+      ],
+      "correctIndex": 1,
+      "explanation": "Array allocations created with new[] must be matched with delete[]."
+    },
+    {
+      "id": "cpp-e-015",
+      "text": "In C++, which keyword allows a derived class to override a base class member function polymorphically?",
+      "options": [
+        "abstract",
+        "open",
+        "virtual",
+        "dynamic"
+      ],
+      "correctIndex": 2,
+      "explanation": "Marking a base class member function virtual enables runtime dynamic dispatch."
+    },
+    {
+      "id": "cpp-e-016",
+      "text": "In C++, which contextual keyword (C++11) ensures a derived method actually overrides a virtual base method?",
+      "options": [
+        "implements",
+        "super",
+        "final",
+        "override"
+      ],
+      "correctIndex": 3,
+      "explanation": "Adding override causes a compile error if the base class does not have a matching virtual function."
+    },
+    {
+      "id": "cpp-e-017",
+      "text": "In C++, which keyword prevents a class from being inherited or a virtual method from being overridden further?",
+      "options": [
+        "final",
+        "sealed",
+        "const",
+        "static"
+      ],
+      "correctIndex": 0,
+      "explanation": "The final specifier forbids further derivation of a class or overriding of a virtual function."
+    },
+    {
+      "id": "cpp-e-018",
+      "text": "In C++, which keyword groups declarations under a named scope to avoid name collisions?",
+      "options": [
+        "package",
+        "namespace",
+        "module",
+        "scope"
+      ],
+      "correctIndex": 1,
+      "explanation": "A namespace encloses identifiers in a named scope, such as namespace std."
+    },
+    {
+      "id": "cpp-e-019",
+      "text": "In C++, which loop syntax (C++11) iterates over all elements of a container `v`?",
+      "options": [
+        "foreach (x in v)",
+        "for (x of v)",
+        "for (auto x : v)",
+        "for (x <- v)"
+      ],
+      "correctIndex": 2,
+      "explanation": "Range-based for loops use the syntax for (declaration : range)."
+    },
+    {
+      "id": "cpp-e-020",
+      "text": "In C++, which keyword defines a generic function or class parameterized by types or values?",
+      "options": [
+        "generic",
+        "type",
+        "param",
+        "template"
+      ],
+      "correctIndex": 3,
+      "explanation": "C++ uses template <typename T> (or template <class T>) for generic programming."
+    },
+    {
+      "id": "cpp-e-021",
+      "text": "In C++, what is `std::map`?",
+      "options": [
+        "An ordered associative container storing unique key-value pairs sorted by key",
+        "An unordered hash table",
+        "A dynamic array of pairs",
+        "A FIFO queue"
+      ],
+      "correctIndex": 0,
+      "explanation": "std::map stores key-value pairs in sorted key order, typically backed by a red-black tree."
+    },
+    {
+      "id": "cpp-e-022",
+      "text": "In C++, which container provides average O(1) key lookup using a hash table?",
+      "options": [
+        "std::map",
+        "std::unordered_map",
+        "std::vector",
+        "std::list"
+      ],
+      "correctIndex": 1,
+      "explanation": "std::unordered_map uses hashing to achieve average constant-time lookup, insertion, and deletion."
+    },
+    {
+      "id": "cpp-e-023",
+      "text": "In C++, what does `std::vector::push_back(x)` do?",
+      "options": [
+        "Inserts x at the front",
+        "Removes the last element",
+        "Appends x to the end of the vector",
+        "Sorts the vector"
+      ],
+      "correctIndex": 2,
+      "explanation": "push_back adds a new element at the end of the vector, growing capacity if needed."
+    },
+    {
+      "id": "cpp-e-024",
+      "text": "In C++, which header defines `std::sort` and `std::find`?",
+      "options": [
+        "<vector>",
+        "<utility>",
+        "<numeric>",
+        "<algorithm>"
+      ],
+      "correctIndex": 3,
+      "explanation": "Standard algorithms such as std::sort, std::find, and std::transform live in <algorithm>."
+    },
+    {
+      "id": "cpp-e-025",
+      "text": "In C++, which keyword indicates a value or function can be evaluated at compile time?",
+      "options": [
+        "constexpr",
+        "static",
+        "inline",
+        "mutable"
+      ],
+      "correctIndex": 0,
+      "explanation": "constexpr specifies that a variable or function is eligible for compile-time evaluation."
+    },
+    {
+      "id": "cpp-e-026",
+      "text": "In C++, what is the boolean type keyword?",
+      "options": [
+        "boolean",
+        "bool",
+        "Boolean",
+        "bit"
+      ],
+      "correctIndex": 1,
+      "explanation": "C++ has a built-in bool type with literals true and false."
+    },
+    {
+      "id": "cpp-e-027",
+      "text": "In C++, which smart pointer represents exclusive ownership of a dynamically allocated object?",
+      "options": [
+        "std::shared_ptr",
+        "std::weak_ptr",
+        "std::unique_ptr",
+        "std::auto_ptr"
+      ],
+      "correctIndex": 2,
+      "explanation": "std::unique_ptr owns an object exclusively and cannot be copied, only moved."
+    },
+    {
+      "id": "cpp-e-028",
+      "text": "In C++, which smart pointer uses reference counting to share ownership across multiple pointers?",
+      "options": [
+        "std::unique_ptr",
+        "std::weak_ptr",
+        "std::raw_ptr",
+        "std::shared_ptr"
+      ],
+      "correctIndex": 3,
+      "explanation": "std::shared_ptr maintains a reference count and destroys the object when the last shared_ptr is destroyed."
+    },
+    {
+      "id": "cpp-e-029",
+      "text": "In C++, which header defines `std::unique_ptr` and `std::shared_ptr`?",
+      "options": [
+        "<memory>",
+        "<utility>",
+        "<ptr>",
+        "<stdlib.h>"
+      ],
+      "correctIndex": 0,
+      "explanation": "Smart pointers and memory utilities are defined in the <memory> header."
+    },
+    {
+      "id": "cpp-e-030",
+      "text": "In C++, what is a pure virtual function?",
+      "options": [
+        "A static virtual function",
+        "A virtual function declared with `= 0` that makes its class abstract",
+        "A function with no parameters",
+        "A final virtual function"
+      ],
+      "correctIndex": 1,
+      "explanation": "Declaring a virtual function with = 0 makes it pure virtual, preventing direct instantiation of the class."
+    },
+    {
+      "id": "cpp-e-031",
+      "text": "In C++, which keyword throws an exception?",
+      "options": [
+        "raise",
+        "throws",
+        "throw",
+        "panic"
+      ],
+      "correctIndex": 2,
+      "explanation": "C++ uses try, catch, and throw for exception handling."
+    },
+    {
+      "id": "cpp-e-032",
+      "text": "In C++, what does `catch (...)` match?",
+      "options": [
+        "Only std::exception",
+        "Only integer exceptions",
+        "Nothing; it is a syntax error",
+        "Any exception of any type"
+      ],
+      "correctIndex": 3,
+      "explanation": "The ellipsis handler catch (...) catches exceptions of any type."
+    },
+    {
+      "id": "cpp-e-033",
+      "text": "In C++, what is function overloading?",
+      "options": [
+        "Defining multiple functions with the same name but different parameter lists",
+        "Overriding a base class function",
+        "Calling a function recursively",
+        "Using default arguments only"
+      ],
+      "correctIndex": 0,
+      "explanation": "Function overloading allows multiple functions in the same scope to share a name if their parameter lists differ."
+    },
+    {
+      "id": "cpp-e-034",
+      "text": "In C++, what does `std::pair<int, std::string>` store?",
+      "options": [
+        "A dynamic list of ints and strings",
+        "Two heterogeneous values accessed via .first and .second",
+        "A key-value map",
+        "An optional string"
+      ],
+      "correctIndex": 1,
+      "explanation": "std::pair (in <utility>) holds two values of potentially different types as members first and second."
+    },
+    {
+      "id": "cpp-e-035",
+      "text": "In C++, which type in `<optional>` (C++17) represents a value that may or may not be present?",
+      "options": [
+        "std::nullable<T>",
+        "std::maybe<T>",
+        "std::optional<T>",
+        "std::variant<T>"
+      ],
+      "correctIndex": 2,
+      "explanation": "std::optional<T> models an optional value without requiring heap allocation or sentinel values."
+    },
+    {
+      "id": "cpp-e-036",
+      "text": "In C++, what does `std::string::size()` return?",
+      "options": [
+        "Capacity in pages",
+        "Number of bytes including null terminator + 1",
+        "Number of words",
+        "The number of characters in the string"
+      ],
+      "correctIndex": 3,
+      "explanation": "size() (and length()) returns the count of characters currently in the std::string."
+    },
+    {
+      "id": "cpp-e-037",
+      "text": "In C++, which keyword introduces a scoped enumeration (`enum class Color { Red, Blue };`)?",
+      "options": [
+        "enum class",
+        "scoped enum",
+        "enum struct only",
+        "strong enum"
+      ],
+      "correctIndex": 0,
+      "explanation": "enum class (or enum struct) creates a strongly typed, scoped enumeration."
+    },
+    {
+      "id": "cpp-e-038",
+      "text": "In C++, what is the `this` pointer inside a non-static member function?",
+      "options": [
+        "A reference to the base class",
+        "A pointer to the object on which the member function was called",
+        "A global singleton pointer",
+        "A null pointer"
+      ],
+      "correctIndex": 1,
+      "explanation": "Every non-static member function receives an implicit this pointer pointing to the invoking object."
+    },
+    {
+      "id": "cpp-e-039",
+      "text": "In C++, which syntax starts a lambda expression?",
+      "options": [
+        "lambda x: x + 1",
+        "(x) => x + 1",
+        "[](int x) { return x + 1; }",
+        "fn(x) { return x + 1; }"
+      ],
+      "correctIndex": 2,
+      "explanation": "C++ lambdas begin with a capture clause [] followed by optional parameters and a body."
+    },
+    {
+      "id": "cpp-e-040",
+      "text": "In C++, which cast operator is used for compile-time checked conversions between related types (like `double` to `int`)?",
+      "options": [
+        "reinterpret_cast",
+        "const_cast",
+        "dynamic_cast",
+        "static_cast"
+      ],
+      "correctIndex": 3,
+      "explanation": "static_cast performs well-defined compile-time conversions without runtime RTTI overhead."
+    },
+    {
+      "id": "cpp-e-041",
+      "text": "In C++, which cast operator removes or adds `const` / `volatile` qualifiers?",
+      "options": [
+        "const_cast",
+        "static_cast",
+        "dynamic_cast",
+        "bit_cast"
+      ],
+      "correctIndex": 0,
+      "explanation": "const_cast is the only C++ cast specifically intended to add or remove const/volatile qualification."
+    },
+    {
+      "id": "cpp-e-042",
+      "text": "In C++, what does `std::set<int>` guarantee about its elements?",
+      "options": [
+        "Preserves insertion order with duplicates allowed",
+        "Stores unique elements in sorted order",
+        "Allows random access via operator[]",
+        "Stores elements in a hash table"
+      ],
+      "correctIndex": 1,
+      "explanation": "std::set is an ordered associative container that stores unique keys in sorted order."
+    },
+    {
+      "id": "cpp-e-043",
+      "text": "In C++, which container provides O(1) push and pop at BOTH the front and the back?",
+      "options": [
+        "std::vector",
+        "std::stack",
+        "std::deque",
+        "std::priority_queue"
+      ],
+      "correctIndex": 2,
+      "explanation": "std::deque (double-ended queue) supports constant-time insertion and removal at both ends."
+    },
+    {
+      "id": "cpp-e-044",
+      "text": "In C++, what does `using namespace std;` do?",
+      "options": [
+        "Imports the C standard library only",
+        "Links the standard library statically",
+        "Makes std immutable",
+        "Brings all names from namespace std into the current scope"
+      ],
+      "correctIndex": 3,
+      "explanation": "A using-directive makes all identifiers in namespace std accessible without the std:: prefix in that scope."
+    },
+    {
+      "id": "cpp-e-045",
+      "text": "In C++, what does `std::array<int, 5>` represent compared to a C-style `int[5]`?",
+      "options": [
+        "A fixed-size array wrapper that knows its size() and does not decay to a pointer automatically",
+        "A dynamically resizable array",
+        "A heap-allocated array",
+        "A linked list of 5 nodes"
+      ],
+      "correctIndex": 0,
+      "explanation": "std::array<T, N> wraps a fixed-size C array with STL container methods like size() and iterators without pointer decay."
+    },
+    {
+      "id": "cpp-e-046",
+      "text": "In C++, which keyword marks a class member as accessible to the class itself and its derived classes, but not external code?",
+      "options": [
+        "private",
+        "protected",
+        "public",
+        "friend"
+      ],
+      "correctIndex": 1,
+      "explanation": "protected members are accessible inside the defining class, derived classes, and friends."
+    },
+    {
+      "id": "cpp-e-047",
+      "text": "In C++, what does the `friend` keyword allow?",
+      "options": [
+        "Multiple inheritance",
+        "Automatic copy construction",
+        "An external function or class to access private and protected members of a class",
+        "Runtime type inspection"
+      ],
+      "correctIndex": 2,
+      "explanation": "A friend declaration grants a specific function or class access to private and protected members."
+    },
+    {
+      "id": "cpp-e-048",
+      "text": "In C++, what does `std::getline(std::cin, line)` do?",
+      "options": [
+        "Reads a single whitespace-delimited word",
+        "Reads only numeric values",
+        "Writes a line to stdout",
+        "Reads an entire line including spaces until newline"
+      ],
+      "correctIndex": 3,
+      "explanation": "std::getline reads characters from the input stream into a std::string until the newline delimiter."
+    },
+    {
+      "id": "cpp-e-049",
+      "text": "In C++, which operator is used with `std::cin` to extract input?",
+      "options": [
+        ">>",
+        "<<",
+        "->",
+        "::"
+      ],
+      "correctIndex": 0,
+      "explanation": "The stream extraction operator >> reads formatted input from std::cin."
+    },
+    {
+      "id": "cpp-e-050",
+      "text": "In C++, what does `v.empty()` return on a `std::vector` with 0 elements?",
+      "options": [
+        "false",
+        "true",
+        "0",
+        "-1"
+      ],
+      "correctIndex": 1,
+      "explanation": "The empty() member function returns true when the container has size 0 and false otherwise."
+    }
+  ]
+}
