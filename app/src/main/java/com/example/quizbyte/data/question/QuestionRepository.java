@@ -7,7 +7,7 @@ public class QuestionRepository {
     private final QuestionSource questionSource;
 
     public QuestionRepository(Context context) {
-        this(new BundledQuestionSource(context));
+        this(new CloudFirstQuestionSource(context));
     }
 
     public QuestionRepository(QuestionSource questionSource) {
