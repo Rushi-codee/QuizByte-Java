@@ -5,6 +5,7 @@ import android.content.res.ColorStateList;
 import android.graphics.Color;
 import android.os.Bundle;
 import android.view.View;
+import android.widget.Toast;
 
 import androidx.activity.OnBackPressedCallback;
 import androidx.appcompat.app.AppCompatActivity;
@@ -108,10 +109,17 @@ public class QuizActivity extends AppCompatActivity {
 
     private void observeViewModel() {
         viewModel.getLoading().observe(this, isLoading -> renderUiState());
+        viewModel.getWaitingForMore().observe(this, waiting -> renderUiState());
         viewModel.getError().observe(this, err -> renderUiState());
         viewModel.getQuestions().observe(this, list -> renderUiState());
         viewModel.getCurrentIndex().observe(this, idx -> renderUiState());
         viewModel.getSelectedOptionIndex().observe(this, sel -> renderUiState());
+
+        viewModel.getPartialLoadNotice().observe(this, event -> {
+            if (event != null && Boolean.TRUE.equals(event.getContentIfNotHandled())) {
+                Toast.makeText(this, R.string.quiz_partial_load_notice, Toast.LENGTH_LONG).show();
+            }
+        });
 
         viewModel.getQuizFinished().observe(this, finished -> {
             if (!Boolean.TRUE.equals(finished)) {
@@ -146,10 +154,13 @@ public class QuizActivity extends AppCompatActivity {
 
     private void renderUiState() {
         boolean loading = Boolean.TRUE.equals(viewModel.getLoading().getValue());
+        boolean waitingForMore = Boolean.TRUE.equals(viewModel.getWaitingForMore().getValue());
         String error = viewModel.getError().getValue();
         List<Question> list = viewModel.getQuestions().getValue();
 
-        if (loading) {
+        if (loading || waitingForMore) {
+            binding.loadingMessageText.setText(
+                    waitingForMore ? R.string.quiz_loading_more : R.string.quiz_generating);
             binding.loadingContainer.setVisibility(View.VISIBLE);
             binding.errorContainer.setVisibility(View.GONE);
             binding.quizScrollView.setVisibility(View.GONE);
@@ -222,8 +233,9 @@ public class QuizActivity extends AppCompatActivity {
         if (answered) {
             binding.explanationText.setText(question.getExplanation());
             binding.explanationText.setVisibility(View.VISIBLE);
+            boolean isLastQuestion = (index + 1 >= total) && !viewModel.isExpectingMoreQuestions();
             binding.nextButton.setText(
-                    index + 1 >= total ? R.string.quiz_finish : R.string.quiz_next);
+                    isLastQuestion ? R.string.quiz_finish : R.string.quiz_next);
             binding.nextButton.setVisibility(View.VISIBLE);
         } else {
             binding.explanationText.setVisibility(View.GONE);

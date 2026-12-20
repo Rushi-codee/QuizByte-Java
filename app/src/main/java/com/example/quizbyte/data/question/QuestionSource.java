@@ -14,4 +14,7 @@ public interface QuestionSource {
                       Difficulty difficulty,
                       int count,
                       Callback callback);
+
+    default void cancelAll() {
+    }
 }

@@ -10,6 +10,7 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.HashSet;
 import java.util.List;
+import java.util.Locale;
 import java.util.Random;
 import java.util.Set;
 
@@ -32,6 +33,13 @@ public final class AiResponseParser {
 
     public static List<Question> parse(String rawText, String subjectId, Random random)
             throws ParseException {
+        return parse(rawText, subjectId, MIN_VALID_QUESTIONS, random);
+    }
+
+    public static List<Question> parse(String rawText,
+                                       String subjectId,
+                                       int minValidQuestions,
+                                       Random random) throws ParseException {
         if (rawText == null || rawText.trim().isEmpty()) {
             throw new ParseException("Empty AI response");
         }
@@ -64,13 +72,41 @@ public final class AiResponseParser {
             }
         }
 
-        if (validQuestions.size() < MIN_VALID_QUESTIONS) {
+        if (validQuestions.size() < minValidQuestions) {
             throw new ParseException("Too few valid questions returned ("
-                    + validQuestions.size() + " < " + MIN_VALID_QUESTIONS + ")");
+                    + validQuestions.size() + " < " + minValidQuestions + ")");
         }
 
         Collections.shuffle(validQuestions, rng);
         return validQuestions;
+    }
+
+    public static List<Question> mergeUnique(List<Question> existing, List<Question> incoming) {
+        List<Question> merged = new ArrayList<>();
+        Set<String> seen = new HashSet<>();
+
+        if (existing != null) {
+            for (Question q : existing) {
+                if (q != null && seen.add(normalizeQuestionText(q.getText()))) {
+                    merged.add(q);
+                }
+            }
+        }
+        if (incoming != null) {
+            for (Question q : incoming) {
+                if (q != null && seen.add(normalizeQuestionText(q.getText()))) {
+                    merged.add(q);
+                }
+            }
+        }
+        return merged;
+    }
+
+    public static String normalizeQuestionText(String text) {
+        if (text == null) {
+            return "";
+        }
+        return text.trim().toLowerCase(Locale.US).replaceAll("\\s+", " ");
     }
 
     private static Question validateAndBuild(JSONObject item, String subjectId, String id) {

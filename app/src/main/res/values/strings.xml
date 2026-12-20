@@ -34,6 +34,8 @@
     <string name="quiz_progress_label">Question %1$d of %2$d</string>
     <string name="quiz_header_format">%1$s · %2$s</string>
     <string name="quiz_generating">Generating your questions…</string>
+    <string name="quiz_loading_more">Loading more questions…</string>
+    <string name="quiz_partial_load_notice">Could not load more questions. Finishing with the questions loaded.</string>
     <string name="quiz_back">Back</string>
     <string name="quiz_next">Next</string>
     <string name="quiz_finish">Finish</string>

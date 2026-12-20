@@ -8,6 +8,7 @@ import com.example.quizbyte.data.question.Question;
 
 import org.junit.Test;
 
+import java.util.Arrays;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -104,5 +105,24 @@ public class AiResponseParserTest {
         } catch (AiResponseParser.ParseException expected) {
             assertTrue(expected.getMessage().contains("Too few valid questions"));
         }
+    }
+
+    @Test
+    public void mergesUniqueQuestionsAndRemovesNormalizedDuplicates() {
+        List<String> opts = Arrays.asList("A", "B", "C", "D");
+        Question q1 = new Question("1", "java", "  What   is Java? ", opts, 0, "Exp");
+        Question q2 = new Question("2", "java", "What is JVM?", opts, 1, "Exp");
+        Question dupQ1 = new Question("3", "java", "what is java?", opts, 2, "Exp");
+        Question q3 = new Question("4", "java", "What is JDK?", opts, 3, "Exp");
+
+        List<Question> merged = AiResponseParser.mergeUnique(
+                Arrays.asList(q1, q2),
+                Arrays.asList(dupQ1, q3)
+        );
+
+        assertEquals(3, merged.size());
+        assertEquals("1", merged.get(0).getId());
+        assertEquals("2", merged.get(1).getId());
+        assertEquals("4", merged.get(2).getId());
     }
 }
