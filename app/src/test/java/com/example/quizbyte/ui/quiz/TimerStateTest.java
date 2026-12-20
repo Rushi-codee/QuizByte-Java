@@ -82,4 +82,44 @@ public class TimerStateTest {
         assertTrue(restored.isRunning());
         assertEquals(8, restored.getRemainingSeconds());
     }
+
+    @Test
+    public void hardTimerExpiresAfterFiveSecondsAndWarnsAtTwoSeconds() {
+        FakeClock clock = new FakeClock();
+        TimerState timer = new TimerState(clock);
+        int hardDuration = com.example.quizbyte.data.question.Difficulty.HARD.getTimerSeconds();
+        int hardWarn = com.example.quizbyte.data.question.Difficulty.HARD.getWarningThresholdSeconds();
+
+        assertEquals(5, hardDuration);
+        assertEquals(2, hardWarn);
+
+        timer.start(hardDuration);
+        assertFalse(timer.isWarning(hardWarn));
+
+        clock.nowMs += 2_000L; // 3s remaining
+        assertEquals(3, timer.getRemainingSeconds());
+        assertFalse(timer.isWarning(hardWarn));
+
+        clock.nowMs += 1_000L; // 2s remaining
+        assertEquals(2, timer.getRemainingSeconds());
+        assertTrue(timer.isWarning(hardWarn));
+
+        clock.nowMs += 2_000L; // 0s remaining
+        assertTrue(timer.checkExpired());
+    }
+
+    @Test
+    public void easyAndMediumWarnAtFiveSeconds() {
+        FakeClock clock = new FakeClock();
+        TimerState timer = new TimerState(clock);
+        int easyWarn = com.example.quizbyte.data.question.Difficulty.EASY.getWarningThresholdSeconds();
+        assertEquals(5, easyWarn);
+
+        timer.start(com.example.quizbyte.data.question.Difficulty.EASY.getTimerSeconds());
+        clock.nowMs += 9_000L; // 6s remaining
+        assertFalse(timer.isWarning(easyWarn));
+
+        clock.nowMs += 1_000L; // 5s remaining
+        assertTrue(timer.isWarning(easyWarn));
+    }
 }

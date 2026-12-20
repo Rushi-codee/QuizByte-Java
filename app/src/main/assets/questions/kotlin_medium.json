@@ -1,0 +1,604 @@
+{
+  "questions": [
+    {
+      "id": "kt-m-001",
+      "text": "In Kotlin 1.9+, what is the output of:\nval s: String? = null\nprintln(s?.length ?: -1)",
+      "options": [
+        "null",
+        "-1",
+        "0",
+        "NullPointerException"
+      ],
+      "correctIndex": 1,
+      "explanation": "The safe call s?.length evaluates to null, so the Elvis operator returns the fallback value -1."
+    },
+    {
+      "id": "kt-m-002",
+      "text": "In Kotlin 1.9+, what does `let` return when called on an object?",
+      "options": [
+        "Always the receiver object",
+        "Always Unit",
+        "The result of the lambda expression",
+        "A Boolean indicating non-null"
+      ],
+      "correctIndex": 2,
+      "explanation": "The let scope function passes the receiver as it and returns the lambda's result."
+    },
+    {
+      "id": "kt-m-003",
+      "text": "In Kotlin 1.9+, which scope function uses `this` as the context object and returns the context object itself?",
+      "options": [
+        "let",
+        "run",
+        "with",
+        "apply"
+      ],
+      "correctIndex": 3,
+      "explanation": "apply executes a block with this as the receiver and returns the receiver object itself, making it ideal for configuration."
+    },
+    {
+      "id": "kt-m-004",
+      "text": "In Kotlin 1.9+, what is the output of:\ndata class User(val name: String, val age: Int)\nval u1 = User(\"A\", 20)\nval u2 = u1.copy(age = 21)\nprintln(u1 == u2)",
+      "options": [
+        "false",
+        "true",
+        "Compilation error",
+        "null"
+      ],
+      "correctIndex": 0,
+      "explanation": "copy() creates a new instance with age changed to 21, so structural equality == returns false."
+    },
+    {
+      "id": "kt-m-005",
+      "text": "In Kotlin 1.9+, how are extension functions dispatched?",
+      "options": [
+        "Dynamically based on runtime type",
+        "Statically based on the declared type of the receiver",
+        "Using reflection at runtime",
+        "Only through interfaces"
+      ],
+      "correctIndex": 1,
+      "explanation": "Extension functions are resolved statically based on the compile-time type of the expression."
+    },
+    {
+      "id": "kt-m-006",
+      "text": "In Kotlin 1.9+, what does `listOf(1, 2, 3, 4).filter { it % 2 == 0 }.map { it * 10 }` produce?",
+      "options": [
+        "[10, 20, 30, 40]",
+        "[2, 4]",
+        "[20, 40]",
+        "[10, 30]"
+      ],
+      "correctIndex": 2,
+      "explanation": "filter keeps even numbers [2, 4] and map multiplies each by 10 to produce [20, 40]."
+    },
+    {
+      "id": "kt-m-007",
+      "text": "In Kotlin 1.9+, what is the difference between `also` and `apply`?",
+      "options": [
+        "also returns the lambda result while apply returns Unit",
+        "also only works on nullable types",
+        "apply cannot mutate properties",
+        "also accesses the receiver as it, whereas apply uses this"
+      ],
+      "correctIndex": 3,
+      "explanation": "Both also and apply return the receiver object, but also provides it as it and apply provides it as this."
+    },
+    {
+      "id": "kt-m-008",
+      "text": "In Kotlin 1.9+, what does `by lazy { ... }` do for a `val` property?",
+      "options": [
+        "Computes the value once on first access and caches it",
+        "Recomputes the value on every read",
+        "Requires var instead of val",
+        "Runs the initializer on a background thread automatically"
+      ],
+      "correctIndex": 0,
+      "explanation": "The lazy delegate evaluates the lambda on the first property access and returns the cached result thereafter."
+    },
+    {
+      "id": "kt-m-009",
+      "text": "In Kotlin 1.9+, what is the output of:\nval list = listOf(\"a\", \"bb\", \"ccc\")\nprintln(list.associateBy { it.length })",
+      "options": [
+        "{a=1, bb=2, ccc=3}",
+        "{1=a, 2=bb, 3=ccc}",
+        "[1, 2, 3]",
+        "{1=[a], 2=[bb], 3=[ccc]}"
+      ],
+      "correctIndex": 1,
+      "explanation": "associateBy builds a Map where the lambda result is the key and the element itself is the value."
+    },
+    {
+      "id": "kt-m-010",
+      "text": "In Kotlin 1.9+, what does `groupBy` return compared to `associateBy`?",
+      "options": [
+        "A Set of keys",
+        "A List of Pairs",
+        "A Map whose values are Lists of matching elements",
+        "A Map keeping only the first element per key"
+      ],
+      "correctIndex": 2,
+      "explanation": "groupBy maps each key to a List of all elements that produced that key, whereas associateBy keeps only one element per key."
+    },
+    {
+      "id": "kt-m-011",
+      "text": "In Kotlin 1.9+, what happens when you destructure a data class instance like `val (a, b) = pair`?",
+      "options": [
+        "It uses reflection on field names",
+        "It converts the object to a Map",
+        "It only works for Pair and Triple",
+        "It calls component1() and component2() generated in property order"
+      ],
+      "correctIndex": 3,
+      "explanation": "Destructuring declarations compile to calls to component1(), component2(), and so on, in primary constructor order."
+    },
+    {
+      "id": "kt-m-012",
+      "text": "In Kotlin 1.9+, what is the output of:\nval nums = listOf(1, 2, 3)\nprintln(nums.fold(10) { acc, n -> acc + n })",
+      "options": [
+        "16",
+        "6",
+        "10",
+        "13"
+      ],
+      "correctIndex": 0,
+      "explanation": "fold starts with the initial accumulator 10 and adds 1, 2, and 3 to yield 16."
+    },
+    {
+      "id": "kt-m-013",
+      "text": "In Kotlin 1.9+, how does `reduce` differ from `fold` on an empty collection?",
+      "options": [
+        "reduce returns null",
+        "reduce throws UnsupportedOperationException while fold returns the initial value",
+        "fold throws an exception while reduce returns 0",
+        "Both return Unit"
+      ],
+      "correctIndex": 1,
+      "explanation": "reduce has no initial value and throws UnsupportedOperationException on an empty collection, unlike fold."
+    },
+    {
+      "id": "kt-m-014",
+      "text": "In Kotlin 1.9+, what does `firstOrNull { it > 10 }` return on `listOf(1, 2, 3)`?",
+      "options": [
+        "0",
+        "NoSuchElementException",
+        "null",
+        "false"
+      ],
+      "correctIndex": 2,
+      "explanation": "firstOrNull returns the first matching element or null if no element satisfies the predicate."
+    },
+    {
+      "id": "kt-m-015",
+      "text": "In Kotlin 1.9+, what is the main advantage of a `Sequence<T>` over a `List<T>` for chained transformations?",
+      "options": [
+        "Sequences are always thread-safe",
+        "Sequences support random index access in O(1)",
+        "Sequences automatically parallelize work",
+        "Sequences evaluate operations lazily element by element without intermediate lists"
+      ],
+      "correctIndex": 3,
+      "explanation": "Sequences perform lazy, element-by-element evaluation and avoid allocating intermediate collections at each step."
+    },
+    {
+      "id": "kt-m-016",
+      "text": "In Kotlin 1.9+, what is the output of:\nval map = mapOf(\"x\" to 1, \"y\" to 2)\nprintln(map.getOrDefault(\"z\", 99))",
+      "options": [
+        "99",
+        "null",
+        "0",
+        "NoSuchElementException"
+      ],
+      "correctIndex": 0,
+      "explanation": "getOrDefault returns the value for the key if present, or the provided default value 99 otherwise."
+    },
+    {
+      "id": "kt-m-017",
+      "text": "In Kotlin 1.9+, when is an `exhaustive` `when` required by the compiler?",
+      "options": [
+        "Only when matching Int values",
+        "When `when` is used as an expression",
+        "Only inside data classes",
+        "Never, else is always optional"
+      ],
+      "correctIndex": 1,
+      "explanation": "When used as an expression, `when` must cover all possible cases or include an else branch."
+    },
+    {
+      "id": "kt-m-018",
+      "text": "In Kotlin 1.9+, why do `sealed` classes make `when` expressions cleaner?",
+      "options": [
+        "They automatically implement Comparable",
+        "They allow multiple inheritance of classes",
+        "The compiler knows all direct subclasses so no else branch is needed",
+        "They convert all properties to constants"
+      ],
+      "correctIndex": 2,
+      "explanation": "Because all direct subclasses of a sealed type are known at compile time, `when` can be exhaustive without an else branch."
+    },
+    {
+      "id": "kt-m-019",
+      "text": "In Kotlin 1.9+, what is the output of:\nfun String.exclaim() = \"$this!\"\nprintln(\"Hi\".exclaim())",
+      "options": [
+        "exclaim!",
+        "Compilation error",
+        "Hi",
+        "Hi!"
+      ],
+      "correctIndex": 3,
+      "explanation": "The extension function exclaim() appends an exclamation mark to the receiver String \"Hi\"."
+    },
+    {
+      "id": "kt-m-020",
+      "text": "In Kotlin 1.9+, what does `takeIf { it > 0 }` return when called on `-5`?",
+      "options": [
+        "null",
+        "-5",
+        "false",
+        "0"
+      ],
+      "correctIndex": 0,
+      "explanation": "takeIf returns the receiver if the predicate is true, or null if the predicate evaluates to false."
+    },
+    {
+      "id": "kt-m-021",
+      "text": "In Kotlin 1.9+, what does `takeUnless { it.isEmpty() }` return when called on `\"\"`?",
+      "options": [
+        "\"\"",
+        "null",
+        "true",
+        "false"
+      ],
+      "correctIndex": 1,
+      "explanation": "takeUnless returns null when the predicate is true, and returns the receiver when the predicate is false."
+    },
+    {
+      "id": "kt-m-022",
+      "text": "In Kotlin 1.9+, what is the output of:\nval a = listOf(1, 2)\nval b = listOf(2, 3)\nprintln(a + b)",
+      "options": [
+        "[1, 2, 3]",
+        "[3, 5]",
+        "[1, 2, 2, 3]",
+        "Compilation error"
+      ],
+      "correctIndex": 2,
+      "explanation": "The + operator on Lists concatenates them into a new List preserving duplicates."
+    },
+    {
+      "id": "kt-m-023",
+      "text": "In Kotlin 1.9+, what does `a.zip(b)` produce for `a = listOf(1, 2, 3)` and `b = listOf(\"a\", \"b\")`?",
+      "options": [
+        "[(1, \"a\"), (2, \"b\"), (3, null)]",
+        "Map {1=\"a\", 2=\"b\"}",
+        "Compilation error due to unequal sizes",
+        "[(1, \"a\"), (2, \"b\")]"
+      ],
+      "correctIndex": 3,
+      "explanation": "zip pairs elements from both collections up to the length of the shorter collection."
+    },
+    {
+      "id": "kt-m-024",
+      "text": "In Kotlin 1.9+, what does `flatMap` do on a collection?",
+      "options": [
+        "Maps each element to an iterable and flattens all results into a single List",
+        "Removes null values from a nested list",
+        "Sorts a nested list in place",
+        "Converts a List into a Map"
+      ],
+      "correctIndex": 0,
+      "explanation": "flatMap transforms each element into a collection and concatenates all resulting collections into one List."
+    },
+    {
+      "id": "kt-m-025",
+      "text": "In Kotlin 1.9+, what is the difference between `lateinit` and `by lazy`?",
+      "options": [
+        "lateinit works with val while lazy works with var",
+        "lateinit is for var properties initialized later; lazy is for val properties initialized on first read",
+        "lateinit supports primitive Int while lazy does not",
+        "There is no difference"
+      ],
+      "correctIndex": 1,
+      "explanation": "lateinit applies to non-primitive var properties assigned later, whereas lazy applies to val properties computed once on first access."
+    },
+    {
+      "id": "kt-m-026",
+      "text": "In Kotlin 1.9+, which types CANNOT use the `lateinit` modifier?",
+      "options": [
+        "String and List",
+        "Custom classes",
+        "Nullable types and primitive types like Int",
+        "Interfaces"
+      ],
+      "correctIndex": 2,
+      "explanation": "lateinit cannot be used on nullable properties or primitive types such as Int, Double, or Boolean."
+    },
+    {
+      "id": "kt-m-027",
+      "text": "In Kotlin 1.9+, what does `inline` on a higher-order function primarily eliminate?",
+      "options": [
+        "Garbage collection of local Int variables",
+        "Type checking at compile time",
+        "Null safety checks",
+        "Function object allocation and call overhead for lambda parameters"
+      ],
+      "correctIndex": 3,
+      "explanation": "Marking a higher-order function inline copies its bytecode and lambda body to the call site, avoiding lambda object allocation."
+    },
+    {
+      "id": "kt-m-028",
+      "text": "In Kotlin 1.9+, why is `reified` only allowed on `inline` functions?",
+      "options": [
+        "Because the compiler substitutes the actual type argument at each inlined call site",
+        "Because inline functions do not run on the JVM",
+        "Because reified types are always nullable",
+        "Because regular functions cannot have generic parameters"
+      ],
+      "correctIndex": 0,
+      "explanation": "Inlining lets the compiler replace the reified type parameter with the concrete type at each call site, bypassing JVM type erasure."
+    },
+    {
+      "id": "kt-m-029",
+      "text": "In Kotlin 1.9+, what does `partition { it % 2 == 0 }` return for `listOf(1, 2, 3, 4)`?",
+      "options": [
+        "Map<Boolean, List<Int>>",
+        "Pair([2, 4], [1, 3])",
+        "List<List<Int>>",
+        "Set<Int>"
+      ],
+      "correctIndex": 1,
+      "explanation": "partition splits a collection into a Pair where first holds matching elements and second holds the rest."
+    },
+    {
+      "id": "kt-m-030",
+      "text": "In Kotlin 1.9+, what is the output of:\nval s = \"  hello  \"\nprintln(s.trim().uppercase())",
+      "options": [
+        "\"  HELLO  \"",
+        "\"hello\"",
+        "\"HELLO\"",
+        "\"Hello\""
+      ],
+      "correctIndex": 2,
+      "explanation": "trim() removes leading and trailing whitespace, and uppercase() converts all characters to uppercase."
+    },
+    {
+      "id": "kt-m-031",
+      "text": "In Kotlin 1.9+, what does `with(sb) { ... }` return?",
+      "options": [
+        "Always sb",
+        "Always Unit",
+        "A Boolean",
+        "The result of the lambda block"
+      ],
+      "correctIndex": 3,
+      "explanation": "with takes the receiver as a regular argument, exposes it as this inside the lambda, and returns the lambda's result."
+    },
+    {
+      "id": "kt-m-032",
+      "text": "In Kotlin 1.9+, which keyword creates a `fun interface` (SAM interface) that can be instantiated with a lambda?",
+      "options": [
+        "fun interface",
+        "lambda interface",
+        "sam interface",
+        "functional interface"
+      ],
+      "correctIndex": 0,
+      "explanation": "Declaring a single-abstract-method interface with fun interface enables SAM conversion using a lambda."
+    },
+    {
+      "id": "kt-m-033",
+      "text": "In Kotlin 1.9+, what is the output of:\nval nums = listOf(1, 2, 2, 3)\nprintln(nums.distinct())",
+      "options": [
+        "[2]",
+        "[1, 2, 3]",
+        "[1, 3]",
+        "[3, 2, 1]"
+      ],
+      "correctIndex": 1,
+      "explanation": "distinct() returns a List containing only unique elements while preserving their first-seen order."
+    },
+    {
+      "id": "kt-m-034",
+      "text": "In Kotlin 1.9+, what does `any { it > 5 }` return on an empty list `emptyList<Int>()`?",
+      "options": [
+        "true",
+        "null",
+        "false",
+        "NoSuchElementException"
+      ],
+      "correctIndex": 2,
+      "explanation": "any returns false when the collection is empty because no element satisfies the predicate."
+    },
+    {
+      "id": "kt-m-035",
+      "text": "In Kotlin 1.9+, what does `all { it > 5 }` return on an empty list `emptyList<Int>()`?",
+      "options": [
+        "false",
+        "null",
+        "NoSuchElementException",
+        "true"
+      ],
+      "correctIndex": 3,
+      "explanation": "all returns true on an empty collection (vacuous truth) because no element violates the predicate."
+    },
+    {
+      "id": "kt-m-036",
+      "text": "In Kotlin 1.9+, what is the output of:\nval map = mutableMapOf(\"a\" to 1)\nmap.getOrPut(\"b\") { 2 }\nprintln(map[\"b\"])",
+      "options": [
+        "2",
+        "null",
+        "1",
+        "Compilation error"
+      ],
+      "correctIndex": 0,
+      "explanation": "getOrPut inserts the computed value 2 for key \"b\" since it is missing, and returns 2."
+    },
+    {
+      "id": "kt-m-037",
+      "text": "In Kotlin 1.9+, what does an `inner class` have that a regular nested class does not?",
+      "options": [
+        "Automatic data class methods",
+        "A reference to an instance of its outer class",
+        "Public visibility by default while nested classes are private",
+        "Ability to extend multiple classes"
+      ],
+      "correctIndex": 1,
+      "explanation": "An inner class holds an implicit reference to an outer class instance and can access its members."
+    },
+    {
+      "id": "kt-m-038",
+      "text": "In Kotlin 1.9+, what is the output of:\nval items = listOf(\"a\", \"b\", \"c\")\nprintln(items.joinToString(\"-\"))",
+      "options": [
+        "abc",
+        "[a-b-c]",
+        "a-b-c",
+        "-a-b-c-"
+      ],
+      "correctIndex": 2,
+      "explanation": "joinToString(\"-\") joins the elements using \"-\" as the separator without brackets."
+    },
+    {
+      "id": "kt-m-039",
+      "text": "In Kotlin 1.9+, which keyword delegates an interface implementation to another object?",
+      "options": [
+        "delegate",
+        "proxy",
+        "forward",
+        "by"
+      ],
+      "correctIndex": 3,
+      "explanation": "Class delegation uses the by keyword (e.g., class MyList(inner: List<Int>) : List<Int> by inner)."
+    },
+    {
+      "id": "kt-m-040",
+      "text": "In Kotlin 1.9+, what does `checkNotNull(x)` do when `x` is null?",
+      "options": [
+        "Throws IllegalStateException",
+        "Throws NullPointerException",
+        "Returns null",
+        "Throws IllegalArgumentException"
+      ],
+      "correctIndex": 0,
+      "explanation": "checkNotNull throws IllegalStateException if its argument is null, whereas requireNotNull throws IllegalArgumentException."
+    },
+    {
+      "id": "kt-m-041",
+      "text": "In Kotlin 1.9+, what does `require(x > 0)` throw if `x` is 0?",
+      "options": [
+        "IllegalStateException",
+        "IllegalArgumentException",
+        "AssertionError",
+        "RuntimeException only"
+      ],
+      "correctIndex": 1,
+      "explanation": "require validates arguments and throws IllegalArgumentException when the condition is false."
+    },
+    {
+      "id": "kt-m-042",
+      "text": "In Kotlin 1.9+, what is the output of:\nval x: Any = \"Kotlin\"\nif (x is String) println(x.length)",
+      "options": [
+        "Compilation error: Any has no length",
+        "null",
+        "6",
+        "ClassCastException"
+      ],
+      "correctIndex": 2,
+      "explanation": "After checking x is String, Kotlin smart-casts x to String inside the if branch, printing 6."
+    },
+    {
+      "id": "kt-m-043",
+      "text": "In Kotlin 1.9+, what does `mapNotNull` do on a collection?",
+      "options": [
+        "Throws an exception if any mapped value is null",
+        "Replaces null results with a default value",
+        "Filters out null inputs before mapping only",
+        "Applies a transform and keeps only non-null results"
+      ],
+      "correctIndex": 3,
+      "explanation": "mapNotNull applies the transform to each element and includes only the non-null results in the returned List."
+    },
+    {
+      "id": "kt-m-044",
+      "text": "In Kotlin 1.9+, what is the output of:\nval a = listOf(10, 20, 30)\nprintln(a.elementAtOrElse(5) { -1 })",
+      "options": [
+        "-1",
+        "IndexOutOfBoundsException",
+        "null",
+        "5"
+      ],
+      "correctIndex": 0,
+      "explanation": "Since index 5 is out of bounds, elementAtOrElse invokes the fallback lambda and returns -1."
+    },
+    {
+      "id": "kt-m-045",
+      "text": "In Kotlin 1.9+, which operator overloading function name corresponds to `a + b`?",
+      "options": [
+        "add",
+        "plus",
+        "sum",
+        "concat"
+      ],
+      "correctIndex": 1,
+      "explanation": "Defining operator fun plus(...) allows using the + operator on instances of that type."
+    },
+    {
+      "id": "kt-m-046",
+      "text": "In Kotlin 1.9+, what is a `value class` (annotated with `@JvmInline`) primarily used for?",
+      "options": [
+        "Mutable global state",
+        "Multi-property data storage with inheritance",
+        "Wrapping a single value in a type-safe way with minimal runtime allocation overhead",
+        "Generating Builder classes"
+      ],
+      "correctIndex": 2,
+      "explanation": "An inline value class wraps a single property to provide compile-time type safety while avoiding wrapper object allocation when possible."
+    },
+    {
+      "id": "kt-m-047",
+      "text": "In Kotlin 1.9+, what does `enumEntries<MyEnum>()` (introduced in 1.9) provide compared to `MyEnum.values()`?",
+      "options": [
+        "A mutable list of enum names",
+        "Reflection metadata for each entry",
+        "A lazy sequence of ordinal numbers",
+        "A pre-allocated immutable EnumEntries list without copying an array each call"
+      ],
+      "correctIndex": 3,
+      "explanation": "enumEntries<T>() and MyEnum.entries return a cached immutable List without allocating a new array on every call."
+    },
+    {
+      "id": "kt-m-048",
+      "text": "In Kotlin 1.9+, what does `..<` (the range-until operator stabilized in 1.9) represent?",
+      "options": [
+        "An open-ended range excluding the upper bound, like until",
+        "A descending range",
+        "A range with step 2",
+        "An infinite sequence"
+      ],
+      "correctIndex": 0,
+      "explanation": "The ..< operator creates a half-open range from the start up to, but excluding, the end value."
+    },
+    {
+      "id": "kt-m-049",
+      "text": "In Kotlin 1.9+, what does `chunked(2)` return on `listOf(1, 2, 3, 4, 5)`?",
+      "options": [
+        "[[1, 2], [3, 4]]",
+        "[[1, 2], [3, 4], [5]]",
+        "[[1, 2, 3], [4, 5]]",
+        "[[1, 3, 5], [2, 4]]"
+      ],
+      "correctIndex": 1,
+      "explanation": "chunked(2) splits the list into sublists of size 2, with the final sublist holding the remaining element [5]."
+    },
+    {
+      "id": "kt-m-050",
+      "text": "In Kotlin 1.9+, what does `windowed(3, 1)` return on `listOf(1, 2, 3, 4)`?",
+      "options": [
+        "[[1, 2, 3]]",
+        "[[1, 2, 3], [4]]",
+        "[[1, 2, 3], [2, 3, 4]]",
+        "[[1, 2], [2, 3], [3, 4]]"
+      ],
+      "correctIndex": 2,
+      "explanation": "windowed(3, 1) slides a window of size 3 with step 1, producing complete windows [1, 2, 3] and [2, 3, 4]."
+    }
+  ]
+}

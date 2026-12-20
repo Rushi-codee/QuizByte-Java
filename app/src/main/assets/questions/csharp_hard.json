@@ -1,0 +1,354 @@
+{
+  "questions": [
+    {
+      "id": "cs-h-001",
+      "text": "What happens when you box an int x = 42; into object o = x; in .NET 8?",
+      "options": ["Zero heap allocation", "Allocates a wrapper object on the heap copying the value 42", "Converts 42 to string", "Compile error"],
+      "correctIndex": 1,
+      "explanation": "Boxing copies a value type onto the managed heap inside an object wrapper."
+    },
+    {
+      "id": "cs-h-002",
+      "text": "What does object o = 42; long y = (long)o; do at runtime in C# 12 / .NET 8?",
+      "options": ["Sets y to 42L", "Throws InvalidCastException", "Sets y to 0L", "Throws NullReferenceException"],
+      "correctIndex": 1,
+      "explanation": "Unboxing must cast to the exact underlying boxed type (int) first before widening to long."
+    },
+    {
+      "id": "cs-h-003",
+      "text": "In C# 12, what does string a = \"hi\"; string b = new string(new[] {'h','i'}); a == b vs ReferenceEquals(a, b) return?",
+      "options": ["true and true", "true and false", "false and false", "false and true"],
+      "correctIndex": 1,
+      "explanation": "string.op_Equality compares characters (true), while new string creates a distinct instance (ReferenceEquals is false)."
+    },
+    {
+      "id": "cs-h-004",
+      "text": "What is the output of:\nvar list = new List<int> { 1, 2 };\nvar q = list.Where(x => x > 0);\nlist.Add(3);\nConsole.WriteLine(q.Count());",
+      "options": ["2", "3", "0", "InvalidOperationException"],
+      "correctIndex": 1,
+      "explanation": "Deferred LINQ execution evaluates q against list's current contents (1, 2, 3) when Count() runs."
+    },
+    {
+      "id": "cs-h-005",
+      "text": "What is the output of:\nvar actions = new List<Func<int>>();\nfor (int i = 0; i < 3; i++) actions.Add(() => i);\nConsole.WriteLine(string.Join(\",\", actions.Select(a => a())));",
+      "options": ["0,1,2", "3,3,3", "2,2,2", "0,0,0"],
+      "correctIndex": 1,
+      "explanation": "A for loop shares one loop variable i across iterations, so all lambdas capture i at final value 3."
+    },
+    {
+      "id": "cs-h-006",
+      "text": "In C# 12, how does foreach (var x in arr) differ from for (int i...) regarding lambda capture?",
+      "options": ["Both share one variable", "Since C# 5, foreach creates a fresh iteration variable per step so lambdas capture each value", "foreach throws on lambdas", "foreach captures by value only for ints"],
+      "correctIndex": 1,
+      "explanation": "Modern C# scopes each foreach iteration variable individually."
+    },
+    {
+      "id": "cs-h-007",
+      "text": "In C# 12, what does record A(int X); record B(int X); new A(1) == new B(1) evaluate to?",
+      "options": ["true", "Compile error (different types)", "false at runtime", "NullReferenceException"],
+      "correctIndex": 1,
+      "explanation": "A and B are unrelated record types, so == is not valid between them at compile time."
+    },
+    {
+      "id": "cs-h-008",
+      "text": "What is the difference between a class overriding Equals and a record's EqualityContract?",
+      "options": ["No difference", "Records require EqualityContract to match so derived records never equal base records", "Records ignore property values", "Records only compare references"],
+      "correctIndex": 1,
+      "explanation": "Synthesized record equality checks EqualityContract so a subtype instance cannot equal a base-type instance."
+    },
+    {
+      "id": "cs-h-009",
+      "text": "What happens if a struct contains a reference-type field List<int> and you copy the struct: var s2 = s1;?",
+      "options": ["List<int> is deep-copied", "s1 and s2 share the same List<int> reference", "Compile error", "s2.List is null"],
+      "correctIndex": 1,
+      "explanation": "Copying a struct copies its fields bitwise, so reference-type fields still point to the same heap object."
+    },
+    {
+      "id": "cs-h-010",
+      "text": "What does ConfigureAwait(false) on an awaited Task in a .NET 8 library method do?",
+      "options": ["Runs the task synchronously", "Does not capture and resume on the original SynchronizationContext", "Disables cancellation", "Forces a new OS thread"],
+      "correctIndex": 1,
+      "explanation": "ConfigureAwait(false) avoids marshaling the continuation back to the captured context, preventing deadlocks and overhead."
+    },
+    {
+      "id": "cs-h-011",
+      "text": "Why does calling task.Result or task.Wait() on an async UI method risk a deadlock?",
+      "options": ["Task<T> is not thread-safe", "The blocked thread holds the SynchronizationContext that the awaited continuation needs to resume", "Wait() cancels the task", "Result clears the heap"],
+      "correctIndex": 1,
+      "explanation": "Blocking the context thread prevents the async continuation from posting back to that context."
+    },
+    {
+      "id": "cs-h-012",
+      "text": "What is the advantage of ValueTask<T> over Task<T> in hot .NET 8 code paths?",
+      "options": ["Can be awaited multiple times safely", "Avoids heap-allocating a Task<T> object when the result is already available synchronously", "Supports cancellation without tokens", "Runs faster on single-core CPUs only"],
+      "correctIndex": 1,
+      "explanation": "ValueTask<T> is a struct that can wrap a synchronous result T without allocating a Task<T>."
+    },
+    {
+      "id": "cs-h-013",
+      "text": "Which rule must callers obey when using ValueTask<T> in .NET 8?",
+      "options": ["Await it at most once and never access .Result before completion", "Await it multiple times concurrently", "Always call .AsTask() twice", "Store it in static fields"],
+      "correctIndex": 0,
+      "explanation": "A ValueTask<T> backed by a pooled IValueTaskSource can only be awaited once."
+    },
+    {
+      "id": "cs-h-014",
+      "text": "In C# 12, what does an in parameter (void Foo(in BigStruct s)) prevent?",
+      "options": ["Passing a struct", "Copying BigStruct by value AND modifying s inside Foo", "Reading fields of s", "Returning from Foo"],
+      "correctIndex": 1,
+      "explanation": "in passes by readonly reference, avoiding copies while forbidding mutation."
+    },
+    {
+      "id": "cs-h-015",
+      "text": "When does passing a non-readonly struct via an in parameter still cause a hidden defensive copy?",
+      "options": ["Never", "When calling a non-readonly method or property getter on the struct", "When reading a public field", "Only in Debug builds"],
+      "correctIndex": 1,
+      "explanation": "Because a non-readonly method might mutate the struct, the compiler copies the in parameter before invoking it."
+    },
+    {
+      "id": "cs-h-016",
+      "text": "What does IEnumerable<out T> (covariance) allow in C# generics?",
+      "options": ["Assigning IEnumerable<object> to IEnumerable<string>", "Assigning IEnumerable<string> to IEnumerable<object>", "Adding ints to List<string>", "Using struct T with out"],
+      "correctIndex": 1,
+      "explanation": "Covariance (out T) allows a more derived type argument for reference types (IEnumerable<string> -> IEnumerable<object>)."
+    },
+    {
+      "id": "cs-h-017",
+      "text": "Why is List<string> NOT assignable to List<object> in C#?",
+      "options": ["string is a value type", "List<T> is invariant because it both reads and writes T", "object is sealed", "List<T> is a struct"],
+      "correctIndex": 1,
+      "explanation": "If List<string> were a List<object>, callers could insert an int into a string list."
+    },
+    {
+      "id": "cs-h-018",
+      "text": "What happens at runtime with C# array covariance: object[] arr = new string[1]; arr[0] = 42;?",
+      "options": ["Succeeds", "Throws ArrayTypeMismatchException at runtime", "Compile error", "Converts 42 to \"42\""],
+      "correctIndex": 1,
+      "explanation": "C# reference-type arrays are covariant, so storing an incompatible type throws ArrayTypeMismatchException."
+    },
+    {
+      "id": "cs-h-019",
+      "text": "What does checked { int x = int.MaxValue; x++; } do in C# 12?",
+      "options": ["Wraps around to int.MinValue", "Throws OverflowException", "Clamps at int.MaxValue", "Compile error"],
+      "correctIndex": 1,
+      "explanation": "Inside a checked context, integral arithmetic overflow throws OverflowException."
+    },
+    {
+      "id": "cs-h-020",
+      "text": "What does unchecked { int x = int.MaxValue; x++; } produce?",
+      "options": ["OverflowException", "int.MinValue (-2147483648)", "0", "int.MaxValue"],
+      "correctIndex": 1,
+      "explanation": "In an unchecked context (the default in C#), integer overflow wraps around via two's complement."
+    },
+    {
+      "id": "cs-h-021",
+      "text": "What is the difference between throw; and throw ex; inside a catch (Exception ex) block?",
+      "options": ["No difference", "throw; preserves the original stack trace; throw ex; resets the stack trace to the catch line", "throw ex; preserves the stack trace", "throw; is invalid in C#"],
+      "correctIndex": 1,
+      "explanation": "Rethrowing with bare throw; keeps the original exception stack trace intact."
+    },
+    {
+      "id": "cs-h-022",
+      "text": "What does catch (HttpRequestException ex) when (ex.StatusCode == HttpStatusCode.NotFound) do?",
+      "options": ["Unwinds the stack before testing when", "Tests the filter before unwinding the stack, only catching if true", "Catches all exceptions", "Retries the HTTP call"],
+      "correctIndex": 1,
+      "explanation": "Exception filters (when) evaluate before stack unwinding, preserving stack state if false."
+    },
+    {
+      "id": "cs-h-023",
+      "text": "What is the difference between virtual/override and using new on a derived method?",
+      "options": ["Both behave polymorphically", "new hides the base method non-polymorphically when called via a base-type reference", "override hides non-polymorphically", "new is a compile error"],
+      "correctIndex": 1,
+      "explanation": "new method hiding dispatches based on the compile-time variable type rather than runtime type."
+    },
+    {
+      "id": "cs-h-024",
+      "text": "In C# 12, what does FrozenDictionary<K, V> in System.Collections.Frozen (.NET 8) optimize for?",
+      "options": ["Frequent mutations", "Fast, allocation-free read-only lookups after one-time construction", "Disk persistence", "Sorted iteration"],
+      "correctIndex": 1,
+      "explanation": ".NET 8's FrozenDictionary trades creation time for ultra-fast immutable read lookups."
+    },
+    {
+      "id": "cs-h-025",
+      "text": "What does IAsyncEnumerable<T> with await foreach allow in C# / .NET 8?",
+      "options": ["Parallel CPU loops", "Asynchronously streaming items one at a time as they arrive", "Synchronous file locking", "Replacing Task.WhenAll"],
+      "correctIndex": 1,
+      "explanation": "IAsyncEnumerable<T> enables asynchronous pull-based iteration with yield return and await."
+    },
+    {
+      "id": "cs-h-026",
+      "text": "Why can't a ref struct like Span<int> be a field of a normal class or used across await?",
+      "options": ["Span<int> is immutable", "ref structs must stay on the stack and cannot be boxed onto the heap", "Span<int> is abstract", "Span<int> is internal"],
+      "correctIndex": 1,
+      "explanation": "ref structs cannot escape to the managed heap (class fields, async state machines, or boxing)."
+    },
+    {
+      "id": "cs-h-027",
+      "text": "In C# 12, what does a static constructor static MyClass() guarantee?",
+      "options": ["Runs once per instance", "Runs automatically at most once before any static member is accessed or instance created", "Can take parameters", "Must be called manually"],
+      "correctIndex": 1,
+      "explanation": "The CLR invokes a type's static constructor once per AppDomain/process before first use."
+    },
+    {
+      "id": "cs-h-028",
+      "text": "What does string.Create(length, state, spanAction) in .NET 8 avoid?",
+      "options": ["Unicode encoding", "Intermediate char[] or StringBuilder allocations before creating the final string", "Bounds checks", "Garbage collection"],
+      "correctIndex": 1,
+      "explanation": "string.Create allocates the exact string once and lets you write directly into its Span<char>."
+    },
+    {
+      "id": "cs-h-029",
+      "text": "What happens when you mutate a List<int> inside a foreach loop over that same List<int>?",
+      "options": ["Skips new items", "Throws InvalidOperationException (collection was modified)", "Restarts the loop", "Silently succeeds"],
+      "correctIndex": 1,
+      "explanation": "List<T>'s enumerator tracks a version counter and throws if the list is modified during enumeration."
+    },
+    {
+      "id": "cs-h-030",
+      "text": "What does int? a = null; int? b = 5; int? c = a + b; set c to in C#?",
+      "options": ["5", "null", "0", "InvalidOperationException"],
+      "correctIndex": 1,
+      "explanation": "Lifted operators on Nullable<T> propagate null if either operand is null."
+    },
+    {
+      "id": "cs-h-031",
+      "text": "What does int? a = null; int? b = null; a == b evaluate to in C#?",
+      "options": ["false", "true", "null", "Compile error"],
+      "correctIndex": 1,
+      "explanation": "Lifted == on Nullable<T> returns true when both nullable values are null."
+    },
+    {
+      "id": "cs-h-032",
+      "text": "What does int? a = null; int? b = 5; a < b evaluate to in C#?",
+      "options": ["true", "false", "null", "InvalidOperationException"],
+      "correctIndex": 1,
+      "explanation": "Lifted relational operators (<, >, <=, >=) return false when either operand is null."
+    },
+    {
+      "id": "cs-h-033",
+      "text": "What does Task.Run(...) do in .NET 8?",
+      "options": ["Runs on the UI thread", "Queues work to execute on the .NET ThreadPool", "Creates a new OS process", "Blocks the caller"],
+      "correctIndex": 1,
+      "explanation": "Task.Run schedules CPU-bound or synchronous work on the ThreadPool."
+    },
+    {
+      "id": "cs-h-034",
+      "text": "What does ArgumentNullException.ThrowIfNull(arg) (.NET 6+) use to capture the parameter name automatically?",
+      "options": ["Reflection at runtime", "[CallerArgumentExpression]", "StackTrace parsing", "nameof(arg) inside the caller"],
+      "correctIndex": 1,
+      "explanation": "ThrowIfNull uses [CallerArgumentExpression(\"argument\")] to capture the argument name at compile time."
+    },
+    {
+      "id": "cs-h-035",
+      "text": "In C# 12, what does using Alias = (int X, int Y); allow that earlier C# versions did not?",
+      "options": ["Dynamic typing", "Global/file-scoped using aliases for tuples, arrays, pointers, and generic types", "Inheriting from tuples", "Operator overloading on tuples"],
+      "correctIndex": 1,
+      "explanation": "C# 12 allows using alias directives for any type, including ValueTuples and pointer/array types."
+    },
+    {
+      "id": "cs-h-036",
+      "text": "What does x is not null vs x != null guarantee in C# when a class overloads operator !=?",
+      "options": ["Both call overloaded !=", "is not null performs a pure null check bypassing any custom != operator", "is not null calls Equals", "No difference"],
+      "correctIndex": 1,
+      "explanation": "Pattern matching with is null / is not null never invokes user-defined == or != operators."
+    },
+    {
+      "id": "cs-h-037",
+      "text": "What does GC.SuppressFinalize(this) inside Dispose() prevent?",
+      "options": ["Garbage collection of the object", "The GC from running the finalizer unnecessarily after manual disposal", "Memory allocation", "Exceptions in Dispose"],
+      "correctIndex": 1,
+      "explanation": "SuppressFinalize removes the object from the finalization queue once Dispose has cleaned up unmanaged resources."
+    },
+    {
+      "id": "cs-h-038",
+      "text": "In C# 12, what does SearchValues<char> (.NET 8) speed up?",
+      "options": ["Sorting dictionaries", "Vectorized (SIMD) searching for a set of characters/bytes in Spans", "JSON deserialization", "Async locks"],
+      "correctIndex": 1,
+      "explanation": ".NET 8's SearchValues<T> precomputes SIMD-accelerated lookup tables for IndexOfAny/ContainsAny."
+    },
+    {
+      "id": "cs-h-039",
+      "text": "What does sealed override void M() in a derived class prevent?",
+      "options": ["Calling M()", "Further derived subclasses from overriding M()", "Overloading M()", "Calling base.M()"],
+      "correctIndex": 1,
+      "explanation": "sealed on an overridden method stops subclasses from overriding it again."
+    },
+    {
+      "id": "cs-h-040",
+      "text": "What does ArrayPool<byte>.Shared.Rent(1024) require when you finish using the buffer?",
+      "options": ["Nothing, GC handles it", "Calling Return(buffer) so the array can be reused", "Calling Dispose()", "Resizing to 0"],
+      "correctIndex": 1,
+      "explanation": "Buffers rented from ArrayPool<T> should be returned via Return() to avoid pool exhaustion."
+    },
+    {
+      "id": "cs-h-041",
+      "text": "What does (int)Math.Round(2.5) return in C# / .NET 8 by default?",
+      "options": ["3", "2", "2.5", "0"],
+      "correctIndex": 1,
+      "explanation": "Math.Round defaults to MidpointRounding.ToEven (banker's rounding), rounding 2.5 to 2."
+    },
+    {
+      "id": "cs-h-042",
+      "text": "What does [Flags] on an enum with values 1, 2, 4 allow?",
+      "options": ["Negative values only", "Combining enum values with bitwise | and formatting combined names in ToString()", "Automatic database mapping", "Thread synchronization"],
+      "correctIndex": 1,
+      "explanation": "[Flags] indicates the enum represents a bit field supporting bitwise combinations and readable ToString()."
+    },
+    {
+      "id": "cs-h-043",
+      "text": "What happens if an async Task method throws an exception before its first await?",
+      "options": ["Crashes immediately without returning a Task", "Captures the exception into the returned Task, thrown when awaited", "Swallows the exception", "Returns Task.CompletedTask"],
+      "correctIndex": 1,
+      "explanation": "async methods trap exceptions into the returned Task rather than throwing synchronously at call time."
+    },
+    {
+      "id": "cs-h-044",
+      "text": "What does TimeProvider.System introduced in .NET 8 help with?",
+      "options": ["Faster Thread.Sleep", "Abstracting DateTime/timers behind an injectable TimeProvider for deterministic unit testing", "NTP synchronization", "Cron scheduling"],
+      "correctIndex": 1,
+      "explanation": ".NET 8's TimeProvider lets code and tests swap real system time for a fake clock."
+    },
+    {
+      "id": "cs-h-045",
+      "text": "What does primary constructor parameter capture in a C# 12 class NOT do if you only pass it to base(x)?",
+      "options": ["Compile", "Create a hidden backing field in the derived class", "Call base", "Allow x in base()"],
+      "correctIndex": 1,
+      "explanation": "C# 12 only synthesizes a backing field if the primary constructor parameter is actually captured in methods/properties."
+    },
+    {
+      "id": "cs-h-046",
+      "text": "What does TryGetNonEnumeratedCount(out int count) in LINQ (.NET 6+) do?",
+      "options": ["Always iterates the sequence", "Gets count in O(1) if the source is an ICollection/array without enumerating", "Throws on arrays", "Returns -1"],
+      "correctIndex": 1,
+      "explanation": "TryGetNonEnumeratedCount avoids enumerating when the underlying collection already knows its count."
+    },
+    {
+      "id": "cs-h-047",
+      "text": "What does WeakReference<T> allow in .NET 8?",
+      "options": ["Faster property access", "Referencing an object while still allowing the Garbage Collector to reclaim it", "Cross-process sharing", "Thread-local storage"],
+      "correctIndex": 1,
+      "explanation": "WeakReference<T> does not keep the target object alive during garbage collection."
+    },
+    {
+      "id": "cs-h-048",
+      "text": "What does stackalloc byte[128] allocate in C#?",
+      "options": ["Managed heap array", "128 bytes on the current thread's stack (often into Span<byte>)", "Global static buffer", "Pinned heap memory"],
+      "correctIndex": 1,
+      "explanation": "stackalloc allocates a block of memory on the stack, usable safely with Span<T>."
+    },
+    {
+      "id": "cs-h-049",
+      "text": "What does new Guid() vs Guid.NewGuid() produce in .NET 8?",
+      "options": ["Both produce random UUIDs", "new Guid() produces Guid.Empty (all zeros); Guid.NewGuid() generates a new random v4 UUID", "new Guid() throws", "Guid.NewGuid() is sequential"],
+      "correctIndex": 1,
+      "explanation": "Default-constructing Guid yields all zeros (Guid.Empty), whereas Guid.NewGuid() generates a unique identifier."
+    },
+    {
+      "id": "cs-h-050",
+      "text": "What does StringComparison.CurrentCulture vs StringComparison.Ordinal affect in string sorting/comparison?",
+      "options": ["Nothing", "CurrentCulture uses OS locale linguistic rules; Ordinal compares raw UTF-16 code units", "Ordinal is slower", "CurrentCulture ignores case always"],
+      "correctIndex": 1,
+      "explanation": "Ordinal is fast and culture-invariant for keys/identifiers, whereas CurrentCulture applies linguistic rules."
+    }
+  ]
+}

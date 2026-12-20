@@ -1,0 +1,604 @@
+{
+  "questions": [
+    {
+      "id": "kt-h-001",
+      "text": "In Kotlin 1.9+, what is the output of:\nval a: Int = 1000\nval b: Int? = a; val c: Int? = a\nprintln(b === c)",
+      "options": [
+        "true",
+        "false",
+        "Compilation error",
+        "null"
+      ],
+      "correctIndex": 1,
+      "explanation": "On the JVM, nullable Int? boxes 1000 into two distinct Integer objects outside the -128..127 cache, so === is false."
+    },
+    {
+      "id": "kt-h-002",
+      "text": "In Kotlin 1.9+, what is the output of:\nval a: Int? = 100; val b: Int? = 100\nprintln(a === b)",
+      "options": [
+        "false",
+        "Compilation error",
+        "true",
+        "NullPointerException"
+      ],
+      "correctIndex": 2,
+      "explanation": "JVM Integer caching reuses the same boxed instance for values in -128..127, making === true for 100."
+    },
+    {
+      "id": "kt-h-003",
+      "text": "In Kotlin 1.9+, what does `Nothing` represent in the type system?",
+      "options": [
+        "A type equivalent to Unit",
+        "A nullable Any?",
+        "A marker for empty collections",
+        "A subtype of every type that has no instances"
+      ],
+      "correctIndex": 3,
+      "explanation": "Nothing is the bottom type of Kotlin's type hierarchy, representing expressions that never return normally (like throw)."
+    },
+    {
+      "id": "kt-h-004",
+      "text": "In Kotlin 1.9+, what is the output of:\nval x: String? = null\nprintln(x.isNullOrEmpty())",
+      "options": [
+        "true",
+        "false",
+        "NullPointerException",
+        "Compilation error"
+      ],
+      "correctIndex": 0,
+      "explanation": "isNullOrEmpty() is an extension function on nullable CharSequence?, so it safely returns true when called on null."
+    },
+    {
+      "id": "kt-h-005",
+      "text": "In Kotlin 1.9+, why can a non-local `return` be used inside a lambda passed to `forEach`, but not inside a lambda passed to `Thread { ... }`?",
+      "options": [
+        "Thread uses reflection",
+        "forEach is an inline function, whereas Thread's lambda is not inlined",
+        "forEach returns Boolean",
+        "Non-local returns only work in main()"
+      ],
+      "correctIndex": 1,
+      "explanation": "Non-local returns from lambdas are only permitted when the receiving function is marked inline."
+    },
+    {
+      "id": "kt-h-006",
+      "text": "In Kotlin 1.9+, what does the `crossinline` modifier on an inline function's lambda parameter forbid?",
+      "options": [
+        "Capturing local variables",
+        "Calling suspend functions",
+        "Non-local returns inside that lambda",
+        "Passing null arguments"
+      ],
+      "correctIndex": 2,
+      "explanation": "crossinline allows an inlined lambda to be called from another execution context (like a nested object) by disallowing non-local returns."
+    },
+    {
+      "id": "kt-h-007",
+      "text": "In Kotlin 1.9+, what does `noinline` do on one lambda parameter of an `inline` function?",
+      "options": [
+        "Disables inlining for the whole function",
+        "Forces the lambda to run on a background thread",
+        "Makes the lambda parameter nullable",
+        "Keeps that specific lambda as a regular Function object so it can be stored or passed"
+      ],
+      "correctIndex": 3,
+      "explanation": "noinline prevents inlining of a specific lambda parameter so it can be treated as a first-class function object."
+    },
+    {
+      "id": "kt-h-008",
+      "text": "In Kotlin 1.9+, what is the variance of `T` in `List<out T>`?",
+      "options": [
+        "Covariant (producer only)",
+        "Contravariant (consumer only)",
+        "Invariant",
+        "Bivariant"
+      ],
+      "correctIndex": 0,
+      "explanation": "The out modifier declares covariance, meaning List<Dog> is a subtype of List<Animal> and T appears only in output positions."
+    },
+    {
+      "id": "kt-h-009",
+      "text": "In Kotlin 1.9+, what does `in T` mean on a generic interface like `Comparable<in T>`?",
+      "options": [
+        "T can only be returned from functions",
+        "Contravariant: Comparable<Number> can be used where Comparable<Int> is expected",
+        "T must be a primitive type",
+        "Covariant: Comparable<Int> is a subtype of Comparable<Number>"
+      ],
+      "correctIndex": 1,
+      "explanation": "The in modifier declares contravariance, allowing a consumer of a supertype to be used where a consumer of a subtype is expected."
+    },
+    {
+      "id": "kt-h-010",
+      "text": "In Kotlin 1.9+, what happens when a `data class` has a property declared inside its body rather than the primary constructor?",
+      "options": [
+        "Compilation error",
+        "It is included in equals() and hashCode() anyway",
+        "It is excluded from equals(), hashCode(), toString(), and copy()",
+        "It becomes a compile-time constant"
+      ],
+      "correctIndex": 2,
+      "explanation": "The compiler only uses properties declared in the primary constructor when generating equals, hashCode, toString, copy, and componentN."
+    },
+    {
+      "id": "kt-h-011",
+      "text": "In Kotlin 1.9+, what is the output of:\nopen class A { open fun f() = \"A\" }\nclass B : A() { override fun f() = \"B\" }\nfun A.g() = \"extA\"; fun B.g() = \"extB\"\nval x: A = B(); println(x.f() + x.g())",
+      "options": [
+        "AA",
+        "AB",
+        "BB",
+        "BextA"
+      ],
+      "correctIndex": 3,
+      "explanation": "Member f() is dispatched dynamically to B (\"B\"), while extension g() is dispatched statically using A (\"extA\")."
+    },
+    {
+      "id": "kt-h-012",
+      "text": "In Kotlin 1.9+, what is the output of:\nprintln(listOf(1, 2, 3).asSequence().map { print(it); it }.first())",
+      "options": [
+        "11",
+        "1231",
+        "1",
+        "123"
+      ],
+      "correctIndex": 0,
+      "explanation": "Sequences evaluate lazily: map runs only for element 1, printing 1, then first() returns 1 which println prints as 1."
+    },
+    {
+      "id": "kt-h-013",
+      "text": "In Kotlin 1.9+, what does `suspend` on a function indicate?",
+      "options": [
+        "It automatically runs on a background thread",
+        "It can pause execution without blocking a thread and must be called from a coroutine or another suspend function",
+        "It blocks the current thread until completion",
+        "It runs in parallel on all CPU cores"
+      ],
+      "correctIndex": 1,
+      "explanation": "A suspend function can suspend and resume a coroutine via a Continuation without blocking the underlying thread."
+    },
+    {
+      "id": "kt-h-014",
+      "text": "In Kotlin coroutines, what is the difference between `launch` and `async`?",
+      "options": [
+        "launch blocks the thread while async does not",
+        "async cannot be cancelled",
+        "launch returns a Job with no result, while async returns a Deferred<T> with a result via await()",
+        "launch only runs on Dispatchers.IO"
+      ],
+      "correctIndex": 2,
+      "explanation": "launch is fire-and-forget returning a Job, whereas async computes a result wrapped in Deferred<T> retrieved with await()."
+    },
+    {
+      "id": "kt-h-015",
+      "text": "In Kotlin coroutines, what does structured concurrency guarantee when a parent `CoroutineScope` is cancelled?",
+      "options": [
+        "Only the parent stops; children finish normally",
+        "A CancellationException crashes the JVM",
+        "Children are detached and become global",
+        "All child coroutines within that scope are also cancelled"
+      ],
+      "correctIndex": 3,
+      "explanation": "Structured concurrency propagates cancellation down the hierarchy so cancelling a parent cancels all its active children."
+    },
+    {
+      "id": "kt-h-016",
+      "text": "In Kotlin 1.9+, what is the output of:\nval a = \"\" == \"\"\nval b = null == null\nprintln(\"$a,$b\")",
+      "options": [
+        "true,true",
+        "true,false",
+        "NullPointerException",
+        "false,false"
+      ],
+      "correctIndex": 0,
+      "explanation": "Kotlin's == operator is null-safe: null == null evaluates to true without throwing an exception."
+    },
+    {
+      "id": "kt-h-017",
+      "text": "In Kotlin 1.9+, why is `var` disallowed in `by lazy` property delegation?",
+      "options": [
+        "LazyThreadSafetyMode only supports primitives",
+        "lazy only implements ReadOnlyProperty (getValue), not ReadWriteProperty (setValue)",
+        "var properties cannot be delegated",
+        "lazy properties must be const"
+      ],
+      "correctIndex": 1,
+      "explanation": "The Lazy<T> interface only provides getValue(), so it can delegate val properties but not mutable var properties."
+    },
+    {
+      "id": "kt-h-018",
+      "text": "In Kotlin 1.9+, what is the default thread-safety mode of `lazy { ... }`?",
+      "options": [
+        "NONE",
+        "PUBLICATION",
+        "SYNCHRONIZED",
+        "CONCURRENT"
+      ],
+      "correctIndex": 2,
+      "explanation": "By default, lazy uses LazyThreadSafetyMode.SYNCHRONIZED so only one thread initializes the value."
+    },
+    {
+      "id": "kt-h-019",
+      "text": "In Kotlin 1.9+, what happens if you access an uninitialized `lateinit var` property?",
+      "options": [
+        "It returns null",
+        "It throws NullPointerException",
+        "It returns the type's default value",
+        "It throws UninitializedPropertyAccessException"
+      ],
+      "correctIndex": 3,
+      "explanation": "Reading a lateinit property before assignment throws UninitializedPropertyAccessException."
+    },
+    {
+      "id": "kt-h-020",
+      "text": "In Kotlin 1.9+, how do you check whether a `lateinit var prop: String` has been initialized?",
+      "options": [
+        "::prop.isInitialized",
+        "prop != null",
+        "isInit(prop)",
+        "prop::isInitialized"
+      ],
+      "correctIndex": 0,
+      "explanation": "Kotlin provides the ::prop.isInitialized property reference check for lateinit properties in lexical scope."
+    },
+    {
+      "id": "kt-h-021",
+      "text": "In Kotlin 1.9+, what is the output of:\nval x = run { 1; 2 }\nval y = 1.also { 2 }\nprintln(\"$x,$y\")",
+      "options": [
+        "1,2",
+        "2,1",
+        "2,2",
+        "1,1"
+      ],
+      "correctIndex": 1,
+      "explanation": "run returns the last expression of the lambda (2), while also returns the receiver itself (1)."
+    },
+    {
+      "id": "kt-h-022",
+      "text": "In Kotlin 1.9+, why does `open class Base { init { print(x) }; open val x = 1 }` print `0` when a subclass overrides `x = 2`?",
+      "options": [
+        "open val is always 0",
+        "init runs after subclass constructors",
+        "Base's init calls the overridden getter on the subclass before the subclass field is initialized",
+        "Kotlin initializes Ints to 0 after init"
+      ],
+      "correctIndex": 2,
+      "explanation": "Calling an open property or method during superclass initialization invokes the subclass override before subclass fields are assigned."
+    },
+    {
+      "id": "kt-h-023",
+      "text": "In Kotlin 1.9+, what does `Array<Int>` compile to on the JVM vs `IntArray`?",
+      "options": [
+        "Both compile to int[]",
+        "Array<Int> compiles to int[] and IntArray to Integer[]",
+        "Both compile to List<Integer>",
+        "Array<Int> compiles to Integer[] and IntArray to int[]"
+      ],
+      "correctIndex": 3,
+      "explanation": "Array<Int> uses boxed java.lang.Integer[] on the JVM, whereas IntArray maps directly to the primitive int[] array."
+    },
+    {
+      "id": "kt-h-024",
+      "text": "In Kotlin 1.9+, what is the output of:\nval s: Any = listOf(1)\nprintln(s is List<*>)",
+      "options": [
+        "true",
+        "false",
+        "Compilation error",
+        "ClassCastException"
+      ],
+      "correctIndex": 0,
+      "explanation": "Star-projection List<*> safely checks whether s is a List at runtime despite JVM type erasure."
+    },
+    {
+      "id": "kt-h-025",
+      "text": "In Kotlin 1.9+, why does `if (x is List<String>)` fail to compile for `x: Any`?",
+      "options": [
+        "List is not a class",
+        "Generic type arguments are erased at runtime on the JVM",
+        "String cannot be used in generics",
+        "Any cannot be checked with is"
+      ],
+      "correctIndex": 1,
+      "explanation": "Because of JVM type erasure, the runtime cannot check the erased type argument String unless star-projection List<*> is used."
+    },
+    {
+      "id": "kt-h-026",
+      "text": "In Kotlin 1.9+, what is a `platform type` such as `String!` when calling Java code?",
+      "options": [
+        "A type that is always non-null",
+        "A type that is always nullable",
+        "A type of unknown nullability from Java that Kotlin treats as either nullable or non-null",
+        "A type restricted to Android"
+      ],
+      "correctIndex": 2,
+      "explanation": "Platform types (denoted T! in diagnostics) come from unannotated Java APIs and defer null-safety checks to runtime."
+    },
+    {
+      "id": "kt-h-027",
+      "text": "In Kotlin 1.9+, what is the output of:\nval m = mapOf(1 to \"a\")\nprintln(m[2]?.length ?: 0)",
+      "options": [
+        "null",
+        "1",
+        "NullPointerException",
+        "0"
+      ],
+      "correctIndex": 3,
+      "explanation": "m[2] returns null, safe call ?.length evaluates to null, and ?: 0 returns 0."
+    },
+    {
+      "id": "kt-h-028",
+      "text": "In Kotlin 1.9+, what does `tailrec` require on a recursive function?",
+      "options": [
+        "The recursive call must be the very last operation in the function",
+        "The function must return Unit",
+        "The function must be inline",
+        "The function must take only one parameter"
+      ],
+      "correctIndex": 0,
+      "explanation": "tailrec optimizes tail-recursive functions into loops only when the recursive call is the final operation."
+    },
+    {
+      "id": "kt-h-029",
+      "text": "In Kotlin 1.9+, what does `@JvmOverloads` generate when placed on a Kotlin function with default parameter values?",
+      "options": [
+        "A vararg method for Java",
+        "Overloaded Java methods with progressively fewer parameters",
+        "Static wrapper classes",
+        "Reflection metadata only"
+      ],
+      "correctIndex": 1,
+      "explanation": "@JvmOverloads instructs the compiler to emit Java-compatible overloaded methods for parameters with default values."
+    },
+    {
+      "id": "kt-h-030",
+      "text": "In Kotlin 1.9+, what does `@JvmStatic` do inside a `companion object`?",
+      "options": [
+        "Makes the companion object immutable",
+        "Exposes the member as a Java interface",
+        "Generates an actual static method or field on the enclosing Java class",
+        "Prevents Kotlin code from calling it"
+      ],
+      "correctIndex": 2,
+      "explanation": "@JvmStatic generates a real static method or field in the enclosing class so Java callers do not need Companion."
+    },
+    {
+      "id": "kt-h-031",
+      "text": "In Kotlin 1.9+, what is the output of:\nval a = intArrayOf(1, 2)\nval b = intArrayOf(1, 2)\nprintln(a == b)",
+      "options": [
+        "true",
+        "Compilation error",
+        "null",
+        "false"
+      ],
+      "correctIndex": 3,
+      "explanation": "Arrays in Kotlin use reference equality for ==; contentEquals() must be used to compare array contents."
+    },
+    {
+      "id": "kt-h-032",
+      "text": "In Kotlin 1.9+, what is the output of:\nval x = 1..5 step 2\nprintln(x.toList())",
+      "options": [
+        "[1, 3, 5]",
+        "[1, 2, 3, 4, 5]",
+        "[2, 4]",
+        "[1, 3]"
+      ],
+      "correctIndex": 0,
+      "explanation": "1..5 step 2 produces the arithmetic progression 1, 3, 5."
+    },
+    {
+      "id": "kt-h-033",
+      "text": "In Kotlin 1.9+, what happens when you assign a `MutableList<Int>` to a `List<Int>` variable?",
+      "options": [
+        "It creates an immutable copy",
+        "It compiles as a read-only view, though the underlying list can still be mutated via the original reference",
+        "Compilation error: incompatible types",
+        "It throws UnsupportedOperationException"
+      ],
+      "correctIndex": 1,
+      "explanation": "List<T> is a read-only interface (not strictly immutable), so a MutableList<T> reference can be viewed as List<T> without copying."
+    },
+    {
+      "id": "kt-h-034",
+      "text": "In Kotlin 1.9+, what is the output of:\nfun f(x: Int = 1, y: Int = 2) = x * 10 + y\nprintln(f(y = 5))",
+      "options": [
+        "52",
+        "7",
+        "15",
+        "Compilation error"
+      ],
+      "correctIndex": 2,
+      "explanation": "Named argument y = 5 overrides y while x keeps its default value 1, yielding 1 * 10 + 5 = 15."
+    },
+    {
+      "id": "kt-h-035",
+      "text": "In Kotlin 1.9+, what does `Delegates.observable(0) { _, old, new -> ... }` do?",
+      "options": [
+        "Vetoes invalid assignments",
+        "Caches values lazily",
+        "Synchronizes reads across threads",
+        "Invokes the callback after every assignment to the property"
+      ],
+      "correctIndex": 3,
+      "explanation": "Delegates.observable runs the handler after the property value has been changed, receiving the old and new values."
+    },
+    {
+      "id": "kt-h-036",
+      "text": "In Kotlin 1.9+, what does `Delegates.vetoable` do if its lambda returns `false`?",
+      "options": [
+        "Rejects the assignment and keeps the old value",
+        "Throws IllegalArgumentException",
+        "Sets the property to null",
+        "Retries the assignment"
+      ],
+      "correctIndex": 0,
+      "explanation": "Delegates.vetoable runs the callback before updating the property and cancels the change if it returns false."
+    },
+    {
+      "id": "kt-h-037",
+      "text": "In Kotlin 1.9+, what is the output of:\nval list = listOf(1, 2, 3)\nval (a, _, c) = list\nprintln(a + c)",
+      "options": [
+        "3",
+        "4",
+        "6",
+        "Compilation error"
+      ],
+      "correctIndex": 1,
+      "explanation": "The underscore _ skips the second component during destructuring, so a is 1 and c is 3, giving 4."
+    },
+    {
+      "id": "kt-h-038",
+      "text": "In Kotlin 1.9+, why is `sealed interface` often preferred over `sealed class` when subclasses need to inherit from another class?",
+      "options": [
+        "Sealed interfaces are faster at runtime",
+        "Sealed classes cannot have constructors",
+        "A class can implement multiple interfaces while only extending one class",
+        "Sealed interfaces do not support when expressions"
+      ],
+      "correctIndex": 2,
+      "explanation": "Because Kotlin allows single class inheritance only, a sealed interface lets subtypes also extend another class or multiple sealed interfaces."
+    },
+    {
+      "id": "kt-h-039",
+      "text": "In Kotlin 1.9+, what is the output of:\nval x = \"ab\".repeat(3)\nprintln(x)",
+      "options": [
+        "aaabbb",
+        "ab3",
+        "Compilation error",
+        "ababab"
+      ],
+      "correctIndex": 3,
+      "explanation": "CharSequence.repeat(n) concatenates the receiver string n times, returning \"ababab\"."
+    },
+    {
+      "id": "kt-h-040",
+      "text": "In Kotlin 1.9+, what does `buildList { add(1); add(2) }` return?",
+      "options": [
+        "A read-only List<Int>",
+        "A MutableList<Int>",
+        "A Sequence<Int>",
+        "An Array<Int>"
+      ],
+      "correctIndex": 0,
+      "explanation": "buildList provides a MutableListScope inside the lambda and returns a read-only List once the builder finishes."
+    },
+    {
+      "id": "kt-h-041",
+      "text": "In Kotlin 1.9+, what is the output of:\nvar x = 1\nfun f(): Int { try { return x } finally { x = 2 } }\nprintln(\"${f()},$x\")",
+      "options": [
+        "2,2",
+        "1,2",
+        "1,1",
+        "2,1"
+      ],
+      "correctIndex": 1,
+      "explanation": "The return value 1 is evaluated before finally runs; finally updates x to 2, so f() returns 1 and x is 2."
+    },
+    {
+      "id": "kt-h-042",
+      "text": "In Kotlin 1.9+, what does `Result.runCatching { ... }` capture?",
+      "options": [
+        "Only checked exceptions",
+        "Only NullPointerException",
+        "Any Throwable (or success value) into a Result<T> wrapper",
+        "Compile-time errors"
+      ],
+      "correctIndex": 2,
+      "explanation": "runCatching executes the block and encapsulates either the returned value or any thrown Throwable in a Result<T>."
+    },
+    {
+      "id": "kt-h-043",
+      "text": "In Kotlin 1.9+, what is the output of:\nval a: String? = \"hi\"\nval b = a as? Int\nprintln(b)",
+      "options": [
+        "ClassCastException",
+        "hi",
+        "0",
+        "null"
+      ],
+      "correctIndex": 3,
+      "explanation": "The safe cast as? returns null instead of throwing ClassCastException when \"hi\" cannot be cast to Int."
+    },
+    {
+      "id": "kt-h-044",
+      "text": "In Kotlin 1.9+, what is the difference between `Flow` and `Sequence` in Kotlin?",
+      "options": [
+        "Flow is asynchronous and supports suspend functions, while Sequence is synchronous",
+        "Sequence is asynchronous while Flow is synchronous",
+        "Flow only emits a single value",
+        "Sequence requires a CoroutineScope"
+      ],
+      "correctIndex": 0,
+      "explanation": "Flow is a cold asynchronous stream that can call suspending functions, whereas Sequence is synchronous and blocks during iteration."
+    },
+    {
+      "id": "kt-h-045",
+      "text": "In Kotlin 1.9+, what does `withContext(Dispatchers.IO) { ... }` do inside a suspend function?",
+      "options": [
+        "Launches a detached background job without waiting",
+        "Suspends the current coroutine, runs the block on Dispatchers.IO, and returns its result",
+        "Blocks the main thread",
+        "Cancels the parent coroutine"
+      ],
+      "correctIndex": 1,
+      "explanation": "withContext switches the coroutine context for the block, suspends until it completes, and returns the block's value."
+    },
+    {
+      "id": "kt-h-046",
+      "text": "In Kotlin 1.9+, why is `sealed` restricted to the same package and module as the sealed declaration?",
+      "options": [
+        "To optimize reflection",
+        "Because JVM does not support sealed classes",
+        "So the compiler can know the complete closed set of direct subclasses during compilation",
+        "To allow private constructors in interfaces"
+      ],
+      "correctIndex": 2,
+      "explanation": "Restricting direct subclasses to the same package and module ensures third-party code cannot add unknown subclasses."
+    },
+    {
+      "id": "kt-h-047",
+      "text": "In Kotlin 1.9+, what is the output of:\nval s = \"a,b,,c\".split(\",\")\nprintln(s.size)",
+      "options": [
+        "3",
+        "2",
+        "1",
+        "4"
+      ],
+      "correctIndex": 3,
+      "explanation": "split(\",\") keeps empty strings between consecutive delimiters, yielding [\"a\", \"b\", \"\", \"c\"] of size 4."
+    },
+    {
+      "id": "kt-h-048",
+      "text": "In Kotlin 1.9+, what does `operator fun invoke()` allow on an object `obj`?",
+      "options": [
+        "Calling obj() as if it were a function",
+        "Indexing obj[0]",
+        "Comparing obj == other",
+        "Iterating with for (x in obj)"
+      ],
+      "correctIndex": 0,
+      "explanation": "Defining operator fun invoke(...) lets an object instance be called using function-call syntax obj()."
+    },
+    {
+      "id": "kt-h-049",
+      "text": "In Kotlin 1.9+, what is the output of:\nval m = mapOf(\"a\" to 1, \"b\" to 2)\nprintln(m.mapValues { it.value * 10 })",
+      "options": [
+        "{10=a, 20=b}",
+        "{a=10, b=20}",
+        "[10, 20]",
+        "{a=1, b=2}"
+      ],
+      "correctIndex": 1,
+      "explanation": "mapValues transforms only the values of a Map while keeping the original keys intact."
+    },
+    {
+      "id": "kt-h-050",
+      "text": "In Kotlin 1.9+, what does `Job.cancel()` do when a coroutine is running a tight CPU loop without checking `isActive` or calling suspend functions?",
+      "options": [
+        "Immediately kills the thread",
+        "Throws CancellationException asynchronously",
+        "Sets the job to cancelling, but the loop continues until it cooperates by checking isActive or suspending",
+        "Restarts the coroutine"
+      ],
+      "correctIndex": 2,
+      "explanation": "Coroutine cancellation is cooperative: CPU-bound loops must check isActive or call cancellable suspend functions like yield() or ensureActive()."
+    }
+  ]
+}

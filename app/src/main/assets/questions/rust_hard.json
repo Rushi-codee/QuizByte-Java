@@ -1,0 +1,354 @@
+{
+  "questions": [
+    {
+      "id": "rust-h-001",
+      "text": "Why does:\nlet r;\n{ let x = 5; r = &x; }\nprintln!(\"{r}\");\nfail to compile?",
+      "options": ["x is immutable", "x does not live long enough (dangling reference)", "r needs mut", "println! moves r"],
+      "correctIndex": 1,
+      "explanation": "x is dropped at the end of the inner block while r is still used afterward."
+    },
+    {
+      "id": "rust-h-002",
+      "text": "Why does:\nlet mut v = vec![1, 2];\nlet first = &v[0];\nv.push(3);\nprintln!(\"{first}\");\nfail to compile?",
+      "options": ["v[0] is Copy", "Cannot borrow v as mutable for push while immutable borrow first is still alive", "first is moved", "Vec cannot grow"],
+      "correctIndex": 1,
+      "explanation": "push() needs &mut v, which might reallocate and invalidate first's &i32 borrow."
+    },
+    {
+      "id": "rust-h-003",
+      "text": "Under Non-Lexical Lifetimes (NLL) in Rust 2021, why DOES this compile?\nlet mut x = 1;\nlet r = &x; println!(\"{r}\");\nlet m = &mut x; *m = 2;",
+      "options": ["x is Copy", "r's lifetime ends at its last use (println!) before m's mutable borrow begins", "m shadows x", "Unsafe block"],
+      "correctIndex": 1,
+      "explanation": "NLL ends a borrow after its final use rather than at the closing brace."
+    },
+    {
+      "id": "rust-h-004",
+      "text": "What does `let s = String::from(\"a\"); let r = &s;` vs `let (a, b) = (&mut p.x, &mut p.y);` demonstrate?",
+      "options": ["Borrow error", "Disjoint field borrows: Rust tracks borrows per struct field independently", "p must be Copy", "Requires unsafe"],
+      "correctIndex": 1,
+      "explanation": "Borrowing distinct fields of the same struct mutably at the same time is valid in Rust."
+    },
+    {
+      "id": "rust-h-005",
+      "text": "What happens in Rust 2021 edition when a `move` closure only uses `p.x` (where `p` is a struct)?",
+      "options": ["Captures all of p", "Disjoint capture (RFC 2229): captures only p.x rather than all of p", "Compile error", "Clones p"],
+      "correctIndex": 1,
+      "explanation": "Rust 2021 introduced minimal/disjoint field capture in closures."
+    },
+    {
+      "id": "rust-h-006",
+      "text": "Why does `match opt { Some(s) => ..., None => ... }` fail if `opt` is `Option<String>` and you use `opt` later?",
+      "options": ["opt is borrowed", "Matching Some(s) moves the String out of opt (partial move)", "None invalidates opt", "opt must be mut"],
+      "correctIndex": 1,
+      "explanation": "Binding s by value moves the String out of opt; match &opt to borrow instead."
+    },
+    {
+      "id": "rust-h-007",
+      "text": "What is `Pin<&mut T>` used for in Rust async/futures?",
+      "options": ["Reference counting", "Preventing self-referential types from being moved in memory", "Stack allocation", "Mutex locking"],
+      "correctIndex": 1,
+      "explanation": "Pin guarantees the pointee's memory address will not move (unless T: Unpin), enabling safe self-referential futures."
+    },
+    {
+      "id": "rust-h-008",
+      "text": "What is `PhantomData<T>` used for in a generic struct `struct Marker<T>(PhantomData<T>)`?",
+      "options": ["Allocating T on the heap", "Zero-sized type telling the compiler about unused generic type/lifetime ownership & variance", "Runtime reflection", "Null pointer"],
+      "correctIndex": 1,
+      "explanation": "PhantomData<T> occupies 0 bytes at runtime while participating in type, drop, and variance checks."
+    },
+    {
+      "id": "rust-h-009",
+      "text": "In Rust, why is `Box<dyn Trait>` object-safe ONLY when Trait has no `fn foo() -> Self` (without `where Self: Sized`)?",
+      "options": ["Self has unknown size behind dyn Trait", "Box cannot hold functions", "Traits cannot return values", "Vtables forbid return types"],
+      "correctIndex": 0,
+      "explanation": "dyn Trait is unsized, so object-safe methods cannot return or take Self by value."
+    },
+    {
+      "id": "rust-h-010",
+      "text": "What is the `?Sized` bound in `fn foo<T: ?Sized>(x: &T)`?",
+      "options": ["T must be zero-sized", "Relaxes the implicit Sized bound so T may be dynamically sized (like str or [u8])", "T is nullable", "T is unsafe"],
+      "correctIndex": 1,
+      "explanation": "Generic parameters default to Sized; ?Sized opts out to accept unsized types behind references."
+    },
+    {
+      "id": "rust-h-011",
+      "text": "What does `std::mem::replace(&mut dest, src)` do?",
+      "options": ["Clones src", "Moves src into dest and returns the old value of dest without leaving uninitialized memory", "Swaps nothing", "Drops src"],
+      "correctIndex": 1,
+      "explanation": "mem::replace swaps a new value into a &mut location and returns the previous owned value."
+    },
+    {
+      "id": "rust-h-012",
+      "text": "What does `std::mem::take(&mut val)` require of `val`'s type?",
+      "options": ["Copy", "Default", "Clone", "Ord"],
+      "correctIndex": 1,
+      "explanation": "mem::take replaces val with T::default() and returns the previous value."
+    },
+    {
+      "id": "rust-h-013",
+      "text": "Why does `Rc<i32>` NOT implement `Send`?",
+      "options": ["i32 is not Send", "Rc's reference count uses non-atomic operations, risking data races across threads", "Rc is stack-only", "Rc cannot be cloned"],
+      "correctIndex": 1,
+      "explanation": "Non-atomic refcount increments/decrements across threads would corrupt the count."
+    },
+    {
+      "id": "rust-h-014",
+      "text": "What happens if two `Rc<RefCell<Node>>` objects point to each other in a cycle?",
+      "options": ["Compile error", "Memory leak (reference counts never drop to zero unless Weak is used)", "Runtime panic", "Auto-collected by GC"],
+      "correctIndex": 1,
+      "explanation": "Reference cycles keep strong counts > 0; break cycles with std::rc::Weak."
+    },
+    {
+      "id": "rust-h-015",
+      "text": "What happens at runtime if you call `cell.borrow_mut()` while a `cell.borrow()` guard is still in scope on a `RefCell`?",
+      "options": ["Waits until released", "Panics at runtime (already borrowed)", "Compile error", "Returns None"],
+      "correctIndex": 1,
+      "explanation": "RefCell enforces XOR borrowing dynamically and panics on conflicting active borrows."
+    },
+    {
+      "id": "rust-h-016",
+      "text": "What does `Cell<T>` provide compared to `RefCell<T>` for `T: Copy`?",
+      "options": ["Returns &mut T references", "Zero-overhead interior mutability via get/set without runtime borrow panics", "Thread safety", "Heap allocation"],
+      "correctIndex": 1,
+      "explanation": "Cell<T> moves/copies values in and out without handing out references, so it cannot panic."
+    },
+    {
+      "id": "rust-h-017",
+      "text": "What does `Mutex::lock()` return when another thread panicked while holding that `Mutex`?",
+      "options": ["Ok(guard)", "Err(PoisonError)", "Deadlocks forever", "None"],
+      "correctIndex": 1,
+      "explanation": "std::sync::Mutex becomes poisoned if a thread panics while holding the lock."
+    },
+    {
+      "id": "rust-h-018",
+      "text": "In Rust, what is the difference between `String::from(\"a\") + \"b\"` and `format!(\"a{}\", \"b\")` regarding ownership?",
+      "options": ["Both borrow \"a\"", "+ takes ownership of the left String (moving it); format! only borrows arguments", "format! moves \"a\"", "+ returns &str"],
+      "correctIndex": 1,
+      "explanation": "String::add has signature fn add(self, rhs: &str) -> String, consuming self."
+    },
+    {
+      "id": "rust-h-019",
+      "text": "What is the return type of an `async fn foo() -> i32` in Rust 2021?",
+      "options": ["i32", "impl Future<Output = i32>", "Result<i32, Error>", "JoinHandle<i32>"],
+      "correctIndex": 1,
+      "explanation": "An async fn desugars to a function returning an anonymous Future whose Output is i32."
+    },
+    {
+      "id": "rust-h-020",
+      "text": "Do Rust `Future`s start executing immediately when created (like JS Promises)?",
+      "options": ["Yes, eagerly", "No, Futures are lazy and do nothing until polled by an executor/await", "Only on main thread", "Only inside tokio::spawn"],
+      "correctIndex": 1,
+      "explanation": "Rust Futures are passive state machines that advance only when polled."
+    },
+    {
+      "id": "rust-h-021",
+      "text": "What does the `!` (never) type represent in Rust (e.g., return type of `panic!` or `loop {}` without `break`)?",
+      "options": ["Boolean negation", "A diverging computation that never returns and coerces to any type", "Nullable pointer", "Error type"],
+      "correctIndex": 1,
+      "explanation": "The ! never type indicates divergence, allowing expressions like `let x: i32 = return;` to type-check."
+    },
+    {
+      "id": "rust-h-022",
+      "text": "What does `std::mem::forget(x)` do?",
+      "options": ["Frees x immediately", "Takes ownership of x and leaks it without running Drop::drop", "Zeros x's memory", "Clones x"],
+      "correctIndex": 1,
+      "explanation": "mem::forget leaks the value without invoking its destructor (which is memory-safe in Rust)."
+    },
+    {
+      "id": "rust-h-023",
+      "text": "In Rust lifetime elision, what is the inferred signature of `fn first(s: &str) -> &str`?",
+      "options": ["fn first<'a>(s: &'a str) -> &'static str", "fn first<'a>(s: &'a str) -> &'a str", "Compile error", "fn first(s: &'static str) -> &'static str"],
+      "correctIndex": 1,
+      "explanation": "With a single input reference lifetime, elision assigns that same lifetime to the output."
+    },
+    {
+      "id": "rust-h-024",
+      "text": "In lifetime elision for a method `fn get(&self, key: &str) -> &str`, which input lifetime is assigned to the output?",
+      "options": ["key's lifetime", "&self's lifetime", "'static", "Compile error"],
+      "correctIndex": 1,
+      "explanation": "When &self or &mut self is present, elision assigns self's lifetime to all elided output references."
+    },
+    {
+      "id": "rust-h-025",
+      "text": "Why does `fn bad(a: &str, b: &str) -> &str` fail to compile without explicit lifetimes?",
+      "options": ["Too many args", "Two input lifetimes and no &self, so the compiler cannot infer which input the output borrows from", "Strings need 'static", "Missing pub"],
+      "correctIndex": 1,
+      "explanation": "Lifetime elision cannot disambiguate between multiple non-self input lifetimes."
+    },
+    {
+      "id": "rust-h-026",
+      "text": "What does `T: 'static` mean as a trait bound (e.g., `std::thread::spawn<F: FnOnce() + Send + 'static>`)?",
+      "options": ["T must be a static global variable", "T contains no non-'static references (owned types like String satisfy T: 'static)", "T cannot be dropped", "T is Copy"],
+      "correctIndex": 1,
+      "explanation": "Owned types with no borrowed references (like i32, String, Vec<u8>) satisfy T: 'static."
+    },
+    {
+      "id": "rust-h-027",
+      "text": "What does `#[non_exhaustive]` on a public enum or struct prevent downstream crates from doing?",
+      "options": ["Using the type", "Matching without a wildcard `_` or constructing the struct with literal syntax", "Implementing traits", "Cloning it"],
+      "correctIndex": 1,
+      "explanation": "#[non_exhaustive] lets library authors add variants/fields later without a breaking change."
+    },
+    {
+      "id": "rust-h-028",
+      "text": "What does `split_at_mut(mid)` on a `&mut [T]` slice accomplish safely?",
+      "options": ["Copies the slice", "Returns two non-overlapping mutable sub-slices (&mut [T], &mut [T])", "Sorts the slice", "Panics on empty slices always"],
+      "correctIndex": 1,
+      "explanation": "split_at_mut splits one &mut [T] into two disjoint mutable slices using encapsulated unsafe internally."
+    },
+    {
+      "id": "rust-h-029",
+      "text": "What does `AsRef<str>` as a parameter bound `fn print_len<S: AsRef<str>>(s: S)` accept?",
+      "options": ["Only String", "Both &str and String (and any type implementing AsRef<str>)", "Only &mut String", "Only &'static str"],
+      "correctIndex": 1,
+      "explanation": "AsRef<str> enables cheap reference conversion from &str, String, Box<str>, etc."
+    },
+    {
+      "id": "rust-h-030",
+      "text": "What does `#[repr(C)]` on a Rust struct guarantee?",
+      "options": ["Garbage collection", "C-compatible field ordering and memory layout instead of Rust's reorderable default", "Thread safety", "Zero padding"],
+      "correctIndex": 1,
+      "explanation": "#[repr(C)] disables Rust's field-reordering optimizations for FFI interoperability."
+    },
+    {
+      "id": "rust-h-031",
+      "text": "What is the size of `Option<NonZeroU32>` in Rust?",
+      "options": ["8 bytes", "4 bytes (niche optimization uses 0 for None)", "5 bytes", "16 bytes"],
+      "correctIndex": 1,
+      "explanation": "Rust's niche optimization stores None in the unused 0 bit-pattern of NonZeroU32."
+    },
+    {
+      "id": "rust-h-032",
+      "text": "What is the size of `Option<&i32>` on a 64-bit platform in Rust?",
+      "options": ["16 bytes", "8 bytes (null pointer niche represents None)", "12 bytes", "4 bytes"],
+      "correctIndex": 1,
+      "explanation": "Since Rust references are never null, the compiler uses the null address for None."
+    },
+    {
+      "id": "rust-h-033",
+      "text": "In Rust, what happens on integer overflow `255u8 + 1` in debug mode vs release mode?",
+      "options": ["Always wraps", "Panics in debug mode; wraps (two's complement) in release mode", "Always panics", "Compile error"],
+      "correctIndex": 1,
+      "explanation": "Rust checks for arithmetic overflow in debug builds and wraps in release builds (use checked_add/wrapping_add to be explicit)."
+    },
+    {
+      "id": "rust-h-034",
+      "text": "What does `std::ops::Add` allow when implemented for a custom struct?",
+      "options": ["Comparison with ==", "Overloading the + operator", "Indexing with []", "Printing with {}"],
+      "correctIndex": 1,
+      "explanation": "Implementing std::ops::Add defines the + operator for a type."
+    },
+    {
+      "id": "rust-h-035",
+      "text": "What is the difference between `Iterator::fold` and `Iterator::reduce`?",
+      "options": ["No difference", "fold takes an explicit initial accumulator value; reduce uses the first element and returns Option<T>", "reduce takes an initial value", "fold returns Option<T>"],
+      "correctIndex": 1,
+      "explanation": "reduce() returns None on an empty iterator, whereas fold() returns the initial seed."
+    },
+    {
+      "id": "rust-h-036",
+      "text": "What does `Iterator::collect::<Result<Vec<T>, E>>()` do on an iterator of `Result<T, E>`?",
+      "options": ["Drops Err items", "Short-circuits on the first Err(E), or returns Ok(Vec<T>) if all succeed", "Returns Vec<Result<T, E>>", "Panics on Err"],
+      "correctIndex": 1,
+      "explanation": "Result implements FromIterator to stop at the first Err and collect all Ok values otherwise."
+    },
+    {
+      "id": "rust-h-037",
+      "text": "What does `matches!(val, Some(x) if x > 10)` evaluate to?",
+      "options": ["Option<bool>", "bool (true if val matches the pattern, false otherwise)", "x", "()"],
+      "correctIndex": 1,
+      "explanation": "The matches! macro returns a boolean indicating whether an expression matches a pattern."
+    },
+    {
+      "id": "rust-h-038",
+      "text": "In Rust, what does `x @ 1..=5` in a match arm do?",
+      "options": ["Matches 1 or 5", "Matches 1..=5 AND binds the matched value to variable x", "Creates a range", "Syntax error"],
+      "correctIndex": 1,
+      "explanation": "The @ operator binds a name while simultaneously testing a pattern."
+    },
+    {
+      "id": "rust-h-039",
+      "text": "Why does `#[derive(Copy)]` require `Clone` as well (`#[derive(Copy, Clone)]`)?",
+      "options": ["Copy is a subtrait of Clone (`trait Copy: Clone`)", "Clone is faster", "Copy is deprecated", "Compiler bug"],
+      "correctIndex": 0,
+      "explanation": "Every Copy type must also implement Clone."
+    },
+    {
+      "id": "rust-h-040",
+      "text": "Can a struct containing a `String` field implement `Copy`?",
+      "options": ["Yes", "No, because String implements Drop and is not Copy", "Yes, with #[derive(Copy)]", "Only in Rust 2021"],
+      "correctIndex": 1,
+      "explanation": "Types with Drop (or fields that are not Copy) cannot implement Copy."
+    },
+    {
+      "id": "rust-h-041",
+      "text": "What does `unsafe` in Rust disable?",
+      "options": ["All borrow checking and type checking", "Only the 5 unsafe superpowers (raw pointer deref, unsafe fn/trait, static mut, union fields)", "Drop calls", "Lifetimes"],
+      "correctIndex": 1,
+      "explanation": "unsafe does NOT disable the borrow checker; it only unlocks five specific low-level operations."
+    },
+    {
+      "id": "rust-h-042",
+      "text": "What does `OnceLock<T>` (stabilized in Rust 1.70) provide?",
+      "options": ["A mutable global counter", "Thread-safe, lock-free-read one-time lazy initialization in std", "An async channel", "A weak pointer"],
+      "correctIndex": 1,
+      "explanation": "std::sync::OnceLock<T> allows writing a value once safely across threads."
+    },
+    {
+      "id": "rust-h-043",
+      "text": "What is the difference between `associated types` (`type Item;`) and `generic type parameters` (`trait Foo<T>`) on a trait?",
+      "options": ["No difference", "An associated type allows only one implementation per implementing type; a generic trait can be implemented multiple times for different T", "Associated types are slower", "Generic traits cannot have methods"],
+      "correctIndex": 1,
+      "explanation": "Iterator uses `type Item` because a collection has one natural item type, whereas From<T> is generic so a type can convert from many T."
+    },
+    {
+      "id": "rust-h-044",
+      "text": "What does `turbofish` syntax `\"42\".parse::<i32>()` specify?",
+      "options": ["A lifetime", "An explicit generic type argument on a function or method call", "A macro", "An attribute"],
+      "correctIndex": 1,
+      "explanation": "::<T> disambiguates generic type parameters directly in expressions."
+    },
+    {
+      "id": "rust-h-045",
+      "text": "What happens if a `Drop` implementation panics while the thread is ALREADY unwinding from another panic?",
+      "options": ["Ignored", "The process aborts immediately", "Catches both", "Returns Err"],
+      "correctIndex": 1,
+      "explanation": "Double-panic during unwinding causes an immediate process abort."
+    },
+    {
+      "id": "rust-h-046",
+      "text": "What does `slice.binary_search(&target)` return in Rust?",
+      "options": ["Option<usize>", "Result<usize, usize> (Ok(found_idx) or Err(insert_idx))", "bool", "isize"],
+      "correctIndex": 1,
+      "explanation": "binary_search returns Ok(index) if found, or Err(index) where the element could be inserted to maintain order."
+    },
+    {
+      "id": "rust-h-047",
+      "text": "What does `str::split_once(':')` (stabilized in Rust 1.52) return?",
+      "options": ["Vec<&str>", "Option<(&str, &str)>", "Result<&str, ()>", "(&str, &str)"],
+      "correctIndex": 1,
+      "explanation": "split_once splits on the first delimiter occurrence and returns Option<(before, after)>."
+    },
+    {
+      "id": "rust-h-048",
+      "text": "What does `std::hint::black_box(x)` (stabilized in Rust 1.66) do in benchmarks?",
+      "options": ["Encrypts x", "Prevents the optimizer from constant-folding or eliminating x", "Allocates x on heap", "Prints x"],
+      "correctIndex": 1,
+      "explanation": "black_box acts as an optimization barrier so benchmarks measure actual computation."
+    },
+    {
+      "id": "rust-h-049",
+      "text": "What does `let (a, b) = (1, 2);` vs `let [a, .., b] = [1, 2, 3, 4];` demonstrate?",
+      "options": ["Compile error", "Slice pattern destructuring binding first (1) and last (4)", "Tuple indexing", "Macro expansion"],
+      "correctIndex": 1,
+      "explanation": "Rust slice patterns can match fixed-length arrays and slices using .. for middle elements."
+    },
+    {
+      "id": "rust-h-050",
+      "text": "What does `std::convert::Infallible` represent in `TryFrom` implementations that can never fail?",
+      "options": ["()", "An empty enum with zero variants (uninhabited error type)", "String", "Box<dyn Error>"],
+      "correctIndex": 1,
+      "explanation": "Infallible is an uninhabited enum, proving at the type level that Err(Infallible) can never occur."
+    }
+  ]
+}

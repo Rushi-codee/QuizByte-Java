@@ -1,0 +1,354 @@
+{
+  "questions": [
+    {
+      "id": "swift-h-001",
+      "text": "What happens in Swift 5.9+ if a closure captures `[x]` (value type Int) by value:\nvar x = 1; let fn = { [x] in x }\nx = 2; print(fn())",
+      "options": ["2", "1", "0", "Compile error"],
+      "correctIndex": 1,
+      "explanation": "Capture list [x] evaluates and copies x's value (1) when the closure is created."
+    },
+    {
+      "id": "swift-h-002",
+      "text": "Without a capture list, what does:\nvar x = 1; let fn = { x }\nx = 2; print(fn())\nprint in Swift?",
+      "options": ["1", "2", "0", "Compile error"],
+      "correctIndex": 1,
+      "explanation": "Without [x], Swift closures capture local variables by reference, seeing the updated value 2."
+    },
+    {
+      "id": "swift-h-003",
+      "text": "What is the type of `let x: Int?? = .some(nil)` vs `let y: Int?? = nil` in Swift?",
+      "options": ["Both are nil", "x == nil is false (outer Optional is .some(nil)); y == nil is true", "Both crash", "Compile error"],
+      "correctIndex": 1,
+      "explanation": "Nested Optionals distinguish .some(.none) from .none."
+    },
+    {
+      "id": "swift-h-004",
+      "text": "If `protocol P { func f() }` has `extension P { func f() { print(\"P\") } }` and `struct S: P {}`, what if `S` does NOT declare `f` in `P` (only in `extension P`)?",
+      "options": ["Always dynamic dispatch", "Static dispatch: calling f() on a `P`-typed variable runs `extension P`'s version even if `S` defines its own `f()`", "Compile error", "Calls S's version"],
+      "correctIndex": 1,
+      "explanation": "Methods declared ONLY in a protocol extension (not in the protocol requirement list) use static dispatch."
+    },
+    {
+      "id": "swift-h-005",
+      "text": "Why does `class` allow `mutating`? Wait: can a `class` method be marked `mutating` in Swift?",
+      "options": ["Yes, always", "No, `mutating` is invalid on class methods because classes have reference semantics", "Only on final classes", "Only in Swift 5.9"],
+      "correctIndex": 1,
+      "explanation": "Classes can mutate their properties freely via self without `mutating`, which applies only to value types."
+    },
+    {
+      "id": "swift-h-006",
+      "text": "What happens when a `struct` contains a `class` reference property and you copy the `struct`?",
+      "options": ["The class is deep-copied", "Both struct copies point to the same class instance (shared mutable state)", "Compile error", "ARC sets it to nil"],
+      "correctIndex": 1,
+      "explanation": "Copying a struct copies the reference to the inner class instance rather than cloning the class."
+    },
+    {
+      "id": "swift-h-007",
+      "text": "How does Swift's `isKnownUniquelyReferenced(&storage)` enable Copy-on-Write?",
+      "options": ["Checks ARC count == 1 on a class reference so CoW mutates in place without copying", "Freezes a struct", "Checks if weak ref is nil", "Runs on MainActor"],
+      "correctIndex": 0,
+      "explanation": "isKnownUniquelyReferenced returns true when only one strong reference exists, avoiding unnecessary copies."
+    },
+    {
+      "id": "swift-h-008",
+      "text": "What does `@autoclosure` on `func assert(_ cond: @autoclosure () -> Bool)` do?",
+      "options": ["Runs cond on a background thread", "Automatically wraps the caller's expression in `{ ... }` for lazy evaluation", "Caches the Bool", "Converts Bool to Optional"],
+      "correctIndex": 1,
+      "explanation": "@autoclosure lets callers pass a plain expression that is evaluated lazily only if the function calls the closure."
+    },
+    {
+      "id": "swift-h-009",
+      "text": "Why does Swift's `&&` operator evaluate its right operand lazily?",
+      "options": ["Compiler magic only", "The standard library defines `&&` using `@autoclosure` on its right-hand parameter", "Macros", "Runtime reflection"],
+      "correctIndex": 1,
+      "explanation": "Swift's `&&` and `||` operators are implemented with `@autoclosure` for short-circuit evaluation."
+    },
+    {
+      "id": "swift-h-010",
+      "text": "What happens in Swift if `didSet` on property `x` assigns `x = 0` inside `didSet`?",
+      "options": ["Infinite recursion", "Does NOT re-trigger willSet/didSet observers", "Compile error", "Crashes at runtime"],
+      "correctIndex": 1,
+      "explanation": "Assigning to a property from within its own willSet/didSet does not recursively invoke observers."
+    },
+    {
+      "id": "swift-h-011",
+      "text": "Do `willSet` and `didSet` fire when setting a stored property inside `init()`?",
+      "options": ["Yes, always", "No, property observers are not called during initialization", "Only didSet fires", "Only in structs"],
+      "correctIndex": 1,
+      "explanation": "Property observers only run after initialization is complete (unless set via super.init or another method after init)."
+    },
+    {
+      "id": "swift-h-012",
+      "text": "What is Swift's Law of Exclusivity (enforced at compile time and runtime)?",
+      "options": ["Only one thread per app", "Two accesses to the same variable cannot overlap if at least one is a write (mutating)", "Only one struct per file", "Classes cannot have inout"],
+      "correctIndex": 1,
+      "explanation": "Overlapping read/write or write/write accesses to the same variable (e.g., via inout + closure capture) are forbidden."
+    },
+    {
+      "id": "swift-h-013",
+      "text": "What happens when an actor awaits an async function (`await other.work()`) while holding actor state?",
+      "options": ["The actor blocks all other tasks", "Actor reentrancy: other tasks may run on the actor while it is suspended at `await`", "Deadlocks automatically", "State is copied"],
+      "correctIndex": 1,
+      "explanation": "Swift actors are reentrant: state invariants must be re-checked after an `await` suspension point."
+    },
+    {
+      "id": "swift-h-014",
+      "text": "What does `nonisolated` on an actor method or computed property allow in Swift?",
+      "options": ["Mutating actor state without await", "Synchronous access from outside the actor when it does not touch mutable isolated state", "Running on MainActor", "Bypassing Sendable"],
+      "correctIndex": 1,
+      "explanation": "nonisolated members opt out of actor isolation (e.g., to conform to CustomStringConvertible or read immutable `let` properties)."
+    },
+    {
+      "id": "swift-h-015",
+      "text": "What is the difference between `Task { ... }` and `Task.detached { ... }` in Swift concurrency?",
+      "options": ["No difference", "Task inherits actor context, priority, and task-locals; Task.detached does not inherit them", "Task.detached blocks the caller", "Task cannot be canceled"],
+      "correctIndex": 1,
+      "explanation": "Task.detached creates an unstructured top-level task with no inherited actor isolation or priority."
+    },
+    {
+      "id": "swift-h-016",
+      "text": "What does `@MainActor` on a class or function guarantee in Swift 5.9+?",
+      "options": ["Runs on a background thread", "Executes isolated to the main UI thread/actor", "Disables ARC", "Makes it a struct"],
+      "correctIndex": 1,
+      "explanation": "@MainActor ensures code runs on the main actor (main thread) safely."
+    },
+    {
+      "id": "swift-h-017",
+      "text": "Why does `Optional<T>.none` NOT cause an error when compared with `==` even if `T` is not `Equatable`? Wait: CAN you compare `a == b` on `T?` if `T` is not `Equatable`?",
+      "options": ["Yes, always", "No, `Optional<T>` conforms to Equatable only when `T: Equatable` (comparing `a == nil` still works via special overload)", "Yes, compares addresses", "Never even with nil"],
+      "correctIndex": 1,
+      "explanation": "Optional<Wrapped>: Equatable requires Wrapped: Equatable, though `== nil` works for any Optional."
+    },
+    {
+      "id": "swift-h-018",
+      "text": "What is the difference between `Never` and `Void` in Swift?",
+      "options": ["Same type", "Void is an empty tuple () with 1 value; Never is an uninhabited enum with 0 values (never returns)", "Never returns nil", "Void cannot be returned"],
+      "correctIndex": 1,
+      "explanation": "Functions returning Never (like fatalError()) cannot return normally."
+    },
+    {
+      "id": "swift-h-019",
+      "text": "What does `@dynamicMemberLookup` on a Swift type enable?",
+      "options": ["Runtime C++ dispatch", "Dot-syntax property access resolved dynamically via `subscript(dynamicMember:)`", "Reflection on private fields", "Automatic Codable"],
+      "correctIndex": 1,
+      "explanation": "@dynamicMemberLookup forwards unknown dot-member lookups to a subscript method."
+    },
+    {
+      "id": "swift-h-020",
+      "text": "What does a `@propertyWrapper` type require at minimum?",
+      "options": ["A `class` declaration", "A `wrappedValue` property", "Codable conformance", "An `init?`"],
+      "correctIndex": 1,
+      "explanation": "Property wrappers wrap storage behind a `wrappedValue` property (and optional `projectedValue` via `$`)."
+    },
+    {
+      "id": "swift-h-021",
+      "text": "What does `indirect enum Expr { case num(Int); indirect case add(Expr, Expr) }` solve?",
+      "options": ["Thread safety", "Recursive value types by storing the recursive case behind an indirection (heap box)", "JSON parsing", "Slow switches"],
+      "correctIndex": 1,
+      "explanation": "Without indirect, a recursive enum would have infinite size; indirect introduces heap indirection."
+    },
+    {
+      "id": "swift-h-022",
+      "text": "What does `KeyPath<User, String>` (e.g., `\\User.name`) represent in Swift?",
+      "options": ["A String value", "A type-safe, hashable reference to a property path that can be read via `user[keyPath: kp]`", "A JSON pointer", "A weak reference"],
+      "correctIndex": 1,
+      "explanation": "KeyPaths are first-class, strongly typed property references."
+    },
+    {
+      "id": "swift-h-023",
+      "text": "What happens in Swift if a `throws` function has a `defer` block and throws an error?",
+      "options": ["defer is skipped", "defer still executes before control leaves the scope", "defer catches the error", "Crashes"],
+      "correctIndex": 1,
+      "explanation": "defer always runs on scope exit, whether via normal return or thrown error."
+    },
+    {
+      "id": "swift-h-024",
+      "text": "In Swift 5.9+, what does `consume x` (ownership operator) do to a local variable `x`?",
+      "options": ["Clones x", "Transfers/ends x's lifetime early so subsequent uses of x fail to compile", "Makes x weak", "Prints x"],
+      "correctIndex": 1,
+      "explanation": "Swift 5.9 introduced `consume` to explicitly end a binding's lifetime and prevent accidental copies."
+    },
+    {
+      "id": "swift-h-025",
+      "text": "What does `~Copyable` (noncopyable struct/enum) introduced in Swift 5.9 enforce?",
+      "options": ["Heap allocation", "Unique ownership: instances cannot be implicitly copied, only moved or borrowed", "Reference counting", "Thread locking"],
+      "correctIndex": 1,
+      "explanation": "Noncopyable types (~Copyable) guarantee single ownership and can define deinit on structs/enums."
+    },
+    {
+      "id": "swift-h-026",
+      "text": "What does `ContiguousArray<Int>` offer over `Array<Int>` in Swift?",
+      "options": ["Thread safety", "Guaranteed contiguous storage without Objective-C NSArray bridging overhead", "Automatic sorting", "Copy-on-write disabled"],
+      "correctIndex": 1,
+      "explanation": "ContiguousArray avoids Obj-C bridging checks on Apple platforms when holding class references."
+    },
+    {
+      "id": "swift-h-027",
+      "text": "What does `ArraySlice<T>` (e.g., `arr[1..<3]`) share with the original `Array<T>`?",
+      "options": ["Copies immediately", "Shares the original array's storage and keeps its original indices (startIndex is 1, not 0)", "Re-indexes to 0", "Is a class"],
+      "correctIndex": 1,
+      "explanation": "ArraySlice preserves the slice's original indices from the base Array (so slice[0] can crash!)."
+    },
+    {
+      "id": "swift-h-028",
+      "text": "What happens if you access `let s = [10, 20, 30][1..<3]; print(s[0])` in Swift?",
+      "options": ["Prints 10", "Prints 20", "Fatal runtime crash (index out of range: s.startIndex is 1)", "Prints nil"],
+      "correctIndex": 2,
+      "explanation": "ArraySlice keeps the parent's indices (1 and 2), so index 0 is out of bounds."
+    },
+    {
+      "id": "swift-h-029",
+      "text": "What does `fallthrough` inside a Swift `switch` case do?",
+      "options": ["Checks the next case's condition", "Jumps unconditionally into the body of the next case without checking its condition", "Exits the switch", "Throws an error"],
+      "correctIndex": 1,
+      "explanation": "fallthrough enters the next case body directly without evaluating its pattern."
+    },
+    {
+      "id": "swift-h-030",
+      "text": "What does `where` in `case let (x, y) where x == y:` inside a Swift `switch` do?",
+      "options": ["Filters arrays", "Adds an extra boolean condition that must be true for that case to match", "Loops", "Casts types"],
+      "correctIndex": 1,
+      "explanation": "where clauses attach guard conditions to switch pattern cases."
+    },
+    {
+      "id": "swift-h-031",
+      "text": "What is the difference between `Self` (capital S) and `self` (lowercase s) in Swift?",
+      "options": ["No difference", "Self refers to the type (or conforming type in protocols); self refers to the instance", "self refers to the class type", "Self is only for structs"],
+      "correctIndex": 1,
+      "explanation": "Self denotes the static/conforming type, while self denotes the current instance."
+    },
+    {
+      "id": "swift-h-032",
+      "text": "What does `withTaskGroup(of: Int.self)` in Swift structured concurrency guarantee before returning?",
+      "options": ["Runs on MainActor", "All child tasks added to the group finish (or are canceled and awaited) before the scope exits", "Tasks outlive the function", "Runs sequentially"],
+      "correctIndex": 1,
+      "explanation": "Structured concurrency's TaskGroup waits for all child tasks before returning."
+    },
+    {
+      "id": "swift-h-033",
+      "text": "What does `Task.checkCancellation()` do inside a Swift async task?",
+      "options": ["Cancels the task", "Throws `CancellationError` immediately if the current task has been canceled", "Returns Bool", "Sleeps"],
+      "correctIndex": 1,
+      "explanation": "Task.checkCancellation() cooperates with cancellation by throwing CancellationError when canceled."
+    },
+    {
+      "id": "swift-h-034",
+      "text": "What does `open` access level allow on a class or method that `public` does NOT?",
+      "options": ["Nothing different", "Subclassing the class and overriding the method from OUTSIDE its defining module", "Private access", "Faster dispatch"],
+      "correctIndex": 1,
+      "explanation": "public allows external modules to use a class/method, whereas open also allows subclassing/overriding outside the module."
+    },
+    {
+      "id": "swift-h-035",
+      "text": "What happens in Swift if you write `let a: [Any] = [1, \"two\"]` and check `a[0] is Int`?",
+      "options": ["Compile error", "true", "false", "Crashes"],
+      "correctIndex": 1,
+      "explanation": "Any can hold values of any type (including structs/primitives), and `is Int` checks the dynamic type."
+    },
+    {
+      "id": "swift-h-036",
+      "text": "What is the difference between `Any` and `AnyObject` in Swift?",
+      "options": ["No difference", "Any represents an instance of any type (including structs/enums/functions); AnyObject represents any class instance", "AnyObject includes Int", "Any is only for protocols"],
+      "correctIndex": 1,
+      "explanation": "AnyObject is restricted to reference (class) types, while Any covers all Swift types."
+    },
+    {
+      "id": "swift-h-037",
+      "text": "Why does `String(describing: x)` differ from `\"\\(x)\"` for CustomDebugStringConvertible?",
+      "options": ["They never differ", "String(describing:) checks TextOutputStreamable, CustomStringConvertible, then CustomDebugStringConvertible", "String(describing:) crashes on nil", "Interpolation ignores CustomStringConvertible"],
+      "correctIndex": 1,
+      "explanation": "String(describing:) uses a well-defined protocol fallback chain to format any value safely."
+    },
+    {
+      "id": "swift-h-038",
+      "text": "What does `numericCast` or `Int(exactly: doubleVal)` do compared to `Int(doubleVal)`?",
+      "options": ["Rounds up", "Int(exactly:) returns nil if fractional/overflow loss would occur; Int() truncates or crashes on overflow", "Always crashes", "Identical"],
+      "correctIndex": 1,
+      "explanation": "Failable `init?(exactly:)` succeeds only when the conversion is lossless."
+    },
+    {
+      "id": "swift-h-039",
+      "text": "In Swift, what does `static let shared = Manager()` guarantee for thread safety?",
+      "options": ["Not thread-safe", "Lazy, thread-safe one-time initialization via dispatch_once semantics", "Re-created per thread", "Requires @MainActor"],
+      "correctIndex": 1,
+      "explanation": "Global and static `let` properties in Swift are initialized lazily and atomically once."
+    },
+    {
+      "id": "swift-h-040",
+      "text": "What does `Hashable`'s `hash(into hasher: inout Hasher)` replace in modern Swift?",
+      "options": ["Equatable", "Manual `hashValue` bit-mixing, using a randomized SipHash Hasher per process", "Comparable", "Codable"],
+      "correctIndex": 1,
+      "explanation": "Swift synthesizes hash(into:) using Hasher, which uses a per-process random seed against hash-flooding."
+    },
+    {
+      "id": "swift-h-041",
+      "text": "What does `reserveCapacity(1000)` on a Swift `Array` do?",
+      "options": ["Sets count to 1000", "Preallocates buffer space for 1000 elements while keeping count unchanged", "Fills with zeros", "Makes array fixed-size"],
+      "correctIndex": 1,
+      "explanation": "reserveCapacity avoids repeated heap reallocations during bulk appends."
+    },
+    {
+      "id": "swift-h-042",
+      "text": "What does `swapAt(i, j)` on a Swift `MutableCollection` do if `i == j`?",
+      "options": ["Crashes", "Safe no-op", "Throws", "Duplicates element"],
+      "correctIndex": 1,
+      "explanation": "swapAt(i, j) safely handles i == j without triggering exclusivity violations."
+    },
+    {
+      "id": "swift-h-043",
+      "text": "What does `Sequence.lazy` (e.g., `arr.lazy.map { ... }.filter { ... }`) avoid?",
+      "options": ["Calling closures", "Allocating intermediate arrays between chained map/filter steps", "Iteration", "Type checking"],
+      "correctIndex": 1,
+      "explanation": "Lazy collections compute elements on demand without building intermediate arrays."
+    },
+    {
+      "id": "swift-h-044",
+      "text": "In Swift, why can't a `class` deinitializer `deinit` take parameters or be called manually?",
+      "options": ["Syntax choice only", "ARC invokes `deinit` automatically exactly once when strong reference count reaches 0", "Structs use deinit instead", "Memory leaks"],
+      "correctIndex": 1,
+      "explanation": "deinit is managed solely by ARC right before deallocating the instance."
+    },
+    {
+      "id": "swift-h-045",
+      "text": "What does `@unknown default:` inside a Swift `switch` over a non-frozen enum do?",
+      "options": ["Ignores all cases", "Produces a compiler warning if a known enum case is missing, while still handling future cases at runtime", "Crashes at runtime", "Replaces default"],
+      "correctIndex": 1,
+      "explanation": "@unknown default preserves exhaustiveness warnings for current cases while future-proofing library enums."
+    },
+    {
+      "id": "swift-h-046",
+      "text": "What does `MemoryLayout<Int>.stride` vs `MemoryLayout<Int>.size` measure?",
+      "options": ["Always different for Int", "size is bytes occupied by the type; stride is spacing between consecutive elements in an array (including alignment padding)", "stride is always smaller", "size includes heap"],
+      "correctIndex": 1,
+      "explanation": "stride rounds size up to a multiple of alignment for contiguous array element spacing."
+    },
+    {
+      "id": "swift-h-047",
+      "text": "What does `withUnsafeBytes` / `UnsafeRawPointer` require in Swift?",
+      "options": ["Nothing special", "Careful manual lifetime management so the pointer is never used after the closure returns", "ARC retains the pointer", "Thread locking"],
+      "correctIndex": 1,
+      "explanation": "Pointers passed to withUnsafeBytes are only valid for the duration of the closure."
+    },
+    {
+      "id": "swift-h-048",
+      "text": "What does `CaseIterable` synthesize when an enum has an `@available(*, unavailable)` case?",
+      "options": ["Includes the unavailable case", "Does NOT auto-synthesize `allCases` (compile error unless implemented manually)", "Crashes", "Skips it silently"],
+      "correctIndex": 1,
+      "explanation": "Enums with unavailable cases or associated values cannot auto-synthesize CaseIterable."
+    },
+    {
+      "id": "swift-h-049",
+      "text": "In Swift 5.9+, what does `borrowing` on a function parameter (`func read(_ s: borrowing Big)`) mean?",
+      "options": ["Takes ownership", "Passes a borrowed reference without taking ownership or requiring a copy", "Mutates s", "Makes s optional"],
+      "correctIndex": 1,
+      "explanation": "borrowing indicates the callee only reads the parameter temporarily without consuming it."
+    },
+    {
+      "id": "swift-h-050",
+      "text": "What does `Result.get()` do on a `Result<T, Error>` in Swift?",
+      "options": ["Returns T?", "Returns T if .success, or throws the wrapped Error if .failure", "Panics on failure", "Returns Bool"],
+      "correctIndex": 1,
+      "explanation": "Result.get() bridges Result back into Swift's `try`/throws error-handling model."
+    }
+  ]
+}

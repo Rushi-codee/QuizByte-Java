@@ -1,0 +1,354 @@
+{
+  "questions": [
+    {
+      "id": "sql-h-001",
+      "text": "What does SELECT * FROM a WHERE x NOT IN (SELECT y FROM b) return if b.y contains a single NULL?",
+      "options": ["All rows of a", "Zero rows", "Only NULL rows of a", "Rows where a.x is not NULL"],
+      "correctIndex": 1,
+      "explanation": "x NOT IN (v1, NULL) expands to x <> v1 AND x <> NULL, which is UNKNOWN for every row, returning zero rows."
+    },
+    {
+      "id": "sql-h-002",
+      "text": "Why is WHERE NOT EXISTS (SELECT 1 FROM b WHERE b.y = a.x) safer than NOT IN when b.y may contain NULL?",
+      "options": ["NOT EXISTS ignores NULLs in b.y and still returns unmatched rows of a", "NOT EXISTS converts NULL to 0", "NOT EXISTS is always faster without indexes", "NOT IN cannot use subqueries"],
+      "correctIndex": 0,
+      "explanation": "NOT EXISTS tests whether any matching row exists, so NULLs in b.y do not poison the whole predicate."
+    },
+    {
+      "id": "sql-h-003",
+      "text": "In a LEFT JOIN, what is the difference between putting a right-table filter in ON vs in WHERE?",
+      "options": ["No difference", "In ON, unmatched left rows are kept with NULLs; in WHERE, those rows are filtered out", "In WHERE, left rows are kept", "ON cannot filter right-table columns"],
+      "correctIndex": 1,
+      "explanation": "Filtering the right table in WHERE turns the LEFT JOIN effectively into an INNER JOIN."
+    },
+    {
+      "id": "sql-h-004",
+      "text": "What is the difference between ROW_NUMBER(), RANK(), and DENSE_RANK() on tied values [100, 100, 90]?",
+      "options": ["All return 1, 2, 3", "ROW_NUMBER: 1,2,3; RANK: 1,1,3; DENSE_RANK: 1,1,2", "RANK: 1,1,2; DENSE_RANK: 1,1,3", "ROW_NUMBER: 1,1,3"],
+      "correctIndex": 1,
+      "explanation": "RANK leaves a gap after ties (1,1,3), whereas DENSE_RANK does not (1,1,2)."
+    },
+    {
+      "id": "sql-h-005",
+      "text": "What does SUM(amount) OVER (PARTITION BY user_id ORDER BY created_at) compute?",
+      "options": ["Total sum per user on every row", "A running cumulative sum per user ordered by created_at", "Only the last row per user", "A single grand total"],
+      "correctIndex": 1,
+      "explanation": "Including ORDER BY in a window frame defaults to RANGE BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW."
+    },
+    {
+      "id": "sql-h-006",
+      "text": "What is the difference between ROWS BETWEEN 1 PRECEDING AND CURRENT ROW and RANGE BETWEEN ... when ORDER BY has ties?",
+      "options": ["No difference", "ROWS counts physical rows; RANGE includes all peer rows with the same ORDER BY value", "RANGE counts bytes", "ROWS skips NULLs"],
+      "correctIndex": 1,
+      "explanation": "RANGE groups peer rows sharing the same sort value together, while ROWS operates strictly on row offsets."
+    },
+    {
+      "id": "sql-h-007",
+      "text": "Which clause can filter the output of a window function like ROW_NUMBER() OVER (...)?",
+      "options": ["WHERE directly", "HAVING directly", "A CTE or subquery wrapping the window function", "GROUP BY"],
+      "correctIndex": 2,
+      "explanation": "Window functions run after WHERE, GROUP BY, and HAVING, so filtering them requires a subquery or CTE (or QUALIFY in dialects that support it)."
+    },
+    {
+      "id": "sql-h-008",
+      "text": "What does LAG(price, 1, 0) OVER (ORDER BY day) return on the first row?",
+      "options": ["NULL", "0", "The current row's price", "Error"],
+      "correctIndex": 1,
+      "explanation": "The third argument to LAG() specifies the default value (0) when there is no preceding row."
+    },
+    {
+      "id": "sql-h-009",
+      "text": "What does LEAD(val) OVER (ORDER BY id) return on the final row of a partition?",
+      "options": ["0", "NULL", "The first row's val", "Throws an error"],
+      "correctIndex": 1,
+      "explanation": "Without a default argument, LEAD() returns NULL when no next row exists."
+    },
+    {
+      "id": "sql-h-010",
+      "text": "What does GROUP BY a.region return if table a is empty?",
+      "options": ["One row with NULL region", "Zero rows", "Error", "One row with count 0"],
+      "correctIndex": 1,
+      "explanation": "A query with GROUP BY over zero input rows returns zero rows (unlike ungrouped COUNT(*))."
+    },
+    {
+      "id": "sql-h-011",
+      "text": "What does SELECT COUNT(*) FROM empty_table; (without GROUP BY) return?",
+      "options": ["Zero rows", "One row with value 0", "One row with NULL", "Error"],
+      "correctIndex": 1,
+      "explanation": "An ungrouped aggregate over an empty table always returns one row: 0 for COUNT(*)."
+    },
+    {
+      "id": "sql-h-012",
+      "text": "What does SELECT SUM(x) FROM empty_table; return?",
+      "options": ["0", "NULL", "Zero rows", "Error"],
+      "correctIndex": 1,
+      "explanation": "SUM() over zero rows (or all-NULL rows) returns NULL, not 0."
+    },
+    {
+      "id": "sql-h-013",
+      "text": "In SQL three-valued logic, what does NOT (UNKNOWN) evaluate to?",
+      "options": ["TRUE", "FALSE", "UNKNOWN", "0"],
+      "correctIndex": 2,
+      "explanation": "Negating UNKNOWN in three-valued logic still yields UNKNOWN."
+    },
+    {
+      "id": "sql-h-014",
+      "text": "In SQL three-valued logic, what does TRUE OR UNKNOWN evaluate to?",
+      "options": ["UNKNOWN", "TRUE", "FALSE", "NULL"],
+      "correctIndex": 1,
+      "explanation": "TRUE OR anything is always TRUE in SQL three-valued logic."
+    },
+    {
+      "id": "sql-h-015",
+      "text": "In SQL three-valued logic, what does FALSE AND UNKNOWN evaluate to?",
+      "options": ["UNKNOWN", "FALSE", "TRUE", "NULL"],
+      "correctIndex": 1,
+      "explanation": "FALSE AND anything is always FALSE."
+    },
+    {
+      "id": "sql-h-016",
+      "text": "What does IS DISTINCT FROM (standard SQL / PostgreSQL) do when comparing NULL to NULL?",
+      "options": ["Returns UNKNOWN", "Returns FALSE (NULLs are considered not distinct)", "Returns TRUE", "Raises an error"],
+      "correctIndex": 1,
+      "explanation": "NULL IS DISTINCT FROM NULL is FALSE, providing NULL-safe inequality."
+    },
+    {
+      "id": "sql-h-017",
+      "text": "In MySQL, which operator performs NULL-safe equality where NULL <=> NULL is 1?",
+      "options": ["===", "<=>", "IS =", "~="],
+      "correctIndex": 1,
+      "explanation": "MySQL's <=> (spaceship) operator treats NULL <=> NULL as true (1)."
+    },
+    {
+      "id": "sql-h-018",
+      "text": "How does ORDER BY col ASC place NULL values by default in PostgreSQL vs MySQL?",
+      "options": ["Both place NULLs first", "PostgreSQL places NULLs last (NULLS LAST); MySQL places NULLs first", "Both place NULLs last", "Both ignore NULLs"],
+      "correctIndex": 1,
+      "explanation": "PostgreSQL treats NULLs as larger than non-NULLs (last in ASC), while MySQL sorts NULLs first in ASC."
+    },
+    {
+      "id": "sql-h-019",
+      "text": "What is a phantom read in SQL transaction isolation?",
+      "options": ["Reading uncommitted dirty data", "Re-running a range query within a transaction sees new rows inserted by another committed transaction", "Two transactions reading the same row", "A deadlock"],
+      "correctIndex": 1,
+      "explanation": "Phantom reads occur when newly inserted rows match a previously executed range predicate."
+    },
+    {
+      "id": "sql-h-020",
+      "text": "Which SQL isolation level guarantees no dirty reads, no non-repeatable reads, and no phantom reads?",
+      "options": ["READ UNCOMMITTED", "READ COMMITTED", "REPEATABLE READ (standard)", "SERIALIZABLE"],
+      "correctIndex": 3,
+      "explanation": "SERIALIZABLE is the strictest standard isolation level, preventing all three phenomena."
+    },
+    {
+      "id": "sql-h-021",
+      "text": "What happens in PostgreSQL READ COMMITTED if two concurrent transactions update the same row?",
+      "options": ["Both succeed simultaneously", "The second transaction waits for the first to commit/rollback, then re-evaluates the row", "The database crashes", "The first transaction is rolled back"],
+      "correctIndex": 1,
+      "explanation": "Row-level locks serialize conflicting updates on the same row."
+    },
+    {
+      "id": "sql-h-022",
+      "text": "What causes a database deadlock between Transaction A and Transaction B?",
+      "options": ["Both running SELECT", "A holds lock X waiting for Y while B holds lock Y waiting for X", "A table having no index", "A slow network"],
+      "correctIndex": 1,
+      "explanation": "Circular lock wait dependencies create a deadlock, resolved by aborting one transaction."
+    },
+    {
+      "id": "sql-h-023",
+      "text": "What does GROUP BY x, y with NULLs in x do?",
+      "options": ["Drops all rows where x is NULL", "Groups all rows with NULL x (and equal y) together into one group", "Creates a separate group per NULL row", "Raises an error"],
+      "correctIndex": 1,
+      "explanation": "Unlike =, GROUP BY treats all NULLs in a grouping column as equal."
+    },
+    {
+      "id": "sql-h-024",
+      "text": "What does SELECT COUNT(DISTINCT col) do when col has values [1, 1, NULL, NULL, 2]?",
+      "options": ["4", "3", "2", "1"],
+      "correctIndex": 2,
+      "explanation": "COUNT(DISTINCT col) ignores NULLs and counts unique non-NULL values (1 and 2)."
+    },
+    {
+      "id": "sql-h-025",
+      "text": "What is the result of joining table A (two rows with key=1) and table B (three rows with key=1) on key?",
+      "options": ["2 rows", "3 rows", "5 rows", "6 rows"],
+      "correctIndex": 3,
+      "explanation": "Duplicate matching keys multiply: 2 * 3 = 6 joined rows."
+    },
+    {
+      "id": "sql-h-026",
+      "text": "What does FIRST_VALUE(x) OVER (ORDER BY y) vs LAST_VALUE(x) OVER (ORDER BY y) return without an explicit frame?",
+      "options": ["LAST_VALUE returns the partition's last row", "LAST_VALUE returns the current row because default frame ends at CURRENT ROW", "Both return the first row", "SyntaxError"],
+      "correctIndex": 1,
+      "explanation": "With ORDER BY, the default frame stops at CURRENT ROW, so LAST_VALUE needs ROWS BETWEEN UNBOUNDED PRECEDING AND UNBOUNDED FOLLOWING."
+    },
+    {
+      "id": "sql-h-027",
+      "text": "What does a recursive CTE (WITH RECURSIVE ...) require to terminate?",
+      "options": ["A LIMIT clause", "An anchor (base) member and a recursive member whose termination condition stops producing rows", "A PRIMARY KEY", "A stored procedure"],
+      "correctIndex": 1,
+      "explanation": "Recursive CTEs combine a non-recursive base query with UNION ALL to a recursive step that eventually yields empty results."
+    },
+    {
+      "id": "sql-h-028",
+      "text": "What is a partial index in PostgreSQL (CREATE INDEX ... ON orders(id) WHERE status = 'open')?",
+      "options": ["An index on half of each string", "An index covering only rows that satisfy the WHERE predicate", "A corrupted index", "An index without keys"],
+      "correctIndex": 1,
+      "explanation": "Partial indexes index a filtered subset of rows, reducing index size and write overhead."
+    },
+    {
+      "id": "sql-h-029",
+      "text": "What does SELECT 1 FROM t WHERE FALSE; return?",
+      "options": ["1", "Zero rows", "NULL", "0"],
+      "correctIndex": 1,
+      "explanation": "WHERE FALSE rejects every row, returning an empty result set."
+    },
+    {
+      "id": "sql-h-030",
+      "text": "What does SELECT * FROM a JOIN b ON TRUE; produce?",
+      "options": ["Zero rows", "The Cartesian product of a and b", "Only matching rows", "SyntaxError"],
+      "correctIndex": 1,
+      "explanation": "An always-true join predicate pairs every row of a with every row of b."
+    },
+    {
+      "id": "sql-h-031",
+      "text": "What does NTILE(4) OVER (ORDER BY score DESC) assign to rows?",
+      "options": ["Exact percentiles", "Bucket numbers 1 through 4 dividing the ordered partition as evenly as possible", "Row numbers 1..N", "Ranks with gaps"],
+      "correctIndex": 1,
+      "explanation": "NTILE(n) distributes ordered rows into n roughly equal buckets numbered 1 to n."
+    },
+    {
+      "id": "sql-h-032",
+      "text": "What does COALESCE(1/0, 5) do if evaluated in standard SQL?",
+      "options": ["Always returns 5", "1/0 fails with division by zero because 1/0 is evaluated (COALESCE short-circuits only per expression)", "Returns NULL", "Returns 0"],
+      "correctIndex": 1,
+      "explanation": "Since 1/0 is the first argument, evaluating it throws a division-by-zero error before falling back."
+    },
+    {
+      "id": "sql-h-033",
+      "text": "Does CASE WHEN TRUE THEN 1 ELSE 1/0 END evaluate 1/0 in standard SQL?",
+      "options": ["Yes, always", "No, CASE short-circuits and returns 1", "Returns NULL", "SyntaxError"],
+      "correctIndex": 1,
+      "explanation": "CASE guarantees short-circuit evaluation of WHEN/THEN branches."
+    },
+    {
+      "id": "sql-h-034",
+      "text": "In PostgreSQL, what does INSERT ... ON CONFLICT (email) DO NOTHING do?",
+      "options": ["Throws an error on duplicate email", "Skips inserting the conflicting row without error", "Deletes the existing row", "Updates all rows"],
+      "correctIndex": 1,
+      "explanation": "ON CONFLICT DO NOTHING ignores rows that violate the specified unique/exclusion constraint."
+    },
+    {
+      "id": "sql-h-035",
+      "text": "In MySQL, what does SELECT FOR UPDATE inside a transaction do?",
+      "options": ["Reads without locks", "Acquires exclusive row locks on selected rows until the transaction ends", "Deletes selected rows", "Commits immediately"],
+      "correctIndex": 1,
+      "explanation": "SELECT ... FOR UPDATE locks the matched rows to prevent concurrent modifications before commit."
+    },
+    {
+      "id": "sql-h-036",
+      "text": "Why can't you use WHERE COUNT(*) > 1 in SQL?",
+      "options": ["COUNT(*) is only for MySQL", "WHERE evaluates per row before grouping/aggregation occurs", "COUNT(*) returns a string", "HAVING is faster"],
+      "correctIndex": 1,
+      "explanation": "Aggregates are not computed yet during WHERE evaluation; HAVING must be used instead."
+    },
+    {
+      "id": "sql-h-037",
+      "text": "What does SELECT a, SUM(b) OVER () FROM t; return?",
+      "options": ["One summary row", "Every row of t with the grand total of b repeated on each row", "Running sum", "Error because a is not in GROUP BY"],
+      "correctIndex": 1,
+      "explanation": "An empty OVER () window spans the entire result set without collapsing rows."
+    },
+    {
+      "id": "sql-h-038",
+      "text": "What does COUNT(1) vs COUNT(*) do in modern SQL engines (PostgreSQL/MySQL)?",
+      "options": ["COUNT(1) ignores NULLs; COUNT(*) does not", "Both count all rows identically", "COUNT(1) sums the value 1 only for primary keys", "COUNT(*) is deprecated"],
+      "correctIndex": 1,
+      "explanation": "1 is non-NULL for every row, so COUNT(1) and COUNT(*) both count all rows."
+    },
+    {
+      "id": "sql-h-039",
+      "text": "What happens if you create a CHECK (age >= 18) constraint and insert a row with age = NULL?",
+      "options": ["Rejected by CHECK", "Accepted, because CHECK rejects only FALSE, not UNKNOWN", "Converted to 18", "Converted to 0"],
+      "correctIndex": 1,
+      "explanation": "CHECK constraints pass whenever the predicate evaluates to TRUE or UNKNOWN (NULL)."
+    },
+    {
+      "id": "sql-h-040",
+      "text": "What is a clustered index in MySQL InnoDB?",
+      "options": ["A separate lookup file", "The B-tree index whose leaf nodes store the actual table row data sorted by the primary key", "An index on text columns only", "A temporary hash table"],
+      "correctIndex": 1,
+      "explanation": "In InnoDB, the table data itself is organized in the primary key's clustered B-tree."
+    },
+    {
+      "id": "sql-h-041",
+      "text": "What does FILTER (WHERE status = 'paid') do on an aggregate in PostgreSQL: COUNT(*) FILTER (WHERE status = 'paid')?",
+      "options": ["Filters the entire query", "Counts only rows where status = 'paid' within that aggregate expression", "Modifies the table", "Sorts the result"],
+      "correctIndex": 1,
+      "explanation": "The standard SQL FILTER clause restricts which rows contribute to a specific aggregate."
+    },
+    {
+      "id": "sql-h-042",
+      "text": "What is Boyce-Codd Normal Form (BCNF)?",
+      "options": ["Same as 1NF", "Every non-trivial functional dependency X -> Y has X as a superkey", "Allows transitive dependencies", "Requires single-column keys"],
+      "correctIndex": 1,
+      "explanation": "BCNF strengthens 3NF by requiring every determinant of a functional dependency to be a superkey."
+    },
+    {
+      "id": "sql-h-043",
+      "text": "In SQL, what does STRING_AGG(name, ', ' ORDER BY name) (PostgreSQL) do?",
+      "options": ["Splits a string", "Concatenates grouped non-NULL name values in alphabetical order", "Counts characters", "Replaces commas"],
+      "correctIndex": 1,
+      "explanation": "STRING_AGG aggregates strings per group with a delimiter and optional ordering."
+    },
+    {
+      "id": "sql-h-044",
+      "text": "What does NATURAL JOIN join two tables on?",
+      "options": ["Only primary keys", "All columns that share the exact same name in both tables", "Foreign keys only", "Row numbers"],
+      "correctIndex": 1,
+      "explanation": "NATURAL JOIN implicitly joins on all identically named columns, which can break if schemas change."
+    },
+    {
+      "id": "sql-h-045",
+      "text": "What does DISTINCT ON (user_id) in PostgreSQL SELECT DISTINCT ON (user_id) * FROM orders ORDER BY user_id, created_at DESC; return?",
+      "options": ["All orders", "The single most recent order for each distinct user_id", "Only users with 1 order", "SyntaxError"],
+      "correctIndex": 1,
+      "explanation": "PostgreSQL's DISTINCT ON keeps the first row of each group per the ORDER BY clause."
+    },
+    {
+      "id": "sql-h-046",
+      "text": "What does a B-tree index on col NOT help with in SELECT * FROM t WHERE col LIKE '%abc';?",
+      "options": ["Exact equality", "Leading-wildcard LIKE '%abc' cannot use a standard left-to-right B-tree range scan", "Prefix LIKE 'abc%'", "ORDER BY col"],
+      "correctIndex": 1,
+      "explanation": "A leading % prevents B-tree prefix matching, forcing a full scan unless specialized indexes (e.g., trigram) exist."
+    },
+    {
+      "id": "sql-h-047",
+      "text": "What does RETURNING id in PostgreSQL INSERT INTO users (name) VALUES ('Ada') RETURNING id; do?",
+      "options": ["Creates a view", "Returns the generated id of the inserted row in the same statement", "Rolls back the insert", "Updates id"],
+      "correctIndex": 1,
+      "explanation": "RETURNING outputs columns from newly inserted, updated, or deleted rows immediately."
+    },
+    {
+      "id": "sql-h-048",
+      "text": "What does LATERAL in a PostgreSQL JOIN allow a subquery in FROM to do?",
+      "options": ["Ignore WHERE", "Reference columns from preceding FROM items in the same FROM clause", "Bypass permissions", "Sort without ORDER BY"],
+      "correctIndex": 1,
+      "explanation": "LATERAL lets a FROM-clause subquery correlate with columns from earlier tables in the FROM list."
+    },
+    {
+      "id": "sql-h-049",
+      "text": "What does COALESCE(NULL, 1) + 2 evaluate to?",
+      "options": ["NULL", "3", "2", "1"],
+      "correctIndex": 1,
+      "explanation": "COALESCE(NULL, 1) returns 1, and 1 + 2 evaluates to 3."
+    },
+    {
+      "id": "sql-h-050",
+      "text": "In SQL, what does ROLLUP(a, b) in GROUP BY produce?",
+      "options": ["Only (a, b) groups", "Hierarchical subtotals: (a, b), (a), and grand total ()", "Cartesian product", "Sorted rows only"],
+      "correctIndex": 1,
+      "explanation": "GROUP BY ROLLUP(a, b) generates grouping sets for (a, b), (a), and the overall total ()."
+    }
+  ]
+}

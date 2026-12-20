@@ -1,0 +1,354 @@
+{
+  "questions": [
+    {
+      "id": "js-e-001",
+      "text": "Which ES2022 keyword declares a block-scoped variable that cannot be reassigned?",
+      "options": ["var", "let", "const", "static"],
+      "correctIndex": 2,
+      "explanation": "const creates a block-scoped binding whose reference cannot be reassigned."
+    },
+    {
+      "id": "js-e-002",
+      "text": "Which operator checks strict equality without type coercion in JavaScript?",
+      "options": ["==", "===", "=", "!="],
+      "correctIndex": 1,
+      "explanation": "The === operator checks both value and type without implicit conversion."
+    },
+    {
+      "id": "js-e-003",
+      "text": "Which keyword declares a block-scoped variable that can be reassigned?",
+      "options": ["let", "const", "def", "dim"],
+      "correctIndex": 0,
+      "explanation": "let declares a mutable block-scoped variable."
+    },
+    {
+      "id": "js-e-004",
+      "text": "What does typeof 42 return in JavaScript?",
+      "options": ["\"int\"", "\"integer\"", "\"number\"", "\"float\""],
+      "correctIndex": 2,
+      "explanation": "All standard numeric values in JavaScript have typeof \"number\"."
+    },
+    {
+      "id": "js-e-005",
+      "text": "What does typeof \"hello\" return?",
+      "options": ["\"text\"", "\"char\"", "\"string\"", "\"str\""],
+      "correctIndex": 2,
+      "explanation": "Text values in JavaScript have typeof \"string\"."
+    },
+    {
+      "id": "js-e-006",
+      "text": "Which symbol begins a single-line comment in JavaScript?",
+      "options": ["#", "//", "--", "/*"],
+      "correctIndex": 1,
+      "explanation": "// starts a single-line comment to the end of the line."
+    },
+    {
+      "id": "js-e-007",
+      "text": "Which value represents an uninitialized variable in JavaScript?",
+      "options": ["null", "None", "undefined", "void"],
+      "correctIndex": 2,
+      "explanation": "Declared variables without an assigned value hold undefined."
+    },
+    {
+      "id": "js-e-008",
+      "text": "Which method adds an element to the end of a JavaScript array?",
+      "options": ["append()", "push()", "add()", "insert()"],
+      "correctIndex": 1,
+      "explanation": "Array.prototype.push() appends one or more elements to the end of an array."
+    },
+    {
+      "id": "js-e-009",
+      "text": "Which method removes and returns the last element of an array?",
+      "options": ["shift()", "remove()", "pop()", "slice()"],
+      "correctIndex": 2,
+      "explanation": "Array.prototype.pop() removes and returns the final element."
+    },
+    {
+      "id": "js-e-010",
+      "text": "Which property returns the number of elements in an array arr?",
+      "options": ["arr.size", "arr.count", "arr.length", "arr.len()"],
+      "correctIndex": 2,
+      "explanation": "The length property holds the number of elements in an array."
+    },
+    {
+      "id": "js-e-011",
+      "text": "Which quotes create a template literal that supports ${expression} interpolation?",
+      "options": ["Single quotes '...'", "Double quotes \"...\"", "Backticks `...`", "Angle brackets <...>"],
+      "correctIndex": 2,
+      "explanation": "Backticks (`) delimit template literals with ${...} interpolation."
+    },
+    {
+      "id": "js-e-012",
+      "text": "Which syntax writes an arrow function taking x and returning x + 1?",
+      "options": ["x -> x + 1", "x => x + 1", "fn(x): x + 1", "lambda x: x + 1"],
+      "correctIndex": 1,
+      "explanation": "Arrow functions use => between the parameter list and body."
+    },
+    {
+      "id": "js-e-013",
+      "text": "Which operator returns the remainder of integer division?",
+      "options": ["//", "mod", "%", "\\"],
+      "correctIndex": 2,
+      "explanation": "The % remainder operator computes the division remainder."
+    },
+    {
+      "id": "js-e-014",
+      "text": "Which operator raises a number to a power in modern JavaScript?",
+      "options": ["^", "**", "pow", "^^"],
+      "correctIndex": 1,
+      "explanation": "The ** operator performs exponentiation (e.g., 2 ** 3 === 8)."
+    },
+    {
+      "id": "js-e-015",
+      "text": "Which logical operator represents logical AND in JavaScript?",
+      "options": ["and", "&", "&&", "AND"],
+      "correctIndex": 2,
+      "explanation": "&& performs short-circuiting logical AND."
+    },
+    {
+      "id": "js-e-016",
+      "text": "Which logical operator represents logical OR in JavaScript?",
+      "options": ["or", "|", "||", "OR"],
+      "correctIndex": 2,
+      "explanation": "|| performs short-circuiting logical OR."
+    },
+    {
+      "id": "js-e-017",
+      "text": "Which operator negates a boolean expression?",
+      "options": ["not", "~", "!", "^"],
+      "correctIndex": 2,
+      "explanation": "The unary ! operator inverts truthiness to a boolean."
+    },
+    {
+      "id": "js-e-018",
+      "text": "Which method converts a JavaScript object into a JSON string?",
+      "options": ["JSON.parse()", "JSON.stringify()", "JSON.encode()", "JSON.toString()"],
+      "correctIndex": 1,
+      "explanation": "JSON.stringify() serializes a JavaScript value into JSON text."
+    },
+    {
+      "id": "js-e-019",
+      "text": "Which method parses a JSON string into a JavaScript value?",
+      "options": ["JSON.decode()", "JSON.load()", "JSON.parse()", "JSON.read()"],
+      "correctIndex": 2,
+      "explanation": "JSON.parse() converts valid JSON text into JavaScript values."
+    },
+    {
+      "id": "js-e-020",
+      "text": "Which array method checks if an array contains a given value?",
+      "options": ["has()", "contains()", "includes()", "exists()"],
+      "correctIndex": 2,
+      "explanation": "Array.prototype.includes() returns true if the element is present."
+    },
+    {
+      "id": "js-e-021",
+      "text": "Which array method joins all elements into a single string with a separator?",
+      "options": ["concat()", "join()", "merge()", "implode()"],
+      "correctIndex": 1,
+      "explanation": "Array.prototype.join(sep) concatenates elements with the given separator."
+    },
+    {
+      "id": "js-e-022",
+      "text": "Which loop iterates over the values of an iterable like an Array?",
+      "options": ["for...in", "for...of", "foreach", "loop...in"],
+      "correctIndex": 1,
+      "explanation": "for...of iterates over the values of iterable objects."
+    },
+    {
+      "id": "js-e-023",
+      "text": "Which keyword exits a loop or switch case immediately?",
+      "options": ["stop", "return", "break", "exit"],
+      "correctIndex": 2,
+      "explanation": "break exits the innermost loop or switch statement."
+    },
+    {
+      "id": "js-e-024",
+      "text": "Which keyword skips the rest of the current loop iteration?",
+      "options": ["skip", "next", "continue", "pass"],
+      "correctIndex": 2,
+      "explanation": "continue proceeds directly to the next iteration of the loop."
+    },
+    {
+      "id": "js-e-025",
+      "text": "Which statement handles errors thrown inside a try block?",
+      "options": ["except", "catch", "rescue", "handle"],
+      "correctIndex": 1,
+      "explanation": "try...catch catches exceptions thrown in the try block."
+    },
+    {
+      "id": "js-e-026",
+      "text": "Which keyword throws a custom error in JavaScript?",
+      "options": ["raise", "throw", "error", "panic"],
+      "correctIndex": 1,
+      "explanation": "throw raises an exception value."
+    },
+    {
+      "id": "js-e-027",
+      "text": "Which built-in function checks whether a value is an array?",
+      "options": ["typeof x === 'array'", "Array.isArray(x)", "x instanceof List", "isArray(x)"],
+      "correctIndex": 1,
+      "explanation": "Array.isArray() reliably returns true only for arrays."
+    },
+    {
+      "id": "js-e-028",
+      "text": "What does Number.isNaN(NaN) return?",
+      "options": ["false", "true", "NaN", "undefined"],
+      "correctIndex": 1,
+      "explanation": "Number.isNaN(NaN) returns true because the argument is NaN."
+    },
+    {
+      "id": "js-e-029",
+      "text": "Which string method removes whitespace from both ends of a string?",
+      "options": ["strip()", "clean()", "trim()", "chop()"],
+      "correctIndex": 2,
+      "explanation": "String.prototype.trim() removes leading and trailing whitespace."
+    },
+    {
+      "id": "js-e-030",
+      "text": "Which string method converts \"abc\" to \"ABC\"?",
+      "options": ["upper()", "toUpperCase()", "capitalize()", "toCaps()"],
+      "correctIndex": 1,
+      "explanation": "String.prototype.toUpperCase() returns an uppercase copy."
+    },
+    {
+      "id": "js-e-031",
+      "text": "Which collection stores unique values of any type in JavaScript?",
+      "options": ["List", "Set", "Bag", "UniqueArray"],
+      "correctIndex": 1,
+      "explanation": "The built-in Set collection stores unique values."
+    },
+    {
+      "id": "js-e-032",
+      "text": "Which collection stores key-value pairs where keys can be any type?",
+      "options": ["Map", "Hash", "Dict", "Table"],
+      "correctIndex": 0,
+      "explanation": "Map stores key-value entries with keys of any type."
+    },
+    {
+      "id": "js-e-033",
+      "text": "Which keyword is used inside an async function to wait for a Promise?",
+      "options": ["wait", "yield", "await", "pause"],
+      "correctIndex": 2,
+      "explanation": "await suspends execution in an async function until the Promise settles."
+    },
+    {
+      "id": "js-e-034",
+      "text": "What does an async function always return?",
+      "options": ["undefined", "A Promise", "A Generator", "A callback"],
+      "correctIndex": 1,
+      "explanation": "Every async function wraps its return value (or thrown error) in a Promise."
+    },
+    {
+      "id": "js-e-035",
+      "text": "Which operator spreads elements of an array into another array literal?",
+      "options": ["*", "...", "&", "->"],
+      "correctIndex": 1,
+      "explanation": "The spread syntax ... expands an iterable's elements in place."
+    },
+    {
+      "id": "js-e-036",
+      "text": "Which operator provides a fallback only when the left side is null or undefined?",
+      "options": ["||", "&&", "??", "?:"],
+      "correctIndex": 2,
+      "explanation": "The ?? nullish coalescing operator falls back only for null or undefined."
+    },
+    {
+      "id": "js-e-037",
+      "text": "Which operator safely accesses obj.a.b without throwing if obj.a is null?",
+      "options": ["obj.a->b", "obj.a?.b", "obj.a??b", "obj.a::b"],
+      "correctIndex": 1,
+      "explanation": "Optional chaining ?. short-circuits and returns undefined if the base is nullish."
+    },
+    {
+      "id": "js-e-038",
+      "text": "Which keyword defines a class in JavaScript?",
+      "options": ["struct", "type", "class", "object"],
+      "correctIndex": 2,
+      "explanation": "ES6+ uses the class keyword to define classes."
+    },
+    {
+      "id": "js-e-039",
+      "text": "Which method inside a JavaScript class initializes new instances?",
+      "options": ["init", "constructor", "__init__", "new"],
+      "correctIndex": 1,
+      "explanation": "constructor() runs automatically when creating an instance with new."
+    },
+    {
+      "id": "js-e-040",
+      "text": "Which keyword calls the parent class constructor in a subclass?",
+      "options": ["parent()", "base()", "super()", "this()"],
+      "correctIndex": 2,
+      "explanation": "super() invokes the superclass constructor."
+    },
+    {
+      "id": "js-e-041",
+      "text": "Which method returns an array of an object's own enumerable property names?",
+      "options": ["Object.names()", "Object.keys()", "Object.props()", "Object.fields()"],
+      "correctIndex": 1,
+      "explanation": "Object.keys(obj) returns an array of obj's own enumerable string keys."
+    },
+    {
+      "id": "js-e-042",
+      "text": "Which method removes the first element from an array and returns it?",
+      "options": ["pop()", "unshift()", "shift()", "slice()"],
+      "correctIndex": 2,
+      "explanation": "Array.prototype.shift() removes and returns the element at index 0."
+    },
+    {
+      "id": "js-e-043",
+      "text": "What does Math.floor(4.9) return?",
+      "options": ["5", "4", "4.0", "NaN"],
+      "correctIndex": 1,
+      "explanation": "Math.floor() rounds down to the largest integer less than or equal to the input."
+    },
+    {
+      "id": "js-e-044",
+      "text": "What does Boolean(\"\") evaluate to in JavaScript?",
+      "options": ["true", "false", "null", "undefined"],
+      "correctIndex": 1,
+      "explanation": "An empty string \"\" is falsy in JavaScript."
+    },
+    {
+      "id": "js-e-045",
+      "text": "Which statement exports a named function from an ES module?",
+      "options": ["module.exports", "export function f() {}", "public function f() {}", "expose function f() {}"],
+      "correctIndex": 1,
+      "explanation": "ES modules use the export keyword to expose bindings."
+    },
+    {
+      "id": "js-e-046",
+      "text": "Which method creates a shallow copy of a portion of an array without mutating it?",
+      "options": ["splice()", "slice()", "cut()", "sub()"],
+      "correctIndex": 1,
+      "explanation": "Array.prototype.slice() returns a new array copy without modifying the original."
+    },
+    {
+      "id": "js-e-047",
+      "text": "What does \"5\" + 3 evaluate to in JavaScript?",
+      "options": ["8", "\"53\"", "NaN", "TypeError"],
+      "correctIndex": 1,
+      "explanation": "When either operand of + is a string, JavaScript performs string concatenation."
+    },
+    {
+      "id": "js-e-048",
+      "text": "What does \"5\" - 3 evaluate to in JavaScript?",
+      "options": ["\"53\"", "2", "NaN", "\"2\""],
+      "correctIndex": 1,
+      "explanation": "The - operator coerces both operands to numbers, yielding 2."
+    },
+    {
+      "id": "js-e-049",
+      "text": "Which keyword refers to the global/default case in a switch statement?",
+      "options": ["else", "otherwise", "default", "fallback"],
+      "correctIndex": 2,
+      "explanation": "default runs when none of the switch cases match."
+    },
+    {
+      "id": "js-e-050",
+      "text": "Which type represents arbitrary-precision integers in ES2020+?",
+      "options": ["Long", "BigInt", "Int64", "Decimal"],
+      "correctIndex": 1,
+      "explanation": "BigInt (e.g., 10n) represents integers larger than Number.MAX_SAFE_INTEGER."
+    }
+  ]
+}

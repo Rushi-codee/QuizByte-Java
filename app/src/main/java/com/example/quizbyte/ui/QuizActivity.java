@@ -35,7 +35,6 @@ public class QuizActivity extends AppCompatActivity {
     private static final int COLOR_WRONG_BG = Color.parseColor("#FEE2E2");
     private static final int COLOR_WRONG_STROKE = Color.parseColor("#B71C1C");
     private static final int COLOR_TIMER_WARNING = Color.parseColor("#B71C1C");
-    private static final int WARNING_THRESHOLD_SECONDS = 5;
 
     private ActivityQuizBinding binding;
     private QuizViewModel viewModel;
@@ -143,6 +142,7 @@ public class QuizActivity extends AppCompatActivity {
         viewModel.getTimedOut().observe(this, timedOut -> renderUiState());
         viewModel.getRemainingSeconds().observe(this, rem -> renderTimer());
         viewModel.getTotalTimerSeconds().observe(this, total -> renderTimer());
+        viewModel.getTimerWarning().observe(this, warn -> renderTimer());
 
         viewModel.getQuizFinished().observe(this, finished -> {
             if (!Boolean.TRUE.equals(finished)) {
@@ -179,7 +179,8 @@ public class QuizActivity extends AppCompatActivity {
         binding.timerProgressBar.setProgress(Math.max(0, remaining));
 
         int emeraldInk = ContextCompat.getColor(this, R.color.emerald_ink);
-        int timerColor = remaining <= WARNING_THRESHOLD_SECONDS ? COLOR_TIMER_WARNING : emeraldInk;
+        boolean isWarning = Boolean.TRUE.equals(viewModel.getTimerWarning().getValue());
+        int timerColor = isWarning ? COLOR_TIMER_WARNING : emeraldInk;
         binding.timerText.setTextColor(timerColor);
         binding.timerProgressBar.setIndicatorColor(timerColor);
     }

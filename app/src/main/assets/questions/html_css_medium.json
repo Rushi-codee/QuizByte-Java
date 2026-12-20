@@ -1,0 +1,354 @@
+{
+  "questions": [
+    {
+      "id": "html-m-001",
+      "text": "What does box-sizing: border-box; do to an element's width: 200px; padding: 20px;?",
+      "options": ["Total rendered width becomes 240px", "Total rendered width stays 200px including padding and border", "Padding is ignored", "Border is placed inside the margin"],
+      "correctIndex": 1,
+      "explanation": "With border-box, width and height include content, padding, and border."
+    },
+    {
+      "id": "html-m-002",
+      "text": "In Flexbox with default flex-direction: row, which property aligns items along the horizontal main axis?",
+      "options": ["align-items", "justify-content", "align-self", "place-items"],
+      "correctIndex": 1,
+      "explanation": "justify-content distributes flex items along the main axis."
+    },
+    {
+      "id": "html-m-003",
+      "text": "In Flexbox with flex-direction: column, which axis does align-items control?",
+      "options": ["Vertical axis", "Horizontal cross axis", "Z-axis", "Grid row axis"],
+      "correctIndex": 1,
+      "explanation": "When flex-direction is column, the main axis is vertical and the cross axis (align-items) is horizontal."
+    },
+    {
+      "id": "html-m-004",
+      "text": "Which CSS property allows flex items to wrap onto multiple lines instead of shrinking onto one line?",
+      "options": ["flex-flow: nowrap", "flex-wrap: wrap", "white-space: normal", "overflow: wrap"],
+      "correctIndex": 1,
+      "explanation": "flex-wrap: wrap lets flex items flow onto additional lines when needed."
+    },
+    {
+      "id": "html-m-005",
+      "text": "In CSS Grid, what does grid-template-columns: 1fr 2fr; do?",
+      "options": ["Creates 1px and 2px columns", "Divides available space into 1/3 and 2/3 columns", "Creates 3 equal columns", "Repeats 1 column twice"],
+      "correctIndex": 1,
+      "explanation": "The fr unit distributes remaining free space proportionally (1 + 2 = 3 fractions)."
+    },
+    {
+      "id": "html-m-006",
+      "text": "Which CSS property sets spacing between rows and columns in both Flexbox and Grid?",
+      "options": ["margin", "gap", "gutter", "border-spacing"],
+      "correctIndex": 1,
+      "explanation": "gap (row-gap / column-gap) adds space between flex or grid items without outer margins."
+    },
+    {
+      "id": "html-m-007",
+      "text": "How does position: relative differ from position: static when top: 10px is set?",
+      "options": ["position: static moves 10px down; relative does not", "position: relative offsets the element from its normal position while keeping its original layout space", "position: relative removes the element from normal flow", "position: relative positions relative to the viewport"],
+      "correctIndex": 1,
+      "explanation": "position: relative shifts the element visually without removing its space from normal document flow."
+    },
+    {
+      "id": "html-m-008",
+      "text": "What does position: absolute position an element relative to?",
+      "options": ["Always the <body> element", "Its nearest ancestor with a position other than static", "Its direct parent regardless of position", "Always the browser viewport"],
+      "correctIndex": 1,
+      "explanation": "An absolutely positioned element uses its nearest positioned ancestor as its containing block."
+    },
+    {
+      "id": "html-m-009",
+      "text": "How does position: fixed behave during page scrolling?",
+      "options": ["Scrolls normally with its parent", "Remains fixed relative to the viewport", "Sticks only inside its parent container", "Acts like position: static"],
+      "correctIndex": 1,
+      "explanation": "position: fixed anchors the element to the viewport (unless an ancestor creates a containing block via transform/filter)."
+    },
+    {
+      "id": "html-m-010",
+      "text": "How does visibility: hidden differ from display: none?",
+      "options": ["visibility: hidden removes layout space", "visibility: hidden hides the element visually while preserving its layout space", "display: none keeps layout space", "They behave identically"],
+      "correctIndex": 1,
+      "explanation": "visibility: hidden keeps the element's box in the layout flow, whereas display: none collapses it."
+    },
+    {
+      "id": "html-m-011",
+      "text": "What does the CSS combinator div > p select?",
+      "options": ["Any <p> anywhere inside a <div>", "Only <p> elements that are direct children of a <div>", "The first <p> after a <div>", "Every <div> inside a <p>"],
+      "correctIndex": 1,
+      "explanation": "The child combinator > matches direct children only."
+    },
+    {
+      "id": "html-m-012",
+      "text": "What does the adjacent sibling combinator h1 + p select?",
+      "options": ["All <p> siblings after <h1>", "A <p> that immediately follows an <h1> with the same parent", "All <p> inside <h1>", "The first <h1> on the page"],
+      "correctIndex": 1,
+      "explanation": "The + combinator matches the immediately following sibling element."
+    },
+    {
+      "id": "html-m-013",
+      "text": "What does input[type=\"email\"] select?",
+      "options": ["Any element with class email", "Any <input> element whose type attribute equals \"email\"", "Any <label> for email", "Only empty email inputs"],
+      "correctIndex": 1,
+      "explanation": "Attribute selector [attr=\"value\"] matches elements with that exact attribute value."
+    },
+    {
+      "id": "html-m-014",
+      "text": "Which CSS pseudo-class matches an element when a user navigates to it via Tab keyboard focus?",
+      "options": [":hover", ":focus-visible", ":active", ":target"],
+      "correctIndex": 1,
+      "explanation": ":focus-visible applies focus styling when keyboard/assistive navigation indicates focus should be visible."
+    },
+    {
+      "id": "html-m-015",
+      "text": "Which ARIA attribute provides an accessible name for an icon-only <button> that has no visible text?",
+      "options": ["aria-hidden=\"true\"", "aria-label=\"...\"", "role=\"presentation\"", "tabindex=\"-1\""],
+      "correctIndex": 1,
+      "explanation": "aria-label supplies an accessible name for screen readers when no visible label text exists."
+    },
+    {
+      "id": "html-m-016",
+      "text": "Why should <button type=\"button\"> be specified inside a <form> for non-submitting buttons?",
+      "options": ["Otherwise the button is invisible", "A <button> inside a <form> defaults to type=\"submit\"", "type=\"button\" disables click events", "Forms reject buttons without type"],
+      "correctIndex": 1,
+      "explanation": "The default type of <button> is \"submit\", which submits the enclosing form on click."
+    },
+    {
+      "id": "html-m-017",
+      "text": "How are radio buttons grouped so that only one option can be selected at a time?",
+      "options": ["By giving them the same id", "By giving them the same name attribute", "By placing them in separate forms", "By giving them the same value"],
+      "correctIndex": 1,
+      "explanation": "Radio inputs sharing the same name attribute form a mutually exclusive radio group."
+    },
+    {
+      "id": "html-m-018",
+      "text": "Which HTML element pairs a <figcaption> with an image or diagram?",
+      "options": ["<picture>", "<figure>", "<aside>", "<details>"],
+      "correctIndex": 1,
+      "explanation": "<figure> wraps self-contained media content and its optional <figcaption>."
+    },
+    {
+      "id": "html-m-019",
+      "text": "Which HTML5 element creates a native expandable disclosure widget without JavaScript?",
+      "options": ["<accordion>", "<details> with <summary>", "<dialog>", "<collapse>"],
+      "correctIndex": 1,
+      "explanation": "<details> paired with <summary> provides a built-in toggleable disclosure widget."
+    },
+    {
+      "id": "html-m-020",
+      "text": "Which CSS media query applies styles only when the viewport width is at least 768px?",
+      "options": ["@media (max-width: 768px)", "@media (min-width: 768px)", "@media (width < 768px)", "@media screen (768px)"],
+      "correctIndex": 1,
+      "explanation": "min-width: 768px matches viewports 768px wide or wider (mobile-first breakpoint)."
+    },
+    {
+      "id": "html-m-021",
+      "text": "What is the purpose of <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">?",
+      "options": ["Forces desktop layout on phones", "Sets the layout viewport width to the device's CSS width at 1:1 scale", "Disables CSS media queries", "Enables dark mode"],
+      "correctIndex": 1,
+      "explanation": "The viewport meta tag prevents mobile browsers from shrinking a wide desktop layout."
+    },
+    {
+      "id": "html-m-022",
+      "text": "What is the difference between em and rem for font-size?",
+      "options": ["em is relative to the parent element's font-size; rem is relative to the root <html> font-size", "rem is relative to the parent; em is relative to <body>", "em is always 16px", "There is no difference"],
+      "correctIndex": 0,
+      "explanation": "em compounds through nested font sizes, whereas rem always references the root element."
+    },
+    {
+      "id": "html-m-023",
+      "text": "What does margin: 0 auto; do on a block element with a fixed width: 600px;?",
+      "options": ["Centers the element vertically", "Centers the element horizontally within its container", "Removes all padding", "Makes the width 100%"],
+      "correctIndex": 1,
+      "explanation": "auto left and right margins divide remaining horizontal space equally."
+    },
+    {
+      "id": "html-m-024",
+      "text": "Which CSS property defines custom properties (CSS variables)?",
+      "options": ["$primary: #064E3B;", "--primary: #064E3B;", "@primary: #064E3B;", "var(primary): #064E3B;"],
+      "correctIndex": 1,
+      "explanation": "CSS custom properties start with -- and are read using var(--primary)."
+    },
+    {
+      "id": "html-m-025",
+      "text": "What does var(--accent, #064E3B) do if --accent is not defined?",
+      "options": ["Ignores the declaration", "Uses #064E3B as the fallback value", "Throws a CSS error", "Uses inherit"],
+      "correctIndex": 1,
+      "explanation": "The second argument to var() provides a fallback value when the variable is unset."
+    },
+    {
+      "id": "html-m-026",
+      "text": "Which pseudo-element inserts generated content before an element's actual content?",
+      "options": [":first-child", "::before", "::first-line", ":before-child"],
+      "correctIndex": 1,
+      "explanation": "::before creates a pseudo-element as the first child of the selected element using content."
+    },
+    {
+      "id": "html-m-027",
+      "text": "What does li:nth-child(2n) select?",
+      "options": ["Every odd <li>", "Every even <li>", "Only the 2nd <li>", "The last 2 <li> elements"],
+      "correctIndex": 1,
+      "explanation": "2n matches child positions 2, 4, 6, ... (even children)."
+    },
+    {
+      "id": "html-m-028",
+      "text": "What does white-space: nowrap; do to text inside a container?",
+      "options": ["Removes all spaces between words", "Prevents text from wrapping onto new lines", "Converts text to uppercase", "Adds ellipses automatically"],
+      "correctIndex": 1,
+      "explanation": "white-space: nowrap suppresses line wrapping at spaces."
+    },
+    {
+      "id": "html-m-029",
+      "text": "Which combination of CSS properties truncates single-line overflowing text with \"...\"?",
+      "options": ["text-overflow: ellipsis only", "overflow: hidden; white-space: nowrap; text-overflow: ellipsis;", "word-break: break-all; clip: true;", "overflow: scroll; text-overflow: clip;"],
+      "correctIndex": 1,
+      "explanation": "text-overflow: ellipsis requires both overflow: hidden (or non-visible) and white-space: nowrap."
+    },
+    {
+      "id": "html-m-030",
+      "text": "Which CSS property controls how an <img> fills its box while preserving aspect ratio?",
+      "options": ["background-size: cover", "object-fit: cover", "image-scale: fit", "aspect-fit: cover"],
+      "correctIndex": 1,
+      "explanation": "object-fit: cover scales replaced elements like <img> to fill the box without distortion."
+    },
+    {
+      "id": "html-m-031",
+      "text": "Which CSS property enforces a 16:9 width-to-height ratio on a container?",
+      "options": ["ratio: 16/9;", "aspect-ratio: 16 / 9;", "box-ratio: 16:9;", "height-ratio: 1.77;"],
+      "correctIndex": 1,
+      "explanation": "aspect-ratio sets a preferred aspect ratio for the box."
+    },
+    {
+      "id": "html-m-032",
+      "text": "What does rel=\"noopener\" (or modern target=\"_blank\") protect against?",
+      "options": ["SQL injection", "The opened page accessing window.opener on the originating page", "CSS specificity leaks", "Broken images"],
+      "correctIndex": 1,
+      "explanation": "noopener prevents the newly opened page from manipulating the opener window."
+    },
+    {
+      "id": "html-m-033",
+      "text": "Which attribute on <th scope=\"col\"> improves table accessibility?",
+      "options": ["Tells screen readers the header applies to the column", "Sorts the column alphabetically", "Fixes the column width", "Hides empty cells"],
+      "correctIndex": 0,
+      "explanation": "scope=\"col\" explicitly associates a header cell with its column for assistive technologies."
+    },
+    {
+      "id": "html-m-034",
+      "text": "What is the purpose of <input type=\"hidden\"> in an HTML form?",
+      "options": ["Masks password input", "Submits non-visible form data without rendering a control", "Hides validation errors", "Disables form submission"],
+      "correctIndex": 1,
+      "explanation": "Hidden inputs carry form values that are submitted without appearing in the UI."
+    },
+    {
+      "id": "html-m-035",
+      "text": "Which CSS property creates smooth transitions when a property like background-color changes on :hover?",
+      "options": ["animation-delay", "transition", "transform", "ease"],
+      "correctIndex": 1,
+      "explanation": "transition animates property changes over a specified duration and timing function."
+    },
+    {
+      "id": "html-m-036",
+      "text": "Which CSS function moves an element visually without affecting layout of surrounding elements?",
+      "options": ["margin-left", "transform: translateX(...)", "left (on static)", "padding-left"],
+      "correctIndex": 1,
+      "explanation": "transform: translateX() shifts the element visually in compositing without triggering reflow."
+    },
+    {
+      "id": "html-m-037",
+      "text": "What does flex: 1; expand to in CSS Flexbox?",
+      "options": ["flex: 1 0 0%", "flex: 1 1 0%", "flex: 0 1 auto", "flex: 1 1 auto"],
+      "correctIndex": 1,
+      "explanation": "The flex: 1 shorthand sets flex-grow: 1, flex-shrink: 1, and flex-basis: 0%."
+    },
+    {
+      "id": "html-m-038",
+      "text": "In CSS Grid, what does grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); achieve?",
+      "options": ["Always creates 1 column", "Responsive columns at least 200px wide that wrap automatically", "Fixed 200px columns that overflow", "Hides items narrower than 200px"],
+      "correctIndex": 1,
+      "explanation": "auto-fit with minmax(200px, 1fr) fits as many >=200px columns as space allows."
+    },
+    {
+      "id": "html-m-039",
+      "text": "Which HTML element defines a sidebar or tangentially related content?",
+      "options": ["<nav>", "<aside>", "<article>", "<header>"],
+      "correctIndex": 1,
+      "explanation": "<aside> represents content tangentially related to the surrounding content."
+    },
+    {
+      "id": "html-m-040",
+      "text": "Which CSS property prevents a user from accidentally highlighting text on a UI button?",
+      "options": ["pointer-events: none", "user-select: none", "text-select: off", "touch-action: none"],
+      "correctIndex": 1,
+      "explanation": "user-select: none disables text selection on the element."
+    },
+    {
+      "id": "html-m-041",
+      "text": "What does pointer-events: none; do on an element?",
+      "options": ["Hides the element", "Causes mouse/touch events to pass through the element to elements underneath", "Disables keyboard Tab focus", "Removes CSS hover globally"],
+      "correctIndex": 1,
+      "explanation": "pointer-events: none prevents the element from becoming the target of pointer events."
+    },
+    {
+      "id": "html-m-042",
+      "text": "Which HTML attribute on <script defer src=\"app.js\"> does?",
+      "options": ["Blocks HTML parsing immediately", "Downloads in parallel and executes in order after HTML parsing completes", "Runs before <head> finishes", "Disables caching"],
+      "correctIndex": 1,
+      "explanation": "defer downloads the script asynchronously and runs it after the document has been parsed."
+    },
+    {
+      "id": "html-m-043",
+      "text": "Which CSS selector matches an <input> that is currently checked (checkbox or radio)?",
+      "options": [":selected", ":checked", ":active", ":on"],
+      "correctIndex": 1,
+      "explanation": ":checked matches checked radio buttons, checkboxes, and selected <option> elements."
+    },
+    {
+      "id": "html-m-044",
+      "text": "What does clamp(1rem, 2.5vw, 2rem) do in CSS?",
+      "options": ["Picks the average of the three values", "Scales fluidly with 2.5vw while clamping between 1rem and 2rem", "Forces 2.5vw only on mobile", "Sets three separate breakpoints"],
+      "correctIndex": 1,
+      "explanation": "clamp(min, preferred, max) bounds a fluid value between minimum and maximum limits."
+    },
+    {
+      "id": "html-m-045",
+      "text": "Which CSS property controls whether a table's cell borders are merged into a single border?",
+      "options": ["border-merge: true", "border-collapse: collapse", "table-border: single", "border-spacing: auto"],
+      "correctIndex": 1,
+      "explanation": "border-collapse: collapse merges adjacent table cell borders."
+    },
+    {
+      "id": "html-m-046",
+      "text": "What is the purpose of <picture> with <source> elements in HTML?",
+      "options": ["Creates a slideshow", "Serves different image sources based on media queries or formats", "Draws vector graphics", "Compresses PNGs on the server"],
+      "correctIndex": 1,
+      "explanation": "<picture> lets the browser pick the best matching <source> (e.g., WebP or responsive crop)."
+    },
+    {
+      "id": "html-m-047",
+      "text": "What does aria-hidden=\"true\" do on a decorative icon?",
+      "options": ["Hides the icon visually", "Excludes the icon from the accessibility tree for screen readers", "Disables click handlers", "Removes the element from the DOM"],
+      "correctIndex": 1,
+      "explanation": "aria-hidden=\"true\" hides purely decorative elements from assistive technologies while keeping them visible."
+    },
+    {
+      "id": "html-m-048",
+      "text": "Which CSS property sets the stacking order of a single flex or grid item without needing position: relative?",
+      "options": ["order", "z-index", "flex-layer", "grid-depth"],
+      "correctIndex": 1,
+      "explanation": "Flex and grid items respect z-index directly even with position: static."
+    },
+    {
+      "id": "html-m-049",
+      "text": "What does the CSS order property do in Flexbox and Grid?",
+      "options": ["Changes DOM order for screen readers", "Changes visual layout order without altering DOM order", "Sorts text alphabetically", "Sets z-index"],
+      "correctIndex": 1,
+      "explanation": "order rearranges visual presentation order while leaving DOM and tab order unchanged."
+    },
+    {
+      "id": "html-m-050",
+      "text": "Which CSS property controls how an element's background image repeats?",
+      "options": ["background-tile", "background-repeat", "background-loop", "background-wrap"],
+      "correctIndex": 1,
+      "explanation": "background-repeat (e.g., no-repeat) controls tiling of background images."
+    }
+  ]
+}

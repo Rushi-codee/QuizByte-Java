@@ -1,0 +1,354 @@
+{
+  "questions": [
+    {
+      "id": "go-e-001",
+      "text": "Which keyword declares a function in Go 1.21+?",
+      "options": ["def", "fn", "func", "function"],
+      "correctIndex": 2,
+      "explanation": "Go uses the func keyword to declare functions and methods."
+    },
+    {
+      "id": "go-e-002",
+      "text": "Which package and function name serve as the entry point of an executable Go program?",
+      "options": ["package app, func start()", "package main, func main()", "package root, func run()", "package init, func main()"],
+      "correctIndex": 1,
+      "explanation": "Executable Go programs begin in func main() inside package main."
+    },
+    {
+      "id": "go-e-003",
+      "text": "Which operator declares and initializes a new variable inside a Go function with type inference?",
+      "options": ["=", ":=", "<-", "::"],
+      "correctIndex": 1,
+      "explanation": "The short variable declaration operator := infers the variable's type from its value."
+    },
+    {
+      "id": "go-e-004",
+      "text": "Which keyword starts a new concurrent goroutine in Go 1.21+?",
+      "options": ["async", "spawn", "go", "thread"],
+      "correctIndex": 2,
+      "explanation": "Prefixing a function call with go runs it concurrently as a goroutine."
+    },
+    {
+      "id": "go-e-005",
+      "text": "Which built-in function returns the number of elements in a slice, array, map, or string?",
+      "options": ["size()", "count()", "len()", "cap()"],
+      "correctIndex": 2,
+      "explanation": "len() returns the current element or byte count."
+    },
+    {
+      "id": "go-e-006",
+      "text": "Which built-in function returns the capacity of a slice or channel?",
+      "options": ["len()", "cap()", "max()", "size()"],
+      "correctIndex": 1,
+      "explanation": "cap() returns the capacity of an array, slice, or channel."
+    },
+    {
+      "id": "go-e-007",
+      "text": "Which built-in function allocates and initializes a slice, map, or channel in Go?",
+      "options": ["new", "make", "alloc", "create"],
+      "correctIndex": 1,
+      "explanation": "make() initializes slices, maps, and channels ready for use."
+    },
+    {
+      "id": "go-e-008",
+      "text": "Which built-in function adds elements to the end of a slice?",
+      "options": ["push()", "add()", "append()", "insert()"],
+      "correctIndex": 2,
+      "explanation": "append(s, elem...) returns a slice containing the new elements."
+    },
+    {
+      "id": "go-e-009",
+      "text": "How does Go mark an identifier (function, type, field) as exported from a package?",
+      "options": ["With the export keyword", "With the public keyword", "By starting its name with an uppercase letter", "With an annotation"],
+      "correctIndex": 2,
+      "explanation": "In Go, any identifier beginning with an uppercase letter is exported."
+    },
+    {
+      "id": "go-e-010",
+      "text": "Which statement schedules a function call to execute just before the surrounding function returns?",
+      "options": ["finally", "defer", "cleanup", "after"],
+      "correctIndex": 1,
+      "explanation": "defer queues a call to run when the enclosing function returns."
+    },
+    {
+      "id": "go-e-011",
+      "text": "Which keyword is the only loop keyword in Go 1.21+?",
+      "options": ["while", "loop", "for", "foreach"],
+      "correctIndex": 2,
+      "explanation": "Go uses for for counted loops, while-style loops, infinite loops, and range loops."
+    },
+    {
+      "id": "go-e-012",
+      "text": "Which keyword iterates over slices, maps, strings, or channels in a for loop?",
+      "options": ["in", "of", "range", "each"],
+      "correctIndex": 2,
+      "explanation": "for k, v := range collection iterates over elements."
+    },
+    {
+      "id": "go-e-013",
+      "text": "What is the blank identifier used to discard unwanted return values in Go?",
+      "options": ["$", "_", "~", "nil"],
+      "correctIndex": 1,
+      "explanation": "The underscore _ discards values without creating an unused variable error."
+    },
+    {
+      "id": "go-e-014",
+      "text": "What is the zero value of an uninitialized int variable in Go?",
+      "options": ["nil", "0", "-1", "undefined"],
+      "correctIndex": 1,
+      "explanation": "Numeric variables in Go default to 0."
+    },
+    {
+      "id": "go-e-015",
+      "text": "What is the zero value of an uninitialized bool variable in Go?",
+      "options": ["nil", "true", "false", "0"],
+      "correctIndex": 2,
+      "explanation": "Boolean variables default to false."
+    },
+    {
+      "id": "go-e-016",
+      "text": "What is the zero value of an uninitialized string variable in Go?",
+      "options": ["nil", "\"\"", "\"null\"", "0"],
+      "correctIndex": 1,
+      "explanation": "Strings in Go default to the empty string \"\"."
+    },
+    {
+      "id": "go-e-017",
+      "text": "What is the zero value of a pointer, slice, map, or channel in Go?",
+      "options": ["0", "empty", "nil", "void"],
+      "correctIndex": 2,
+      "explanation": "Pointers, slices, maps, channels, functions, and interfaces have zero value nil."
+    },
+    {
+      "id": "go-e-018",
+      "text": "Which keyword defines a composite record of fields in Go?",
+      "options": ["class", "struct", "record", "object"],
+      "correctIndex": 1,
+      "explanation": "Go uses type Name struct { ... } to define data structures."
+    },
+    {
+      "id": "go-e-019",
+      "text": "Which keyword defines a set of method signatures in Go?",
+      "options": ["protocol", "trait", "interface", "abstract"],
+      "correctIndex": 2,
+      "explanation": "Interfaces in Go specify method sets implemented implicitly by types."
+    },
+    {
+      "id": "go-e-020",
+      "text": "Which operator sends or receives values on a Go channel?",
+      "options": ["->", "<-", "=>", "::"],
+      "correctIndex": 1,
+      "explanation": "ch <- v sends v to ch, and v := <-ch receives from ch."
+    },
+    {
+      "id": "go-e-021",
+      "text": "Which built-in function closes a Go channel so no more values can be sent?",
+      "options": ["end(ch)", "stop(ch)", "close(ch)", "done(ch)"],
+      "correctIndex": 2,
+      "explanation": "close(ch) closes a channel from the sender side."
+    },
+    {
+      "id": "go-e-022",
+      "text": "Which built-in function deletes a key from a Go map?",
+      "options": ["remove(m, k)", "erase(m, k)", "delete(m, k)", "pop(m, k)"],
+      "correctIndex": 2,
+      "explanation": "delete(m, key) removes the entry for key from map m."
+    },
+    {
+      "id": "go-e-023",
+      "text": "Which standard package provides formatted I/O functions like Println and Sprintf?",
+      "options": ["io", "fmt", "stdio", "print"],
+      "correctIndex": 1,
+      "explanation": "The fmt package implements formatted I/O."
+    },
+    {
+      "id": "go-e-024",
+      "text": "How does Go idiomatically represent and return errors from functions?",
+      "options": ["throw/catch exceptions", "Returning an error as the last return value", "Global errno variable", "Panic on every failure"],
+      "correctIndex": 1,
+      "explanation": "Go functions conventionally return (result, error) and callers check if err != nil."
+    },
+    {
+      "id": "go-e-025",
+      "text": "Which operator takes the memory address of a variable x in Go?",
+      "options": ["*", "&", "@", "ptr"],
+      "correctIndex": 1,
+      "explanation": "&x produces a pointer *T to variable x."
+    },
+    {
+      "id": "go-e-026",
+      "text": "Which operator dereferences a pointer p in Go?",
+      "options": ["&p", "*p", "->p", "$p"],
+      "correctIndex": 1,
+      "explanation": "*p accesses the value pointed to by pointer p."
+    },
+    {
+      "id": "go-e-027",
+      "text": "Which keyword declares an immutable constant in Go?",
+      "options": ["let", "final", "const", "val"],
+      "correctIndex": 2,
+      "explanation": "const declares compile-time constants in Go."
+    },
+    {
+      "id": "go-e-028",
+      "text": "Which statement waits on multiple channel operations simultaneously in Go?",
+      "options": ["switch", "select", "await", "poll"],
+      "correctIndex": 1,
+      "explanation": "select blocks until one of its channel cases is ready to proceed."
+    },
+    {
+      "id": "go-e-029",
+      "text": "In Go switch statements, do cases fall through to the next case by default?",
+      "options": ["Yes, break is required", "No, cases break automatically unless fallthrough is used", "Only for integers", "Only in Go 1.22+"],
+      "correctIndex": 1,
+      "explanation": "Go switch cases do not fall through implicitly."
+    },
+    {
+      "id": "go-e-030",
+      "text": "Which keyword defines a new named type in Go?",
+      "options": ["typedef", "alias", "type", "struct"],
+      "correctIndex": 2,
+      "explanation": "type Name UnderlyingType defines a new type."
+    },
+    {
+      "id": "go-e-031",
+      "text": "Which built-in function creates an error from a string in Go?",
+      "options": ["fmt.Error()", "errors.New()", "err.Create()", "new(error)"],
+      "correctIndex": 1,
+      "explanation": "errors.New(text) returns an error formatted as the given text."
+    },
+    {
+      "id": "go-e-032",
+      "text": "Which keyword imports packages in a Go source file?",
+      "options": ["include", "use", "import", "require"],
+      "correctIndex": 2,
+      "explanation": "import loads packages into the current Go file."
+    },
+    {
+      "id": "go-e-033",
+      "text": "What happens in Go if a package is imported or a local variable is declared and never used?",
+      "options": ["Runtime warning", "Compile error", "Ignored silently", "Deleted by gofmt"],
+      "correctIndex": 1,
+      "explanation": "Go treats unused imports and unused local variables as compile-time errors."
+    },
+    {
+      "id": "go-e-034",
+      "text": "Which symbol begins a single-line comment in Go?",
+      "options": ["#", "//", "--", "/*"],
+      "correctIndex": 1,
+      "explanation": "// starts a single-line comment in Go."
+    },
+    {
+      "id": "go-e-035",
+      "text": "What is the file extension for Go source files?",
+      "options": [".golang", ".go", ".g", ".mod"],
+      "correctIndex": 1,
+      "explanation": "Go source files use the .go extension."
+    },
+    {
+      "id": "go-e-036",
+      "text": "Which file in a Go module root lists the module path and Go version?",
+      "options": ["package.json", "go.mod", "Cargo.toml", "mod.go"],
+      "correctIndex": 1,
+      "explanation": "go.mod defines the module path, Go version, and dependencies."
+    },
+    {
+      "id": "go-e-037",
+      "text": "Which built-in type in Go represents a Unicode code point (alias for int32)?",
+      "options": ["byte", "char", "rune", "uchar"],
+      "correctIndex": 2,
+      "explanation": "rune is an alias for int32 representing a Unicode code point."
+    },
+    {
+      "id": "go-e-038",
+      "text": "Which built-in type in Go is an alias for uint8?",
+      "options": ["rune", "byte", "char", "short"],
+      "correctIndex": 1,
+      "explanation": "byte is an alias for uint8 in Go."
+    },
+    {
+      "id": "go-e-039",
+      "text": "Which keyword exits a loop or select statement early in Go?",
+      "options": ["stop", "break", "exit", "pass"],
+      "correctIndex": 1,
+      "explanation": "break exits the innermost for, switch, or select statement."
+    },
+    {
+      "id": "go-e-040",
+      "text": "Which keyword skips to the next iteration of a for loop in Go?",
+      "options": ["skip", "next", "continue", "pass"],
+      "correctIndex": 2,
+      "explanation": "continue advances to the next iteration of the enclosing for loop."
+    },
+    {
+      "id": "go-e-041",
+      "text": "What does recover() do when called inside a deferred function during a panic?",
+      "options": ["Restarts main()", "Regains control from the panicking goroutine and returns the panic value", "Logs and exits", "Closes all channels"],
+      "correctIndex": 1,
+      "explanation": "recover() stops panic propagation only when called directly inside a deferred function."
+    },
+    {
+      "id": "go-e-042",
+      "text": "Which built-in function copies elements from a source slice to a destination slice?",
+      "options": ["clone()", "copy()", "dup()", "slice_copy()"],
+      "correctIndex": 1,
+      "explanation": "copy(dst, src) copies min(len(dst), len(src)) elements."
+    },
+    {
+      "id": "go-e-043",
+      "text": "Which keyword defines a constant generator that increments by 1 per constant line in Go?",
+      "options": ["enum", "iota", "seq", "auto"],
+      "correctIndex": 1,
+      "explanation": "iota starts at 0 in a const block and increments for each constant specification."
+    },
+    {
+      "id": "go-e-044",
+      "text": "Which package in Go 1.21+ provides generic min, max, and clear built-ins or slices helpers?",
+      "options": ["math/all", "slices", "collections", "arrays"],
+      "correctIndex": 1,
+      "explanation": "Go 1.21 added the standard slices and maps packages (and built-in min, max, clear)."
+    },
+    {
+      "id": "go-e-045",
+      "text": "What does the built-in min(3, 1, 5) added in Go 1.21 return?",
+      "options": ["5", "1", "3", "Compile error"],
+      "correctIndex": 1,
+      "explanation": "Go 1.21's built-in min() returns the smallest of its ordered arguments."
+    },
+    {
+      "id": "go-e-046",
+      "text": "How are tests named in Go?",
+      "options": ["Test* functions in *_test.go files", "test* methods in *.spec.go files", "@Test annotations", "main_test() only"],
+      "correctIndex": 0,
+      "explanation": "go test runs func TestXxx(t *testing.T) functions in files ending with _test.go."
+    },
+    {
+      "id": "go-e-047",
+      "text": "Which type in Go's sync package waits for a collection of goroutines to finish?",
+      "options": ["sync.Barrier", "sync.WaitGroup", "sync.Latch", "sync.Pool"],
+      "correctIndex": 1,
+      "explanation": "sync.WaitGroup uses Add, Done, and Wait to coordinate goroutine completion."
+    },
+    {
+      "id": "go-e-048",
+      "text": "Which type in Go's sync package provides mutual exclusion locking?",
+      "options": ["sync.Lock", "sync.Mutex", "sync.Critical", "sync.Guard"],
+      "correctIndex": 1,
+      "explanation": "sync.Mutex provides Lock() and Unlock() methods for exclusive access."
+    },
+    {
+      "id": "go-e-049",
+      "text": "Can a Go function return multiple values directly?",
+      "options": ["No, only one struct", "Yes, e.g. func div(a, b int) (int, error)", "Only two values max", "Only in Go 1.22+"],
+      "correctIndex": 1,
+      "explanation": "Go natively supports multiple return values from functions."
+    },
+    {
+      "id": "go-e-050",
+      "text": "Which tool formats Go source code according to standard style?",
+      "options": ["golint", "gofmt", "gopretty", "gostyle"],
+      "correctIndex": 1,
+      "explanation": "gofmt automatically formats Go files to canonical Go style."
+    }
+  ]
+}

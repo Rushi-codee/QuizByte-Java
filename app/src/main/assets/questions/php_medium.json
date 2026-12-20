@@ -1,0 +1,354 @@
+{
+  "questions": [
+    {
+      "id": "php-m-001",
+      "text": "What does the PHP 8.x null-safe operator $user?->getAddress()?->city evaluate to if $user is null?",
+      "options": ["Throws Error", "null", "\"\"", "false"],
+      "correctIndex": 1,
+      "explanation": "The ?-> null-safe operator short-circuits the chain and returns null without calling methods on null."
+    },
+    {
+      "id": "php-m-002",
+      "text": "How does PHP 8.x's match ($x) expression differ from switch ($x)?",
+      "options": ["match uses loose == comparison", "match uses strict === comparison, returns a value, and needs no break", "match falls through cases", "switch throws UnhandledMatchError"],
+      "correctIndex": 1,
+      "explanation": "match performs strict === comparisons, returns a value, does not fall through, and throws UnhandledMatchError if unmatched."
+    },
+    {
+      "id": "php-m-003",
+      "text": "What does PHP 8.x constructor property promotion do in:\nclass User { public function __construct(public string $name) {} }",
+      "options": ["Throws SyntaxError", "Automatically declares public string $name and assigns it from the parameter", "Makes $name static", "Creates a constant"],
+      "correctIndex": 1,
+      "explanation": "Constructor property promotion declares and initializes the property in one parameter list."
+    },
+    {
+      "id": "php-m-004",
+      "text": "What does array_map(fn($n) => $n * 2, [1, 2, 3]) return in PHP 8.x?",
+      "options": ["[2, 4, 6]", "6", "[1, 2, 3]", "null"],
+      "correctIndex": 0,
+      "explanation": "array_map applies the arrow function to each element and returns a new array."
+    },
+    {
+      "id": "php-m-005",
+      "text": "What does array_filter([1, 2, 3, 4], fn($n) => $n % 2 === 0) preserve in PHP 8.x?",
+      "options": ["Re-indexes keys to 0, 1", "Preserves the original array keys (1 => 2, 3 => 4)", "Returns only keys", "Sorts descending"],
+      "correctIndex": 1,
+      "explanation": "array_filter() preserves the original keys of matching elements unless re-indexed with array_values()."
+    },
+    {
+      "id": "php-m-006",
+      "text": "What does json_decode('{\"a\":1}', true) return in PHP 8.x?",
+      "options": ["stdClass object", "Associative array ['a' => 1]", "JSON string", "null"],
+      "correctIndex": 1,
+      "explanation": "Passing true as the second argument to json_decode() returns associative arrays instead of stdClass objects."
+    },
+    {
+      "id": "php-m-007",
+      "text": "What does $a ??= 'default'; do in PHP 8.x?",
+      "options": ["Always assigns 'default'", "Assigns 'default' to $a only if $a is null or unset", "Compares $a with 'default'", "Throws if $a is unset"],
+      "correctIndex": 1,
+      "explanation": "The ??= null coalescing assignment operator sets $a only when it is null or not set."
+    },
+    {
+      "id": "php-m-008",
+      "text": "What does the spaceship operator 10 <=> 20 return in PHP 8.x?",
+      "options": ["true", "false", "-1", "1"],
+      "correctIndex": 2,
+      "explanation": "<=> returns -1 if left < right, 0 if equal, and 1 if left > right."
+    },
+    {
+      "id": "php-m-009",
+      "text": "What does declare(strict_types=1); at the top of a PHP 8.x file enforce?",
+      "options": ["Variables cannot change type", "Function calls in that file require exact scalar types without coercion", "All properties become readonly", "Arrays must be typed"],
+      "correctIndex": 1,
+      "explanation": "strict_types=1 disables implicit scalar type coercion for function arguments and return values."
+    },
+    {
+      "id": "php-m-010",
+      "text": "What is a union type in PHP 8.x, such as function f(int|string $id): void?",
+      "options": ["$id must implement both int and string", "$id may be either an int or a string", "$id is converted to array", "Syntax error"],
+      "correctIndex": 1,
+      "explanation": "Union types (A|B) allow a parameter, property, or return value to accept multiple types."
+    },
+    {
+      "id": "php-m-011",
+      "text": "What does ?string mean in a PHP 8.x parameter or return type?",
+      "options": ["Optional parameter", "Nullable type: accepts string or null", "String array", "Reference to string"],
+      "correctIndex": 1,
+      "explanation": "?Type is shorthand for Type|null."
+    },
+    {
+      "id": "php-m-012",
+      "text": "What does named arguments in PHP 8.x allow: htmlspecialchars($s, double_encode: false);?",
+      "options": ["Passing arguments by parameter name regardless of position", "Renaming local variables", "Making parameters global", "Skipping required parameters without defaults"],
+      "correctIndex": 0,
+      "explanation": "PHP 8.0+ supports passing arguments by parameter name, skipping optional ones before them."
+    },
+    {
+      "id": "php-m-013",
+      "text": "What does readonly on a PHP 8.1+ property enforce?",
+      "options": ["It can never be read outside the class", "It can be initialized only once (from declaring class scope) and cannot be modified afterward", "It is a compile-time constant", "It is shared across all instances"],
+      "correctIndex": 1,
+      "explanation": "A readonly property can only be assigned once during initialization and is immutable afterward."
+    },
+    {
+      "id": "php-m-014",
+      "text": "What does a PHP trait allow classes to do?",
+      "options": ["Multiple class inheritance", "Reuse horizontal sets of methods across independent classes via use", "Define database tables", "Prevent subclassing"],
+      "correctIndex": 1,
+      "explanation": "Traits enable code reuse across classes without multiple class inheritance."
+    },
+    {
+      "id": "php-m-015",
+      "text": "What does final class Config {} prevent in PHP 8.x?",
+      "options": ["Instantiating Config", "Extending Config with a subclass", "Adding methods to Config", "Using Config in namespaces"],
+      "correctIndex": 1,
+      "explanation": "Marking a class final prevents any other class from inheriting from it."
+    },
+    {
+      "id": "php-m-016",
+      "text": "How do arrow functions fn($x) => $x + $y differ from closures function($x) use ($y) in PHP 8.x?",
+      "options": ["Arrow functions cannot return values", "Arrow functions automatically capture outer variables by value without use()", "Arrow functions capture by reference", "Closures cannot take parameters"],
+      "correctIndex": 1,
+      "explanation": "fn() arrow functions automatically capture outer-scope variables by value."
+    },
+    {
+      "id": "php-m-017",
+      "text": "What does array_merge(['a' => 1], ['a' => 2, 'b' => 3]) return in PHP 8.x?",
+      "options": ["['a' => 1, 'b' => 3]", "['a' => 2, 'b' => 3]", "['a' => [1, 2], 'b' => 3]", "Throws Error"],
+      "correctIndex": 1,
+      "explanation": "array_merge overwrites earlier string keys with later values."
+    },
+    {
+      "id": "php-m-018",
+      "text": "What does ['a' => 1] + ['a' => 2, 'b' => 3] return with the array union + operator in PHP 8.x?",
+      "options": ["['a' => 2, 'b' => 3]", "['a' => 1, 'b' => 3]", "['a' => 3, 'b' => 3]", "TypeError"],
+      "correctIndex": 1,
+      "explanation": "The + array union operator keeps values from the left-hand array for duplicate keys."
+    },
+    {
+      "id": "php-m-019",
+      "text": "What does [...[1, 2], ...[3, 4]] produce in PHP 8.x?",
+      "options": ["[[1, 2], [3, 4]]", "[1, 2, 3, 4]", "[4, 6]", "SyntaxError"],
+      "correctIndex": 1,
+      "explanation": "The ... spread operator unpacks array elements into a new array."
+    },
+    {
+      "id": "php-m-020",
+      "text": "What does array_values(['x' => 10, 'y' => 20]) return?",
+      "options": ["['x', 'y']", "[10, 20] with integer keys 0 and 1", "['x' => 10, 'y' => 20]", "2"],
+      "correctIndex": 1,
+      "explanation": "array_values() returns all values re-indexed numerically starting at 0."
+    },
+    {
+      "id": "php-m-021",
+      "text": "What does array_keys(['x' => 10, 'y' => 20]) return?",
+      "options": ["[10, 20]", "['x', 'y']", "2", "['x' => 0, 'y' => 1]"],
+      "correctIndex": 1,
+      "explanation": "array_keys() returns an indexed array of the array's keys."
+    },
+    {
+      "id": "php-m-022",
+      "text": "What is the difference between isset($arr['k']) and array_key_exists('k', $arr) when $arr = ['k' => null]?",
+      "options": ["Both return true", "isset returns false; array_key_exists returns true", "isset returns true; array_key_exists returns false", "Both return false"],
+      "correctIndex": 1,
+      "explanation": "isset() returns false for null values, whereas array_key_exists() checks key presence regardless of null."
+    },
+    {
+      "id": "php-m-023",
+      "text": "What does str_ends_with('report.pdf', '.pdf') return in PHP 8.x?",
+      "options": ["false", "true", "6", "'.pdf'"],
+      "correctIndex": 1,
+      "explanation": "PHP 8.0's str_ends_with() returns true when the string ends with the given suffix."
+    },
+    {
+      "id": "php-m-024",
+      "text": "What does substr('abcdef', -2) return in PHP 8.x?",
+      "options": ["'ab'", "'ef'", "'de'", "'cd'"],
+      "correctIndex": 1,
+      "explanation": "A negative start offset in substr() counts from the end of the string, returning 'ef'."
+    },
+    {
+      "id": "php-m-025",
+      "text": "What does sort($arr) vs asort($arr) do on an associative array in PHP 8.x?",
+      "options": ["sort() preserves keys; asort() re-indexes", "sort() re-indexes with numeric keys; asort() preserves key-value associations", "asort() sorts by keys", "Both return a new array"],
+      "correctIndex": 1,
+      "explanation": "sort() assigns new numeric keys, while asort() maintains key associations when sorting by value."
+    },
+    {
+      "id": "php-m-026",
+      "text": "What does ksort($arr) sort an associative array by?",
+      "options": ["Values ascending", "Keys ascending", "Values descending", "Insertion order"],
+      "correctIndex": 1,
+      "explanation": "ksort() sorts an array in place by its keys in ascending order."
+    },
+    {
+      "id": "php-m-027",
+      "text": "How are objects passed to functions in PHP 8.x?",
+      "options": ["Always copied deeply by value", "Object handles are passed by value (referencing the same object instance)", "Objects cannot be passed to functions", "Always serialized"],
+      "correctIndex": 1,
+      "explanation": "Object variables hold an object identifier, so mutating properties inside a function affects the same object."
+    },
+    {
+      "id": "php-m-028",
+      "text": "What does clone $obj do in PHP 8.x?",
+      "options": ["Creates a reference alias to $obj", "Creates a shallow copy of $obj (and calls __clone() if defined)", "Deeply clones all nested objects automatically", "Serializes $obj"],
+      "correctIndex": 1,
+      "explanation": "clone performs a shallow copy of an object's properties and invokes __clone() if present."
+    },
+    {
+      "id": "php-m-029",
+      "text": "What does enum Status: string { case OPEN = 'open'; } represent in PHP 8.1+?",
+      "options": ["A class constant array", "A backed enum whose cases have string backing values", "An interface", "A trait"],
+      "correctIndex": 1,
+      "explanation": "PHP 8.1 introduced native enums, including string- and int-backed enums."
+    },
+    {
+      "id": "php-m-030",
+      "text": "What does Throwable represent in PHP 8.x exception handling?",
+      "options": ["Only user-defined exceptions", "The base interface implemented by both Error and Exception", "Only syntax errors", "Only warnings"],
+      "correctIndex": 1,
+      "explanation": "Both Exception and internal Engine Error classes implement Throwable."
+    },
+    {
+      "id": "php-m-031",
+      "text": "When does a finally block execute in PHP 8.x?",
+      "options": ["Only when an exception is caught", "Always after try and any matching catch, even if return is executed", "Only when no exception occurs", "Before catch"],
+      "correctIndex": 1,
+      "explanation": "finally runs whether an exception was thrown or not."
+    },
+    {
+      "id": "php-m-032",
+      "text": "What does array_unique([1, 2, 2, 3]) return in PHP 8.x?",
+      "options": ["[1, 2, 3] with keys 0, 1, 2", "[0 => 1, 1 => 2, 3 => 3] preserving first-seen keys", "[3, 2, 1]", "3"],
+      "correctIndex": 1,
+      "explanation": "array_unique() removes duplicates while preserving the keys of the first occurrences."
+    },
+    {
+      "id": "php-m-033",
+      "text": "What does array_slice([10, 20, 30, 40], 1, 2) return?",
+      "options": ["[20, 30]", "[10, 20]", "[30, 40]", "[20, 30, 40]"],
+      "correctIndex": 0,
+      "explanation": "array_slice($arr, 1, 2) extracts 2 elements starting at offset 1."
+    },
+    {
+      "id": "php-m-034",
+      "text": "What does sprintf('ID-%04d', 7) return in PHP 8.x?",
+      "options": ["'ID-7'", "'ID-0007'", "'ID-7000'", "'ID-%04d'"],
+      "correctIndex": 1,
+      "explanation": "%04d formats integer 7 zero-padded to 4 digits: 'ID-0007'."
+    },
+    {
+      "id": "php-m-035",
+      "text": "What does password_hash($pwd, PASSWORD_DEFAULT) + password_verify($pwd, $hash) provide in PHP 8.x?",
+      "options": ["Reversible encryption", "Salted one-way password hashing and constant-time verification", "MD5 checksums", "Base64 encoding"],
+      "correctIndex": 1,
+      "explanation": "password_hash() generates a salted hash (bcrypt/argon2) verified safely with password_verify()."
+    },
+    {
+      "id": "php-m-036",
+      "text": "What does self:: vs static:: refer to in PHP inheritance?",
+      "options": ["Both always refer to the child class", "self:: binds to the class where it is written; static:: uses Late Static Binding for the called class", "static:: refers to global scope", "self:: is only for traits"],
+      "correctIndex": 1,
+      "explanation": "static:: resolves at runtime to the class on which the method was called (Late Static Binding)."
+    },
+    {
+      "id": "php-m-037",
+      "text": "What does compact('a', 'b') do in PHP 8.x?",
+      "options": ["Compresses strings", "Creates an associative array from local variables $a and $b", "Deletes $a and $b", "Minifies JSON"],
+      "correctIndex": 1,
+      "explanation": "compact() builds ['a' => $a, 'b' => $b] from variable names in scope."
+    },
+    {
+      "id": "php-m-038",
+      "text": "What does array_column($rows, 'email', 'id') return for an array of row arrays?",
+      "options": ["Only 'id' values", "An associative array mapping each row's 'id' to its 'email'", "A sorted 2D array", "Row count"],
+      "correctIndex": 1,
+      "explanation": "The third argument to array_column() specifies the key column for the resulting array."
+    },
+    {
+      "id": "php-m-039",
+      "text": "What does intdiv(7, 2) return in PHP 8.x?",
+      "options": ["3.5", "3", "4", "1"],
+      "correctIndex": 1,
+      "explanation": "intdiv(7, 2) performs integer division and returns 3."
+    },
+    {
+      "id": "php-m-040",
+      "text": "What does fdiv(1.0, 0.0) return in PHP 8.x instead of throwing DivisionByZeroError?",
+      "options": ["0.0", "INF", "null", "false"],
+      "correctIndex": 1,
+      "explanation": "PHP 8.0's fdiv() follows IEEE 754 floating-point division and returns INF (or -INF/NAN)."
+    },
+    {
+      "id": "php-m-041",
+      "text": "What does yield inside a PHP function turn that function into?",
+      "options": ["A recursive function", "A Generator returning values lazily on iteration", "An async coroutine", "A static method"],
+      "correctIndex": 1,
+      "explanation": "Functions containing yield return a Generator implementing Iterator."
+    },
+    {
+      "id": "php-m-042",
+      "text": "What does function sum(int ...$nums): int use ... for in PHP 8.x?",
+      "options": ["Default values", "Variadic parameter collecting any number of int arguments into $nums", "Pass-by-reference", "Unpacking return values"],
+      "correctIndex": 1,
+      "explanation": "The ... token before a parameter collects variable-length arguments into an array."
+    },
+    {
+      "id": "php-m-043",
+      "text": "What does htmlspecialchars($input, ENT_QUOTES, 'UTF-8') prevent in HTML output?",
+      "options": ["SQL injection", "Cross-Site Scripting (XSS) by escaping HTML special characters", "CSRF tokens", "Memory leaks"],
+      "correctIndex": 1,
+      "explanation": "htmlspecialchars() converts <, >, &, and quotes into HTML entities."
+    },
+    {
+      "id": "php-m-044",
+      "text": "What does array_reduce([1, 2, 3], fn($c, $i) => $c + $i, 10) return?",
+      "options": ["6", "16", "10", "13"],
+      "correctIndex": 1,
+      "explanation": "Starting with initial value 10, array_reduce adds 1, 2, and 3 to return 16."
+    },
+    {
+      "id": "php-m-045",
+      "text": "What does __toString(): string magic method allow on a PHP 8.x class?",
+      "options": ["Serializing to JSON automatically", "Casting or echoing the object as a string", "Cloning the object", "Comparing two objects with =="],
+      "correctIndex": 1,
+      "explanation": "__toString() defines how an object converts to a string when echoed or cast with (string)."
+    },
+    {
+      "id": "php-m-046",
+      "text": "What does array_key_first(['x' => 1, 'y' => 2]) return in PHP 8.x?",
+      "options": ["1", "'x'", "0", "'y'"],
+      "correctIndex": 1,
+      "explanation": "array_key_first() returns the first key of an array without affecting its internal pointer."
+    },
+    {
+      "id": "php-m-047",
+      "text": "What does str_replace(['a', 'b'], ['x', 'y'], 'cab') return?",
+      "options": ["'cxy'", "'xab'", "'cab'", "'cyx'"],
+      "correctIndex": 0,
+      "explanation": "str_replace replaces 'a' with 'x' and 'b' with 'y', producing 'cxy'."
+    },
+    {
+      "id": "php-m-048",
+      "text": "What does mb_strlen('café', 'UTF-8') return vs strlen('café')?",
+      "options": ["Both return 4", "mb_strlen returns 4 (characters); strlen returns 5 (UTF-8 bytes)", "Both return 5", "mb_strlen returns 3"],
+      "correctIndex": 1,
+      "explanation": "mb_strlen counts multibyte Unicode code points (4), whereas strlen counts raw bytes (5)."
+    },
+    {
+      "id": "php-m-049",
+      "text": "What does instanceof check in PHP 8.x: $obj instanceof MyInterface?",
+      "options": ["Only exact class name match", "Whether $obj is an instance of MyInterface or a class implementing/extending it", "Whether $obj is an array", "Whether $obj is null"],
+      "correctIndex": 1,
+      "explanation": "instanceof checks class inheritance and interface implementation."
+    },
+    {
+      "id": "php-m-050",
+      "text": "What does gettype(10 / 2) return in PHP 8.x?",
+      "options": ["'double'", "'integer'", "'number'", "'float'"],
+      "correctIndex": 1,
+      "explanation": "In PHP, / returns an integer when two integers divide evenly (10 / 2 === 5), and gettype(5) is 'integer'."
+    }
+  ]
+}

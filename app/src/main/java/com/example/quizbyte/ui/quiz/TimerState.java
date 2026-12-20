@@ -91,6 +91,10 @@ public class TimerState {
         return false;
     }
 
+    public boolean isWarning(int warningThresholdSeconds) {
+        return getRemainingSeconds() <= warningThresholdSeconds;
+    }
+
     public boolean isRunning() {
         return running;
     }

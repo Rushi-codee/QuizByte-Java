@@ -1,0 +1,354 @@
+{
+  "questions": [
+    {
+      "id": "js-m-001",
+      "text": "What does [1, 2, 3].map(x => x * 2) return?",
+      "options": ["[2, 4, 6]", "[1, 2, 3]", "12", "[2, 3, 4]"],
+      "correctIndex": 0,
+      "explanation": "map() transforms each element using the callback and returns a new array."
+    },
+    {
+      "id": "js-m-002",
+      "text": "What does [1, 2, 3, 4].filter(x => x % 2 === 0) return?",
+      "options": ["[1, 3]", "[2, 4]", "2", "[true, false]"],
+      "correctIndex": 1,
+      "explanation": "filter() keeps only elements for which the predicate returns truthy."
+    },
+    {
+      "id": "js-m-003",
+      "text": "What does [1, 2, 3].reduce((acc, n) => acc + n, 10) return?",
+      "options": ["6", "16", "10", "13"],
+      "correctIndex": 1,
+      "explanation": "reduce() starts with acc = 10 and adds 1, 2, and 3 to yield 16."
+    },
+    {
+      "id": "js-m-004",
+      "text": "What does [10, 20, 30].find(x => x > 15) return?",
+      "options": ["[20, 30]", "20", "1", "true"],
+      "correctIndex": 1,
+      "explanation": "find() returns the first element that satisfies the testing function."
+    },
+    {
+      "id": "js-m-005",
+      "text": "What does [2, 4, 6].every(x => x % 2 === 0) return?",
+      "options": ["false", "true", "6", "[true, true, true]"],
+      "correctIndex": 1,
+      "explanation": "every() returns true when all elements pass the predicate."
+    },
+    {
+      "id": "js-m-006",
+      "text": "What does [1, 3, 4].some(x => x % 2 === 0) return?",
+      "options": ["false", "true", "4", "2"],
+      "correctIndex": 1,
+      "explanation": "some() returns true as soon as at least one element passes the predicate."
+    },
+    {
+      "id": "js-m-007",
+      "text": "What is the output of:\nconst { a, b = 5 } = { a: 1 };\nconsole.log(a, b);",
+      "options": ["1 undefined", "1 5", "undefined 5", "TypeError"],
+      "correctIndex": 1,
+      "explanation": "Object destructuring uses the default value 5 when b is undefined."
+    },
+    {
+      "id": "js-m-008",
+      "text": "What is the output of:\nconst [x, ...rest] = [1, 2, 3, 4];\nconsole.log(rest.length);",
+      "options": ["4", "3", "2", "1"],
+      "correctIndex": 1,
+      "explanation": "The rest pattern ...rest collects the remaining 3 elements [2, 3, 4]."
+    },
+    {
+      "id": "js-m-009",
+      "text": "What is a closure in JavaScript?",
+      "options": ["A syntax error", "A function bundled with its lexical surrounding scope", "A private class field", "A stopped Promise"],
+      "correctIndex": 1,
+      "explanation": "A closure retains access to variables from its outer lexical environment even after the outer function returns."
+    },
+    {
+      "id": "js-m-010",
+      "text": "What is the output of:\nfunction make() { let n = 0; return () => ++n; }\nconst inc = make();\nconsole.log(inc(), inc());",
+      "options": ["1 1", "1 2", "0 1", "2 2"],
+      "correctIndex": 1,
+      "explanation": "The returned arrow function closes over n, incrementing it on each call."
+    },
+    {
+      "id": "js-m-011",
+      "text": "What happens when you access a let variable before its declaration in the same block?",
+      "options": ["It evaluates to undefined", "It throws ReferenceError (Temporal Dead Zone)", "It reads the outer var", "It returns null"],
+      "correctIndex": 1,
+      "explanation": "let and const bindings are in the Temporal Dead Zone until their declaration is evaluated."
+    },
+    {
+      "id": "js-m-012",
+      "text": "What is the output of:\nconsole.log(x);\nvar x = 5;",
+      "options": ["5", "undefined", "ReferenceError", "null"],
+      "correctIndex": 1,
+      "explanation": "var declarations are hoisted and initialized to undefined before execution."
+    },
+    {
+      "id": "js-m-013",
+      "text": "How is the value of this determined inside an arrow function?",
+      "options": ["By the object before the dot at call time", "Lexically inherited from the enclosing scope", "Always the global object", "Always undefined"],
+      "correctIndex": 1,
+      "explanation": "Arrow functions do not bind their own this and instead capture this lexically."
+    },
+    {
+      "id": "js-m-014",
+      "text": "What does fn.bind(obj) return?",
+      "options": ["The return value of fn", "A new function with this permanently bound to obj", "undefined", "A Promise"],
+      "correctIndex": 1,
+      "explanation": "Function.prototype.bind() returns a new bound function without calling fn immediately."
+    },
+    {
+      "id": "js-m-015",
+      "text": "What is the difference between fn.call(obj, 1, 2) and fn.apply(obj, [1, 2])?",
+      "options": ["call returns a new function; apply does not", "call takes individual arguments; apply takes an array of arguments", "apply binds this permanently", "There is no difference"],
+      "correctIndex": 1,
+      "explanation": "call() accepts arguments as a comma-separated list, whereas apply() takes an array-like object."
+    },
+    {
+      "id": "js-m-016",
+      "text": "What does Promise.all([p1, p2]) do if p2 rejects?",
+      "options": ["Waits for p1 and resolves with [val1, null]", "Rejects immediately with p2's rejection reason", "Ignores p2", "Retries p2 once"],
+      "correctIndex": 1,
+      "explanation": "Promise.all() short-circuits and rejects as soon as any input Promise rejects."
+    },
+    {
+      "id": "js-m-017",
+      "text": "Which Promise combinator waits for all Promises to finish regardless of fulfillment or rejection?",
+      "options": ["Promise.all()", "Promise.race()", "Promise.allSettled()", "Promise.any()"],
+      "correctIndex": 2,
+      "explanation": "Promise.allSettled() resolves once every Promise has either fulfilled or rejected."
+    },
+    {
+      "id": "js-m-018",
+      "text": "Which Promise combinator resolves as soon as the first input Promise fulfills?",
+      "options": ["Promise.all()", "Promise.any()", "Promise.allSettled()", "Promise.resolve()"],
+      "correctIndex": 1,
+      "explanation": "Promise.any() fulfills with the first fulfilled Promise, ignoring rejections unless all reject."
+    },
+    {
+      "id": "js-m-019",
+      "text": "What does [1, [2, [3]]].flat(2) return?",
+      "options": ["[1, 2, [3]]", "[1, 2, 3]", "[[1, 2, 3]]", "[1, [2, [3]]]"],
+      "correctIndex": 1,
+      "explanation": "flat(2) flattens nested arrays up to depth 2."
+    },
+    {
+      "id": "js-m-020",
+      "text": "What does [1, 2, 3].at(-1) return in ES2022?",
+      "options": ["undefined", "3", "1", "-1"],
+      "correctIndex": 1,
+      "explanation": "Array.prototype.at(-1) supports negative indices and returns the last element."
+    },
+    {
+      "id": "js-m-021",
+      "text": "What does Object.hasOwn({ a: 1 }, \"a\") return in ES2022?",
+      "options": ["false", "true", "1", "undefined"],
+      "correctIndex": 1,
+      "explanation": "Object.hasOwn(obj, prop) returns true if prop is an own property of obj."
+    },
+    {
+      "id": "js-m-022",
+      "text": "What does Object.entries({ a: 1, b: 2 }) return?",
+      "options": ["[\"a\", \"b\"]", "[1, 2]", "[[\"a\", 1], [\"b\", 2]]", "{ a: 1, b: 2 }"],
+      "correctIndex": 2,
+      "explanation": "Object.entries() returns an array of [key, value] pairs."
+    },
+    {
+      "id": "js-m-023",
+      "text": "What does Object.assign({ a: 1 }, { a: 2, b: 3 }) return?",
+      "options": ["{ a: 1, b: 3 }", "{ a: 2, b: 3 }", "{ a: [1, 2], b: 3 }", "TypeError"],
+      "correctIndex": 1,
+      "explanation": "Object.assign copies properties from source objects into the target, overwriting matching keys."
+    },
+    {
+      "id": "js-m-024",
+      "text": "What does const a = { x: 1 }; const b = { ...a }; b.x = 2; leave in a.x?",
+      "options": ["2", "1", "undefined", "TypeError"],
+      "correctIndex": 1,
+      "explanation": "Object spread creates a shallow copy, so changing top-level b.x does not mutate a.x."
+    },
+    {
+      "id": "js-m-025",
+      "text": "What does 0 || \"default\" vs 0 ?? \"default\" evaluate to?",
+      "options": ["\"default\" and \"default\"", "\"default\" and 0", "0 and 0", "0 and \"default\""],
+      "correctIndex": 1,
+      "explanation": "|| falls back on any falsy value (0), while ?? falls back only on null or undefined."
+    },
+    {
+      "id": "js-m-026",
+      "text": "What does \"hello\".replaceAll(\"l\", \"x\") return?",
+      "options": ["\"hexlo\"", "\"hexxo\"", "\"hello\"", "TypeError"],
+      "correctIndex": 1,
+      "explanation": "replaceAll() replaces every occurrence of the search string."
+    },
+    {
+      "id": "js-m-027",
+      "text": "What does [1, 2, 3, 4].splice(1, 2) return and leave in the array?",
+      "options": ["Returns [2, 3], array becomes [1, 4]", "Returns [1, 4], array becomes [2, 3]", "Returns [2], array becomes [1, 3, 4]", "Returns [2, 3], array unchanged"],
+      "correctIndex": 0,
+      "explanation": "splice(1, 2) removes 2 elements starting at index 1 and returns the removed elements."
+    },
+    {
+      "id": "js-m-028",
+      "text": "What does new Set([1, 2, 2, 3]).size return?",
+      "options": ["4", "3", "2", "undefined"],
+      "correctIndex": 1,
+      "explanation": "Set deduplicates values and exposes its count via the size property."
+    },
+    {
+      "id": "js-m-029",
+      "text": "What does \"5\".padStart(3, \"0\") return?",
+      "options": ["\"500\"", "\"005\"", "\"05\"", "\"5\""],
+      "correctIndex": 1,
+      "explanation": "padStart(3, \"0\") pads the start of the string until it reaches length 3."
+    },
+    {
+      "id": "js-m-030",
+      "text": "What is the output of:\nconst obj = { x: 10, getX() { return this.x; } };\nconst fn = obj.getX;\nconsole.log(fn());",
+      "options": ["10", "undefined (or TypeError in strict mode)", "null", "obj"],
+      "correctIndex": 1,
+      "explanation": "Detaching a method loses its receiver, so this is undefined in strict mode."
+    },
+    {
+      "id": "js-m-031",
+      "text": "What does Object.freeze(obj) do?",
+      "options": ["Deeply freezes all nested objects", "Prevents adding, removing, or changing top-level properties of obj", "Converts obj to JSON", "Deletes all properties"],
+      "correctIndex": 1,
+      "explanation": "Object.freeze() makes an object's own properties non-writable and non-configurable at the top level."
+    },
+    {
+      "id": "js-m-032",
+      "text": "Which syntax defines a private class field in ES2022?",
+      "options": ["private x = 1;", "_x = 1;", "#x = 1;", "$x = 1;"],
+      "correctIndex": 2,
+      "explanation": "ES2022 private class fields are prefixed with # and enforced at runtime."
+    },
+    {
+      "id": "js-m-033",
+      "text": "What does [1, 2, 3].findIndex(x => x === 9) return?",
+      "options": ["null", "undefined", "-1", "0"],
+      "correctIndex": 2,
+      "explanation": "findIndex() returns -1 when no element satisfies the predicate."
+    },
+    {
+      "id": "js-m-034",
+      "text": "What does \"a,b,c\".split(\",\", 2) return?",
+      "options": ["[\"a\", \"b\", \"c\"]", "[\"a\", \"b\"]", "[\"a\", \"b,c\"]", "[\"c\"]"],
+      "correctIndex": 1,
+      "explanation": "The second argument to split() limits the resulting array to at most 2 elements."
+    },
+    {
+      "id": "js-m-035",
+      "text": "What does Promise.reject(\"err\").catch(e => \"ok\") resolve to?",
+      "options": ["Rejects with \"err\"", "Resolves to \"ok\"", "Resolves to undefined", "Throws synchronously"],
+      "correctIndex": 1,
+      "explanation": "Returning a normal value from a catch() handler recovers the chain into a fulfilled Promise."
+    },
+    {
+      "id": "js-m-036",
+      "text": "In a Promise chain, when does .finally(fn) run?",
+      "options": ["Only when fulfilled", "Only when rejected", "Whether the Promise fulfills or rejects", "Before the Promise starts"],
+      "correctIndex": 2,
+      "explanation": "finally() runs on both fulfillment and rejection without receiving the value or reason."
+    },
+    {
+      "id": "js-m-037",
+      "text": "What does Array.from(\"abc\") return?",
+      "options": ["[\"abc\"]", "[\"a\", \"b\", \"c\"]", "[97, 98, 99]", "TypeError"],
+      "correctIndex": 1,
+      "explanation": "Array.from() iterates over the string's characters and produces an array of single-character strings."
+    },
+    {
+      "id": "js-m-038",
+      "text": "What does Number(\"  42  \") return?",
+      "options": ["NaN", "42", "\"42\"", "0"],
+      "correctIndex": 1,
+      "explanation": "Number() trims surrounding whitespace and parses numeric strings to 42."
+    },
+    {
+      "id": "js-m-039",
+      "text": "What does Number(\"42px\") vs parseInt(\"42px\", 10) return?",
+      "options": ["42 and 42", "NaN and 42", "42 and NaN", "NaN and NaN"],
+      "correctIndex": 1,
+      "explanation": "Number() rejects trailing non-numeric characters (NaN), whereas parseInt() stops at 'p' and returns 42."
+    },
+    {
+      "id": "js-m-040",
+      "text": "What does [1, 2].concat([3, [4]]) return?",
+      "options": ["[1, 2, 3, 4]", "[1, 2, 3, [4]]", "[[1, 2], [3, [4]]]", "[1, 2, [3, [4]]]"],
+      "correctIndex": 1,
+      "explanation": "concat() flattens only one level of array arguments."
+    },
+    {
+      "id": "js-m-041",
+      "text": "What is the prototype of an object created with Object.create(null)?",
+      "options": ["Object.prototype", "null (no prototype)", "Array.prototype", "Function.prototype"],
+      "correctIndex": 1,
+      "explanation": "Object.create(null) creates a dictionary-like object with null as its prototype."
+    },
+    {
+      "id": "js-m-042",
+      "text": "What does for...in iterate over on an object?",
+      "options": ["Only own Symbol keys", "Enumerable string keys including inherited ones", "Only array values", "Only non-enumerable properties"],
+      "correctIndex": 1,
+      "explanation": "for...in traverses all enumerable string-keyed properties along the prototype chain."
+    },
+    {
+      "id": "js-m-043",
+      "text": "What does function f(a, b = a * 2) { return b; } return for f(3)?",
+      "options": ["NaN", "6", "undefined", "ReferenceError"],
+      "correctIndex": 1,
+      "explanation": "Default parameters can reference earlier parameters, so b evaluates to 3 * 2 = 6."
+    },
+    {
+      "id": "js-m-044",
+      "text": "What does [1, 2, 3].reduceRight((acc, x) => acc + x, \"\") return?",
+      "options": ["\"123\"", "\"321\"", "6", "\"\""],
+      "correctIndex": 1,
+      "explanation": "reduceRight() processes elements from right to left, concatenating \"3\", \"2\", \"1\"."
+    },
+    {
+      "id": "js-m-045",
+      "text": "What does const key = \"score\"; const o = { [key]: 99 }; produce?",
+      "options": ["{ key: 99 }", "{ score: 99 }", "SyntaxError", "{ [\"key\"]: 99 }"],
+      "correctIndex": 1,
+      "explanation": "Computed property names [key] evaluate the expression to \"score\"."
+    },
+    {
+      "id": "js-m-046",
+      "text": "What does \"hello\".includes(\"ell\", 2) return?",
+      "options": ["true", "false", "1", "TypeError"],
+      "correctIndex": 1,
+      "explanation": "The second argument starts the search at index 2 (\"llo\"), which does not contain \"ell\"."
+    },
+    {
+      "id": "js-m-047",
+      "text": "What does structuredClone(obj) do in modern JavaScript?",
+      "options": ["Creates a shallow copy", "Creates a deep clone of supported structured data", "Freezes obj", "Serializes obj to XML"],
+      "correctIndex": 1,
+      "explanation": "structuredClone() performs a deep copy of supported JS objects including nested arrays and Maps."
+    },
+    {
+      "id": "js-m-048",
+      "text": "What does Math.trunc(-4.9) return?",
+      "options": ["-5", "-4", "-4.0", "4"],
+      "correctIndex": 1,
+      "explanation": "Math.trunc() removes the fractional part toward zero, returning -4."
+    },
+    {
+      "id": "js-m-049",
+      "text": "What does Object.is(NaN, NaN) return?",
+      "options": ["false", "true", "NaN", "TypeError"],
+      "correctIndex": 1,
+      "explanation": "Unlike ===, Object.is(NaN, NaN) returns true."
+    },
+    {
+      "id": "js-m-050",
+      "text": "What does new Map([[\"a\", 1], [\"a\", 2]]).get(\"a\") return?",
+      "options": ["1", "2", "[1, 2]", "undefined"],
+      "correctIndex": 1,
+      "explanation": "Later entries with the same key overwrite earlier ones in a Map."
+    }
+  ]
+}

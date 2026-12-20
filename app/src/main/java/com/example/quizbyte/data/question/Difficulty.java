@@ -7,16 +7,18 @@ import com.example.quizbyte.R;
 import java.util.Locale;
 
 public enum Difficulty {
-    EASY(R.string.difficulty_easy, 15),
-    MEDIUM(R.string.difficulty_medium, 10),
-    HARD(R.string.difficulty_hard, 50);
+    EASY(R.string.difficulty_easy, 15, 5),
+    MEDIUM(R.string.difficulty_medium, 10, 5),
+    HARD(R.string.difficulty_hard, 5, 2);
 
     private final int labelResId;
     private final int timerSeconds;
+    private final int warningThresholdSeconds;
 
-    Difficulty(int labelResId, int timerSeconds) {
+    Difficulty(int labelResId, int timerSeconds, int warningThresholdSeconds) {
         this.labelResId = labelResId;
         this.timerSeconds = timerSeconds;
+        this.warningThresholdSeconds = warningThresholdSeconds;
     }
 
     public String getDisplayName(Context context) {
@@ -25,6 +27,10 @@ public enum Difficulty {
 
     public int getTimerSeconds() {
         return timerSeconds;
+    }
+
+    public int getWarningThresholdSeconds() {
+        return warningThresholdSeconds;
     }
 
     public String getFileSuffix() {

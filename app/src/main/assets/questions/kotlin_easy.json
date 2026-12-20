@@ -1,0 +1,604 @@
+{
+  "questions": [
+    {
+      "id": "kt-e-001",
+      "text": "In Kotlin 1.9+, which keyword declares a read-only local variable?",
+      "options": [
+        "val",
+        "var",
+        "const",
+        "let"
+      ],
+      "correctIndex": 0,
+      "explanation": "The val keyword declares an immutable reference whose value cannot be reassigned."
+    },
+    {
+      "id": "kt-e-002",
+      "text": "In Kotlin 1.9+, which keyword declares a mutable variable?",
+      "options": [
+        "val",
+        "var",
+        "mut",
+        "def"
+      ],
+      "correctIndex": 1,
+      "explanation": "The var keyword declares a variable whose reference can be reassigned."
+    },
+    {
+      "id": "kt-e-003",
+      "text": "In Kotlin 1.9+, which keyword is used to declare a function?",
+      "options": [
+        "func",
+        "def",
+        "fun",
+        "function"
+      ],
+      "correctIndex": 2,
+      "explanation": "Kotlin functions are declared using the fun keyword."
+    },
+    {
+      "id": "kt-e-004",
+      "text": "In Kotlin 1.9+, what is the default visibility modifier for top-level declarations when none is specified?",
+      "options": [
+        "private",
+        "internal",
+        "protected",
+        "public"
+      ],
+      "correctIndex": 3,
+      "explanation": "In Kotlin, declarations without an explicit visibility modifier are public by default."
+    },
+    {
+      "id": "kt-e-005",
+      "text": "In Kotlin 1.9+, how do you declare a nullable String type?",
+      "options": [
+        "String?",
+        "String!",
+        "Nullable<String>",
+        "Optional<String>"
+      ],
+      "correctIndex": 0,
+      "explanation": "Appending a question mark to a type name marks it as nullable in Kotlin."
+    },
+    {
+      "id": "kt-e-006",
+      "text": "In Kotlin 1.9+, what is the return type of a function that does not return any meaningful value?",
+      "options": [
+        "Void",
+        "Unit",
+        "Nothing",
+        "Null"
+      ],
+      "correctIndex": 1,
+      "explanation": "Unit is Kotlin's equivalent of Java's void for functions without a meaningful return value."
+    },
+    {
+      "id": "kt-e-007",
+      "text": "In Kotlin 1.9+, which operator is the safe call operator for nullable references?",
+      "options": [
+        "?:",
+        "!!",
+        "?.",
+        "::"
+      ],
+      "correctIndex": 2,
+      "explanation": "The safe call operator ?. invokes a member only if the receiver is non-null, returning null otherwise."
+    },
+    {
+      "id": "kt-e-008",
+      "text": "In Kotlin 1.9+, what is the ?: operator commonly called?",
+      "options": [
+        "Safe cast operator",
+        "Spread operator",
+        "Scope operator",
+        "Elvis operator"
+      ],
+      "correctIndex": 3,
+      "explanation": "The Elvis operator ?: provides a fallback expression when the left-hand side evaluates to null."
+    },
+    {
+      "id": "kt-e-009",
+      "text": "In Kotlin 1.9+, which keyword is used for multi-branch conditional matching instead of switch?",
+      "options": [
+        "when",
+        "match",
+        "select",
+        "case"
+      ],
+      "correctIndex": 0,
+      "explanation": "Kotlin uses the when expression to match values and conditions across multiple branches."
+    },
+    {
+      "id": "kt-e-010",
+      "text": "In Kotlin 1.9+, how do you embed an expression inside a string template?",
+      "options": [
+        "#{expr}",
+        "${expr}",
+        "%(expr)",
+        "{{expr}}"
+      ],
+      "correctIndex": 1,
+      "explanation": "String templates in Kotlin evaluate expressions enclosed in ${...} or simple variables prefixed with $."
+    },
+    {
+      "id": "kt-e-011",
+      "text": "In Kotlin 1.9+, which function creates an immutable List?",
+      "options": [
+        "mutableListOf()",
+        "arrayListOf()",
+        "listOf()",
+        "newList()"
+      ],
+      "correctIndex": 2,
+      "explanation": "listOf() returns a read-only List interface backed by an immutable or fixed-size list."
+    },
+    {
+      "id": "kt-e-012",
+      "text": "In Kotlin 1.9+, which function creates a mutable Map?",
+      "options": [
+        "mapOf()",
+        "hashOf()",
+        "dictOf()",
+        "mutableMapOf()"
+      ],
+      "correctIndex": 3,
+      "explanation": "mutableMapOf() returns a MutableMap that allows adding, updating, and removing entries."
+    },
+    {
+      "id": "kt-e-013",
+      "text": "In Kotlin 1.9+, what does the .. operator create in `1..5`?",
+      "options": [
+        "An inclusive range from 1 to 5",
+        "An exclusive range from 1 to 4",
+        "A list of two elements",
+        "A floating-point interval"
+      ],
+      "correctIndex": 0,
+      "explanation": "The .. operator creates a closed range that includes both the start and end values."
+    },
+    {
+      "id": "kt-e-014",
+      "text": "In Kotlin 1.9+, which keyword creates an open-ended range that excludes the upper bound?",
+      "options": [
+        "to",
+        "until",
+        "step",
+        "downTo"
+      ],
+      "correctIndex": 1,
+      "explanation": "The until infix function creates a range from the start up to, but excluding, the end value."
+    },
+    {
+      "id": "kt-e-015",
+      "text": "In Kotlin 1.9+, how do you declare a class that can be subclassed by other classes?",
+      "options": [
+        "class Base",
+        "virtual class Base",
+        "open class Base",
+        "extendable class Base"
+      ],
+      "correctIndex": 2,
+      "explanation": "Classes in Kotlin are final by default and must be marked with open to allow inheritance."
+    },
+    {
+      "id": "kt-e-016",
+      "text": "In Kotlin 1.9+, which keyword declares a singleton object?",
+      "options": [
+        "singleton",
+        "static",
+        "companion",
+        "object"
+      ],
+      "correctIndex": 3,
+      "explanation": "An object declaration defines a class and creates a single thread-safe instance of it."
+    },
+    {
+      "id": "kt-e-017",
+      "text": "In Kotlin 1.9+, which modifier is used on a class primarily meant to hold data and auto-generate equals, hashCode, and toString?",
+      "options": [
+        "data",
+        "struct",
+        "record",
+        "value"
+      ],
+      "correctIndex": 0,
+      "explanation": "A data class automatically generates equals(), hashCode(), toString(), copy(), and componentN() functions."
+    },
+    {
+      "id": "kt-e-018",
+      "text": "In Kotlin 1.9+, which operator checks whether an object is an instance of a specific type?",
+      "options": [
+        "instanceof",
+        "is",
+        "as",
+        "typeof"
+      ],
+      "correctIndex": 1,
+      "explanation": "The is operator checks type membership at runtime and enables smart casting."
+    },
+    {
+      "id": "kt-e-019",
+      "text": "In Kotlin 1.9+, what does the !! operator do on a nullable value?",
+      "options": [
+        "Converts it to a Boolean",
+        "Returns null if it is empty",
+        "Asserts non-null and throws NullPointerException if null",
+        "Safely casts it to Any"
+      ],
+      "correctIndex": 2,
+      "explanation": "The not-null assertion operator !! unwraps a nullable type or throws NullPointerException if it is null."
+    },
+    {
+      "id": "kt-e-020",
+      "text": "In Kotlin 1.9+, which keyword is used inside a subclass to override a superclass method?",
+      "options": [
+        "redefine",
+        "super",
+        "virtual",
+        "override"
+      ],
+      "correctIndex": 3,
+      "explanation": "Kotlin requires the explicit override keyword when overriding an open member."
+    },
+    {
+      "id": "kt-e-021",
+      "text": "In Kotlin 1.9+, what is the default implicit parameter name inside a single-parameter lambda?",
+      "options": [
+        "it",
+        "this",
+        "arg",
+        "value"
+      ],
+      "correctIndex": 0,
+      "explanation": "When a lambda has one parameter and omits its declaration, Kotlin names that parameter it."
+    },
+    {
+      "id": "kt-e-022",
+      "text": "In Kotlin 1.9+, which type represents a 64-bit signed integer?",
+      "options": [
+        "Int",
+        "Long",
+        "Short",
+        "Double"
+      ],
+      "correctIndex": 1,
+      "explanation": "Long is Kotlin's 64-bit signed integer type, whereas Int is 32-bit."
+    },
+    {
+      "id": "kt-e-023",
+      "text": "In Kotlin 1.9+, how are raw multi-line strings delimited?",
+      "options": [
+        "Single quotes '''...'''",
+        "Backticks ```...```",
+        "Triple double quotes \"\"\"...\"\"\"",
+        "Double quotes \"...\""
+      ],
+      "correctIndex": 2,
+      "explanation": "Triple double quotes create raw strings that can span multiple lines without escaping backslashes."
+    },
+    {
+      "id": "kt-e-024",
+      "text": "In Kotlin 1.9+, what does `==` compare for objects?",
+      "options": [
+        "Memory addresses only",
+        "Hash codes only",
+        "Class names",
+        "Structural equality using equals()"
+      ],
+      "correctIndex": 3,
+      "explanation": "In Kotlin, == checks structural equality by calling equals(), while === checks referential equality."
+    },
+    {
+      "id": "kt-e-025",
+      "text": "In Kotlin 1.9+, which operator checks referential equality (whether two references point to the exact same object)?",
+      "options": [
+        "===",
+        "==",
+        "is",
+        "eq"
+      ],
+      "correctIndex": 0,
+      "explanation": "The === operator tests whether two references point to the same object instance in memory."
+    },
+    {
+      "id": "kt-e-026",
+      "text": "In Kotlin 1.9+, which block inside a class runs as part of the primary constructor?",
+      "options": [
+        "constructor",
+        "init",
+        "setup",
+        "start"
+      ],
+      "correctIndex": 1,
+      "explanation": "Initializer blocks declared with the init keyword execute in order during primary constructor initialization."
+    },
+    {
+      "id": "kt-e-027",
+      "text": "In Kotlin 1.9+, how do you inherit from a class or implement an interface?",
+      "options": [
+        "Using extends and implements",
+        "Using inherits keyword",
+        "Using a colon : after the class header",
+        "Using arrow ->"
+      ],
+      "correctIndex": 2,
+      "explanation": "Kotlin uses a colon : followed by the supertype and interfaces separated by commas."
+    },
+    {
+      "id": "kt-e-028",
+      "text": "In Kotlin 1.9+, what does the `as?` operator do?",
+      "options": [
+        "Throws ClassCastException on failure",
+        "Checks if a variable is null",
+        "Creates a nullable alias",
+        "Performs a safe cast returning null on failure"
+      ],
+      "correctIndex": 3,
+      "explanation": "The safe cast operator as? attempts to cast a value and returns null instead of throwing an exception if the cast fails."
+    },
+    {
+      "id": "kt-e-029",
+      "text": "In Kotlin 1.9+, which keyword allows a non-null var property to be initialized after object construction?",
+      "options": [
+        "lateinit",
+        "lazy",
+        "defer",
+        "pending"
+      ],
+      "correctIndex": 0,
+      "explanation": "The lateinit modifier lets you defer initialization of a non-null var property until after construction."
+    },
+    {
+      "id": "kt-e-030",
+      "text": "In Kotlin 1.9+, which visibility modifier restricts access to the same module?",
+      "options": [
+        "private",
+        "internal",
+        "protected",
+        "package"
+      ],
+      "correctIndex": 1,
+      "explanation": "The internal modifier makes a declaration visible anywhere within the same compilation module."
+    },
+    {
+      "id": "kt-e-031",
+      "text": "In Kotlin 1.9+, what is the entry point function signature for a standard console program?",
+      "options": [
+        "public static void main()",
+        "fun start(args: Array<String>)",
+        "fun main(args: Array<String>) or fun main()",
+        "def main()"
+      ],
+      "correctIndex": 2,
+      "explanation": "Kotlin's entry point is a top-level fun main() with an optional Array<String> parameter."
+    },
+    {
+      "id": "kt-e-032",
+      "text": "In Kotlin 1.9+, which keyword is used inside a class to define members associated with the class rather than an instance?",
+      "options": [
+        "static object",
+        "class object",
+        "shared object",
+        "companion object"
+      ],
+      "correctIndex": 3,
+      "explanation": "A companion object holds factory methods and class-level members accessible via the class name."
+    },
+    {
+      "id": "kt-e-033",
+      "text": "In Kotlin 1.9+, which keyword is used to declare a compile-time constant top-level or object property?",
+      "options": [
+        "const val",
+        "final val",
+        "static val",
+        "fixed val"
+      ],
+      "correctIndex": 0,
+      "explanation": "const val defines a compile-time constant for primitive types and Strings."
+    },
+    {
+      "id": "kt-e-034",
+      "text": "In Kotlin 1.9+, what does `\"abc\".length` evaluate to?",
+      "options": [
+        "2",
+        "3",
+        "4",
+        "0"
+      ],
+      "correctIndex": 1,
+      "explanation": "The length property of a String returns the number of characters, which is 3 for \"abc\"."
+    },
+    {
+      "id": "kt-e-035",
+      "text": "In Kotlin 1.9+, which function prints text to standard output followed by a newline?",
+      "options": [
+        "print()",
+        "echo()",
+        "println()",
+        "console.log()"
+      ],
+      "correctIndex": 2,
+      "explanation": "println() writes its argument to standard output and appends a line terminator."
+    },
+    {
+      "id": "kt-e-036",
+      "text": "In Kotlin 1.9+, what is the root of the non-nullable class hierarchy?",
+      "options": [
+        "Object",
+        "Base",
+        "Root",
+        "Any"
+      ],
+      "correctIndex": 3,
+      "explanation": "Any is the superclass of all non-nullable types in Kotlin."
+    },
+    {
+      "id": "kt-e-037",
+      "text": "In Kotlin 1.9+, which keyword creates a pair of values using infix notation, such as `\"a\" to 1`?",
+      "options": [
+        "to",
+        "pair",
+        "with",
+        "as"
+      ],
+      "correctIndex": 0,
+      "explanation": "The infix function to creates a Pair containing the receiver and the argument."
+    },
+    {
+      "id": "kt-e-038",
+      "text": "In Kotlin 1.9+, how do you declare a single-expression function?",
+      "options": [
+        "fun add(a: Int, b: Int) -> a + b",
+        "fun add(a: Int, b: Int) = a + b",
+        "fun add(a: Int, b: Int) : a + b",
+        "fun add(a: Int, b: Int) => a + b"
+      ],
+      "correctIndex": 1,
+      "explanation": "When a function consists of a single expression, you can omit the braces and use = before the expression."
+    },
+    {
+      "id": "kt-e-039",
+      "text": "In Kotlin 1.9+, which keyword is used to define an enumeration class?",
+      "options": [
+        "enum",
+        "enum type",
+        "enum class",
+        "enumeration"
+      ],
+      "correctIndex": 2,
+      "explanation": "Enumerations in Kotlin are declared using enum class."
+    },
+    {
+      "id": "kt-e-040",
+      "text": "In Kotlin 1.9+, which loop iterates over a range from 5 down to 1 inclusive?",
+      "options": [
+        "for (i in 5..1)",
+        "for (i in 5 until 1)",
+        "for (i in 5 to 1)",
+        "for (i in 5 downTo 1)"
+      ],
+      "correctIndex": 3,
+      "explanation": "The downTo infix function creates a descending progression from 5 to 1 inclusive."
+    },
+    {
+      "id": "kt-e-041",
+      "text": "In Kotlin 1.9+, which keyword marks a parameter that accepts a variable number of arguments?",
+      "options": [
+        "vararg",
+        "params",
+        "rest",
+        "spread"
+      ],
+      "correctIndex": 0,
+      "explanation": "The vararg modifier allows passing zero or more arguments of that type to a function."
+    },
+    {
+      "id": "kt-e-042",
+      "text": "In Kotlin 1.9+, which type represents a fixed-size collection of elements of type Int?",
+      "options": [
+        "List<Int>",
+        "IntArray or Array<Int>",
+        "Set<Int>",
+        "Map<Int, Int>"
+      ],
+      "correctIndex": 1,
+      "explanation": "IntArray stores primitive ints while Array<Int> stores boxed Integers, both with fixed size."
+    },
+    {
+      "id": "kt-e-043",
+      "text": "In Kotlin 1.9+, what is the Boolean negation operator?",
+      "options": [
+        "not",
+        "~",
+        "!",
+        "^"
+      ],
+      "correctIndex": 2,
+      "explanation": "The unary ! operator negates a Boolean value in Kotlin."
+    },
+    {
+      "id": "kt-e-044",
+      "text": "In Kotlin 1.9+, which keyword is used in a catch block to handle exceptions?",
+      "options": [
+        "except",
+        "rescue",
+        "handle",
+        "catch"
+      ],
+      "correctIndex": 3,
+      "explanation": "Kotlin uses try, catch, and finally blocks for exception handling."
+    },
+    {
+      "id": "kt-e-045",
+      "text": "In Kotlin 1.9+, are checked exceptions enforced by the compiler?",
+      "options": [
+        "No, Kotlin has no checked exceptions",
+        "Yes, like Java",
+        "Only for IOException",
+        "Only inside interfaces"
+      ],
+      "correctIndex": 0,
+      "explanation": "Kotlin does not have checked exceptions, so callers are not forced to declare or catch them."
+    },
+    {
+      "id": "kt-e-046",
+      "text": "In Kotlin 1.9+, which function creates a read-only Set with unique elements?",
+      "options": [
+        "listOf()",
+        "setOf()",
+        "uniqueOf()",
+        "hashOf()"
+      ],
+      "correctIndex": 1,
+      "explanation": "setOf() creates a read-only Set containing unique elements."
+    },
+    {
+      "id": "kt-e-047",
+      "text": "In Kotlin 1.9+, how do you declare a type alias for a complex type?",
+      "options": [
+        "typedef",
+        "alias",
+        "typealias",
+        "using"
+      ],
+      "correctIndex": 2,
+      "explanation": "The typealias keyword provides an alternative name for an existing type."
+    },
+    {
+      "id": "kt-e-048",
+      "text": "In Kotlin 1.9+, which keyword allows a class hierarchy to have a restricted set of direct subclasses known at compile time?",
+      "options": [
+        "closed",
+        "final",
+        "locked",
+        "sealed"
+      ],
+      "correctIndex": 3,
+      "explanation": "A sealed class or interface restricts inheritance so the compiler knows all direct subtypes."
+    },
+    {
+      "id": "kt-e-049",
+      "text": "In Kotlin 1.9+, which operator is used to pass an array's elements to a vararg parameter?",
+      "options": [
+        "*",
+        "...",
+        "&",
+        "@"
+      ],
+      "correctIndex": 0,
+      "explanation": "The spread operator * unpacks an array into individual arguments for a vararg parameter."
+    },
+    {
+      "id": "kt-e-050",
+      "text": "In Kotlin 1.9+, what does `if (x > 0) 1 else -1` evaluate to?",
+      "options": [
+        "Only a statement with no value",
+        "An expression returning 1 or -1",
+        "A compilation error without braces",
+        "A Pair<Int, Int>"
+      ],
+      "correctIndex": 1,
+      "explanation": "In Kotlin, if is an expression that returns the value of the executed branch."
+    }
+  ]
+}

@@ -1,0 +1,354 @@
+{
+  "questions": [
+    {
+      "id": "php-h-001",
+      "text": "In PHP 8.x, what does 0 == 'foo' evaluate to?",
+      "options": ["true", "false", "TypeError", "null"],
+      "correctIndex": 1,
+      "explanation": "PHP 8.0 changed non-numeric string comparisons: 0 == 'foo' is false (unlike PHP 7's true)."
+    },
+    {
+      "id": "php-h-002",
+      "text": "In PHP 8.x, what does 0 == '0' evaluate to?",
+      "options": ["false", "true", "TypeError", "0"],
+      "correctIndex": 1,
+      "explanation": "'0' is a numeric string, so loose == converts it to 0 and returns true."
+    },
+    {
+      "id": "php-h-003",
+      "text": "In PHP 8.x, what does 42 == '42px' evaluate to?",
+      "options": ["true", "false", "42", "TypeError"],
+      "correctIndex": 1,
+      "explanation": "In PHP 8.x, '42px' is non-numeric, so 42 == '42px' is false."
+    },
+    {
+      "id": "php-h-004",
+      "text": "In PHP 8.x, what does '0e123' == '0e456' evaluate to?",
+      "options": ["false", "true", "TypeError", "0"],
+      "correctIndex": 1,
+      "explanation": "Both strings are numeric scientific notation equal to 0.0, so loose == evaluates to true."
+    },
+    {
+      "id": "php-h-005",
+      "text": "What does empty('0') evaluate to in PHP 8.x?",
+      "options": ["false", "true", "null", "Error"],
+      "correctIndex": 1,
+      "explanation": "In PHP, both 0 and the string '0' are considered empty() === true."
+    },
+    {
+      "id": "php-h-006",
+      "text": "What does empty('0.0') evaluate to in PHP 8.x?",
+      "options": ["true", "false", "null", "Error"],
+      "correctIndex": 1,
+      "explanation": "Unlike '0', the string '0.0' is non-empty and truthy in PHP, so empty('0.0') is false."
+    },
+    {
+      "id": "php-h-007",
+      "text": "What does strpos('abcdef', 'a') == false evaluate to in PHP 8.x?",
+      "options": ["false", "true", "0", "TypeError"],
+      "correctIndex": 1,
+      "explanation": "strpos returns index 0, and 0 == false is true; always use === false instead."
+    },
+    {
+      "id": "php-h-008",
+      "text": "What does $a = [1, 2]; $b = $a; $b[] = 3; leave in count($a) in PHP 8.x?",
+      "options": ["3", "2", "1", "Error"],
+      "correctIndex": 1,
+      "explanation": "PHP arrays use copy-on-write value semantics, so mutating $b does not mutate $a."
+    },
+    {
+      "id": "php-h-009",
+      "text": "In PHP 8.x, what happens after:\n$a = ['x']; foreach ($a as &$v) {}\n$v = 'y'; print_r($a);",
+      "options": ["['x']", "['y']", "['x', 'y']", "Notice error"],
+      "correctIndex": 1,
+      "explanation": "$v remains a reference to $a[0] after foreach ends unless unset($v) is called."
+    },
+    {
+      "id": "php-h-010",
+      "text": "What does $x = true ? 1 : false ? 2 : 3; evaluate to in PHP 8.x?",
+      "options": ["1", "2", "Fatal Compile Error", "3"],
+      "correctIndex": 2,
+      "explanation": "PHP 8.0+ forbids unparenthesized nested ternary operators with a fatal compile error."
+    },
+    {
+      "id": "php-h-011",
+      "text": "What does match (true) { 1 => 'a', default => 'b' } return in PHP 8.x?",
+      "options": ["'a'", "'b'", "UnhandledMatchError", "true"],
+      "correctIndex": 1,
+      "explanation": "match uses strict === comparison, and true === 1 is false, so default ('b') matches."
+    },
+    {
+      "id": "php-h-012",
+      "text": "What happens in PHP 8.x when an object's ?-> null-safe chain has a method call with side effects after null: $nullObj?->doSomething(sideEffect())?",
+      "options": ["sideEffect() still runs", "Short-circuiting skips evaluating sideEffect() completely", "Throws Error", "sideEffect() runs twice"],
+      "correctIndex": 1,
+      "explanation": "PHP 8's ?-> short-circuits the entire chain and does not evaluate arguments to skipped calls."
+    },
+    {
+      "id": "php-h-013",
+      "text": "What does [1 => 'a', '1' => 'b', true => 'c'] contain in PHP 8.x?",
+      "options": ["3 elements", "1 element: [1 => 'c']", "2 elements", "TypeError"],
+      "correctIndex": 1,
+      "explanation": "Array keys '1' and true both cast to integer key 1, overwriting each other."
+    },
+    {
+      "id": "php-h-014",
+      "text": "In PHP 8.1+, what happens when you cast float 1.9 to an array key: $a[1.9] = 'x'?",
+      "options": ["Key is '1.9'", "Key is truncated to integer 1 (with a deprecation notice in 8.1+)", "Key is rounded to 2", "TypeError"],
+      "correctIndex": 1,
+      "explanation": "Float keys truncate toward zero to int 1, and PHP 8.1+ emits a deprecation warning on implicit precision loss."
+    },
+    {
+      "id": "php-h-015",
+      "text": "In PHP 8.x, what does $a = null; ++$a; leave in $a?",
+      "options": ["null", "1", "0", "TypeError"],
+      "correctIndex": 1,
+      "explanation": "Incrementing null in PHP yields 1 (whereas --$a leaves null unchanged)."
+    },
+    {
+      "id": "php-h-016",
+      "text": "In PHP 8.x, what does $s = 'a'; ++$s; produce?",
+      "options": ["1", "'b'", "'a1'", "TypeError"],
+      "correctIndex": 1,
+      "explanation": "PHP supports Perl-style alphanumeric string increment, turning 'a' into 'b'."
+    },
+    {
+      "id": "php-h-017",
+      "text": "What does (int) '010' vs intval('010', 0) return in PHP 8.x?",
+      "options": ["10 and 10", "10 and 8", "8 and 8", "8 and 10"],
+      "correctIndex": 1,
+      "explanation": "(int) '010' parses base 10 (10), whereas intval('010', 0) detects leading 0 as octal (8)."
+    },
+    {
+      "id": "php-h-018",
+      "text": "What does array_is_list([0 => 'a', 2 => 'b']) return in PHP 8.1+?",
+      "options": ["true", "false", "null", "Error"],
+      "correctIndex": 1,
+      "explanation": "array_is_list() requires consecutive integer keys 0..n-1, so skipping key 1 returns false."
+    },
+    {
+      "id": "php-h-019",
+      "text": "What does json_encode([0 => 'a', 2 => 'b']) produce in PHP 8.x?",
+      "options": ["'[\"a\",\"b\"]'", "'{\"0\":\"a\",\"2\":\"b\"}'", "'[\"a\",null,\"b\"]'", "false"],
+      "correctIndex": 1,
+      "explanation": "Non-sequential integer keys cause json_encode() to serialize the array as a JSON object."
+    },
+    {
+      "id": "php-h-020",
+      "text": "In PHP 8.x, can a subclass widen a method's return type from ?string to string?",
+      "options": ["No, never", "Yes, return types are covariant (can narrow, e.g., ?string -> string)", "Only for static methods", "Only in interfaces"],
+      "correctIndex": 1,
+      "explanation": "PHP supports return type covariance, allowing a child method to return a more specific type like string instead of ?string."
+    },
+    {
+      "id": "php-h-021",
+      "text": "In PHP 8.x, can a subclass accept a broader parameter type (e.g., string|int instead of string)?",
+      "options": ["No, fatal error", "Yes, parameter types are contravariant", "Only if abstract", "Only with strict_types=0"],
+      "correctIndex": 1,
+      "explanation": "PHP supports parameter type contravariance, allowing overriding methods to widen parameter types."
+    },
+    {
+      "id": "php-h-022",
+      "text": "In PHP 8.1+, what does the never return type signify on a function?",
+      "options": ["Returns null", "The function never returns normally (it always throws or calls exit/infinite loop)", "Returns void", "Cannot be called"],
+      "correctIndex": 1,
+      "explanation": "never is a bottom return type indicating the function terminates execution or throws."
+    },
+    {
+      "id": "php-h-023",
+      "text": "In PHP 8.2+, what does readonly class Foo {} enforce?",
+      "options": ["Foo cannot be instantiated", "All declared properties on Foo are implicitly readonly (and dynamic properties are forbidden)", "Foo has no methods", "Foo is final"],
+      "correctIndex": 1,
+      "explanation": "Marking a class readonly makes all its instance properties readonly and disallows untyped/dynamic properties."
+    },
+    {
+      "id": "php-h-024",
+      "text": "What happens in PHP 8.2+ when setting an undeclared dynamic property on a standard class without #[\\AllowDynamicProperties]?",
+      "options": ["Silent no-op", "Emits a deprecation notice", "Fatal Error immediately", "Creates a static property"],
+      "correctIndex": 1,
+      "explanation": "PHP 8.2 deprecated dynamic properties on classes unless #[\\AllowDynamicProperties] or stdClass is used."
+    },
+    {
+      "id": "php-h-025",
+      "text": "What does new class($x) { ... } create in PHP 8.x?",
+      "options": ["A closure", "An anonymous class instance", "A trait", "A namespace"],
+      "correctIndex": 1,
+      "explanation": "new class(...) { ... } instantiates an unnamed one-off class."
+    },
+    {
+      "id": "php-h-026",
+      "text": "In PHP 8.x, what does $obj1 == $obj2 vs $obj1 === $obj2 compare for two instances of the same class?",
+      "options": ["Both compare identity", "== compares property values; === compares whether both refer to the exact same instance", "== compares class names only", "=== compares properties"],
+      "correctIndex": 1,
+      "explanation": "== compares class and property values recursively, while === checks object identity."
+    },
+    {
+      "id": "php-h-027",
+      "text": "What does fn($x) => $x++ do to an outer $x in PHP 8.x?",
+      "options": ["Increments outer $x", "Does not modify outer $x because arrow functions capture by value", "Throws Error", "Sets outer $x to null"],
+      "correctIndex": 1,
+      "explanation": "Arrow functions bind outer variables by value, so changes inside do not affect the outer scope."
+    },
+    {
+      "id": "php-h-028",
+      "text": "What does try { return 1; } finally { return 2; } return in PHP 8.x?",
+      "options": ["1", "2", "3", "Fatal error"],
+      "correctIndex": 1,
+      "explanation": "A return inside finally overrides any pending return value from try or catch."
+    },
+    {
+      "id": "php-h-029",
+      "text": "What does strlen(\"\") vs count([]) vs count(null) do in PHP 8.x?",
+      "options": ["count(null) returns 0", "count(null) throws TypeError in PHP 8.x", "count(null) returns 1", "strlen(\"\") throws TypeError"],
+      "correctIndex": 1,
+      "explanation": "In PHP 8.0+, passing a non-Countable like null to count() throws a TypeError."
+    },
+    {
+      "id": "php-h-030",
+      "text": "What does implode(',', ['a', 'b']) vs implode(['a', 'b'], ',') do in PHP 8.x?",
+      "options": ["Both work identically", "Passing the array first is removed in PHP 8.x and throws TypeError", "Both throw TypeError", "Returns 'ab'"],
+      "correctIndex": 1,
+      "explanation": "PHP 8.0 removed the legacy reversed parameter order for implode()."
+    },
+    {
+      "id": "php-h-031",
+      "text": "In PHP 8.x, what does '10' + '20' evaluate to?",
+      "options": ["'1020'", "30", "TypeError", "'30'"],
+      "correctIndex": 1,
+      "explanation": "The + operator always performs numeric addition in PHP (dot . is for string concatenation)."
+    },
+    {
+      "id": "php-h-032",
+      "text": "In PHP 8.x, what does '10abc' + 5 do?",
+      "options": ["15 silently", "15 with a Warning about non-well-formed numeric value", "Throws TypeError in PHP 8.0+", "'10abc5'"],
+      "correctIndex": 2,
+      "explanation": "PHP 8.0+ throws a TypeError when arithmetic operands are non-numeric strings like '10abc' (though leading-numeric '10 abc' warns and evaluates)."
+    },
+    {
+      "id": "php-h-033",
+      "text": "What does array_merge([0 => 'a'], [0 => 'b']) return in PHP 8.x?",
+      "options": ["[0 => 'b']", "[0 => 'a', 1 => 'b']", "[0 => 'a']", "Error"],
+      "correctIndex": 1,
+      "explanation": "array_merge() renumbers integer keys rather than overwriting them (unlike string keys)."
+    },
+    {
+      "id": "php-h-034",
+      "text": "What does [0 => 'a'] + [0 => 'b'] return in PHP 8.x?",
+      "options": ["[0 => 'a', 1 => 'b']", "[0 => 'a']", "[0 => 'b']", "Error"],
+      "correctIndex": 1,
+      "explanation": "The + operator preserves the left-hand element for matching integer or string keys."
+    },
+    {
+      "id": "php-h-035",
+      "text": "What does (bool) 'false' evaluate to in PHP 8.x?",
+      "options": ["false", "true", "null", "Error"],
+      "correctIndex": 1,
+      "explanation": "Any non-empty string other than '0' casts to boolean true."
+    },
+    {
+      "id": "php-h-036",
+      "text": "In PHP 8.x, what does $a ?? $b ?? $c evaluate to when $a = null, $b = false, $c = 'ok'?",
+      "options": ["null", "false", "'ok'", "true"],
+      "correctIndex": 1,
+      "explanation": "?? only skips null/unset; false is non-null, so ?? returns false."
+    },
+    {
+      "id": "php-h-037",
+      "text": "In PHP 8.x, what does $a ?: $c evaluate to when $a = false, $c = 'ok'?",
+      "options": ["false", "'ok'", "null", "Error"],
+      "correctIndex": 1,
+      "explanation": "The Elvis operator ?: tests truthiness, so falsy false falls back to 'ok'."
+    },
+    {
+      "id": "php-h-038",
+      "text": "What does Fiber::suspend() allow in PHP 8.1+?",
+      "options": ["Multi-core OS threads", "Lightweight cooperative multitasking by pausing and resuming a call stack", "Killing the PHP process", "Garbage collection"],
+      "correctIndex": 1,
+      "explanation": "Fibers provide interruptible, resumable execution stacks for cooperative concurrency."
+    },
+    {
+      "id": "php-h-039",
+      "text": "In PHP 8.x, what is a First-Class Callable syntax: $fn = strlen(...);?",
+      "options": ["Calls strlen with no args", "Creates a Closure wrapping strlen", "SyntaxError", "Returns null"],
+      "correctIndex": 1,
+      "explanation": "PHP 8.1 introduced func(...) syntax to create Closure objects directly from callables."
+    },
+    {
+      "id": "php-h-040",
+      "text": "What does array_map(null, [1, 2], ['a', 'b']) return in PHP 8.x?",
+      "options": ["Throws TypeError", "[[1, 'a'], [2, 'b']] (zips the arrays)", "[1, 2, 'a', 'b']", "null"],
+      "correctIndex": 1,
+      "explanation": "Passing null as the callback to array_map() zips multiple arrays into tuples."
+    },
+    {
+      "id": "php-h-041",
+      "text": "What does WeakMap in PHP 8.x allow that an ordinary array cannot?",
+      "options": ["String keys only", "Using objects as keys without preventing garbage collection of those objects", "Sorting keys automatically", "Serializing closures"],
+      "correctIndex": 1,
+      "explanation": "WeakMap maps object keys to values while holding weak references to the key objects."
+    },
+    {
+      "id": "php-h-042",
+      "text": "In PHP 8.x, what does $a = 1; $b = &$a; unset($a); leave in $b?",
+      "options": ["null", "1", "Undefined variable", "ReferenceError"],
+      "correctIndex": 1,
+      "explanation": "unset($a) breaks only the symbol $a's binding to the zval; $b still holds 1."
+    },
+    {
+      "id": "php-h-043",
+      "text": "What does count(new stdClass()) do in PHP 8.x?",
+      "options": ["Returns 0", "Returns 1", "Throws TypeError", "Returns null"],
+      "correctIndex": 2,
+      "explanation": "stdClass does not implement Countable, so count() throws TypeError in PHP 8.x."
+    },
+    {
+      "id": "php-h-044",
+      "text": "In PHP 8.1+, what does enum Suit: string { case Hearts = 'H'; } forbid?",
+      "options": ["Methods on Suit", "Cloning or instantiating enum cases with new", "Implementing interfaces on Suit", "Using match on Suit"],
+      "correctIndex": 1,
+      "explanation": "Enum cases are singleton instances and cannot be instantiated with new or cloned."
+    },
+    {
+      "id": "php-h-045",
+      "text": "What does in_array('0', [0, 1]) vs in_array('0', [0, 1], true) return in PHP 8.x?",
+      "options": ["true and false", "true and true", "false and false", "false and true"],
+      "correctIndex": 0,
+      "explanation": "Without strict=true, in_array uses == ('0' == 0 is true); with strict=true, it uses === (false)."
+    },
+    {
+      "id": "php-h-046",
+      "text": "What does ['a' => 1, 'b' => 2] === ['b' => 2, 'a' => 1] evaluate to in PHP 8.x?",
+      "options": ["true", "false", "Error", "null"],
+      "correctIndex": 1,
+      "explanation": "Array === requires identical keys, types, AND the exact same key order."
+    },
+    {
+      "id": "php-h-047",
+      "text": "What does ['a' => 1, 'b' => 2] == ['b' => 2, 'a' => 1] evaluate to in PHP 8.x?",
+      "options": ["false", "true", "Error", "null"],
+      "correctIndex": 1,
+      "explanation": "Array == ignores key order and compares key/value pairs loosely."
+    },
+    {
+      "id": "php-h-048",
+      "text": "What does declare(strict_types=1); affect when calling a function defined in ANOTHER file?",
+      "options": ["The other file's internal calls", "Only calls made inside the file containing declare(strict_types=1)", "All files in the project", "Nothing across files"],
+      "correctIndex": 1,
+      "explanation": "strict_types is per-file and applies to function calls originating from that file."
+    },
+    {
+      "id": "php-h-049",
+      "text": "In PHP 8.x, what does $x = 1; echo $x++ + ++$x; output?",
+      "options": ["3", "4", "2", "5"],
+      "correctIndex": 1,
+      "explanation": "$x++ evaluates to 1 (leaving $x = 2), then ++$x increments to 3, and 1 + 3 = 4."
+    },
+    {
+      "id": "php-h-050",
+      "text": "What does #[Attribute] on a class in PHP 8.x declare?",
+      "options": ["A DocBlock comment", "A custom native metadata attribute class", "A trait", "A global constant"],
+      "correctIndex": 1,
+      "explanation": "PHP 8.0 introduced #[Attribute] to define structured native metadata attributes."
+    }
+  ]
+}

@@ -1,0 +1,354 @@
+{
+  "questions": [
+    {
+      "id": "html-e-001",
+      "text": "Which HTML declaration tells the browser to render a document in HTML5 standards mode?",
+      "options": ["<!DOCTYPE html5>", "<!DOCTYPE html>", "<html version=\"5\">", "<meta charset=\"html5\">"],
+      "correctIndex": 1,
+      "explanation": "<!DOCTYPE html> is the standard HTML5 document type declaration."
+    },
+    {
+      "id": "html-e-002",
+      "text": "Which HTML element contains metadata such as <title> and <meta> rather than visible page content?",
+      "options": ["<body>", "<header>", "<head>", "<section>"],
+      "correctIndex": 2,
+      "explanation": "The <head> element holds document metadata, stylesheets, and the page title."
+    },
+    {
+      "id": "html-e-003",
+      "text": "Which HTML tag creates a hyperlink?",
+      "options": ["<link>", "<a>", "<href>", "<url>"],
+      "correctIndex": 1,
+      "explanation": "The <a> (anchor) element creates hyperlinks using its href attribute."
+    },
+    {
+      "id": "html-e-004",
+      "text": "Which attribute on <a> specifies the destination URL?",
+      "options": ["src", "href", "link", "target"],
+      "correctIndex": 1,
+      "explanation": "The href attribute defines the URL that the anchor links to."
+    },
+    {
+      "id": "html-e-005",
+      "text": "Which HTML tag embeds an image?",
+      "options": ["<picture>", "<image>", "<img>", "<photo>"],
+      "correctIndex": 2,
+      "explanation": "The <img> element embeds an image using its src attribute."
+    },
+    {
+      "id": "html-e-006",
+      "text": "Which attribute on <img> provides alternative text for screen readers and broken images?",
+      "options": ["title", "alt", "label", "caption"],
+      "correctIndex": 1,
+      "explanation": "The alt attribute supplies accessible alternative text for images."
+    },
+    {
+      "id": "html-e-007",
+      "text": "Which HTML heading element represents the highest-level (most important) heading?",
+      "options": ["<h6>", "<h1>", "<head>", "<title>"],
+      "correctIndex": 1,
+      "explanation": "<h1> is the top-level section heading in HTML, down to <h6>."
+    },
+    {
+      "id": "html-e-008",
+      "text": "Which HTML element creates an unordered (bulleted) list?",
+      "options": ["<ol>", "<ul>", "<li>", "<dl>"],
+      "correctIndex": 1,
+      "explanation": "<ul> defines an unordered list containing <li> items."
+    },
+    {
+      "id": "html-e-009",
+      "text": "Which HTML element creates an ordered (numbered) list?",
+      "options": ["<ul>", "<ol>", "<nl>", "<list>"],
+      "correctIndex": 1,
+      "explanation": "<ol> defines an ordered list of <li> items."
+    },
+    {
+      "id": "html-e-010",
+      "text": "Which HTML element represents a paragraph of text?",
+      "options": ["<para>", "<p>", "<text>", "<pg>"],
+      "correctIndex": 1,
+      "explanation": "The <p> element defines a paragraph."
+    },
+    {
+      "id": "html-e-011",
+      "text": "Which HTML element inserts a single line break?",
+      "options": ["<lb>", "<break>", "<br>", "<hr>"],
+      "correctIndex": 2,
+      "explanation": "<br> inserts a line break within text."
+    },
+    {
+      "id": "html-e-012",
+      "text": "Which HTML element represents a thematic break (horizontal rule)?",
+      "options": ["<line>", "<hr>", "<br>", "<rule>"],
+      "correctIndex": 1,
+      "explanation": "<hr> represents a thematic break between paragraph-level elements."
+    },
+    {
+      "id": "html-e-013",
+      "text": "Which HTML element defines a table row?",
+      "options": ["<td>", "<th>", "<tr>", "<table>"],
+      "correctIndex": 2,
+      "explanation": "<tr> defines a row of cells inside an HTML table."
+    },
+    {
+      "id": "html-e-014",
+      "text": "Which HTML element defines a header cell in a table?",
+      "options": ["<td>", "<th>", "<tr>", "<thead>"],
+      "correctIndex": 1,
+      "explanation": "<th> represents a table header cell."
+    },
+    {
+      "id": "html-e-015",
+      "text": "Which semantic HTML element wraps the primary navigation links of a page?",
+      "options": ["<menu>", "<nav>", "<links>", "<aside>"],
+      "correctIndex": 1,
+      "explanation": "<nav> identifies a section containing major navigation links."
+    },
+    {
+      "id": "html-e-016",
+      "text": "Which semantic HTML element represents the dominant, unique content of the document body?",
+      "options": ["<main>", "<section>", "<article>", "<div>"],
+      "correctIndex": 0,
+      "explanation": "<main> wraps the primary content unique to the page."
+    },
+    {
+      "id": "html-e-017",
+      "text": "Which HTML element represents a self-contained composition such as a blog post?",
+      "options": ["<aside>", "<article>", "<span>", "<nav>"],
+      "correctIndex": 1,
+      "explanation": "<article> represents independent, self-contained content."
+    },
+    {
+      "id": "html-e-018",
+      "text": "Which HTML element associates a text caption with a form control?",
+      "options": ["<caption>", "<label>", "<legend>", "<hint>"],
+      "correctIndex": 1,
+      "explanation": "<label> binds an accessible label to a form input via for/id or nesting."
+    },
+    {
+      "id": "html-e-019",
+      "text": "Which <input> type masks typed characters for sensitive entry?",
+      "options": ["text", "hidden", "password", "secret"],
+      "correctIndex": 2,
+      "explanation": "type=\"password\" obscures user input on screen."
+    },
+    {
+      "id": "html-e-020",
+      "text": "Which attribute makes a form input mandatory before submission?",
+      "options": ["mandatory", "required", "validate", "needed"],
+      "correctIndex": 1,
+      "explanation": "The boolean required attribute enforces non-empty form validation."
+    },
+    {
+      "id": "html-e-021",
+      "text": "Which HTML element is a generic inline container with no semantic meaning?",
+      "options": ["<div>", "<span>", "<section>", "<p>"],
+      "correctIndex": 1,
+      "explanation": "<span> is a generic inline container, whereas <div> is a block-level container."
+    },
+    {
+      "id": "html-e-022",
+      "text": "Which HTML element links an external CSS stylesheet inside <head>?",
+      "options": ["<style src=\"...\">", "<link rel=\"stylesheet\" href=\"...\">", "<css href=\"...\">", "<import href=\"...\">"],
+      "correctIndex": 1,
+      "explanation": "<link rel=\"stylesheet\" href=\"...\"> attaches an external CSS file."
+    },
+    {
+      "id": "html-e-023",
+      "text": "Which CSS property changes the text color of an element?",
+      "options": ["text-color", "font-color", "color", "foreground"],
+      "correctIndex": 2,
+      "explanation": "The color property sets the foreground text color."
+    },
+    {
+      "id": "html-e-024",
+      "text": "Which CSS property sets the background color of an element?",
+      "options": ["bgcolor", "background-color", "fill", "surface-color"],
+      "correctIndex": 1,
+      "explanation": "background-color fills the background behind content and padding."
+    },
+    {
+      "id": "html-e-025",
+      "text": "Which CSS property controls the size of text?",
+      "options": ["text-size", "font-size", "size", "font-height"],
+      "correctIndex": 1,
+      "explanation": "font-size sets the height of the font."
+    },
+    {
+      "id": "html-e-026",
+      "text": "Which CSS property makes text bold?",
+      "options": ["font-style: bold", "font-weight: bold", "text-weight: bold", "text-style: bold"],
+      "correctIndex": 1,
+      "explanation": "font-weight controls boldness (e.g., bold or 700)."
+    },
+    {
+      "id": "html-e-027",
+      "text": "Which CSS selector targets elements with class=\"card\"?",
+      "options": ["#card", ".card", "*card", "@card"],
+      "correctIndex": 1,
+      "explanation": "A leading dot (.) selects elements by class name."
+    },
+    {
+      "id": "html-e-028",
+      "text": "Which CSS selector targets the element with id=\"header\"?",
+      "options": [".header", "#header", "$header", "@header"],
+      "correctIndex": 1,
+      "explanation": "A leading hash (#) selects an element by its id."
+    },
+    {
+      "id": "html-e-029",
+      "text": "Which CSS selector matches every element in the document?",
+      "options": ["all", "*", "body *", "root"],
+      "correctIndex": 1,
+      "explanation": "The universal selector * matches all elements."
+    },
+    {
+      "id": "html-e-030",
+      "text": "Which CSS property controls space outside an element's border?",
+      "options": ["padding", "margin", "spacing", "border-gap"],
+      "correctIndex": 1,
+      "explanation": "margin creates outer space around an element's border."
+    },
+    {
+      "id": "html-e-031",
+      "text": "Which CSS property controls space between an element's content and its border?",
+      "options": ["margin", "padding", "inset", "gutter"],
+      "correctIndex": 1,
+      "explanation": "padding adds inner space between the content box and the border."
+    },
+    {
+      "id": "html-e-032",
+      "text": "Which CSS property rounds the corners of an element's border?",
+      "options": ["corner-radius", "border-curve", "border-radius", "round"],
+      "correctIndex": 2,
+      "explanation": "border-radius rounds the corners of an element's outer border edge."
+    },
+    {
+      "id": "html-e-033",
+      "text": "Which CSS declaration turns an element into a flex container?",
+      "options": ["flex: true", "display: flex", "position: flex", "layout: flex"],
+      "correctIndex": 1,
+      "explanation": "display: flex enables Flexbox layout for direct children."
+    },
+    {
+      "id": "html-e-034",
+      "text": "Which CSS declaration turns an element into a CSS Grid container?",
+      "options": ["display: grid", "grid: auto", "layout: grid", "position: grid"],
+      "correctIndex": 0,
+      "explanation": "display: grid establishes a grid formatting context."
+    },
+    {
+      "id": "html-e-035",
+      "text": "Which CSS property removes underlines from <a> links?",
+      "options": ["font-decoration: none", "text-decoration: none", "underline: none", "link-style: none"],
+      "correctIndex": 1,
+      "explanation": "text-decoration: none removes the default underline on links."
+    },
+    {
+      "id": "html-e-036",
+      "text": "Which CSS property aligns inline text horizontally inside a block element?",
+      "options": ["align", "text-align", "horizontal-align", "justify"],
+      "correctIndex": 1,
+      "explanation": "text-align controls horizontal alignment of inline content."
+    },
+    {
+      "id": "html-e-037",
+      "text": "Which CSS pseudo-class applies styles when a user points a cursor over an element?",
+      "options": [":focus", ":hover", ":active", ":visited"],
+      "correctIndex": 1,
+      "explanation": ":hover matches when the pointer hovers over an element."
+    },
+    {
+      "id": "html-e-038",
+      "text": "Which CSS property hides an element and removes it from the layout flow completely?",
+      "options": ["visibility: hidden", "opacity: 0", "display: none", "hidden: true"],
+      "correctIndex": 2,
+      "explanation": "display: none removes the element from visual rendering and layout space."
+    },
+    {
+      "id": "html-e-039",
+      "text": "Which CSS unit represents a percentage of the viewport height?",
+      "options": ["vw", "vh", "em", "rem"],
+      "correctIndex": 1,
+      "explanation": "1vh equals 1% of the viewport's height."
+    },
+    {
+      "id": "html-e-040",
+      "text": "Which CSS unit is relative to the root <html> element's font size?",
+      "options": ["em", "rem", "px", "%"],
+      "correctIndex": 1,
+      "explanation": "rem (root em) scales relative to the root element's font-size."
+    },
+    {
+      "id": "html-e-041",
+      "text": "Which HTML element groups related <input> controls inside a form?",
+      "options": ["<group>", "<fieldset>", "<section>", "<formset>"],
+      "correctIndex": 1,
+      "explanation": "<fieldset> groups related form controls, optionally titled by <legend>."
+    },
+    {
+      "id": "html-e-042",
+      "text": "Which HTML attribute on <html> declares the document's primary language for accessibility?",
+      "options": ["locale", "lang", "xml:lang-only", "charset"],
+      "correctIndex": 1,
+      "explanation": "The lang attribute (e.g., lang=\"en\") helps screen readers choose pronunciation rules."
+    },
+    {
+      "id": "html-e-043",
+      "text": "Which <meta> tag sets the character encoding to UTF-8 in HTML5?",
+      "options": ["<meta encoding=\"UTF-8\">", "<meta charset=\"UTF-8\">", "<meta utf=\"8\">", "<charset value=\"UTF-8\">"],
+      "correctIndex": 1,
+      "explanation": "<meta charset=\"UTF-8\"> declares UTF-8 character encoding."
+    },
+    {
+      "id": "html-e-044",
+      "text": "Which HTML element creates a multi-line text input box?",
+      "options": ["<input type=\"multiline\">", "<textarea>", "<textbox>", "<memo>"],
+      "correctIndex": 1,
+      "explanation": "<textarea> renders a multi-line plain-text editing control."
+    },
+    {
+      "id": "html-e-045",
+      "text": "Which HTML element creates a dropdown selection list?",
+      "options": ["<dropdown>", "<list>", "<select>", "<optionlist>"],
+      "correctIndex": 2,
+      "explanation": "<select> creates a dropdown menu containing <option> elements."
+    },
+    {
+      "id": "html-e-046",
+      "text": "Which CSS property controls the order of overlapping positioned elements?",
+      "options": ["layer", "stack-order", "z-index", "depth"],
+      "correctIndex": 2,
+      "explanation": "z-index specifies the stack level of positioned elements."
+    },
+    {
+      "id": "html-e-047",
+      "text": "Which CSS property sets the cursor shape when hovering over an element?",
+      "options": ["pointer", "mouse", "cursor", "hover-icon"],
+      "correctIndex": 2,
+      "explanation": "cursor (e.g., cursor: pointer) sets the mouse cursor style."
+    },
+    {
+      "id": "html-e-048",
+      "text": "Which CSS property controls what happens when content overflows an element's box?",
+      "options": ["clip", "overflow", "scroll-mode", "wrap"],
+      "correctIndex": 1,
+      "explanation": "overflow (visible, hidden, scroll, auto) controls overflow behavior."
+    },
+    {
+      "id": "html-e-049",
+      "text": "Which HTML attribute opens a link in a new browsing context (tab/window)?",
+      "options": ["rel=\"new\"", "target=\"_blank\"", "open=\"tab\"", "window=\"new\""],
+      "correctIndex": 1,
+      "explanation": "target=\"_blank\" instructs the browser to open the link in a new tab or window."
+    },
+    {
+      "id": "html-e-050",
+      "text": "Which CSS comment syntax is valid?",
+      "options": ["// comment", "<!-- comment -->", "/* comment */", "# comment"],
+      "correctIndex": 2,
+      "explanation": "CSS only supports /* ... */ comments."
+    }
+  ]
+}

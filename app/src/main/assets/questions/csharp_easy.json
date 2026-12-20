@@ -1,0 +1,354 @@
+{
+  "questions": [
+    {
+      "id": "cs-e-001",
+      "text": "Which keyword declares an immutable constant evaluated at compile time in C# 12?",
+      "options": ["readonly", "const", "final", "static"],
+      "correctIndex": 1,
+      "explanation": "const declares a compile-time constant in C#."
+    },
+    {
+      "id": "cs-e-002",
+      "text": "Which type represents a 32-bit signed integer in C#?",
+      "options": ["int", "long", "short", "byte"],
+      "correctIndex": 0,
+      "explanation": "int (System.Int32) is a 32-bit signed integer."
+    },
+    {
+      "id": "cs-e-003",
+      "text": "Which keyword lets the compiler infer the local variable's type from its initializer in C# 12?",
+      "options": ["auto", "let", "var", "dynamic"],
+      "correctIndex": 2,
+      "explanation": "var instructs the C# compiler to infer the static type at compile time."
+    },
+    {
+      "id": "cs-e-004",
+      "text": "Which method prints a line of text to the console in .NET 8?",
+      "options": ["System.out.println()", "Console.WriteLine()", "print()", "Console.Echo()"],
+      "correctIndex": 1,
+      "explanation": "Console.WriteLine() writes text followed by a newline to standard output."
+    },
+    {
+      "id": "cs-e-005",
+      "text": "Which symbol prefixes an interpolated string in C# 12, such as $\"Hi {name}\"?",
+      "options": ["@", "$", "#", "%"],
+      "correctIndex": 1,
+      "explanation": "The $ prefix enables string interpolation with {expression} placeholders."
+    },
+    {
+      "id": "cs-e-006",
+      "text": "Which keyword defines a class in C#?",
+      "options": ["struct", "class", "type", "object"],
+      "correctIndex": 1,
+      "explanation": "The class keyword declares a reference-type class."
+    },
+    {
+      "id": "cs-e-007",
+      "text": "Which keyword defines a value-type structure in C#?",
+      "options": ["class", "value", "struct", "record"],
+      "correctIndex": 2,
+      "explanation": "struct defines a value type in C#."
+    },
+    {
+      "id": "cs-e-008",
+      "text": "Which access modifier makes a member accessible only within the same class or struct?",
+      "options": ["public", "internal", "protected", "private"],
+      "correctIndex": 3,
+      "explanation": "private restricts access to the containing type."
+    },
+    {
+      "id": "cs-e-009",
+      "text": "Which access modifier restricts access to the current assembly in .NET 8?",
+      "options": ["private", "protected", "internal", "public"],
+      "correctIndex": 2,
+      "explanation": "internal members are accessible anywhere within the same compiled assembly."
+    },
+    {
+      "id": "cs-e-010",
+      "text": "Which property returns the number of characters in a C# string?",
+      "options": ["Size", "Count()", "Length", "Len"],
+      "correctIndex": 2,
+      "explanation": "string.Length returns the number of UTF-16 code units (char) in the string."
+    },
+    {
+      "id": "cs-e-011",
+      "text": "Which generic collection in System.Collections.Generic stores a dynamically sized list?",
+      "options": ["Array<T>", "List<T>", "Vector<T>", "Seq<T>"],
+      "correctIndex": 1,
+      "explanation": "List<T> is the standard generic resizable list in .NET 8."
+    },
+    {
+      "id": "cs-e-012",
+      "text": "Which generic collection stores key-value pairs in .NET 8?",
+      "options": ["Map<K, V>", "Hash<K, V>", "Dictionary<TKey, TValue>", "Dict<K, V>"],
+      "correctIndex": 2,
+      "explanation": "Dictionary<TKey, TValue> provides fast hash-based key-value lookup."
+    },
+    {
+      "id": "cs-e-013",
+      "text": "Which loop iterates over every element in an IEnumerable collection in C#?",
+      "options": ["for...in", "foreach", "each", "while...in"],
+      "correctIndex": 1,
+      "explanation": "foreach (var item in collection) iterates over each element."
+    },
+    {
+      "id": "cs-e-014",
+      "text": "Which keyword indicates a method does not return a value in C#?",
+      "options": ["null", "none", "void", "unit"],
+      "correctIndex": 2,
+      "explanation": "void specifies that a method returns no value."
+    },
+    {
+      "id": "cs-e-015",
+      "text": "Which keyword inside an instance method refers to the current object?",
+      "options": ["self", "me", "this", "current"],
+      "correctIndex": 2,
+      "explanation": "this refers to the current instance of the class or struct."
+    },
+    {
+      "id": "cs-e-016",
+      "text": "Which keyword calls a base class constructor or member from a derived class?",
+      "options": ["super", "parent", "base", "root"],
+      "correctIndex": 2,
+      "explanation": "C# uses the base keyword to access base-class constructors and overridden members."
+    },
+    {
+      "id": "cs-e-017",
+      "text": "Which keyword prevents a C# class from being inherited?",
+      "options": ["final", "sealed", "closed", "static"],
+      "correctIndex": 1,
+      "explanation": "sealed prevents any other class from deriving from the class."
+    },
+    {
+      "id": "cs-e-018",
+      "text": "Which keyword allows a base class method to be overridden in a derived class?",
+      "options": ["open", "virtual", "overridable", "dynamic"],
+      "correctIndex": 1,
+      "explanation": "A base method must be marked virtual (or abstract/override) to be overridden."
+    },
+    {
+      "id": "cs-e-019",
+      "text": "Which keyword is required on a derived-class method that replaces a base virtual method?",
+      "options": ["replaces", "override", "new_impl", "virtual"],
+      "correctIndex": 1,
+      "explanation": "Derived classes explicitly declare override when overriding a virtual method."
+    },
+    {
+      "id": "cs-e-020",
+      "text": "Which statement ensures an IDisposable resource is disposed when leaving scope?",
+      "options": ["with", "using", "defer", "finally_only"],
+      "correctIndex": 1,
+      "explanation": "using automatically calls Dispose() at the end of the scope or block."
+    },
+    {
+      "id": "cs-e-021",
+      "text": "Which operator returns the left operand if non-null, otherwise the right operand in C#?",
+      "options": ["?:", "??", "?.", "!!"],
+      "correctIndex": 1,
+      "explanation": "The ?? null-coalescing operator provides a fallback when the left side is null."
+    },
+    {
+      "id": "cs-e-022",
+      "text": "Which operator safely accesses a member only if the receiver is non-null: user?.Name?",
+      "options": ["??", "?.", "?:", "->"],
+      "correctIndex": 1,
+      "explanation": "The null-conditional operator ?. evaluates to null instead of throwing NullReferenceException."
+    },
+    {
+      "id": "cs-e-023",
+      "text": "Which keyword marks a method as asynchronous so it can use await in C# 12?",
+      "options": ["suspend", "async", "coroutine", "task"],
+      "correctIndex": 1,
+      "explanation": "The async modifier enables the await operator inside a method."
+    },
+    {
+      "id": "cs-e-024",
+      "text": "Which return type represents an asynchronous operation that produces no result in .NET 8?",
+      "options": ["Future", "Promise", "Task", "VoidAsync"],
+      "correctIndex": 2,
+      "explanation": "Task represents an asynchronous operation with no return value (Task<T> for a value)."
+    },
+    {
+      "id": "cs-e-025",
+      "text": "Which keyword defines an interface in C#?",
+      "options": ["protocol", "trait", "interface", "abstract"],
+      "correctIndex": 2,
+      "explanation": "interface defines a contract of methods, properties, and events."
+    },
+    {
+      "id": "cs-e-026",
+      "text": "Which keyword defines a fixed set of named integral constants?",
+      "options": ["enum", "union", "constset", "flags"],
+      "correctIndex": 0,
+      "explanation": "enum defines a value type consisting of named constants."
+    },
+    {
+      "id": "cs-e-027",
+      "text": "Which namespace provides LINQ extension methods such as Where and Select?",
+      "options": ["System.Collections", "System.Linq", "System.Queries", "System.Text"],
+      "correctIndex": 1,
+      "explanation": "System.Linq contains the Enumerable extension methods for LINQ."
+    },
+    {
+      "id": "cs-e-028",
+      "text": "Which LINQ method filters elements based on a predicate?",
+      "options": ["Filter()", "Where()", "Select()", "Match()"],
+      "correctIndex": 1,
+      "explanation": "Where() projects only elements that satisfy the boolean predicate."
+    },
+    {
+      "id": "cs-e-029",
+      "text": "Which LINQ method transforms each element into a new form?",
+      "options": ["Map()", "Select()", "Transform()", "Project()"],
+      "correctIndex": 1,
+      "explanation": "Select() maps each element in a sequence to a new value."
+    },
+    {
+      "id": "cs-e-030",
+      "text": "Which block handles exceptions thrown in a try block in C#?",
+      "options": ["except", "catch", "rescue", "on_error"],
+      "correctIndex": 1,
+      "explanation": "try { ... } catch (Exception ex) { ... } handles exceptions in C#."
+    },
+    {
+      "id": "cs-e-031",
+      "text": "Which block always runs after try and catch in C#, even if an exception is thrown?",
+      "options": ["always", "finally", "ensure", "after"],
+      "correctIndex": 1,
+      "explanation": "finally executes cleanup code regardless of whether an exception occurred."
+    },
+    {
+      "id": "cs-e-032",
+      "text": "Which keyword creates a new instance of a class in C#?",
+      "options": ["alloc", "make", "new", "create"],
+      "correctIndex": 2,
+      "explanation": "new invokes a constructor to instantiate an object."
+    },
+    {
+      "id": "cs-e-033",
+      "text": "Which C# type stores true or false?",
+      "options": ["boolean", "bool", "bit", "flag"],
+      "correctIndex": 1,
+      "explanation": "bool (System.Boolean) holds true or false."
+    },
+    {
+      "id": "cs-e-034",
+      "text": "Which string prefix creates a verbatim string where backslashes are literal?",
+      "options": ["$", "@", "#", "&"],
+      "correctIndex": 1,
+      "explanation": "Verbatim strings (@\"C:\\path\") treat backslashes as literal characters."
+    },
+    {
+      "id": "cs-e-035",
+      "text": "Which keyword imports a namespace into a C# file?",
+      "options": ["import", "include", "using", "require"],
+      "correctIndex": 2,
+      "explanation": "using System; brings types from System into scope."
+    },
+    {
+      "id": "cs-e-036",
+      "text": "Which symbol separates a type from a base class or interface in C#?",
+      "options": ["extends", "implements", ":", "->"],
+      "correctIndex": 2,
+      "explanation": "C# uses a colon (class Dog : Animal, IWalkable) for inheritance and interfaces."
+    },
+    {
+      "id": "cs-e-037",
+      "text": "Which keyword exits a loop immediately in C#?",
+      "options": ["stop", "break", "exit", "continue"],
+      "correctIndex": 1,
+      "explanation": "break terminates the innermost enclosing loop or switch."
+    },
+    {
+      "id": "cs-e-038",
+      "text": "Which keyword skips to the next iteration of a loop in C#?",
+      "options": ["skip", "next", "continue", "pass"],
+      "correctIndex": 2,
+      "explanation": "continue jumps directly to the next iteration of the loop."
+    },
+    {
+      "id": "cs-e-039",
+      "text": "Which keyword creates a reference-type data model with value-based equality in C#?",
+      "options": ["dataclass", "record", "entity", "model"],
+      "correctIndex": 1,
+      "explanation": "record (C# 9+) generates value-based equality, ToString, and deconstruction."
+    },
+    {
+      "id": "cs-e-040",
+      "text": "What is the default value of an uninitialized int field in a C# class?",
+      "options": ["null", "0", "-1", "Undefined"],
+      "correctIndex": 1,
+      "explanation": "Numeric value-type fields default to 0."
+    },
+    {
+      "id": "cs-e-041",
+      "text": "What is the default value of an uninitialized string field in a C# class?",
+      "options": ["\"\"", "null", "\"null\"", "0"],
+      "correctIndex": 1,
+      "explanation": "Reference-type fields like string default to null."
+    },
+    {
+      "id": "cs-e-042",
+      "text": "Which property gets the number of elements in a C# array arr?",
+      "options": ["arr.Size", "arr.Count", "arr.Length", "arr.Len"],
+      "correctIndex": 2,
+      "explanation": "Arrays expose Length, while List<T> exposes Count."
+    },
+    {
+      "id": "cs-e-043",
+      "text": "Which property gets the number of elements in a List<T>?",
+      "options": ["Length", "Count", "Size", "Capacity"],
+      "correctIndex": 1,
+      "explanation": "List<T>.Count returns the number of elements currently in the list."
+    },
+    {
+      "id": "cs-e-044",
+      "text": "Which operator tests whether an object is compatible with a given type in C#?",
+      "options": ["instanceof", "is", "typeof", "as_type"],
+      "correctIndex": 1,
+      "explanation": "The is operator checks runtime type compatibility (and supports pattern matching)."
+    },
+    {
+      "id": "cs-e-045",
+      "text": "Which keyword defines an immutable property setter that can only be set during object initialization?",
+      "options": ["const", "init", "readonly", "final"],
+      "correctIndex": 1,
+      "explanation": "An init accessor allows setting a property only during construction or object initialization."
+    },
+    {
+      "id": "cs-e-046",
+      "text": "Which operator creates a lambda expression in C#?",
+      "options": ["->", "=>", "::", ":"],
+      "correctIndex": 1,
+      "explanation": "C# lambda expressions use =>, such as x => x * 2."
+    },
+    {
+      "id": "cs-e-047",
+      "text": "Which keyword passes an argument by reference and requires it to be initialized before the call?",
+      "options": ["out", "ref", "ptr", "var"],
+      "correctIndex": 1,
+      "explanation": "ref passes an already-initialized variable by reference."
+    },
+    {
+      "id": "cs-e-048",
+      "text": "Which keyword passes an argument by reference and requires the called method to assign it before returning?",
+      "options": ["ref", "out", "in", "val"],
+      "correctIndex": 1,
+      "explanation": "out parameters do not need prior initialization and must be assigned by the callee."
+    },
+    {
+      "id": "cs-e-049",
+      "text": "Which generic collection stores unique elements with O(1) average lookup in .NET 8?",
+      "options": ["List<T>", "HashSet<T>", "Queue<T>", "Stack<T>"],
+      "correctIndex": 1,
+      "explanation": "HashSet<T> stores a set of unique elements."
+    },
+    {
+      "id": "cs-e-050",
+      "text": "Which keyword defines a generic type constraint in C# 12?",
+      "options": ["extends", "where", "requires", "implements"],
+      "correctIndex": 1,
+      "explanation": "Generic constraints use where T : class / new() / interface."
+    }
+  ]
+}

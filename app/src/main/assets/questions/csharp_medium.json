@@ -1,0 +1,354 @@
+{
+  "questions": [
+    {
+      "id": "cs-m-001",
+      "text": "In C# 12 on .NET 8, what is the difference between a class and a struct when assigned to another variable?",
+      "options": ["Both copy references", "class copies the reference; struct copies the value", "struct copies the reference; class copies the value", "Both are always heap-allocated"],
+      "correctIndex": 1,
+      "explanation": "Classes are reference types (reference copied), whereas structs are value types (data copied)."
+    },
+    {
+      "id": "cs-m-002",
+      "text": "What does a positional record in C# 12 like public record Person(string Name, int Age); generate?",
+      "options": ["Mutable fields only", "Init-only properties, value-based Equals/GetHashCode, ToString, and Deconstruct", "A struct by default", "A singleton"],
+      "correctIndex": 1,
+      "explanation": "Positional records generate init-only properties, value equality, ToString, and a Deconstruct method."
+    },
+    {
+      "id": "cs-m-003",
+      "text": "What does the with expression do on a C# 12 record: var p2 = p1 with { Age = 30 };?",
+      "options": ["Mutates p1.Age to 30", "Creates a non-destructive copy of p1 with Age set to 30", "Deletes p1", "Compares p1 and p2"],
+      "correctIndex": 1,
+      "explanation": "with performs non-destructive mutation, cloning the record and updating the specified properties."
+    },
+    {
+      "id": "cs-m-004",
+      "text": "What is deferred execution in LINQ (System.Linq)?",
+      "options": ["Queries run on a background thread automatically", "Query operators like Where/Select do not execute until the sequence is enumerated", "Queries cache results forever", "Queries run at compile time"],
+      "correctIndex": 1,
+      "explanation": "Deferred LINQ queries build an iterator pipeline that executes only when iterated (e.g., foreach, ToList)."
+    },
+    {
+      "id": "cs-m-005",
+      "text": "What is the difference between LINQ's FirstOrDefault() and SingleOrDefault() on [1, 2]?",
+      "options": ["Both return 1", "FirstOrDefault() returns 1; SingleOrDefault() throws InvalidOperationException", "SingleOrDefault() returns 2", "Both throw"],
+      "correctIndex": 1,
+      "explanation": "SingleOrDefault() throws if the sequence contains more than one matching element."
+    },
+    {
+      "id": "cs-m-006",
+      "text": "What does new[] { 1, 2, 3 }.Any(x => x > 2) return in LINQ?",
+      "options": ["false", "true", "3", "1"],
+      "correctIndex": 1,
+      "explanation": "Any() returns true as soon as at least one element satisfies the predicate."
+    },
+    {
+      "id": "cs-m-007",
+      "text": "What does new[] { 2, 4, 5 }.All(x => x % 2 == 0) return in LINQ?",
+      "options": ["true", "false", "5", "2"],
+      "correctIndex": 1,
+      "explanation": "All() returns false because 5 is not even."
+    },
+    {
+      "id": "cs-m-008",
+      "text": "What does SelectMany() do in LINQ compared to Select()?",
+      "options": ["Sorts the result", "Flattens a sequence of sequences into a single sequence", "Filters nulls", "Counts elements"],
+      "correctIndex": 1,
+      "explanation": "SelectMany() projects each element to an IEnumerable<T> and flattens the results into one sequence."
+    },
+    {
+      "id": "cs-m-009",
+      "text": "Why should you use StringBuilder instead of + inside a large loop in .NET 8?",
+      "options": ["StringBuilder is immutable", "C# strings are immutable, so + allocates a new string every iteration", "StringBuilder runs on the GPU", "+ does not support Unicode"],
+      "correctIndex": 1,
+      "explanation": "StringBuilder mutates an internal buffer, avoiding O(n^2) temporary string allocations."
+    },
+    {
+      "id": "cs-m-010",
+      "text": "What does string.Equals(a, b, StringComparison.OrdinalIgnoreCase) do?",
+      "options": ["Mutates a and b", "Compares strings case-insensitively using fast ordinal (byte/char) comparison", "Uses current UI locale rules", "Throws on null"],
+      "correctIndex": 1,
+      "explanation": "OrdinalIgnoreCase performs culture-independent case-insensitive equality safely."
+    },
+    {
+      "id": "cs-m-011",
+      "text": "What does int.TryParse(\"abc\", out int value) return and set value to?",
+      "options": ["Throws FormatException", "Returns false and sets value to 0", "Returns true and sets value to -1", "Returns false and leaves value uninitialized"],
+      "correctIndex": 1,
+      "explanation": "TryParse returns false without throwing and sets the out parameter to default(int) (0)."
+    },
+    {
+      "id": "cs-m-012",
+      "text": "What does the C# 12 collection expression int[] nums = [1, 2, 3]; allow?",
+      "options": ["Only arrays", "Unified [1, 2, 3] syntax for arrays, List<T>, Span<T>, and more", "Only immutable lists", "Only tuples"],
+      "correctIndex": 1,
+      "explanation": "C# 12 collection expressions [ ... ] work across arrays, List<T>, Span<T>, and other collection types."
+    },
+    {
+      "id": "cs-m-013",
+      "text": "What does the spread element .. inside a C# 12 collection expression [..a, 4] do?",
+      "options": ["Creates a range", "Inlines all elements of collection a into the new collection", "Reverses a", "Sorts a"],
+      "correctIndex": 1,
+      "explanation": "The .. spread element in C# 12 expands another collection into a collection expression."
+    },
+    {
+      "id": "cs-m-014",
+      "text": "In C# 12, what does a primary constructor on a class: class Service(IRepo repo) allow?",
+      "options": ["Only static fields", "repo is in scope throughout the class body without manually writing a constructor", "Makes Service a record", "Makes repo public automatically"],
+      "correctIndex": 1,
+      "explanation": "C# 12 primary constructors on classes/structs make constructor parameters available across the type body."
+    },
+    {
+      "id": "cs-m-015",
+      "text": "What does Dictionary<string, int>.TryGetValue(\"k\", out int v) avoid compared to dict[\"k\"]?",
+      "options": ["Hashing", "Throwing KeyNotFoundException when \"k\" is missing", "Memory allocation", "Thread safety issues"],
+      "correctIndex": 1,
+      "explanation": "TryGetValue returns false instead of throwing KeyNotFoundException on missing keys."
+    },
+    {
+      "id": "cs-m-016",
+      "text": "With nullable reference types enabled (#nullable enable), what does string? indicate?",
+      "options": ["Non-nullable string", "A string reference that is allowed to be null", "An optional value type", "A compiler error"],
+      "correctIndex": 1,
+      "explanation": "string? signals that the variable may hold null, enabling static null-flow analysis warnings."
+    },
+    {
+      "id": "cs-m-017",
+      "text": "What does the null-forgiving operator ! in name! tell the C# compiler?",
+      "options": ["Throw NullReferenceException immediately", "Suppress nullable compiler warnings for this expression (does not add a runtime check)", "Convert null to \"\"", "Check for null at runtime"],
+      "correctIndex": 1,
+      "explanation": "The ! operator is a compile-time nullability assertion only and has no runtime effect."
+    },
+    {
+      "id": "cs-m-018",
+      "text": "Why should async void methods generally be avoided in C# except for UI event handlers?",
+      "options": ["They cannot use await", "Callers cannot await them and unhandled exceptions cannot be caught with try/catch", "They block the UI thread", "They are slower than Thread.Sleep"],
+      "correctIndex": 1,
+      "explanation": "async void returns no Task to await, so exceptions crash the synchronization context."
+    },
+    {
+      "id": "cs-m-019",
+      "text": "What does await Task.WhenAll(t1, t2) do in .NET 8?",
+      "options": ["Runs t1 and t2 sequentially", "Asynchronously awaits completion of both t1 and t2 concurrently", "Cancels t2 when t1 finishes", "Blocks the current thread with Wait()"],
+      "correctIndex": 1,
+      "explanation": "Task.WhenAll completes when all provided tasks have completed."
+    },
+    {
+      "id": "cs-m-020",
+      "text": "What does CancellationToken allow in async .NET 8 methods?",
+      "options": ["Killing threads forcefully", "Cooperative cancellation of ongoing async operations", "Retrying failed HTTP calls", "Locking a mutex"],
+      "correctIndex": 1,
+      "explanation": "CancellationToken signals cooperative cancellation across async boundaries."
+    },
+    {
+      "id": "cs-m-021",
+      "text": "What does yield return inside an IEnumerable<int> method do?",
+      "options": ["Returns a List<int> eagerly", "Generates elements lazily one at a time via a compiler state machine", "Runs on a thread pool", "Clears the collection"],
+      "correctIndex": 1,
+      "explanation": "Iterator methods using yield return produce elements lazily as the caller iterates."
+    },
+    {
+      "id": "cs-m-022",
+      "text": "What does default(T) evaluate to when T is a reference type vs a value type?",
+      "options": ["Always 0", "null for reference types; zero-initialized value for value types", "Throws NullReferenceException", "Always new T()"],
+      "correctIndex": 1,
+      "explanation": "default(T) produces null for reference types and bitwise-zeroed values for structs/primitives."
+    },
+    {
+      "id": "cs-m-023",
+      "text": "What does the generic constraint where T : class, new() require of T?",
+      "options": ["T must be a struct", "T must be a reference type with a public parameterless constructor", "T must implement IDisposable", "T must be sealed"],
+      "correctIndex": 1,
+      "explanation": "class restricts T to reference types and new() requires a public parameterless constructor."
+    },
+    {
+      "id": "cs-m-024",
+      "text": "What is the purpose of an extension method in C# (static method with this string s)?",
+      "options": ["To subclass sealed types", "To add callable helper methods to existing types without modifying their source", "To access private fields of string", "To override virtual methods"],
+      "correctIndex": 1,
+      "explanation": "Extension methods let you call static helpers using instance-method syntax on the target type."
+    },
+    {
+      "id": "cs-m-025",
+      "text": "What does the switch expression return in:\nstring label = n switch { 1 => \"One\", 2 => \"Two\", _ => \"Other\" };",
+      "options": ["Throws for n = 3", "Evaluates to \"Other\" when n is 3", "Only works on enums", "Cannot return strings"],
+      "correctIndex": 1,
+      "explanation": "The discard pattern _ matches any remaining value in a C# switch expression."
+    },
+    {
+      "id": "cs-m-026",
+      "text": "What does arr[^1] access on a C# array int[] arr = [10, 20, 30];?",
+      "options": ["10", "30", "IndexOutOfRangeException", "20"],
+      "correctIndex": 1,
+      "explanation": "The ^1 index-from-end operator accesses the last element (30)."
+    },
+    {
+      "id": "cs-m-027",
+      "text": "What does arr[1..3] return on int[] arr = [10, 20, 30, 40];?",
+      "options": ["[20, 30, 40]", "[20, 30]", "[10, 20, 30]", "[30, 40]"],
+      "correctIndex": 1,
+      "explanation": "Range 1..3 includes index 1 and excludes index 3, returning [20, 30]."
+    },
+    {
+      "id": "cs-m-028",
+      "text": "What does x ??= 5; do in C# 12 when x is int? x = null;?",
+      "options": ["Leaves x as null", "Assigns 5 to x because x is null", "Throws InvalidOperationException", "Compares x == 5"],
+      "correctIndex": 1,
+      "explanation": "The null-coalescing assignment ??= assigns the right side only if the left side is null."
+    },
+    {
+      "id": "cs-m-029",
+      "text": "What does string.Join(\", \", new[] { \"a\", \"b\", \"c\" }) return?",
+      "options": ["\"abc\"", "\"a, b, c\"", "[\"a\", \"b\", \"c\"]", "\"a,b,c,\""],
+      "correctIndex": 1,
+      "explanation": "string.Join concatenates elements separated by \", \"."
+    },
+    {
+      "id": "cs-m-030",
+      "text": "What does Span<int> provide in .NET 8?",
+      "options": ["A heap-allocated List wrapper", "A stack-only, zero-allocation view over contiguous memory (arrays, stackalloc, strings)", "A thread-safe Dictionary", "An async stream"],
+      "correctIndex": 1,
+      "explanation": "Span<T> represents a contiguous memory slice without extra heap allocations."
+    },
+    {
+      "id": "cs-m-031",
+      "text": "What is the difference between IEnumerable<T> and IQueryable<T> in LINQ?",
+      "options": ["No difference", "IEnumerable<T> executes delegates in memory; IQueryable<T> builds expression trees for providers like EF Core/SQL", "IQueryable<T> cannot use Where", "IEnumerable<T> runs on SQL Server"],
+      "correctIndex": 1,
+      "explanation": "IQueryable<T> captures LINQ expressions as Expression Trees so database providers can translate them to SQL."
+    },
+    {
+      "id": "cs-m-032",
+      "text": "What does nameof(user.Email) evaluate to at compile time in C#?",
+      "options": ["The value of user.Email", "\"Email\"", "\"user.Email\"", "typeof(string)"],
+      "correctIndex": 1,
+      "explanation": "nameof() produces the unqualified string name of the symbol (\"Email\") at compile time."
+    },
+    {
+      "id": "cs-m-033",
+      "text": "What does the required modifier on a property in C# 11+ enforce?",
+      "options": ["Property cannot be null", "Callers must initialize the property in a constructor or object initializer", "Property is static", "Property is read-only at runtime"],
+      "correctIndex": 1,
+      "explanation": "required causes a compile-time error if the property is not set during object creation."
+    },
+    {
+      "id": "cs-m-034",
+      "text": "What does var (sum, count) = (10, 2); use in C#?",
+      "options": ["Anonymous types", "ValueTuple deconstruction", "Record cloning", "Array slicing"],
+      "correctIndex": 1,
+      "explanation": "C# ValueTuples support concise tuple creation and deconstruction into named variables."
+    },
+    {
+      "id": "cs-m-035",
+      "text": "What does GroupBy(x => x.Category) return in LINQ?",
+      "options": ["Dictionary<K, V>", "IEnumerable<IGrouping<TKey, TElement>>", "List<T>", "HashSet<T>"],
+      "correctIndex": 1,
+      "explanation": "GroupBy yields groupings where each IGrouping has a Key and an enumerable of matching elements."
+    },
+    {
+      "id": "cs-m-036",
+      "text": "What does ConcurrentDictionary<TKey, TValue> provide over Dictionary<TKey, TValue>?",
+      "options": ["Sorted keys", "Thread-safe concurrent reads and writes without external locking", "Smaller memory footprint", "Null keys allowed"],
+      "correctIndex": 1,
+      "explanation": "ConcurrentDictionary in System.Collections.Concurrent is safe for multi-threaded access."
+    },
+    {
+      "id": "cs-m-037",
+      "text": "What does readonly struct Point(double X, double Y); guarantee?",
+      "options": ["Point is allocated on the heap", "All fields and properties of Point are immutable", "Point cannot have methods", "Point inherits from class"],
+      "correctIndex": 1,
+      "explanation": "readonly struct enforces immutability and avoids defensive copies when passed via in."
+    },
+    {
+      "id": "cs-m-038",
+      "text": "What does string.IsNullOrWhiteSpace(\"   \") return?",
+      "options": ["false", "true", "null", "Throws ArgumentException"],
+      "correctIndex": 1,
+      "explanation": "IsNullOrWhiteSpace returns true for null, \"\", and whitespace-only strings."
+    },
+    {
+      "id": "cs-m-039",
+      "text": "What does OrderBy(x => x.Score).ThenBy(x => x.Name) do in LINQ?",
+      "options": ["Sorts only by Name", "Sorts by Score ascending, breaking ties by Name ascending", "Sorts descending", "Mutates the source list"],
+      "correctIndex": 1,
+      "explanation": "ThenBy() specifies a secondary sort key applied to elements with equal primary keys."
+    },
+    {
+      "id": "cs-m-040",
+      "text": "What does \"\"\"hello\"\"\" (triple quotes) create in C# 11+ / C# 12?",
+      "options": ["A comment", "A raw string literal without needing escape sequences for quotes or backslashes", "A char array", "A syntax error"],
+      "correctIndex": 1,
+      "explanation": "Raw string literals delimited by at least three double quotes avoid escaping quotes and backslashes."
+    },
+    {
+      "id": "cs-m-041",
+      "text": "What does lock (syncObj) { ... } compile to under the hood in .NET 8?",
+      "options": ["SpinWait", "Monitor.Enter and Monitor.Exit inside try/finally", "Task.Run", "Interlocked.Exchange"],
+      "correctIndex": 1,
+      "explanation": "The lock statement acquires a Monitor lock and guarantees release via try/finally."
+    },
+    {
+      "id": "cs-m-042",
+      "text": "What does Interlocked.Increment(ref counter) guarantee in .NET 8?",
+      "options": ["Resets counter to 0", "Performs an atomic, thread-safe increment without a full lock", "Runs asynchronously", "Only works on floats"],
+      "correctIndex": 1,
+      "explanation": "Interlocked operations execute atomically at the CPU instruction level."
+    },
+    {
+      "id": "cs-m-043",
+      "text": "What does record struct Point(int X, int Y); create compared to record Point(int X, int Y);?",
+      "options": ["A class", "A value-type record (allocated inline/on stack) with value equality", "An interface", "An enum"],
+      "correctIndex": 1,
+      "explanation": "record struct combines value-type semantics with synthesized record equality and ToString."
+    },
+    {
+      "id": "cs-m-044",
+      "text": "What does DistinctBy(u => u.Email) in .NET 6+ / .NET 8 LINQ do?",
+      "options": ["Groups all emails", "Returns elements with distinct keys selected by u => u.Email", "Sorts by Email", "Throws on duplicate emails"],
+      "correctIndex": 1,
+      "explanation": "DistinctBy() filters out subsequent elements whose projected key has already been seen."
+    },
+    {
+      "id": "cs-m-045",
+      "text": "What does Chunk(3) in .NET 8 LINQ do on [1, 2, 3, 4, 5]?",
+      "options": ["Drops 4 and 5", "Splits the sequence into arrays [1, 2, 3] and [4, 5]", "Repeats 3 times", "Returns the 3rd item"],
+      "correctIndex": 1,
+      "explanation": "Chunk(size) partitions a sequence into arrays of at most size elements."
+    },
+    {
+      "id": "cs-m-046",
+      "text": "What does file class Helper {} in C# 11+ / C# 12 restrict?",
+      "options": ["Helper can only be used in the current file", "Helper is written to disk", "Helper is public everywhere", "Helper cannot have methods"],
+      "correctIndex": 0,
+      "explanation": "The file access modifier scopes a top-level type's visibility strictly to its containing source file."
+    },
+    {
+      "id": "cs-m-047",
+      "text": "What is the purpose of TaskCompletionSource<T> in .NET 8?",
+      "options": ["To cancel all running threads", "To manually create and control a Task<T> whose result/exception is set later", "To sleep synchronously", "To format strings"],
+      "correctIndex": 1,
+      "explanation": "TaskCompletionSource<T> bridges callback-based APIs into async/await Tasks."
+    },
+    {
+      "id": "cs-m-048",
+      "text": "What does a C# interface with a default method implementation allow?",
+      "options": ["Fields inside interfaces", "Adding a new method to an interface with a fallback body without breaking existing implementers", "Multiple class inheritance", "Removing constructors"],
+      "correctIndex": 1,
+      "explanation": "Default interface methods provide a default implementation for classes that do not override them."
+    },
+    {
+      "id": "cs-m-049",
+      "text": "What does [1, 2, 3] is [1, .., 3] evaluate to using C# 11+ / C# 12 list patterns?",
+      "options": ["false", "true", "Compile error", "null"],
+      "correctIndex": 1,
+      "explanation": "List pattern [1, .., 3] matches sequences starting with 1 and ending with 3."
+    },
+    {
+      "id": "cs-m-050",
+      "text": "What does Path.Combine(\"dir\", \"file.txt\") return on any OS in .NET 8?",
+      "options": ["Always uses /", "Uses the platform's directory separator cleanly", "Reads the file", "Creates the directory"],
+      "correctIndex": 1,
+      "explanation": "Path.Combine joins path segments using the OS-appropriate separator."
+    }
+  ]
+}

@@ -1,0 +1,354 @@
+{
+  "questions": [
+    {
+      "id": "rust-e-001",
+      "text": "Which keyword declares a local variable in Rust 2021?",
+      "options": ["var", "let", "val", "dim"],
+      "correctIndex": 1,
+      "explanation": "Rust uses let to bind variables."
+    },
+    {
+      "id": "rust-e-002",
+      "text": "Are variables declared with let x = 5; mutable or immutable by default in Rust?",
+      "options": ["Mutable", "Immutable", "Thread-local", "Static"],
+      "correctIndex": 1,
+      "explanation": "Variables in Rust are immutable by default unless marked mut."
+    },
+    {
+      "id": "rust-e-003",
+      "text": "Which keyword makes a let variable mutable in Rust?",
+      "options": ["var", "mut", "mutable", "change"],
+      "correctIndex": 1,
+      "explanation": "let mut x = 5; allows x to be reassigned or mutated."
+    },
+    {
+      "id": "rust-e-004",
+      "text": "Which keyword defines a function in Rust?",
+      "options": ["func", "def", "fn", "function"],
+      "correctIndex": 2,
+      "explanation": "Rust functions are declared with the fn keyword."
+    },
+    {
+      "id": "rust-e-005",
+      "text": "Which macro prints text with a trailing newline to standard output in Rust?",
+      "options": ["print_line!", "println!", "echo!", "stdout!"],
+      "correctIndex": 1,
+      "explanation": "The println! macro formats text and writes it with a newline."
+    },
+    {
+      "id": "rust-e-006",
+      "text": "How do you recognize a macro invocation vs a regular function call in Rust?",
+      "options": ["Macros start with @", "Macros end with an exclamation mark !", "Macros use #", "Macros are uppercase"],
+      "correctIndex": 1,
+      "explanation": "Macro invocations in Rust end with !, such as vec! and println!."
+    },
+    {
+      "id": "rust-e-007",
+      "text": "Which enum represents a value that may be present or absent in Rust?",
+      "options": ["Result<T, E>", "Option<T>", "Maybe<T>", "Nullable<T>"],
+      "correctIndex": 1,
+      "explanation": "Option<T> has variants Some(T) and None."
+    },
+    {
+      "id": "rust-e-008",
+      "text": "What are the two variants of Option<T> in Rust?",
+      "options": ["Ok and Err", "Some(T) and None", "Just(T) and Nothing", "Value(T) and Null"],
+      "correctIndex": 1,
+      "explanation": "Option<T> is either Some(value) or None."
+    },
+    {
+      "id": "rust-e-009",
+      "text": "What are the two variants of Result<T, E> in Rust?",
+      "options": ["Some(T) and None", "Ok(T) and Err(E)", "Success(T) and Fail(E)", "True(T) and False(E)"],
+      "correctIndex": 1,
+      "explanation": "Result<T, E> represents either success Ok(T) or failure Err(E)."
+    },
+    {
+      "id": "rust-e-010",
+      "text": "Which keyword is used for exhaustive pattern matching in Rust?",
+      "options": ["switch", "case", "match", "when"],
+      "correctIndex": 2,
+      "explanation": "match compares a value against patterns and enforces exhaustiveness."
+    },
+    {
+      "id": "rust-e-011",
+      "text": "Which keyword defines an infinite loop in Rust?",
+      "options": ["while true", "forever", "loop", "repeat"],
+      "correctIndex": 2,
+      "explanation": "loop { ... } creates an unconditional loop (and can return a value via break)."
+    },
+    {
+      "id": "rust-e-012",
+      "text": "Which keyword defines a data structure with named fields in Rust?",
+      "options": ["class", "struct", "record", "object"],
+      "correctIndex": 1,
+      "explanation": "struct defines custom product types in Rust."
+    },
+    {
+      "id": "rust-e-013",
+      "text": "Which keyword defines an algebraic sum type (enumeration) in Rust?",
+      "options": ["enum", "union", "variant", "choice"],
+      "correctIndex": 0,
+      "explanation": "enum defines a type with one of several variants, each optionally holding data."
+    },
+    {
+      "id": "rust-e-014",
+      "text": "Which keyword defines methods on a struct or enum in Rust?",
+      "options": ["methods", "impl", "extend", "fn_block"],
+      "correctIndex": 1,
+      "explanation": "impl Type { ... } attaches associated functions and methods to Type."
+    },
+    {
+      "id": "rust-e-015",
+      "text": "Which keyword defines shared behavior (like an interface) in Rust?",
+      "options": ["interface", "protocol", "trait", "concept"],
+      "correctIndex": 2,
+      "explanation": "A trait defines method signatures that types can implement."
+    },
+    {
+      "id": "rust-e-016",
+      "text": "Which standard growable heap-allocated array type does Rust provide?",
+      "options": ["Array<T>", "List<T>", "Vec<T>", "Slice<T>"],
+      "correctIndex": 2,
+      "explanation": "Vec<T> is Rust's standard dynamically sized vector."
+    },
+    {
+      "id": "rust-e-017",
+      "text": "Which macro creates a Vec<T> from a list of elements like vec![1, 2, 3]?",
+      "options": ["list!", "vec!", "array!", "seq!"],
+      "correctIndex": 1,
+      "explanation": "The vec! macro constructs a Vec<T> concisely."
+    },
+    {
+      "id": "rust-e-018",
+      "text": "What is the difference between String and &str in Rust?",
+      "options": ["&str is heap-allocated and growable; String is a slice", "String is an owned growable UTF-8 string; &str is a borrowed string slice", "They are identical", "String is ASCII-only"],
+      "correctIndex": 1,
+      "explanation": "String owns heap-allocated UTF-8 bytes, whereas &str is an immutable borrowed view."
+    },
+    {
+      "id": "rust-e-019",
+      "text": "Which symbol creates an immutable reference (borrow) to x in Rust?",
+      "options": ["*x", "&x", "@x", "~x"],
+      "correctIndex": 1,
+      "explanation": "&x borrows x immutably without transferring ownership."
+    },
+    {
+      "id": "rust-e-020",
+      "text": "Which syntax creates a mutable reference to x in Rust?",
+      "options": ["&x", "&mut x", "*mut x", "mut &x"],
+      "correctIndex": 1,
+      "explanation": "&mut x creates an exclusive mutable borrow of x."
+    },
+    {
+      "id": "rust-e-021",
+      "text": "Which operator unwraps Ok(v) or returns Err(e) early from a function?",
+      "options": ["!", "?", "??", "->"],
+      "correctIndex": 1,
+      "explanation": "The ? operator propagates Err (or None) early to the caller."
+    },
+    {
+      "id": "rust-e-022",
+      "text": "Which Cargo command compiles and runs a Rust binary crate?",
+      "options": ["cargo start", "cargo run", "cargo exec", "cargo launch"],
+      "correctIndex": 1,
+      "explanation": "cargo run builds the project and executes the resulting binary."
+    },
+    {
+      "id": "rust-e-023",
+      "text": "Which file defines a Rust package's name, edition, and dependencies?",
+      "options": ["rust.json", "Cargo.toml", "package.rs", "Cargo.mod"],
+      "correctIndex": 1,
+      "explanation": "Cargo.toml is the manifest file for a Cargo package."
+    },
+    {
+      "id": "rust-e-024",
+      "text": "Which Cargo command runs unit and integration tests?",
+      "options": ["cargo check", "cargo test", "cargo verify", "cargo spec"],
+      "correctIndex": 1,
+      "explanation": "cargo test compiles and runs all tests in the crate."
+    },
+    {
+      "id": "rust-e-025",
+      "text": "Which keyword makes an item in a Rust module visible outside that module?",
+      "options": ["public", "export", "pub", "open"],
+      "correctIndex": 2,
+      "explanation": "Items in Rust modules are private by default unless marked pub."
+    },
+    {
+      "id": "rust-e-026",
+      "text": "Which keyword brings a module path or trait into scope in Rust?",
+      "options": ["import", "use", "include", "require"],
+      "correctIndex": 1,
+      "explanation": "use binds paths into the current scope."
+    },
+    {
+      "id": "rust-e-027",
+      "text": "Which syntax represents a range from 1 up to (excluding) 5 in Rust?",
+      "options": ["1..=5", "1..5", "1:5", "range(1, 5)"],
+      "correctIndex": 1,
+      "explanation": "1..5 is half-open [1, 5), whereas 1..=5 is inclusive [1, 5]."
+    },
+    {
+      "id": "rust-e-028",
+      "text": "What does the last expression without a semicolon at the end of a Rust function body do?",
+      "options": ["Syntax error", "Acts as the return value of the function", "Is ignored", "Returns ()"],
+      "correctIndex": 1,
+      "explanation": "Rust is expression-oriented: a trailing expression without ; is returned."
+    },
+    {
+      "id": "rust-e-029",
+      "text": "What is the unit type () in Rust?",
+      "options": ["Null pointer", "An empty tuple representing no meaningful value (like void)", "Zero integer", "An error type"],
+      "correctIndex": 1,
+      "explanation": "The unit type () has exactly one value, (), used when no value is returned."
+    },
+    {
+      "id": "rust-e-030",
+      "text": "Which attribute automatically implements traits like Debug or Clone on a struct?",
+      "options": ["#[auto(Debug)]", "#[derive(Debug, Clone)]", "#[impl(Debug)]", "#[trait(Debug)]"],
+      "correctIndex": 1,
+      "explanation": "#[derive(...)] invokes derive macros to generate trait implementations."
+    },
+    {
+      "id": "rust-e-031",
+      "text": "Which integer type in Rust is pointer-sized unsigned (used for indexing)?",
+      "options": ["u32", "u64", "usize", "uint"],
+      "correctIndex": 2,
+      "explanation": "usize is the pointer-sized unsigned integer used for slice/vector indices."
+    },
+    {
+      "id": "rust-e-032",
+      "text": "Which keyword declares a compile-time constant with an explicit type annotation?",
+      "options": ["let", "const", "final", "val"],
+      "correctIndex": 1,
+      "explanation": "const MAX: usize = 100; requires an explicit type and constant expression."
+    },
+    {
+      "id": "rust-e-033",
+      "text": "Which smart pointer allocates a value on the heap with single ownership in Rust?",
+      "options": ["Rc<T>", "Box<T>", "Arc<T>", "Ref<T>"],
+      "correctIndex": 1,
+      "explanation": "Box<T> provides sole ownership of heap-allocated data."
+    },
+    {
+      "id": "rust-e-034",
+      "text": "Which macro triggers an unrecoverable error and unwinds/aborts the current thread?",
+      "options": ["throw!", "panic!", "abort_err!", "crash!"],
+      "correctIndex": 1,
+      "explanation": "panic!(\"...\") signals an unrecoverable failure."
+    },
+    {
+      "id": "rust-e-035",
+      "text": "Which syntax writes a closure taking x and returning x + 1 in Rust?",
+      "options": ["x => x + 1", "|x| x + 1", "(x) -> x + 1", "fn(x) x + 1"],
+      "correctIndex": 1,
+      "explanation": "Rust closures enclose parameters in vertical bars |x|."
+    },
+    {
+      "id": "rust-e-036",
+      "text": "Which comment syntax creates a doc comment processed by rustdoc?",
+      "options": ["//", "///", "/* */", "#"],
+      "correctIndex": 1,
+      "explanation": "/// (and //!) are documentation comments in Rust."
+    },
+    {
+      "id": "rust-e-037",
+      "text": "Which control-flow construct matches a single pattern like Some(v) cleanly without needing a wildcard?",
+      "options": ["match", "if let", "switch", "case"],
+      "correctIndex": 1,
+      "explanation": "if let Some(v) = opt { ... } handles one pattern concisely."
+    },
+    {
+      "id": "rust-e-038",
+      "text": "Which wildcard pattern matches any value in a Rust match arm?",
+      "options": ["*", "_", "default", "else"],
+      "correctIndex": 1,
+      "explanation": "_ is the catch-all pattern in Rust match expressions."
+    },
+    {
+      "id": "rust-e-039",
+      "text": "What does Cargo's `cargo check` do compared to `cargo build`?",
+      "options": ["Runs tests", "Type-checks and borrow-checks without producing a final binary", "Formats code", "Updates dependencies"],
+      "correctIndex": 1,
+      "explanation": "cargo check skips code generation/linking to verify compilation quickly."
+    },
+    {
+      "id": "rust-e-040",
+      "text": "Which type stores key-value pairs in Rust's standard library?",
+      "options": ["std::map::Map", "std::collections::HashMap", "std::dict::Dict", "std::vec::Assoc"],
+      "correctIndex": 1,
+      "explanation": "std::collections::HashMap<K, V> provides a hash table map."
+    },
+    {
+      "id": "rust-e-041",
+      "text": "What does shadowing (let x = 5; let x = x + 1;) allow in Rust?",
+      "options": ["Mutating without mut", "Declaring a new variable with the same name (even with a different type)", "Global variables", "Compile error"],
+      "correctIndex": 1,
+      "explanation": "Shadowing binds a new variable with the same name in the current scope."
+    },
+    {
+      "id": "rust-e-042",
+      "text": "Which keyword exits a loop in Rust (optionally returning a value)?",
+      "options": ["exit", "stop", "break", "yield"],
+      "correctIndex": 2,
+      "explanation": "break exits a loop, and break val returns val from a loop { ... } expression."
+    },
+    {
+      "id": "rust-e-043",
+      "text": "Which keyword skips the rest of the current loop iteration in Rust?",
+      "options": ["next", "skip", "continue", "pass"],
+      "correctIndex": 2,
+      "explanation": "continue jumps to the next iteration of the loop."
+    },
+    {
+      "id": "rust-e-044",
+      "text": "What is the standard file extension for Rust source files?",
+      "options": [".rst", ".rs", ".rust", ".r"],
+      "correctIndex": 1,
+      "explanation": "Rust source files use the .rs extension."
+    },
+    {
+      "id": "rust-e-045",
+      "text": "What does the char type represent in Rust?",
+      "options": ["1-byte ASCII character", "4-byte Unicode Scalar Value", "Null-terminated string", "Unsigned byte u8"],
+      "correctIndex": 1,
+      "explanation": "Rust's char is always 4 bytes representing a Unicode Scalar Value."
+    },
+    {
+      "id": "rust-e-046",
+      "text": "Which tuple indexing syntax accesses the second element of let t = (10, \"hi\");?",
+      "options": ["t[1]", "t.1", "t(1)", "t->1"],
+      "correctIndex": 1,
+      "explanation": "Tuple fields are accessed with dot-index syntax like t.0 and t.1."
+    },
+    {
+      "id": "rust-e-047",
+      "text": "Which trait must a type implement to be formatted with {:?} in println!?",
+      "options": ["Display", "Debug", "ToString", "Format"],
+      "correctIndex": 1,
+      "explanation": "{:?} uses the std::fmt::Debug trait, while {} uses Display."
+    },
+    {
+      "id": "rust-e-048",
+      "text": "Which attribute marks a unit test function in Rust?",
+      "options": ["#[unit]", "#[test]", "@Test", "#[spec]"],
+      "correctIndex": 1,
+      "explanation": "#[test] marks a function to be executed by cargo test."
+    },
+    {
+      "id": "rust-e-049",
+      "text": "Which keyword creates a module inside a Rust file?",
+      "options": ["module", "mod", "package", "ns"],
+      "correctIndex": 1,
+      "explanation": "mod name { ... } or mod name; declares a module."
+    },
+    {
+      "id": "rust-e-050",
+      "text": "Which type represents a fixed-size array of 4 i32s in Rust?",
+      "options": ["Vec<i32, 4>", "[i32; 4]", "i32[4]", "(i32; 4)"],
+      "correctIndex": 1,
+      "explanation": "Fixed-size arrays have type [T; N], such as [i32; 4]."
+    }
+  ]
+}
