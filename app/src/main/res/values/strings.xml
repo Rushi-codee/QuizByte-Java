@@ -338,4 +338,5 @@
     <string name="profile_saved_offline_sync">Saved on this device. It will sync when you are online.</string>
     <string name="error_cloud_delete_failed">Could not delete cloud profile. Check your internet connection and try again.</string>
     <string name="error_account_delete_auth_after_cloud_failed">Cloud profile was removed, but deleting your login failed. Please sign in again to retry.</string>
+    <string name="sync_offline_notice">Offline mode: showing saved progress on this device.</string>
 </resources>

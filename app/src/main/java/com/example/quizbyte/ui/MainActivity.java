@@ -4,6 +4,7 @@ import android.content.Intent;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.TextView;
+import android.widget.Toast;
 
 import androidx.activity.OnBackPressedCallback;
 import androidx.annotation.NonNull;
@@ -16,6 +17,7 @@ import androidx.fragment.app.Fragment;
 import androidx.fragment.app.FragmentTransaction;
 
 import com.example.quizbyte.R;
+import com.example.quizbyte.data.repository.ActivitySyncManager;
 import com.example.quizbyte.data.repository.AuthRepository;
 import com.example.quizbyte.databinding.ActivityMainBinding;
 import com.example.quizbyte.ui.main.CertificatesFragment;
@@ -145,6 +147,14 @@ public class MainActivity extends AppCompatActivity {
         } else {
             switchDestination(DEST_HOME, true);
         }
+
+        ActivitySyncManager syncManager = ActivitySyncManager.getInstance(this);
+        syncManager.syncOncePerSession(sessionManager.getUserId(), hadError -> {
+            if (hadError && !isFinishing() && !isDestroyed()
+                    && syncManager.shouldShowOfflineNoticeOnce()) {
+                Toast.makeText(this, R.string.sync_offline_notice, Toast.LENGTH_SHORT).show();
+            }
+        });
     }
 
     private void bindDrawerHeader() {
@@ -175,6 +185,7 @@ public class MainActivity extends AppCompatActivity {
     }
 
     public void performLogout() {
+        ActivitySyncManager.getInstance(this).resetSession();
         new AuthRepository(this).signOut();
         sessionManager.clear();
         goToLogin();

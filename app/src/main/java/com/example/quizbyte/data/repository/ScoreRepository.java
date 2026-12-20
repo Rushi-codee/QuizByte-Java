@@ -10,8 +10,10 @@ import androidx.lifecycle.Transformations;
 import com.example.quizbyte.data.AppDatabase;
 import com.example.quizbyte.data.dao.ScoreDao;
 import com.example.quizbyte.data.entity.Score;
+import com.example.quizbyte.util.FirestoreActivityMapper;
 
 import java.util.List;
+import java.util.concurrent.Executor;
 
 public class ScoreRepository {
 
@@ -21,15 +23,37 @@ public class ScoreRepository {
     }
 
     private final ScoreDao scoreDao;
-    private final Handler mainHandler;
+    private final AuthService authService;
+    private final ActivityCloudSource activityCloudSource;
+    private final Executor ioExecutor;
+    private final Executor mainExecutor;
 
     public ScoreRepository(Context context) {
-        this(AppDatabase.getInstance(context).scoreDao());
+        this(
+                AppDatabase.getInstance(context).scoreDao(),
+                new FirebaseAuthService(),
+                new FirestoreActivitySource(),
+                AppDatabase.databaseWriteExecutor,
+                new Handler(Looper.getMainLooper())::post
+        );
     }
 
     public ScoreRepository(ScoreDao scoreDao) {
+        this(scoreDao, null, null,
+                AppDatabase.databaseWriteExecutor,
+                new Handler(Looper.getMainLooper())::post);
+    }
+
+    public ScoreRepository(ScoreDao scoreDao,
+                           AuthService authService,
+                           ActivityCloudSource activityCloudSource,
+                           Executor ioExecutor,
+                           Executor mainExecutor) {
         this.scoreDao = scoreDao;
-        this.mainHandler = new Handler(Looper.getMainLooper());
+        this.authService = authService;
+        this.activityCloudSource = activityCloudSource;
+        this.ioExecutor = ioExecutor;
+        this.mainExecutor = mainExecutor;
     }
 
     public void saveScore(int userId, String subject, int correct, int total, SaveCallback callback) {
@@ -49,15 +73,31 @@ public class ScoreRepository {
                 difficulty
         );
 
-        AppDatabase.databaseWriteExecutor.execute(() -> {
+        ioExecutor.execute(() -> {
             try {
                 long id = scoreDao.insert(score);
+                String uid = authService != null ? authService.getCurrentUserUid() : null;
+                if (uid != null && activityCloudSource != null) {
+                    activityCloudSource.saveScore(
+                            uid,
+                            FirestoreActivityMapper.scoreDocId(score),
+                            FirestoreActivityMapper.scoreToMap(score),
+                            new ActivityCloudSource.OperationCallback() {
+                                @Override
+                                public void onSuccess() {
+                                }
+
+                                @Override
+                                public void onError(String message) {
+                                }
+                            });
+                }
                 if (callback != null) {
-                    mainHandler.post(() -> callback.onSuccess(id));
+                    mainExecutor.execute(() -> callback.onSuccess(id));
                 }
             } catch (Exception e) {
                 if (callback != null) {
-                    mainHandler.post(() -> callback.onError(
+                    mainExecutor.execute(() -> callback.onError(
                             e.getMessage() != null ? e.getMessage() : "Failed to save score"));
                 }
             }

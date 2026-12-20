@@ -19,6 +19,9 @@ public interface BadgeDao {
     @Query("SELECT * FROM badges WHERE userId = :userId ORDER BY earnedAt DESC")
     LiveData<List<Badge>> getBadgesForUser(int userId);
 
+    @Query("SELECT * FROM badges WHERE userId = :userId ORDER BY earnedAt DESC")
+    List<Badge> getBadgesForUserSync(int userId);
+
     @Query("SELECT COUNT(*) > 0 FROM badges WHERE userId = :userId AND badgeType = :badgeType")
     boolean hasBadge(int userId, String badgeType);
 }
