@@ -81,6 +81,7 @@ public class ProfileRepository {
     private final CertificateDao certificateDao;
     private final AuthService authService;
     private final ProfileCloudSource profileCloudSource;
+    private final ActivityCloudSource activityCloudSource;
     private final Executor ioExecutor;
     private final Executor mainExecutor;
     private final AuthRepository.StringResolver strings;
@@ -94,7 +95,8 @@ public class ProfileRepository {
                 new SessionManager(context),
                 new SeenQuestionStore(context),
                 new FirebaseAuthService(),
-                new FirestoreProfileSource()
+                new FirestoreProfileSource(),
+                new FirestoreActivitySource()
         );
     }
 
@@ -105,11 +107,24 @@ public class ProfileRepository {
                              SeenQuestionStore seenQuestionStore,
                              AuthService authService,
                              ProfileCloudSource profileCloudSource) {
+        this(context, userDao, certificateDao, sessionManager, seenQuestionStore,
+                authService, profileCloudSource, new FirestoreActivitySource());
+    }
+
+    public ProfileRepository(Context context,
+                             UserDao userDao,
+                             CertificateDao certificateDao,
+                             SessionManager sessionManager,
+                             SeenQuestionStore seenQuestionStore,
+                             AuthService authService,
+                             ProfileCloudSource profileCloudSource,
+                             ActivityCloudSource activityCloudSource) {
         this(
                 userDao,
                 certificateDao,
                 authService,
                 profileCloudSource,
+                activityCloudSource,
                 AppDatabase.databaseWriteExecutor,
                 new Handler(Looper.getMainLooper())::post,
                 context.getApplicationContext()::getString,
@@ -129,6 +144,7 @@ public class ProfileRepository {
                     }
                     sessionManager.clear();
                     seenQuestionStore.clearForUser(userId);
+                    ActivitySyncManager.getInstance(appCtx).resetSession();
                 }
         );
     }
@@ -141,10 +157,24 @@ public class ProfileRepository {
                              Executor mainExecutor,
                              AuthRepository.StringResolver strings,
                              LocalSessionCleanup localCleanup) {
+        this(userDao, certificateDao, authService, profileCloudSource, null,
+                ioExecutor, mainExecutor, strings, localCleanup);
+    }
+
+    public ProfileRepository(UserDao userDao,
+                             CertificateDao certificateDao,
+                             AuthService authService,
+                             ProfileCloudSource profileCloudSource,
+                             ActivityCloudSource activityCloudSource,
+                             Executor ioExecutor,
+                             Executor mainExecutor,
+                             AuthRepository.StringResolver strings,
+                             LocalSessionCleanup localCleanup) {
         this.userDao = userDao;
         this.certificateDao = certificateDao;
         this.authService = authService;
         this.profileCloudSource = profileCloudSource;
+        this.activityCloudSource = activityCloudSource;
         this.ioExecutor = ioExecutor;
         this.mainExecutor = mainExecutor;
         this.strings = strings;
@@ -253,35 +283,56 @@ public class ProfileRepository {
         authService.reauthenticate(password, new AuthService.AuthResultCallback() {
             @Override
             public void onSuccess() {
-                // 2. Delete Firestore document FIRST (rules require a signed-in user)
-                profileCloudSource.deleteProfile(uid, new ProfileCloudSource.OperationCallback() {
-                    @Override
-                    public void onSuccess() {
-                        // 3. Delete Firebase user
-                        authService.deleteCurrentUser(new AuthService.AuthResultCallback() {
-                            @Override
-                            public void onSuccess() {
-                                // 4. Delete local Room data and files
-                                deleteLocalUserData(userId, callback);
-                            }
+                // 2. Delete subcollections (scores, certificates, badges) first
+                if (activityCloudSource != null) {
+                    activityCloudSource.deleteAll(uid, new ActivityCloudSource.OperationCallback() {
+                        @Override
+                        public void onSuccess() {
+                            deleteProfileDocThenAuthThenLocal(uid, userId, callback);
+                        }
 
-                            @Override
-                            public void onError(int messageRes) {
-                                postError(callback, strings.get(messageRes));
-                            }
-                        });
-                    }
-
-                    @Override
-                    public void onError(String message) {
-                        postError(callback, strings.get(R.string.error_cloud_delete_failed));
-                    }
-                });
+                        @Override
+                        public void onError(String message) {
+                            postError(callback, strings.get(R.string.error_cloud_delete_failed));
+                        }
+                    });
+                } else {
+                    deleteProfileDocThenAuthThenLocal(uid, userId, callback);
+                }
             }
 
             @Override
             public void onError(int messageRes) {
                 postError(callback, strings.get(messageRes));
+            }
+        });
+    }
+
+    private void deleteProfileDocThenAuthThenLocal(String uid,
+                                                   int userId,
+                                                   ActionCallback callback) {
+        // 3. Delete users/{uid} profile document
+        profileCloudSource.deleteProfile(uid, new ProfileCloudSource.OperationCallback() {
+            @Override
+            public void onSuccess() {
+                // 4. Delete Firebase user
+                authService.deleteCurrentUser(new AuthService.AuthResultCallback() {
+                    @Override
+                    public void onSuccess() {
+                        // 5. Delete local Room data and files
+                        deleteLocalUserData(userId, callback);
+                    }
+
+                    @Override
+                    public void onError(int messageRes) {
+                        postError(callback, strings.get(messageRes));
+                    }
+                });
+            }
+
+            @Override
+            public void onError(String message) {
+                postError(callback, strings.get(R.string.error_cloud_delete_failed));
             }
         });
     }
