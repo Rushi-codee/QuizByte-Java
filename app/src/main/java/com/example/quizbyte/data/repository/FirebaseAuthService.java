@@ -26,6 +26,12 @@ public class FirebaseAuthService implements AuthService {
     }
 
     @Override
+    public String getCurrentUserUid() {
+        FirebaseUser user = firebaseAuth.getCurrentUser();
+        return user != null ? user.getUid() : null;
+    }
+
+    @Override
     public String getCurrentUserEmail() {
         FirebaseUser user = firebaseAuth.getCurrentUser();
         return user != null ? user.getEmail() : null;
@@ -107,7 +113,7 @@ public class FirebaseAuthService implements AuthService {
     }
 
     @Override
-    public void reauthenticateAndDelete(String password, AuthResultCallback callback) {
+    public void reauthenticate(String password, AuthResultCallback callback) {
         FirebaseUser user = firebaseAuth.getCurrentUser();
         if (user == null || user.getEmail() == null) {
             callback.onError(R.string.error_account_password_incorrect);
@@ -115,21 +121,29 @@ public class FirebaseAuthService implements AuthService {
         }
         AuthCredential credential = EmailAuthProvider.getCredential(user.getEmail(), password);
         user.reauthenticate(credential).addOnCompleteListener(reauthTask -> {
-            if (!reauthTask.isSuccessful()) {
+            if (reauthTask.isSuccessful()) {
+                callback.onSuccess();
+            } else {
                 callback.onError(FirebaseAuthErrorMapper.mapReauthException(
                         reauthTask.getException(),
                         R.string.error_account_password_incorrect));
-                return;
             }
-            user.delete().addOnCompleteListener(deleteTask -> {
-                if (deleteTask.isSuccessful()) {
-                    callback.onSuccess();
-                } else {
-                    callback.onError(FirebaseAuthErrorMapper.mapReauthException(
-                            deleteTask.getException(),
-                            R.string.error_account_delete_failed));
-                }
-            });
+        });
+    }
+
+    @Override
+    public void deleteCurrentUser(AuthResultCallback callback) {
+        FirebaseUser user = firebaseAuth.getCurrentUser();
+        if (user == null) {
+            callback.onError(R.string.error_account_delete_auth_after_cloud_failed);
+            return;
+        }
+        user.delete().addOnCompleteListener(deleteTask -> {
+            if (deleteTask.isSuccessful()) {
+                callback.onSuccess();
+            } else {
+                callback.onError(R.string.error_account_delete_auth_after_cloud_failed);
+            }
         });
     }
 
