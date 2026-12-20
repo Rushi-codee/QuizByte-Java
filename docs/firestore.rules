@@ -1,0 +1,101 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(uid) {
+      return isSignedIn() && request.auth.uid == uid;
+    }
+
+    function isValidProfile(data) {
+      return data.keys().hasOnly([
+          'name', 'email', 'college', 'branch', 'yearOfStudy', 'country',
+          'phone', 'interests', 'bio', 'githubUrl', 'linkedinUrl',
+          'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasAll(['name', 'email', 'createdAt', 'updatedAt'])
+        && data.name is string && data.name.size() >= 2 && data.name.size() <= 50
+        && data.email is string
+        && data.college is string && data.college.size() <= 100
+        && data.branch is string && data.branch.size() <= 60
+        && data.yearOfStudy is string
+        && data.country is string
+        && data.phone is string
+        && data.interests is string
+        && data.bio is string && data.bio.size() <= 200
+        && data.githubUrl is string && data.githubUrl.size() <= 100
+        && data.linkedinUrl is string && data.linkedinUrl.size() <= 100
+        && data.createdAt is int
+        && data.updatedAt is int;
+    }
+
+    function isValidScore(data) {
+      return data.keys().hasOnly([
+          'subject', 'difficulty', 'correctAnswers',
+          'totalQuestions', 'percentage', 'takenAt'
+        ])
+        && data.keys().hasAll([
+          'subject', 'difficulty', 'correctAnswers',
+          'totalQuestions', 'percentage', 'takenAt'
+        ])
+        && data.subject is string
+        && data.difficulty in ['EASY', 'MEDIUM', 'HARD', '']
+        && data.correctAnswers is int && data.correctAnswers >= 0
+        && data.totalQuestions is int && data.totalQuestions >= 1 && data.totalQuestions <= 50
+        && data.percentage is number && data.percentage >= 0 && data.percentage <= 100
+        && data.takenAt is int;
+    }
+
+    function isValidCertificate(data) {
+      return data.keys().hasOnly(['subject', 'percentage', 'issuedAt'])
+        && data.keys().hasAll(['subject', 'percentage', 'issuedAt'])
+        && data.subject is string
+        && data.percentage is number && data.percentage >= 60 && data.percentage <= 100
+        && data.issuedAt is int;
+    }
+
+    function isValidBadge(data, badgeType) {
+      return data.keys().hasOnly(['badgeType', 'earnedAt'])
+        && data.keys().hasAll(['badgeType', 'earnedAt'])
+        && data.badgeType is string
+        && data.badgeType == badgeType
+        && data.badgeType in [
+          'FIRST_QUIZ', 'FIVE_QUIZZES', 'PERFECT_SCORE',
+          'HIGH_SCORER', 'SUBJECT_EXPLORER', 'STREAK_3'
+        ]
+        && data.earnedAt is int;
+    }
+
+    match /users/{uid} {
+      allow read, delete: if isOwner(uid);
+      allow create, update: if isOwner(uid) && isValidProfile(request.resource.data);
+
+      match /scores/{scoreId} {
+        allow read, delete: if isOwner(uid);
+        allow create, update: if isOwner(uid) && isValidScore(request.resource.data);
+      }
+
+      match /certificates/{certId} {
+        allow read, delete: if isOwner(uid);
+        allow create, update: if isOwner(uid) && isValidCertificate(request.resource.data);
+      }
+
+      match /badges/{badgeType} {
+        allow read, delete: if isOwner(uid);
+        allow create, update: if isOwner(uid) && isValidBadge(request.resource.data, badgeType);
+      }
+    }
+
+    match /questionBank/{poolId} {
+      allow read: if isSignedIn();
+      allow write: if false;
+    }
+
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

@@ -7,3 +7,6 @@ captures/
 .externalNativeBuild/
 .cxx/
 app/google-services.json
+tools/node_modules/
+*adminsdk*.json
+*serviceAccount*.json
