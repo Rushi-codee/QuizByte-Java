@@ -71,7 +71,12 @@ public class HomeActivity extends AppCompatActivity {
         Difficulty[] difficulties = Difficulty.values();
         String[] labels = new String[difficulties.length];
         for (int i = 0; i < difficulties.length; i++) {
-            labels[i] = difficulties[i].getDisplayName(this);
+            Difficulty d = difficulties[i];
+            labels[i] = getString(
+                    R.string.difficulty_option_format,
+                    d.getDisplayName(this),
+                    d.getTimerSeconds()
+            );
         }
         new MaterialAlertDialogBuilder(this)
                 .setTitle(getString(R.string.difficulty_dialog_title, subject.getDisplayName()))

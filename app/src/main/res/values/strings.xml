@@ -29,13 +29,14 @@
     <string name="action_profile">Profile</string>
     <string name="action_certificates">Certificates</string>
     <string name="action_logout">Logout</string>
+    <string name="subject_coming_soon">Coming soon</string>
 
     <!-- Quiz -->
     <string name="quiz_progress_label">Question %1$d of %2$d</string>
     <string name="quiz_header_format">%1$s · %2$s</string>
-    <string name="quiz_generating">Generating your questions…</string>
-    <string name="quiz_loading_more">Loading more questions…</string>
-    <string name="quiz_partial_load_notice">Could not load more questions. Finishing with the questions loaded.</string>
+    <string name="quiz_loading">Loading questions…</string>
+    <string name="quiz_times_up">Time\'s up</string>
+    <string name="quiz_timer_seconds">%1$ds</string>
     <string name="quiz_back">Back</string>
     <string name="quiz_next">Next</string>
     <string name="quiz_finish">Finish</string>
@@ -48,6 +49,7 @@
 
     <!-- Difficulty -->
     <string name="difficulty_dialog_title">Choose Difficulty for %1$s</string>
+    <string name="difficulty_option_format">%1$s - %2$d seconds per question</string>
     <string name="difficulty_easy">Easy</string>
     <string name="difficulty_medium">Medium</string>
     <string name="difficulty_hard">Hard</string>
@@ -55,6 +57,7 @@
     <!-- Quiz Result -->
     <string name="result_title">Quiz Complete</string>
     <string name="result_score">You scored %1$d / %2$d</string>
+    <string name="result_unanswered">Unanswered: %1$d</string>
     <string name="result_percentage">%1$d%%</string>
     <string name="result_band_high">Great job!</string>
     <string name="result_band_low">Keep practicing!</string>
@@ -140,4 +143,5 @@
     <string name="cd_confirm_password_input">Confirm password input</string>
     <string name="cd_subject_icon">Subject icon</string>
     <string name="cd_quiz_progress">Quiz progress</string>
+    <string name="cd_question_timer">Question countdown timer</string>
 </resources>

@@ -1,0 +1,354 @@
+{
+  "questions": [
+    {
+      "id": "py-e-001",
+      "text": "Which keyword is used to define a function in Python?",
+      "options": ["func", "def", "function", "define"],
+      "correctIndex": 1,
+      "explanation": "Python uses the def keyword to declare a function."
+    },
+    {
+      "id": "py-e-002",
+      "text": "How do you start a single-line comment in Python?",
+      "options": ["//", "/*", "#", "--"],
+      "correctIndex": 2,
+      "explanation": "The # character begins a single-line comment in Python."
+    },
+    {
+      "id": "py-e-003",
+      "text": "Which built-in function displays text to standard output in Python?",
+      "options": ["echo()", "console.log()", "print()", "write()"],
+      "correctIndex": 2,
+      "explanation": "print() outputs values to standard output."
+    },
+    {
+      "id": "py-e-004",
+      "text": "What is the data type of True in Python?",
+      "options": ["int", "str", "bool", "float"],
+      "correctIndex": 2,
+      "explanation": "True and False are values of the built-in bool type."
+    },
+    {
+      "id": "py-e-005",
+      "text": "Which symbol is used for exponentiation in Python?",
+      "options": ["^", "**", "exp", "//"],
+      "correctIndex": 1,
+      "explanation": "The ** operator raises the left operand to the power of the right operand."
+    },
+    {
+      "id": "py-e-006",
+      "text": "Which brackets are used to create a list literal in Python?",
+      "options": ["()", "{}", "[]", "<>"],
+      "correctIndex": 2,
+      "explanation": "Square brackets [] define a list literal."
+    },
+    {
+      "id": "py-e-007",
+      "text": "Which brackets are used to create a tuple literal in Python?",
+      "options": ["[]", "()", "{}", "<>"],
+      "correctIndex": 1,
+      "explanation": "Parentheses () are used for tuple literals."
+    },
+    {
+      "id": "py-e-008",
+      "text": "Which data structure stores key-value pairs in Python?",
+      "options": ["list", "tuple", "dict", "set"],
+      "correctIndex": 2,
+      "explanation": "A Python dict maps unique keys to values."
+    },
+    {
+      "id": "py-e-009",
+      "text": "What does len(\"Python\") return?",
+      "options": ["5", "6", "7", "0"],
+      "correctIndex": 1,
+      "explanation": "The string \"Python\" has 6 characters."
+    },
+    {
+      "id": "py-e-010",
+      "text": "Which function converts a string like \"42\" into an integer?",
+      "options": ["str()", "int()", "float()", "ord()"],
+      "correctIndex": 1,
+      "explanation": "int(\"42\") parses the string into the integer 42."
+    },
+    {
+      "id": "py-e-011",
+      "text": "What is the index of the first element in a Python list?",
+      "options": ["-1", "0", "1", "2"],
+      "correctIndex": 1,
+      "explanation": "Python sequences use zero-based indexing, starting at 0."
+    },
+    {
+      "id": "py-e-012",
+      "text": "What does a[-1] access on a non-empty list a?",
+      "options": ["The first element", "The last element", "The second element", "An empty list"],
+      "correctIndex": 1,
+      "explanation": "Negative index -1 refers to the last item in a sequence."
+    },
+    {
+      "id": "py-e-013",
+      "text": "Which keyword is used for an else-if branch in Python?",
+      "options": ["elseif", "else if", "elif", "when"],
+      "correctIndex": 2,
+      "explanation": "Python spells else-if as elif."
+    },
+    {
+      "id": "py-e-014",
+      "text": "Which keyword exits a loop immediately?",
+      "options": ["stop", "exit", "break", "return"],
+      "correctIndex": 2,
+      "explanation": "break terminates the nearest enclosing loop immediately."
+    },
+    {
+      "id": "py-e-015",
+      "text": "Which keyword skips the rest of the current loop iteration and moves to the next one?",
+      "options": ["skip", "next", "continue", "pass"],
+      "correctIndex": 2,
+      "explanation": "continue jumps to the next iteration of the enclosing loop."
+    },
+    {
+      "id": "py-e-016",
+      "text": "Which statement acts as a no-op placeholder in Python?",
+      "options": ["noop", "pass", "empty", "skip"],
+      "correctIndex": 1,
+      "explanation": "pass does nothing and is used where syntax requires a statement."
+    },
+    {
+      "id": "py-e-017",
+      "text": "What does the % operator compute for integers in Python?",
+      "options": ["Percentage", "Floor division", "Remainder (modulo)", "Bitwise XOR"],
+      "correctIndex": 2,
+      "explanation": "The % operator returns the remainder of integer division."
+    },
+    {
+      "id": "py-e-018",
+      "text": "What is the result of 9 // 2 in Python 3?",
+      "options": ["4.5", "4", "5", "1"],
+      "correctIndex": 1,
+      "explanation": "The // operator performs floor division, yielding 4."
+    },
+    {
+      "id": "py-e-019",
+      "text": "Which value represents the absence of a value in Python?",
+      "options": ["null", "nil", "None", "undefined"],
+      "correctIndex": 2,
+      "explanation": "None is Python's singleton object representing no value."
+    },
+    {
+      "id": "py-e-020",
+      "text": "Which method adds a single item to the end of a list?",
+      "options": ["add()", "push()", "append()", "insert_end()"],
+      "correctIndex": 2,
+      "explanation": "list.append(x) adds x to the end of the list."
+    },
+    {
+      "id": "py-e-021",
+      "text": "Which method returns a lowercase copy of a string?",
+      "options": ["toLower()", "lower()", "downcase()", "small()"],
+      "correctIndex": 1,
+      "explanation": "str.lower() returns a new string with all cased characters in lowercase."
+    },
+    {
+      "id": "py-e-022",
+      "text": "Which method removes leading and trailing whitespace from a string?",
+      "options": ["trim()", "clean()", "strip()", "cut()"],
+      "correctIndex": 2,
+      "explanation": "str.strip() removes whitespace from both ends of a string."
+    },
+    {
+      "id": "py-e-023",
+      "text": "Which function reads a line of text from the user in Python 3?",
+      "options": ["read()", "scan()", "input()", "gets()"],
+      "correctIndex": 2,
+      "explanation": "input() reads a line from standard input and returns it as a string."
+    },
+    {
+      "id": "py-e-024",
+      "text": "Which function returns the data type of an object?",
+      "options": ["typeof()", "type()", "kind()", "classof()"],
+      "correctIndex": 1,
+      "explanation": "type(obj) returns the class/type of obj."
+    },
+    {
+      "id": "py-e-025",
+      "text": "Which keyword is used to bring a module into the current file?",
+      "options": ["include", "require", "import", "using"],
+      "correctIndex": 2,
+      "explanation": "Python uses import to load modules."
+    },
+    {
+      "id": "py-e-026",
+      "text": "Which operator checks whether two values are equal in Python?",
+      "options": ["=", "==", "===", "eq"],
+      "correctIndex": 1,
+      "explanation": "== tests value equality, while = performs assignment."
+    },
+    {
+      "id": "py-e-027",
+      "text": "Which operator checks whether two values are NOT equal in Python?",
+      "options": ["<>", "!=", "!==", "not="],
+      "correctIndex": 1,
+      "explanation": "!= returns True when two operands are not equal."
+    },
+    {
+      "id": "py-e-028",
+      "text": "Which logical operator returns True only if both operands are truthy?",
+      "options": ["&&", "and", "&", "all"],
+      "correctIndex": 1,
+      "explanation": "Python uses the keyword and for logical conjunction."
+    },
+    {
+      "id": "py-e-029",
+      "text": "Which logical operator negates a boolean value in Python?",
+      "options": ["!", "~", "not", "neg"],
+      "correctIndex": 2,
+      "explanation": "The not keyword inverts the truthiness of its operand."
+    },
+    {
+      "id": "py-e-030",
+      "text": "Which function generates a sequence of integers like 0, 1, 2, 3, 4?",
+      "options": ["seq(5)", "range(5)", "span(5)", "nums(5)"],
+      "correctIndex": 1,
+      "explanation": "range(5) yields integers from 0 up to 4."
+    },
+    {
+      "id": "py-e-031",
+      "text": "How does Python group statements inside a function or loop?",
+      "options": ["Curly braces {}", "begin and end", "Indentation", "Semicolons"],
+      "correctIndex": 2,
+      "explanation": "Python uses consistent leading whitespace indentation to define code blocks."
+    },
+    {
+      "id": "py-e-032",
+      "text": "Which collection type automatically removes duplicate elements?",
+      "options": ["list", "tuple", "set", "str"],
+      "correctIndex": 2,
+      "explanation": "A Python set stores only unique elements."
+    },
+    {
+      "id": "py-e-033",
+      "text": "Which expression creates an empty set in Python?",
+      "options": ["{}", "set()", "[]", "()"],
+      "correctIndex": 1,
+      "explanation": "{} creates an empty dict, so set() is required for an empty set."
+    },
+    {
+      "id": "py-e-034",
+      "text": "Which operator checks whether \"a\" is inside \"cat\"?",
+      "options": ["has", "contains", "in", "within"],
+      "correctIndex": 2,
+      "explanation": "The in operator tests membership in strings, lists, and other collections."
+    },
+    {
+      "id": "py-e-035",
+      "text": "What does \"hi\" * 3 evaluate to in Python?",
+      "options": ["\"hi3\"", "\"hihihi\"", "TypeError", "6"],
+      "correctIndex": 1,
+      "explanation": "Multiplying a string by an integer n repeats the string n times."
+    },
+    {
+      "id": "py-e-036",
+      "text": "What is the result of 5 / 2 in Python 3?",
+      "options": ["2", "2.5", "2.0", "3"],
+      "correctIndex": 1,
+      "explanation": "Single-slash division / always returns a float in Python 3."
+    },
+    {
+      "id": "py-e-037",
+      "text": "Which keyword sends a value back from a function?",
+      "options": ["send", "yield_back", "return", "output"],
+      "correctIndex": 2,
+      "explanation": "return exits the function and passes the specified value to the caller."
+    },
+    {
+      "id": "py-e-038",
+      "text": "Which keyword defines a class in Python?",
+      "options": ["struct", "class", "object", "type"],
+      "correctIndex": 1,
+      "explanation": "Python uses the class keyword to define a new class."
+    },
+    {
+      "id": "py-e-039",
+      "text": "What is the standard file extension for Python source files?",
+      "options": [".pt", ".py", ".pyt", ".python"],
+      "correctIndex": 1,
+      "explanation": "Python source files use the .py extension."
+    },
+    {
+      "id": "py-e-040",
+      "text": "Which function returns the largest item in [3, 9, 1]?",
+      "options": ["largest()", "max()", "top()", "high()"],
+      "correctIndex": 1,
+      "explanation": "max() returns the greatest element from an iterable or arguments."
+    },
+    {
+      "id": "py-e-041",
+      "text": "Which function returns the sum of all numbers in [1, 2, 3]?",
+      "options": ["total()", "add_all()", "sum()", "count()"],
+      "correctIndex": 2,
+      "explanation": "sum() adds the numeric items of an iterable."
+    },
+    {
+      "id": "py-e-042",
+      "text": "Which prefix creates an f-string for inline variable formatting?",
+      "options": ["s\"...\"", "f\"...\"", "v\"...\"", "t\"...\""],
+      "correctIndex": 1,
+      "explanation": "Prefixing a string literal with f or F enables formatted string literals."
+    },
+    {
+      "id": "py-e-043",
+      "text": "Which method splits \"a,b,c\" by commas into a list?",
+      "options": ["explode(\",\")", "divide(\",\")", "split(\",\")", "break(\",\")"],
+      "correctIndex": 2,
+      "explanation": "str.split(\",\") returns [\"a\", \"b\", \"c\"]."
+    },
+    {
+      "id": "py-e-044",
+      "text": "Which method joins a list of strings [\"a\", \"b\"] with \"-\"?",
+      "options": ["\"-\".join([\"a\", \"b\"])", "[\"a\", \"b\"].join(\"-\")", "concat(\"-\", [\"a\", \"b\"])", "merge([\"a\", \"b\"], \"-\")"],
+      "correctIndex": 0,
+      "explanation": "join() is a string method called on the separator string."
+    },
+    {
+      "id": "py-e-045",
+      "text": "Which keyword starts a block that catches exceptions in Python?",
+      "options": ["catch", "except", "handle", "rescue"],
+      "correctIndex": 1,
+      "explanation": "Python uses try and except to catch exceptions."
+    },
+    {
+      "id": "py-e-046",
+      "text": "Which built-in function returns the absolute value of -7?",
+      "options": ["abs()", "fabs()", "positive()", "mag()"],
+      "correctIndex": 0,
+      "explanation": "abs(-7) returns 7."
+    },
+    {
+      "id": "py-e-047",
+      "text": "Which of these is an immutable sequence in Python?",
+      "options": ["list", "dict", "tuple", "set"],
+      "correctIndex": 2,
+      "explanation": "Tuples cannot be modified in place after creation."
+    },
+    {
+      "id": "py-e-048",
+      "text": "What does bool(0) evaluate to in Python?",
+      "options": ["True", "False", "0", "None"],
+      "correctIndex": 1,
+      "explanation": "Zero is falsy in Python, so bool(0) is False."
+    },
+    {
+      "id": "py-e-049",
+      "text": "What does bool(\"False\") evaluate to in Python?",
+      "options": ["False", "True", "None", "ValueError"],
+      "correctIndex": 1,
+      "explanation": "Any non-empty string, including \"False\", is truthy in Python."
+    },
+    {
+      "id": "py-e-050",
+      "text": "Which method removes and returns the last element of a list?",
+      "options": ["remove_last()", "pop()", "shift()", "drop()"],
+      "correctIndex": 1,
+      "explanation": "list.pop() without an index removes and returns the last item."
+    }
+  ]
+}

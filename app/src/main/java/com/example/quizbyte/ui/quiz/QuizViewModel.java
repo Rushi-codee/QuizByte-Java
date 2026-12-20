@@ -1,6 +1,9 @@
 package com.example.quizbyte.ui.quiz;
 
 import android.app.Application;
+import android.os.Handler;
+import android.os.Looper;
+import android.os.SystemClock;
 
 import androidx.annotation.NonNull;
 import androidx.lifecycle.AndroidViewModel;
@@ -11,47 +14,61 @@ import com.example.quizbyte.data.question.Difficulty;
 import com.example.quizbyte.data.question.Question;
 import com.example.quizbyte.data.question.QuestionRepository;
 import com.example.quizbyte.data.question.QuestionSource;
-import com.example.quizbyte.data.question.ai.AiResponseParser;
-import com.example.quizbyte.ui.auth.Event;
 
 import java.util.List;
 
 public class QuizViewModel extends AndroidViewModel {
 
-    public static final int FIRST_BATCH_COUNT = 3;
+    public interface TickScheduler {
+        void schedule(Runnable runnable, long delayMs);
+        void cancel(Runnable runnable);
+    }
+
     public static final int DEFAULT_QUESTION_COUNT = 10;
     public static final int NO_SELECTION = -1;
+    public static final int TIMED_OUT = -2;
+    private static final long TICK_INTERVAL_MS = 200L;
 
     private final QuestionRepository questionRepository;
+    private final TimerState timerState;
+    private final TickScheduler tickScheduler;
+    private final Runnable tickRunnable = this::onTimerTick;
+
     private final MutableLiveData<Boolean> loading = new MutableLiveData<>(false);
-    private final MutableLiveData<Boolean> waitingForMore = new MutableLiveData<>(false);
     private final MutableLiveData<String> error = new MutableLiveData<>(null);
     private final MutableLiveData<List<Question>> questions = new MutableLiveData<>(null);
     private final MutableLiveData<Integer> currentIndex = new MutableLiveData<>(0);
     private final MutableLiveData<Integer> selectedOptionIndex = new MutableLiveData<>(NO_SELECTION);
     private final MutableLiveData<Integer> correctCount = new MutableLiveData<>(0);
+    private final MutableLiveData<Integer> unansweredCount = new MutableLiveData<>(0);
+    private final MutableLiveData<Integer> remainingSeconds = new MutableLiveData<>(0);
+    private final MutableLiveData<Integer> totalTimerSeconds = new MutableLiveData<>(0);
+    private final MutableLiveData<Boolean> timedOut = new MutableLiveData<>(false);
     private final MutableLiveData<Boolean> quizFinished = new MutableLiveData<>(false);
-    private final MutableLiveData<Event<Boolean>> partialLoadNotice = new MutableLiveData<>();
 
-    private boolean loadingSecondBatch = false;
-    private boolean secondBatchFailed = false;
-    private boolean cleared = false;
+    private Difficulty activeDifficulty = Difficulty.MEDIUM;
 
     public QuizViewModel(@NonNull Application application) {
-        this(application, new QuestionRepository());
+        this(
+                application,
+                new QuestionRepository(application),
+                SystemClock::elapsedRealtime,
+                new MainHandlerScheduler()
+        );
     }
 
-    public QuizViewModel(@NonNull Application application, QuestionRepository questionRepository) {
+    public QuizViewModel(@NonNull Application application,
+                         QuestionRepository questionRepository,
+                         TimerState.Clock clock,
+                         TickScheduler tickScheduler) {
         super(application);
         this.questionRepository = questionRepository;
+        this.timerState = new TimerState(clock);
+        this.tickScheduler = tickScheduler;
     }
 
     public LiveData<Boolean> getLoading() {
         return loading;
-    }
-
-    public LiveData<Boolean> getWaitingForMore() {
-        return waitingForMore;
     }
 
     public LiveData<String> getError() {
@@ -74,19 +91,27 @@ public class QuizViewModel extends AndroidViewModel {
         return correctCount;
     }
 
+    public LiveData<Integer> getUnansweredCount() {
+        return unansweredCount;
+    }
+
+    public LiveData<Integer> getRemainingSeconds() {
+        return remainingSeconds;
+    }
+
+    public LiveData<Integer> getTotalTimerSeconds() {
+        return totalTimerSeconds;
+    }
+
+    public LiveData<Boolean> getTimedOut() {
+        return timedOut;
+    }
+
     public LiveData<Boolean> getQuizFinished() {
         return quizFinished;
     }
 
-    public LiveData<Event<Boolean>> getPartialLoadNotice() {
-        return partialLoadNotice;
-    }
-
-    public boolean isExpectingMoreQuestions() {
-        return loadingSecondBatch;
-    }
-
-    public void loadIfNeeded(String subjectId, String subjectName, Difficulty difficulty) {
+    public void loadIfNeeded(String subjectId, Difficulty difficulty) {
         List<Question> existing = questions.getValue();
         if (existing != null && !existing.isEmpty()) {
             return;
@@ -94,102 +119,43 @@ public class QuizViewModel extends AndroidViewModel {
         if (Boolean.TRUE.equals(loading.getValue())) {
             return;
         }
-        loadQuestions(subjectId, subjectName, difficulty);
+        loadQuestions(subjectId, difficulty);
     }
 
-    public void loadQuestions(String subjectId, String subjectName, Difficulty difficulty) {
-        cleared = false;
-        loadingSecondBatch = false;
-        secondBatchFailed = false;
+    public void loadQuestions(String subjectId, Difficulty difficulty) {
+        this.activeDifficulty = difficulty != null ? difficulty : Difficulty.MEDIUM;
+        timerState.stop();
+        tickScheduler.cancel(tickRunnable);
+
         loading.setValue(true);
-        waitingForMore.setValue(false);
         error.setValue(null);
         questions.setValue(null);
         currentIndex.setValue(0);
         selectedOptionIndex.setValue(NO_SELECTION);
         correctCount.setValue(0);
+        unansweredCount.setValue(0);
+        timedOut.setValue(false);
         quizFinished.setValue(false);
+        totalTimerSeconds.setValue(activeDifficulty.getTimerSeconds());
+        remainingSeconds.setValue(activeDifficulty.getTimerSeconds());
 
-        questionRepository.getQuestions(subjectId, subjectName, difficulty, FIRST_BATCH_COUNT,
+        questionRepository.getQuestions(subjectId, activeDifficulty, DEFAULT_QUESTION_COUNT,
                 new QuestionSource.Callback() {
                     @Override
                     public void onSuccess(List<Question> loaded) {
-                        if (cleared) {
-                            return;
-                        }
                         loading.setValue(false);
                         if (loaded == null || loaded.isEmpty()) {
                             error.setValue("No questions available for this subject.");
                             return;
                         }
-                        List<Question> initial = AiResponseParser.mergeUnique(null, loaded);
-                        questions.setValue(initial);
-
-                        int remaining = DEFAULT_QUESTION_COUNT - initial.size();
-                        if (remaining > 0) {
-                            loadSecondBatch(subjectId, subjectName, difficulty, remaining, false);
-                        }
+                        questions.setValue(loaded);
+                        startTimerForCurrentQuestion();
                     }
 
                     @Override
                     public void onError(String message) {
-                        if (cleared) {
-                            return;
-                        }
                         loading.setValue(false);
                         error.setValue(message);
-                    }
-                });
-    }
-
-    private void loadSecondBatch(String subjectId,
-                                 String subjectName,
-                                 Difficulty difficulty,
-                                 int remaining,
-                                 boolean isQuietRetry) {
-        loadingSecondBatch = true;
-        questionRepository.getQuestions(subjectId, subjectName, difficulty, remaining,
-                new QuestionSource.Callback() {
-                    @Override
-                    public void onSuccess(List<Question> loaded) {
-                        if (cleared) {
-                            return;
-                        }
-                        loadingSecondBatch = false;
-                        List<Question> current = questions.getValue();
-                        int previousSize = current != null ? current.size() : 0;
-                        List<Question> merged = AiResponseParser.mergeUnique(current, loaded);
-                        questions.setValue(merged);
-
-                        if (Boolean.TRUE.equals(waitingForMore.getValue())) {
-                            waitingForMore.setValue(false);
-                            if (merged.size() > previousSize) {
-                                currentIndex.setValue(previousSize);
-                                selectedOptionIndex.setValue(NO_SELECTION);
-                            } else {
-                                secondBatchFailed = true;
-                                partialLoadNotice.setValue(new Event<>(true));
-                                quizFinished.setValue(true);
-                            }
-                        }
-                    }
-
-                    @Override
-                    public void onError(String message) {
-                        if (cleared) {
-                            return;
-                        }
-                        if (!isQuietRetry) {
-                            loadSecondBatch(subjectId, subjectName, difficulty, remaining, true);
-                            return;
-                        }
-                        loadingSecondBatch = false;
-                        secondBatchFailed = true;
-                        partialLoadNotice.setValue(new Event<>(true));
-                        if (Boolean.TRUE.equals(waitingForMore.getValue())) {
-                            waitingForMore.setValue(false);
-                            quizFinished.setValue(true);
-                        }
                     }
                 });
     }
@@ -205,7 +171,10 @@ public class QuizViewModel extends AndroidViewModel {
             return;
         }
 
+        timerState.stop();
+        tickScheduler.cancel(tickRunnable);
         selectedOptionIndex.setValue(optionIndex);
+
         Question current = list.get(idx);
         if (optionIndex == current.getCorrectIndex()) {
             int previous = correctCount.getValue() != null ? correctCount.getValue() : 0;
@@ -219,20 +188,91 @@ public class QuizViewModel extends AndroidViewModel {
         if (list == null || idx == null) {
             return;
         }
-        if (idx + 1 < list.size()) {
+        if (idx + 1 >= list.size()) {
+            timerState.stop();
+            tickScheduler.cancel(tickRunnable);
+            quizFinished.setValue(true);
+        } else {
             currentIndex.setValue(idx + 1);
             selectedOptionIndex.setValue(NO_SELECTION);
-        } else if (loadingSecondBatch && !secondBatchFailed) {
-            waitingForMore.setValue(true);
-        } else {
-            quizFinished.setValue(true);
+            timedOut.setValue(false);
+            startTimerForCurrentQuestion();
         }
+    }
+
+    public void pauseTimer() {
+        if (!isQuestionActive()) {
+            return;
+        }
+        timerState.pause();
+        tickScheduler.cancel(tickRunnable);
+    }
+
+    public void resumeTimer() {
+        if (!isQuestionActive()) {
+            return;
+        }
+        timerState.resume();
+        if (timerState.isRunning()) {
+            remainingSeconds.setValue(timerState.getRemainingSeconds());
+            tickScheduler.cancel(tickRunnable);
+            tickScheduler.schedule(tickRunnable, TICK_INTERVAL_MS);
+        }
+    }
+
+    public void onTimerTick() {
+        if (!isQuestionActive()) {
+            tickScheduler.cancel(tickRunnable);
+            return;
+        }
+        if (timerState.checkExpired()) {
+            tickScheduler.cancel(tickRunnable);
+            remainingSeconds.setValue(0);
+            selectedOptionIndex.setValue(TIMED_OUT);
+            timedOut.setValue(true);
+            int prevUnanswered = unansweredCount.getValue() != null ? unansweredCount.getValue() : 0;
+            unansweredCount.setValue(prevUnanswered + 1);
+        } else {
+            remainingSeconds.setValue(timerState.getRemainingSeconds());
+            tickScheduler.schedule(tickRunnable, TICK_INTERVAL_MS);
+        }
+    }
+
+    private void startTimerForCurrentQuestion() {
+        int seconds = activeDifficulty.getTimerSeconds();
+        totalTimerSeconds.setValue(seconds);
+        remainingSeconds.setValue(seconds);
+        timerState.start(seconds);
+        tickScheduler.cancel(tickRunnable);
+        tickScheduler.schedule(tickRunnable, TICK_INTERVAL_MS);
+    }
+
+    private boolean isQuestionActive() {
+        List<Question> list = questions.getValue();
+        Integer sel = selectedOptionIndex.getValue();
+        return list != null && !list.isEmpty()
+                && !Boolean.TRUE.equals(quizFinished.getValue())
+                && (sel == null || sel == NO_SELECTION);
     }
 
     @Override
     protected void onCleared() {
         super.onCleared();
-        cleared = true;
-        questionRepository.cancelAll();
+        timerState.stop();
+        tickScheduler.cancel(tickRunnable);
+    }
+
+    private static final class MainHandlerScheduler implements TickScheduler {
+        private final Handler handler = new Handler(Looper.getMainLooper());
+
+        @Override
+        public void schedule(Runnable runnable, long delayMs) {
+            handler.postDelayed(runnable, delayMs);
+        }
+
+        @Override
+        public void cancel(Runnable runnable) {
+            handler.removeCallbacks(runnable);
+        }
     }
 }

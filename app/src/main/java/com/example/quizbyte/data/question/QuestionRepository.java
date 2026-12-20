@@ -1,13 +1,13 @@
 package com.example.quizbyte.data.question;
 
-import com.example.quizbyte.data.question.ai.AiQuestionSource;
+import android.content.Context;
 
 public class QuestionRepository {
 
     private final QuestionSource questionSource;
 
-    public QuestionRepository() {
-        this(new AiQuestionSource());
+    public QuestionRepository(Context context) {
+        this(new BundledQuestionSource(context));
     }
 
     public QuestionRepository(QuestionSource questionSource) {
@@ -15,14 +15,9 @@ public class QuestionRepository {
     }
 
     public void getQuestions(String subjectId,
-                             String subjectName,
                              Difficulty difficulty,
                              int count,
                              QuestionSource.Callback callback) {
-        questionSource.getQuestions(subjectId, subjectName, difficulty, count, callback);
-    }
-
-    public void cancelAll() {
-        questionSource.cancelAll();
+        questionSource.getQuestions(subjectId, difficulty, count, callback);
     }
 }

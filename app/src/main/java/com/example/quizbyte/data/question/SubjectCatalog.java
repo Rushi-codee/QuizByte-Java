@@ -1,10 +1,15 @@
 package com.example.quizbyte.data.question;
 
+import android.content.Context;
+
 import com.example.quizbyte.R;
 
+import java.io.IOException;
 import java.util.Arrays;
 import java.util.Collections;
+import java.util.HashSet;
 import java.util.List;
+import java.util.Set;
 
 public final class SubjectCatalog {
 
@@ -29,5 +34,27 @@ public final class SubjectCatalog {
 
     public static List<Subject> getAll() {
         return SUBJECTS;
+    }
+
+    public static boolean hasQuestions(Context context, String subjectId) {
+        if (context == null || subjectId == null || subjectId.isEmpty()) {
+            return false;
+        }
+        try {
+            String[] files = context.getAssets().list(BundledQuestionSource.QUESTIONS_DIR);
+            if (files == null || files.length == 0) {
+                return false;
+            }
+            Set<String> available = new HashSet<>(Arrays.asList(files));
+            for (Difficulty difficulty : Difficulty.values()) {
+                String expectedName = subjectId + "_" + difficulty.getFileSuffix() + ".json";
+                if (!available.contains(expectedName)) {
+                    return false;
+                }
+            }
+            return true;
+        } catch (IOException e) {
+            return false;
+        }
     }
 }
