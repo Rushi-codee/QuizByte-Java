@@ -3,24 +3,23 @@ package com.example.quizbyte.data.repository;
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertNotNull;
+import static org.junit.Assert.assertNull;
 import static org.junit.Assert.assertTrue;
 
+import androidx.arch.core.executor.testing.InstantTaskExecutorRule;
 import androidx.lifecycle.LiveData;
-import androidx.lifecycle.MutableLiveData;
+import androidx.lifecycle.Observer;
 
 import com.example.quizbyte.R;
-import com.example.quizbyte.data.dao.BadgeDao;
-import com.example.quizbyte.data.dao.CertificateDao;
-import com.example.quizbyte.data.dao.ScoreDao;
-import com.example.quizbyte.data.dao.UserDao;
 import com.example.quizbyte.data.entity.Badge;
 import com.example.quizbyte.data.entity.Certificate;
 import com.example.quizbyte.data.entity.Score;
-import com.example.quizbyte.data.entity.User;
 import com.example.quizbyte.util.BadgeRules;
-import com.example.quizbyte.util.FirestoreProfileMapper;
+import com.example.quizbyte.util.FirestoreActivityMapper;
+import com.example.quizbyte.util.ProfileStatsCalculator;
 
 import org.junit.Before;
+import org.junit.Rule;
 import org.junit.Test;
 
 import java.util.ArrayList;
@@ -32,16 +31,18 @@ import java.util.concurrent.Executor;
 
 public class ActivitySyncAndDeleteTest {
 
+    @Rule
+    public final InstantTaskExecutorRule instantRule = new InstantTaskExecutorRule();
+
     private static final Executor DIRECT = Runnable::run;
 
     private final List<String> eventLog = new ArrayList<>();
     private FakeAuthService authService;
     private FakeProfileCloudSource profileCloud;
     private FakeActivityCloudSource activityCloud;
-    private InMemoryUserDao userDao;
-    private InMemoryScoreDao scoreDao;
-    private InMemoryCertDao certDao;
-    private InMemoryBadgeDao badgeDao;
+    private ScoreRepository scoreRepo;
+    private CertificateRepository certRepo;
+    private BadgeRepository badgeRepo;
 
     @Before
     public void setUp() {
@@ -50,27 +51,17 @@ public class ActivitySyncAndDeleteTest {
         authService.email = "ada@example.com";
         profileCloud = new FakeProfileCloudSource(eventLog);
         activityCloud = new FakeActivityCloudSource(eventLog);
-        userDao = new InMemoryUserDao();
-        scoreDao = new InMemoryScoreDao();
-        certDao = new InMemoryCertDao();
-        badgeDao = new InMemoryBadgeDao();
+        scoreRepo = new ScoreRepository(activityCloud, DIRECT);
+        certRepo = new CertificateRepository(activityCloud, DIRECT);
+        badgeRepo = new BadgeRepository(activityCloud, DIRECT);
     }
 
     @Test
-    public void writePath_savesScoreCertAndBadgesLocallyThenRemotely_andSurvivesRemoteFailure() {
-        ScoreRepository scoreRepo = new ScoreRepository(
-                scoreDao, authService, activityCloud, DIRECT, DIRECT);
-        CertificateRepository certRepo = new CertificateRepository(
-                certDao, authService, activityCloud, DIRECT, DIRECT);
-        BadgeRepository badgeRepo = new BadgeRepository(
-                badgeDao, scoreDao, authService, activityCloud, DIRECT, DIRECT);
-
-        // Remote fails on score save -> local row still saved and callback still succeeds
-        activityCloud.failNextWrite = true;
-        final long[] savedId = {-1};
-        scoreRepo.saveScore(1, "Python", "HARD", 9, 10, new ScoreRepository.SaveCallback() {
+    public void saveScore_usesDeterministicIdAndNoNulls() {
+        final String[] savedId = {null};
+        scoreRepo.saveScore("uid-1", "Python", "HARD", 9, 10, new ScoreRepository.SaveCallback() {
             @Override
-            public void onSuccess(long scoreId) {
+            public void onSuccess(String scoreId) {
                 savedId[0] = scoreId;
             }
 
@@ -78,41 +69,146 @@ public class ActivitySyncAndDeleteTest {
             public void onError(String message) {
             }
         });
-        assertTrue(savedId[0] > 0);
-        assertEquals(1, scoreDao.getScoresForUserSync(1).size());
 
-        // Certificate and badges write locally and remotely
-        certRepo.issueIfEligible(1, "Python", 90.0, null);
-        badgeRepo.evaluateAndAward(1, null);
-        assertEquals(1, certDao.getCertificatesForUserSync(1).size());
+        assertNotNull(savedId[0]);
+        assertTrue(savedId[0].startsWith("s"));
+        assertEquals(1, activityCloud.scores.size());
+        Map<String, Object> stored = activityCloud.scores.get(savedId[0]);
+        assertNotNull(stored);
+        for (Object v : stored.values()) {
+            assertNotNull("Score map must not contain nulls", v);
+        }
+        assertEquals("Python", stored.get("subject"));
+        assertEquals("HARD", stored.get("difficulty"));
+        assertEquals(90.0, (Double) stored.get("percentage"), 0.001);
+    }
+
+    @Test
+    public void issueIfEligible_issuesAtSixtyAndSkipsAtFiftyNine() {
+        final Certificate[] under = {new Certificate()};
+        certRepo.issueIfEligible("uid-1", "Java", 59.0, new CertificateRepository.IssueCallback() {
+            @Override
+            public void onResult(Certificate certificate) {
+                under[0] = certificate;
+            }
+
+            @Override
+            public void onError(String message) {
+            }
+        });
+        assertNull(under[0]);
+        assertEquals(0, activityCloud.certs.size());
+
+        final Certificate[] passing = {null};
+        certRepo.issueIfEligible("uid-1", "Java", 60.0, new CertificateRepository.IssueCallback() {
+            @Override
+            public void onResult(Certificate certificate) {
+                passing[0] = certificate;
+            }
+
+            @Override
+            public void onError(String message) {
+            }
+        });
+        assertNotNull(passing[0]);
+        assertNotNull(passing[0].getId());
         assertEquals(1, activityCloud.certs.size());
-        assertTrue(badgeDao.hasBadge(1, BadgeRules.FIRST_QUIZ));
+        for (Object v : activityCloud.certs.get(passing[0].getId()).values()) {
+            assertNotNull("Certificate map must not contain nulls", v);
+        }
+    }
+
+    @Test
+    public void evaluateAndAward_awardsBadgesOnce() {
+        Score s = new Score("Python", 10, 10, 100.0, 1700000000000L, "EASY");
+        String docId = FirestoreActivityMapper.scoreDocId(s);
+        activityCloud.scores.put(docId, FirestoreActivityMapper.scoreToMap(s));
+
+        final List<String> firstAward = new ArrayList<>();
+        badgeRepo.evaluateAndAward("uid-1", new BadgeRepository.EvaluateCallback() {
+            @Override
+            public void onResult(List<String> newlyAwarded) {
+                firstAward.addAll(newlyAwarded);
+            }
+
+            @Override
+            public void onError(String message) {
+            }
+        });
+
+        assertTrue(firstAward.contains(BadgeRules.FIRST_QUIZ));
+        assertTrue(firstAward.contains(BadgeRules.PERFECT_SCORE));
+        assertTrue(firstAward.contains(BadgeRules.HIGH_SCORER));
         assertTrue(activityCloud.badges.containsKey(BadgeRules.FIRST_QUIZ));
+        for (Map<String, Object> badgeMap : activityCloud.badges.values()) {
+            for (Object v : badgeMap.values()) {
+                assertNotNull("Badge map must not contain nulls", v);
+            }
+        }
+
+        // Second evaluation with no new scores awards nothing new
+        final List<String> secondAward = new ArrayList<>();
+        badgeRepo.evaluateAndAward("uid-1", new BadgeRepository.EvaluateCallback() {
+            @Override
+            public void onResult(List<String> newlyAwarded) {
+                secondAward.addAll(newlyAwarded);
+            }
+
+            @Override
+            public void onError(String message) {
+            }
+        });
+        assertTrue(secondAward.isEmpty());
     }
 
     @Test
-    public void deleteAccount_deletesActivitySubcollectionsThenProfileThenAuthThenLocal() {
-        User local = new User("Ada", "ada@example.com", "h", "s", 1000L);
-        int localId = (int) userDao.insert(local);
-        profileCloud.docs.put("uid-1", FirestoreProfileMapper.toMap(local, 1000L));
+    public void derivedStatsAndScoreLiveData_computeFromFirestoreListenerAndDetachCleanly() {
+        Score s1 = new Score("Java", 8, 10, 80.0, 1000L, "EASY");
+        Score s2 = new Score("Java", 10, 10, 100.0, 2000L, "EASY");
+        activityCloud.scores.put(FirestoreActivityMapper.scoreDocId(s1),
+                FirestoreActivityMapper.scoreToMap(s1));
+        activityCloud.scores.put(FirestoreActivityMapper.scoreDocId(s2),
+                FirestoreActivityMapper.scoreToMap(s2));
 
-        ProfileRepository repo = new ProfileRepository(
-                userDao,
-                certDao,
-                authService,
-                profileCloud,
-                activityCloud,
-                DIRECT,
-                DIRECT,
-                resId -> "err-" + resId,
-                (userId, photoPath, certs) -> eventLog.add("local_cleanup")
-        );
+        LiveData<List<Score>> scoresLive = scoreRepo.getScoresForUser("uid-1");
+        LiveData<Double> avgLive = scoreRepo.getAveragePercentage("uid-1");
+        LiveData<Integer> countLive = scoreRepo.getTotalQuizzes("uid-1");
+        LiveData<Double> bestJava = scoreRepo.getBestScoreForSubject("uid-1", "Java");
 
-        final boolean[] ok = {false};
-        repo.deleteAccount(localId, "pass1234", new ProfileRepository.ActionCallback() {
+        List<Score> observedScores = new ArrayList<>();
+        Observer<List<Score>> sObs = observedScores::addAll;
+        Observer<Double> aObs = avg -> assertEquals(90.0, avg, 0.001);
+        Observer<Integer> cObs = cnt -> assertEquals(Integer.valueOf(2), cnt);
+        Observer<Double> bObs = best -> assertEquals(100.0, best, 0.001);
+
+        scoresLive.observeForever(sObs);
+        avgLive.observeForever(aObs);
+        countLive.observeForever(cObs);
+        bestJava.observeForever(bObs);
+
+        assertEquals(2, observedScores.size());
+        ProfileStatsCalculator.ProfileStats stats = ProfileStatsCalculator.calculate(
+                observedScores, java.util.Collections.emptyList());
+        assertEquals(2, stats.totalQuizzes);
+        assertEquals(90.0, stats.averagePercentage, 0.001);
+        assertEquals(100.0, stats.bestPercentage, 0.001);
+
+        scoresLive.removeObserver(sObs);
+        avgLive.removeObserver(aObs);
+        countLive.removeObserver(cObs);
+        bestJava.removeObserver(bObs);
+        assertEquals(0, activityCloud.activeScoreListeners);
+    }
+
+    @Test
+    public void deleteAccount_runsInExactOrderAndStopsOnCloudFailure() {
+        ProfileRepository repo = createProfileRepo();
+
+        final boolean[] deleted = {false};
+        repo.deleteAccount("uid-1", "pass1234", new ProfileRepository.ActionCallback() {
             @Override
             public void onSuccess() {
-                ok[0] = true;
+                deleted[0] = true;
             }
 
             @Override
@@ -120,219 +216,54 @@ public class ActivitySyncAndDeleteTest {
             }
         });
 
-        assertTrue(ok[0]);
-        assertEquals(
-                Arrays.asList("reauth", "activity_delete_all", "cloud_delete",
-                        "auth_delete", "local_cleanup"),
-                eventLog);
-    }
+        assertTrue(deleted[0]);
+        assertEquals(Arrays.asList(
+                "auth_reauth",
+                "cloud_activity_delete",
+                "cloud_profile_delete",
+                "auth_delete",
+                "local_cleanup"
+        ), eventLog);
 
-    @Test
-    public void deleteAccount_stopsIfActivityCloudDeleteFails() {
-        User local = new User("Ada", "ada@example.com", "h", "s", 1000L);
-        int localId = (int) userDao.insert(local);
-        activityCloud.failNextDelete = true;
-
-        ProfileRepository repo = new ProfileRepository(
-                userDao,
-                certDao,
-                authService,
-                profileCloud,
-                activityCloud,
-                DIRECT,
-                DIRECT,
-                resId -> "err-" + resId,
-                (userId, photoPath, certs) -> eventLog.add("local_cleanup")
-        );
-
-        final String[] err = {null};
-        repo.deleteAccount(localId, "pass1234", new ProfileRepository.ActionCallback() {
+        // Failure on activity delete stops before profile delete, auth delete, or local cleanup
+        eventLog.clear();
+        activityCloud.failDeleteAll = true;
+        final String[] errorMsg = {null};
+        repo.deleteAccount("uid-1", "pass1234", new ProfileRepository.ActionCallback() {
             @Override
             public void onSuccess() {
             }
 
             @Override
             public void onError(String message) {
-                err[0] = message;
+                errorMsg[0] = message;
             }
         });
 
-        assertNotNull(err[0]);
-        assertNotNull(userDao.getByIdSync(localId));
-        assertFalse(eventLog.contains("cloud_delete"));
+        assertNotNull(errorMsg[0]);
+        assertEquals(Arrays.asList("auth_reauth", "cloud_activity_delete"), eventLog);
         assertFalse(eventLog.contains("auth_delete"));
         assertFalse(eventLog.contains("local_cleanup"));
     }
 
-    private static class InMemoryUserDao implements UserDao {
-        private final Map<Integer, User> map = new HashMap<>();
-        private int seq = 1;
-
-        @Override
-        public long insert(User user) {
-            int id = seq++;
-            user.setId(id);
-            map.put(id, user);
-            return id;
-        }
-
-        @Override
-        public void update(User user) {
-            map.put(user.getId(), user);
-        }
-
-        @Override
-        public void delete(User user) {
-            map.remove(user.getId());
-        }
-
-        @Override
-        public User getByEmail(String email) {
-            return null;
-        }
-
-        @Override
-        public LiveData<User> getById(int id) {
-            return new MutableLiveData<>(map.get(id));
-        }
-
-        @Override
-        public User getByIdSync(int id) {
-            return map.get(id);
-        }
-
-        @Override
-        public int countByEmail(String email) {
-            return 0;
-        }
+    private ProfileRepository createProfileRepo() {
+        return new ProfileRepository(
+                null,
+                authService,
+                profileCloud,
+                activityCloud,
+                DIRECT,
+                DIRECT,
+                resId -> resId == R.string.error_cloud_delete_failed
+                        ? "Cloud delete failed" : "err-" + resId,
+                uid -> eventLog.add("local_cleanup")
+        );
     }
 
-    private static class InMemoryScoreDao implements ScoreDao {
-        private final List<Score> items = new ArrayList<>();
-        private int seq = 1;
-
-        @Override
-        public long insert(Score score) {
-            score.setId(seq++);
-            items.add(score);
-            return score.getId();
-        }
-
-        @Override
-        public LiveData<List<Score>> getScoresForUser(int userId) {
-            return new MutableLiveData<>(getScoresForUserSync(userId));
-        }
-
-        @Override
-        public List<Score> getScoresForUserSync(int userId) {
-            List<Score> out = new ArrayList<>();
-            for (Score s : items) {
-                if (s.getUserId() == userId) {
-                    out.add(s);
-                }
-            }
-            return out;
-        }
-
-        @Override
-        public double getAverageForUser(int userId) {
-            return 0;
-        }
-
-        @Override
-        public int getTotalCountForUser(int userId) {
-            return getScoresForUserSync(userId).size();
-        }
-
-        @Override
-        public double getBestForSubject(int userId, String subject) {
-            return 0;
-        }
-    }
-
-    private static class InMemoryCertDao implements CertificateDao {
-        private final List<Certificate> items = new ArrayList<>();
-        private int seq = 1;
-
-        @Override
-        public long insert(Certificate certificate) {
-            certificate.setId(seq++);
-            items.add(certificate);
-            return certificate.getId();
-        }
-
-        @Override
-        public LiveData<List<Certificate>> getCertificatesForUser(int userId) {
-            return new MutableLiveData<>(getCertificatesForUserSync(userId));
-        }
-
-        @Override
-        public List<Certificate> getCertificatesForUserSync(int userId) {
-            List<Certificate> out = new ArrayList<>();
-            for (Certificate c : items) {
-                if (c.getUserId() == userId) {
-                    out.add(c);
-                }
-            }
-            return out;
-        }
-
-        @Override
-        public LiveData<Certificate> getByIdForUser(int certificateId, int userId) {
-            return new MutableLiveData<>(null);
-        }
-
-        @Override
-        public Certificate getByIdForUserSync(int certificateId, int userId) {
-            return null;
-        }
-    }
-
-    private static class InMemoryBadgeDao implements BadgeDao {
-        private final List<Badge> items = new ArrayList<>();
-        private int seq = 1;
-
-        @Override
-        public long insert(Badge badge) {
-            if (hasBadge(badge.getUserId(), badge.getBadgeType())) {
-                return -1;
-            }
-            badge.setId(seq++);
-            items.add(badge);
-            return badge.getId();
-        }
-
-        @Override
-        public LiveData<List<Badge>> getBadgesForUser(int userId) {
-            return new MutableLiveData<>(getBadgesForUserSync(userId));
-        }
-
-        @Override
-        public List<Badge> getBadgesForUserSync(int userId) {
-            List<Badge> out = new ArrayList<>();
-            for (Badge b : items) {
-                if (b.getUserId() == userId) {
-                    out.add(b);
-                }
-            }
-            return out;
-        }
-
-        @Override
-        public boolean hasBadge(int userId, String badgeType) {
-            for (Badge b : items) {
-                if (b.getUserId() == userId && badgeType.equals(b.getBadgeType())) {
-                    return true;
-                }
-            }
-            return false;
-        }
-    }
-
-    private static class FakeAuthService implements AuthService {
+    private static final class FakeAuthService implements AuthService {
+        private final List<String> log;
         String uid;
         String email;
-        private final List<String> log;
 
         FakeAuthService(List<String> log) {
             this.log = log;
@@ -355,51 +286,48 @@ public class ActivitySyncAndDeleteTest {
 
         @Override
         public String getCurrentUserDisplayName() {
-            return null;
+            return "Ada";
         }
 
         @Override
-        public void signUp(String name, String email, String password, AuthResultCallback callback) {
-            callback.onSuccess();
+        public void signUp(String n, String e, String p, AuthResultCallback cb) {
+            cb.onSuccess();
         }
 
         @Override
-        public void signIn(String email, String password, AuthResultCallback callback) {
-            callback.onSuccess();
+        public void signIn(String e, String p, AuthResultCallback cb) {
+            cb.onSuccess();
         }
 
         @Override
-        public void sendPasswordReset(String email, AuthResultCallback callback) {
-            callback.onSuccess();
+        public void sendPasswordReset(String e, AuthResultCallback cb) {
+            cb.onSuccess();
         }
 
         @Override
-        public void changePassword(String currentPassword, String newPassword,
-                                   AuthResultCallback callback) {
-            callback.onSuccess();
+        public void changePassword(String c, String n, AuthResultCallback cb) {
+            cb.onSuccess();
         }
 
         @Override
-        public void reauthenticate(String password, AuthResultCallback callback) {
-            log.add("reauth");
-            callback.onSuccess();
+        public void reauthenticate(String p, AuthResultCallback cb) {
+            log.add("auth_reauth");
+            cb.onSuccess();
         }
 
         @Override
-        public void deleteCurrentUser(AuthResultCallback callback) {
+        public void deleteCurrentUser(AuthResultCallback cb) {
             log.add("auth_delete");
-            uid = null;
-            callback.onSuccess();
+            cb.onSuccess();
         }
 
         @Override
         public void signOut() {
-            uid = null;
+            log.add("auth_signout");
         }
     }
 
-    private static class FakeProfileCloudSource implements ProfileCloudSource {
-        final Map<String, Map<String, Object>> docs = new HashMap<>();
+    private static final class FakeProfileCloudSource implements ProfileCloudSource {
         private final List<String> log;
 
         FakeProfileCloudSource(List<String> log) {
@@ -407,99 +335,118 @@ public class ActivitySyncAndDeleteTest {
         }
 
         @Override
-        public void getProfile(String uid, GetCallback callback) {
-            callback.onSuccess(docs.get(uid));
+        public void getProfile(String uid, GetCallback cb) {
+            cb.onSuccess(null);
         }
 
         @Override
-        public void saveProfile(String uid, Map<String, Object> fields, OperationCallback callback) {
-            docs.put(uid, fields);
-            callback.onSuccess();
+        public CloudListenerHandle listenProfile(String uid, GetCallback cb) {
+            return () -> {
+            };
         }
 
         @Override
-        public void deleteProfile(String uid, OperationCallback callback) {
-            log.add("cloud_delete");
-            docs.remove(uid);
-            callback.onSuccess();
+        public void saveProfile(String uid, Map<String, Object> fields, OperationCallback cb) {
+            cb.onSuccess();
+        }
+
+        @Override
+        public void deleteProfile(String uid, OperationCallback cb) {
+            log.add("cloud_profile_delete");
+            cb.onSuccess();
         }
     }
 
-    private static class FakeActivityCloudSource implements ActivityCloudSource {
+    private static final class FakeActivityCloudSource implements ActivityCloudSource {
         final Map<String, Map<String, Object>> scores = new HashMap<>();
         final Map<String, Map<String, Object>> certs = new HashMap<>();
         final Map<String, Map<String, Object>> badges = new HashMap<>();
-        boolean failNextWrite = false;
-        boolean failNextDelete = false;
         private final List<String> log;
+        boolean failDeleteAll;
+        int activeScoreListeners;
 
         FakeActivityCloudSource(List<String> log) {
             this.log = log;
         }
 
         @Override
-        public void fetchScores(String uid, FetchCallback callback) {
-            callback.onSuccess(new ArrayList<>(scores.values()));
+        public void fetchScores(String uid, FetchCallback cb) {
+            cb.onSuccess(new ArrayList<>(scores.values()));
         }
 
         @Override
-        public void fetchCertificates(String uid, FetchCallback callback) {
-            callback.onSuccess(new ArrayList<>(certs.values()));
+        public void fetchCertificates(String uid, FetchCallback cb) {
+            cb.onSuccess(new ArrayList<>(certs.values()));
         }
 
         @Override
-        public void fetchBadges(String uid, FetchCallback callback) {
-            callback.onSuccess(new ArrayList<>(badges.values()));
+        public void fetchBadges(String uid, FetchCallback cb) {
+            cb.onSuccess(new ArrayList<>(badges.values()));
+        }
+
+        @Override
+        public CloudListenerHandle listenScores(String uid, FetchCallback cb) {
+            activeScoreListeners++;
+            cb.onSuccess(new ArrayList<>(scores.values()));
+            return () -> activeScoreListeners = Math.max(0, activeScoreListeners - 1);
+        }
+
+        @Override
+        public CloudListenerHandle listenCertificates(String uid, FetchCallback cb) {
+            cb.onSuccess(new ArrayList<>(certs.values()));
+            return () -> {
+            };
+        }
+
+        @Override
+        public CloudListenerHandle listenBadges(String uid, FetchCallback cb) {
+            cb.onSuccess(new ArrayList<>(badges.values()));
+            return () -> {
+            };
         }
 
         @Override
         public void saveScore(String uid, String docId, Map<String, Object> fields,
-                              OperationCallback callback) {
-            if (failNextWrite) {
-                failNextWrite = false;
-                callback.onError("offline");
-                return;
-            }
-            scores.put(docId, fields);
-            callback.onSuccess();
+                              OperationCallback cb) {
+            scores.put(docId, new HashMap<>(fields));
+            cb.onSuccess();
         }
 
         @Override
         public void saveCertificate(String uid, String docId, Map<String, Object> fields,
-                                    OperationCallback callback) {
-            certs.put(docId, fields);
-            callback.onSuccess();
+                                    OperationCallback cb) {
+            certs.put(docId, new HashMap<>(fields));
+            cb.onSuccess();
         }
 
         @Override
         public void saveBadge(String uid, String badgeType, Map<String, Object> fields,
-                              OperationCallback callback) {
-            badges.put(badgeType, fields);
-            callback.onSuccess();
+                              OperationCallback cb) {
+            badges.put(badgeType, new HashMap<>(fields));
+            cb.onSuccess();
         }
 
         @Override
         public void saveAll(String uid, Map<String, Map<String, Object>> s,
                             Map<String, Map<String, Object>> c,
-                            Map<String, Map<String, Object>> b, OperationCallback callback) {
+                            Map<String, Map<String, Object>> b, OperationCallback cb) {
             scores.putAll(s);
             certs.putAll(c);
             badges.putAll(b);
-            callback.onSuccess();
+            cb.onSuccess();
         }
 
         @Override
-        public void deleteAll(String uid, OperationCallback callback) {
-            if (failNextDelete) {
-                failNextDelete = false;
-                callback.onError("offline");
+        public void deleteAll(String uid, OperationCallback cb) {
+            log.add("cloud_activity_delete");
+            if (failDeleteAll) {
+                cb.onError("network error");
                 return;
             }
-            log.add("activity_delete_all");
             scores.clear();
             certs.clear();
             badges.clear();
-            callback.onSuccess();
+            cb.onSuccess();
         }
     }
 }

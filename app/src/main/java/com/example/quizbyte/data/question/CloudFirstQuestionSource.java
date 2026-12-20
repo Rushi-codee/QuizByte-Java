@@ -57,12 +57,12 @@ public class CloudFirstQuestionSource implements QuestionSource {
         this.seenGateway = new SeenStoreGateway() {
             @Override
             public Set<String> getSeenIds(String subjectId, Difficulty difficulty) {
-                return seenStore.getSeenIds(sessionManager.getUserId(), subjectId, difficulty);
+                return seenStore.getSeenIds(sessionManager.getUid(), subjectId, difficulty);
             }
 
             @Override
             public void saveSeenIds(String subjectId, Difficulty difficulty, Set<String> ids) {
-                seenStore.saveSeenIds(sessionManager.getUserId(), subjectId, difficulty, ids);
+                seenStore.saveSeenIds(sessionManager.getUid(), subjectId, difficulty, ids);
             }
         };
         this.mainExecutor = new Handler(Looper.getMainLooper())::post;

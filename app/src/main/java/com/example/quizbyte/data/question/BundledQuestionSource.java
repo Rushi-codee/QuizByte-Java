@@ -4,7 +4,7 @@ import android.content.Context;
 import android.os.Handler;
 import android.os.Looper;
 
-import com.example.quizbyte.data.AppDatabase;
+import com.example.quizbyte.util.AppExecutors;
 import com.example.quizbyte.util.SessionManager;
 
 import org.json.JSONArray;
@@ -46,7 +46,7 @@ public class BundledQuestionSource implements QuestionSource {
         Difficulty safeDifficulty = difficulty != null ? difficulty : Difficulty.MEDIUM;
         String assetPath = assetPathFor(subjectId, safeDifficulty);
 
-        AppDatabase.databaseWriteExecutor.execute(() -> {
+        AppExecutors.diskIO.execute(() -> {
             try {
                 String jsonText = readAsset(assetPath);
                 List<Question> pool = parseQuestionsJson(jsonText, subjectId);
@@ -55,13 +55,13 @@ public class BundledQuestionSource implements QuestionSource {
                     return;
                 }
 
-                int userId = sessionManager.getUserId();
-                Set<String> seenIds = seenStore.getSeenIds(userId, subjectId, safeDifficulty);
+                String uid = sessionManager.getUid();
+                Set<String> seenIds = seenStore.getSeenIds(uid, subjectId, safeDifficulty);
                 SeenQuestionSelector.SelectionResult selection =
                         SeenQuestionSelector.select(pool, seenIds, count, random);
 
                 seenStore.saveSeenIds(
-                        userId, subjectId, safeDifficulty, selection.getUpdatedSeenIds());
+                        uid, subjectId, safeDifficulty, selection.getUpdatedSeenIds());
                 postSuccess(callback, selection.getSelected());
             } catch (IOException e) {
                 postError(callback, "Questions are not available for this subject yet.");

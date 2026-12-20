@@ -20,7 +20,6 @@ public class ChangePasswordActivity extends AppCompatActivity {
 
     private ActivityChangePasswordBinding binding;
     private ProfileRepository profileRepository;
-    private int userId;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -36,7 +35,6 @@ public class ChangePasswordActivity extends AppCompatActivity {
 
         binding.topAppBar.setNavigationOnClickListener(v -> finish());
 
-        userId = new SessionManager(this).getUserId();
         profileRepository = new ProfileRepository(this);
 
         binding.confirmPasswordEditText.setOnEditorActionListener((v, actionId, event) -> {
@@ -76,7 +74,7 @@ public class ChangePasswordActivity extends AppCompatActivity {
         }
 
         setLoading(true);
-        profileRepository.changePassword(userId, current, next,
+        profileRepository.changePassword(current, next,
                 new ProfileRepository.ActionCallback() {
                     @Override
                     public void onSuccess() {

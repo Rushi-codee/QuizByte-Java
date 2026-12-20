@@ -17,7 +17,6 @@ import androidx.fragment.app.Fragment;
 import androidx.fragment.app.FragmentTransaction;
 
 import com.example.quizbyte.R;
-import com.example.quizbyte.data.repository.ActivitySyncManager;
 import com.example.quizbyte.data.repository.AuthRepository;
 import com.example.quizbyte.databinding.ActivityMainBinding;
 import com.example.quizbyte.ui.main.CertificatesFragment;
@@ -28,6 +27,7 @@ import com.example.quizbyte.ui.main.SettingsFragment;
 import com.example.quizbyte.ui.main.StatsFragment;
 import com.example.quizbyte.util.AvatarHelper;
 import com.example.quizbyte.util.MotionHelper;
+import com.example.quizbyte.util.ProfilePhotoHelper;
 import com.example.quizbyte.util.SessionManager;
 import com.google.android.material.imageview.ShapeableImageView;
 
@@ -147,14 +147,6 @@ public class MainActivity extends AppCompatActivity {
         } else {
             switchDestination(DEST_HOME, true);
         }
-
-        ActivitySyncManager syncManager = ActivitySyncManager.getInstance(this);
-        syncManager.syncOncePerSession(sessionManager.getUserId(), hadError -> {
-            if (hadError && !isFinishing() && !isDestroyed()
-                    && syncManager.shouldShowOfflineNoticeOnce()) {
-                Toast.makeText(this, R.string.sync_offline_notice, Toast.LENGTH_SHORT).show();
-            }
-        });
     }
 
     private void bindDrawerHeader() {
@@ -166,10 +158,12 @@ public class MainActivity extends AppCompatActivity {
         TextView name = header.findViewById(R.id.drawerName);
         TextView email = header.findViewById(R.id.drawerEmail);
 
-        new AuthRepository(this).getUserById(sessionManager.getUserId())
+        String uid = sessionManager.getUid();
+        new AuthRepository(this).getUserByUid(uid)
                 .observe(this, user -> {
                     if (user != null) {
-                        AvatarHelper.bindAvatar(avatar, user.getPhotoPath());
+                        AvatarHelper.bindAvatar(avatar,
+                                ProfilePhotoHelper.getPhotoPath(this, uid));
                         name.setText(user.getName());
                         email.setText(user.getEmail());
                     }
@@ -185,7 +179,6 @@ public class MainActivity extends AppCompatActivity {
     }
 
     public void performLogout() {
-        ActivitySyncManager.getInstance(this).resetSession();
         new AuthRepository(this).signOut();
         sessionManager.clear();
         goToLogin();

@@ -3,11 +3,13 @@ package com.example.quizbyte.util;
 import android.content.Context;
 import android.content.SharedPreferences;
 
+import com.google.firebase.auth.FirebaseAuth;
+import com.google.firebase.auth.FirebaseUser;
+
 public class SessionManager {
 
     private static final String PREF_NAME = "quizbyte_session";
-    private static final String KEY_USER_ID = "user_id";
-    public static final int NO_USER_ID = -1;
+    private static final String KEY_UID = "user_uid";
 
     private final SharedPreferences prefs;
 
@@ -16,19 +18,36 @@ public class SessionManager {
                 .getSharedPreferences(PREF_NAME, Context.MODE_PRIVATE);
     }
 
-    public void saveUserId(int userId) {
-        prefs.edit().putInt(KEY_USER_ID, userId).apply();
+    public void saveUid(String uid) {
+        if (uid == null || uid.trim().isEmpty()) {
+            clear();
+        } else {
+            prefs.edit().putString(KEY_UID, uid.trim()).apply();
+        }
     }
 
-    public int getUserId() {
-        return prefs.getInt(KEY_USER_ID, NO_USER_ID);
+    public String getUid() {
+        String stored = prefs.getString(KEY_UID, null);
+        if (stored != null && !stored.trim().isEmpty()) {
+            return stored;
+        }
+        try {
+            FirebaseUser current = FirebaseAuth.getInstance().getCurrentUser();
+            if (current != null && !current.getUid().isEmpty()) {
+                saveUid(current.getUid());
+                return current.getUid();
+            }
+        } catch (Exception ignored) {
+        }
+        return null;
     }
 
     public boolean isLoggedIn() {
-        return getUserId() != NO_USER_ID;
+        String uid = getUid();
+        return uid != null && !uid.isEmpty();
     }
 
     public void clear() {
-        prefs.edit().remove(KEY_USER_ID).apply();
+        prefs.edit().remove(KEY_UID).apply();
     }
 }

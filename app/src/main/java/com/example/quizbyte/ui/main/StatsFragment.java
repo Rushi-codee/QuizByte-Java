@@ -49,17 +49,17 @@ public class StatsFragment extends Fragment {
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
 
-        int userId = new SessionManager(requireContext()).getUserId();
+        String uid = new SessionManager(requireContext()).getUid();
         ScoreRepository scoreRepository = new ScoreRepository(requireContext());
         BadgeRepository badgeRepository = new BadgeRepository(requireContext());
 
-        scoreRepository.getTotalQuizzes(userId).observe(getViewLifecycleOwner(), total -> {
+        scoreRepository.getTotalQuizzes(uid).observe(getViewLifecycleOwner(), total -> {
             if (binding != null) {
                 binding.totalQuizzesValue.setText(String.valueOf(total != null ? total : 0));
             }
         });
 
-        scoreRepository.getAveragePercentage(userId).observe(getViewLifecycleOwner(), avg -> {
+        scoreRepository.getAveragePercentage(uid).observe(getViewLifecycleOwner(), avg -> {
             if (binding != null) {
                 int rounded = avg != null ? (int) Math.round(avg) : 0;
                 binding.averageScoreValue.setText(
@@ -67,7 +67,7 @@ public class StatsFragment extends Fragment {
             }
         });
 
-        scoreRepository.getBestScoreOverall(userId).observe(getViewLifecycleOwner(), best -> {
+        scoreRepository.getBestScoreOverall(uid).observe(getViewLifecycleOwner(), best -> {
             if (binding == null) {
                 return;
             }
@@ -80,9 +80,9 @@ public class StatsFragment extends Fragment {
             }
         });
 
-        scoreRepository.getScoresForUser(userId).observe(getViewLifecycleOwner(), this::renderSubjectBars);
+        scoreRepository.getScoresForUser(uid).observe(getViewLifecycleOwner(), this::renderSubjectBars);
 
-        badgeRepository.getBadgesForUser(userId).observe(getViewLifecycleOwner(), this::renderBadges);
+        badgeRepository.getBadgesForUser(uid).observe(getViewLifecycleOwner(), this::renderBadges);
     }
 
     private void renderSubjectBars(List<Score> scores) {

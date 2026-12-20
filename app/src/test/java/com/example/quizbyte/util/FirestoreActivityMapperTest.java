@@ -20,7 +20,7 @@ public class FirestoreActivityMapperTest {
 
     @Test
     public void scoreToMap_hasExactKeysNoNullsAndCorrectTypes() {
-        Score score = new Score(5, "Python", 8, 10, 80.0, 1700000000000L, null);
+        Score score = new Score("Python", 8, 10, 80.0, 1700000000000L, null);
         Map<String, Object> map = FirestoreActivityMapper.scoreToMap(score);
 
         Set<String> expected = new HashSet<>(Arrays.asList(
@@ -44,14 +44,14 @@ public class FirestoreActivityMapperTest {
 
         String docId1 = FirestoreActivityMapper.scoreDocId(score);
         String docId2 = FirestoreActivityMapper.scoreDocId(
-                new Score(9, "Python", 8, 10, 80.0, 1700000000000L, ""));
+                new Score("Python", 8, 10, 80.0, 1700000000000L, ""));
         assertEquals(docId1, docId2);
         assertTrue(docId1.startsWith("s1700000000000_"));
     }
 
     @Test
     public void certificateToMap_hasExactKeysAndTypes() {
-        Certificate cert = new Certificate(3, "Java", 90.0, 1700000000100L);
+        Certificate cert = new Certificate("Java", 90.0, 1700000000100L);
         Map<String, Object> map = FirestoreActivityMapper.certificateToMap(cert);
 
         assertEquals(new HashSet<>(Arrays.asList("subject", "percentage", "issuedAt")),
@@ -65,16 +65,16 @@ public class FirestoreActivityMapperTest {
 
     @Test
     public void badgeToMap_hasExactKeysAndTypes() {
-        Badge badge = new Badge(3, BadgeRules.FIRST_QUIZ, 1700000000200L);
+        Badge badge = new Badge(BadgeRules.FIRST_QUIZ, 1700000000200L);
         Map<String, Object> map = FirestoreActivityMapper.badgeToMap(badge);
 
         assertEquals(new HashSet<>(Arrays.asList("badgeType", "earnedAt")), map.keySet());
         assertEquals(BadgeRules.FIRST_QUIZ, map.get("badgeType"));
         assertTrue(map.get("earnedAt") instanceof Long);
 
-        Score roundTrip = FirestoreActivityMapper.scoreFromMap(1,
+        Score roundTrip = FirestoreActivityMapper.scoreFromMap(
                 FirestoreActivityMapper.scoreToMap(
-                        new Score(1, "C", 7, 10, 70.0, 123L, null)));
+                        new Score("C", 7, 10, 70.0, 123L, null)));
         assertNull(roundTrip.getDifficulty());
     }
 }

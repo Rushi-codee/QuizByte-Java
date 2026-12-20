@@ -1,27 +1,8 @@
 package com.example.quizbyte.data.entity;
 
-import androidx.room.Entity;
-import androidx.room.ForeignKey;
-import androidx.room.Ignore;
-import androidx.room.Index;
-import androidx.room.PrimaryKey;
-
-@Entity(
-        tableName = "scores",
-        foreignKeys = @ForeignKey(
-                entity = User.class,
-                parentColumns = "id",
-                childColumns = "userId",
-                onDelete = ForeignKey.CASCADE
-        ),
-        indices = {@Index(value = {"userId"})}
-)
 public class Score {
 
-    @PrimaryKey(autoGenerate = true)
-    private int id;
-
-    private int userId;
+    private String id;
     private String subject;
     private int correctAnswers;
     private int totalQuestions;
@@ -32,25 +13,20 @@ public class Score {
     public Score() {
     }
 
-    @Ignore
-    public Score(int userId,
-                 String subject,
+    public Score(String subject,
                  int correctAnswers,
                  int totalQuestions,
                  double percentage,
                  long takenAt) {
-        this(userId, subject, correctAnswers, totalQuestions, percentage, takenAt, null);
+        this(subject, correctAnswers, totalQuestions, percentage, takenAt, null);
     }
 
-    @Ignore
-    public Score(int userId,
-                 String subject,
+    public Score(String subject,
                  int correctAnswers,
                  int totalQuestions,
                  double percentage,
                  long takenAt,
                  String difficulty) {
-        this.userId = userId;
         this.subject = subject;
         this.correctAnswers = correctAnswers;
         this.totalQuestions = totalQuestions;
@@ -59,20 +35,12 @@ public class Score {
         this.difficulty = difficulty;
     }
 
-    public int getId() {
+    public String getId() {
         return id;
     }
 
-    public void setId(int id) {
+    public void setId(String id) {
         this.id = id;
-    }
-
-    public int getUserId() {
-        return userId;
-    }
-
-    public void setUserId(int userId) {
-        this.userId = userId;
     }
 
     public String getSubject() {

@@ -34,6 +34,7 @@ import com.example.quizbyte.ui.MainActivity;
 import com.example.quizbyte.util.AvatarHelper;
 import com.example.quizbyte.util.BadgeRules;
 import com.example.quizbyte.util.BadgeUiHelper;
+import com.example.quizbyte.util.ProfilePhotoHelper;
 import com.example.quizbyte.util.ProfileStatsCalculator;
 import com.example.quizbyte.util.SessionManager;
 import com.example.quizbyte.util.Validator;
@@ -67,36 +68,36 @@ public class ProfileFragment extends Fragment {
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
 
-        int userId = new SessionManager(requireContext()).getUserId();
+        String uid = new SessionManager(requireContext()).getUid();
         binding.profileLoadingBar.setVisibility(View.VISIBLE);
 
         AuthRepository authRepository = new AuthRepository(requireContext());
-        authRepository.getUserById(userId).observe(getViewLifecycleOwner(), user -> {
+        authRepository.getUserByUid(uid).observe(getViewLifecycleOwner(), user -> {
             if (binding == null) {
                 return;
             }
             binding.profileLoadingBar.setVisibility(View.GONE);
             if (user != null) {
-                bindUser(user);
+                bindUser(uid, user);
             }
         });
 
         ScoreRepository scoreRepository = new ScoreRepository(requireContext());
-        scoreRepository.getScoresForUser(userId).observe(getViewLifecycleOwner(), scores -> {
+        scoreRepository.getScoresForUser(uid).observe(getViewLifecycleOwner(), scores -> {
             latestScores = scores != null ? scores : Collections.emptyList();
             renderDerivedStats();
             renderRecentActivity();
         });
 
         BadgeRepository badgeRepository = new BadgeRepository(requireContext());
-        badgeRepository.getBadgesForUser(userId).observe(getViewLifecycleOwner(), badges -> {
+        badgeRepository.getBadgesForUser(uid).observe(getViewLifecycleOwner(), badges -> {
             latestBadges = badges != null ? badges : Collections.emptyList();
             renderDerivedStats();
             renderBadges();
         });
 
         CertificateRepository certificateRepository = new CertificateRepository(requireContext());
-        certificateRepository.getCertificatesForUser(userId).observe(getViewLifecycleOwner(), certs -> {
+        certificateRepository.getCertificatesForUser(uid).observe(getViewLifecycleOwner(), certs -> {
             latestCertificates = certs != null ? certs : Collections.emptyList();
             renderDerivedStats();
         });
@@ -127,8 +128,9 @@ public class ProfileFragment extends Fragment {
         });
     }
 
-    private void bindUser(User user) {
-        AvatarHelper.bindAvatar(binding.profileAvatar, user.getPhotoPath());
+    private void bindUser(String uid, User user) {
+        AvatarHelper.bindAvatar(binding.profileAvatar,
+                ProfilePhotoHelper.getPhotoPath(requireContext(), uid));
         binding.profileNameText.setText(user.getName());
         binding.profileEmailText.setText(user.getEmail());
 

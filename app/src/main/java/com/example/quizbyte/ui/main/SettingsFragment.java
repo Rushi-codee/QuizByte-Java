@@ -64,8 +64,8 @@ public class SettingsFragment extends Fragment {
             }
         });
 
-        int userId = new SessionManager(requireContext()).getUserId();
-        new AuthRepository(requireContext()).getUserById(userId).observe(getViewLifecycleOwner(), user -> {
+        String uid = new SessionManager(requireContext()).getUid();
+        new AuthRepository(requireContext()).getUserByUid(uid).observe(getViewLifecycleOwner(), user -> {
             if (binding != null && user != null) {
                 binding.settingsAccountName.setText(user.getName());
                 binding.settingsAccountEmail.setText(user.getEmail());
@@ -81,13 +81,13 @@ public class SettingsFragment extends Fragment {
             }
         });
 
-        binding.settingsDeleteAccountBtn.setOnClickListener(v -> showDeleteAccountDialog(userId));
+        binding.settingsDeleteAccountBtn.setOnClickListener(v -> showDeleteAccountDialog(uid));
 
         binding.settingsVersionText.setText(
                 getString(R.string.settings_version_format, resolveVersionName()));
     }
 
-    private void showDeleteAccountDialog(int userId) {
+    private void showDeleteAccountDialog(String uid) {
         TextInputLayout inputLayout = new TextInputLayout(requireContext());
         inputLayout.setHint(getString(R.string.settings_delete_password_hint));
         inputLayout.setEndIconMode(TextInputLayout.END_ICON_PASSWORD_TOGGLE);
@@ -110,7 +110,7 @@ public class SettingsFragment extends Fragment {
                     String password = passwordInput.getText() != null
                             ? passwordInput.getText().toString()
                             : "";
-                    new ProfileRepository(requireContext()).deleteAccount(userId, password,
+                    new ProfileRepository(requireContext()).deleteAccount(uid, password,
                             new ProfileRepository.ActionCallback() {
                                 @Override
                                 public void onSuccess() {

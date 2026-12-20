@@ -36,8 +36,8 @@ public class HistoryFragment extends Fragment {
         binding.historyRecyclerView.setLayoutManager(new LinearLayoutManager(requireContext()));
         binding.historyRecyclerView.setAdapter(adapter);
 
-        int userId = new SessionManager(requireContext()).getUserId();
-        new ScoreRepository(requireContext()).getScoresForUser(userId)
+        String uid = new SessionManager(requireContext()).getUid();
+        new ScoreRepository(requireContext()).getScoresForUser(uid)
                 .observe(getViewLifecycleOwner(), scores -> {
                     if (binding == null) {
                         return;

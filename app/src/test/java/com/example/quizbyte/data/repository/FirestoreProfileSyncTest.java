@@ -5,22 +5,19 @@ import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertNotNull;
 import static org.junit.Assert.assertTrue;
 
+import androidx.arch.core.executor.testing.InstantTaskExecutorRule;
 import androidx.lifecycle.LiveData;
-import androidx.lifecycle.MutableLiveData;
+import androidx.lifecycle.Observer;
 
 import com.example.quizbyte.R;
-import com.example.quizbyte.data.dao.CertificateDao;
-import com.example.quizbyte.data.dao.UserDao;
-import com.example.quizbyte.data.entity.Certificate;
 import com.example.quizbyte.data.entity.User;
 import com.example.quizbyte.util.FirestoreProfileMapper;
 
 import org.junit.Before;
+import org.junit.Rule;
 import org.junit.Test;
 
 import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.Collections;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -28,20 +25,23 @@ import java.util.concurrent.Executor;
 
 public class FirestoreProfileSyncTest {
 
+    @Rule
+    public final InstantTaskExecutorRule instantRule = new InstantTaskExecutorRule();
+
     private static final Executor DIRECT = Runnable::run;
 
-    private InMemoryUserDao userDao;
     private FakeAuthService authService;
-    private FakeProfileCloudSource cloudSource;
+    private FakeProfileCloudSource profileCloud;
+    private FakeActivityCloudSource activityCloud;
     private AuthRepository authRepository;
     private ProfileRepository profileRepository;
     private final List<String> eventLog = new ArrayList<>();
 
     @Before
     public void setUp() {
-        userDao = new InMemoryUserDao();
         authService = new FakeAuthService(eventLog);
-        cloudSource = new FakeProfileCloudSource(eventLog);
+        profileCloud = new FakeProfileCloudSource(eventLog);
+        activityCloud = new FakeActivityCloudSource(eventLog);
 
         AuthRepository.StringResolver strings = resId -> {
             if (resId == R.string.profile_saved_offline_sync) {
@@ -53,38 +53,66 @@ public class FirestoreProfileSyncTest {
             if (resId == R.string.error_account_delete_auth_after_cloud_failed) {
                 return "Auth delete failed after cloud delete";
             }
+            if (resId == R.string.error_profile_update_failed) {
+                return "Profile update failed";
+            }
             return "error-" + resId;
         };
 
-        authRepository = new AuthRepository(
-                userDao, authService, cloudSource, DIRECT, DIRECT, strings);
-
-        CertificateDao emptyCertDao = new EmptyCertificateDao();
+        authRepository = new AuthRepository(authService, profileCloud, DIRECT, strings);
         profileRepository = new ProfileRepository(
-                userDao,
-                emptyCertDao,
+                null,
                 authService,
-                cloudSource,
+                profileCloud,
+                activityCloud,
                 DIRECT,
                 DIRECT,
                 strings,
-                (userId, photoPath, certs) -> eventLog.add("local_cleanup")
+                uid -> eventLog.add("local_cleanup:" + uid)
         );
     }
 
     @Test
-    public void login_whenCloudDocumentMissing_createsItFromLocalDataWithoutNulls() {
-        User local = new User("Ada", "ada@example.com", "h", "s", 1234L);
-        local.setCollege("MIT");
-        int localId = (int) userDao.insert(local);
-        authService.uid = "uid-1";
-        authService.email = "ada@example.com";
+    public void register_writesProfileDocumentWithNoNulls() {
+        authService.uid = "uid-reg";
+        authService.email = "Ada@Example.com";
 
-        final int[] loggedInId = {-1};
-        authRepository.login("ada@example.com", "pass1234", new AuthRepository.AuthCallback() {
+        final String[] resultUid = {null};
+        authRepository.register("Ada Lovelace", "Ada@Example.com", "pass1234",
+                "MIT", null, "India", new AuthRepository.AuthCallback() {
+                    @Override
+                    public void onSuccess(String uid) {
+                        resultUid[0] = uid;
+                    }
+
+                    @Override
+                    public void onError(String message) {
+                    }
+                });
+
+        assertEquals("uid-reg", resultUid[0]);
+        Map<String, Object> saved = profileCloud.docs.get("uid-reg");
+        assertNotNull(saved);
+        assertEquals("Ada Lovelace", saved.get("name"));
+        assertEquals("ada@example.com", saved.get("email"));
+        assertEquals("MIT", saved.get("college"));
+        assertEquals("", saved.get("yearOfStudy"));
+        for (Object v : saved.values()) {
+            assertNotNull("Map sent to Firestore must not contain nulls", v);
+        }
+    }
+
+    @Test
+    public void login_whenCloudDocMissing_createsItFromAuthUser() {
+        authService.uid = "uid-1";
+        authService.email = "grace@example.com";
+        authService.displayName = "Grace Hopper";
+
+        final String[] resultUid = {null};
+        authRepository.login("grace@example.com", "pass1234", new AuthRepository.AuthCallback() {
             @Override
-            public void onSuccess(int userId) {
-                loggedInId[0] = userId;
+            public void onSuccess(String uid) {
+                resultUid[0] = uid;
             }
 
             @Override
@@ -92,233 +120,106 @@ public class FirestoreProfileSyncTest {
             }
         });
 
-        assertEquals(localId, loggedInId[0]);
-        Map<String, Object> saved = cloudSource.docs.get("uid-1");
+        assertEquals("uid-1", resultUid[0]);
+        Map<String, Object> created = profileCloud.docs.get("uid-1");
+        assertNotNull(created);
+        assertEquals("Grace Hopper", created.get("name"));
+        assertEquals("grace@example.com", created.get("email"));
+        for (Object v : created.values()) {
+            assertNotNull(v);
+        }
+    }
+
+    @Test
+    public void updateProfile_writesNoNulls_andRemoteFailureReportsWarning() {
+        authService.uid = "uid-2";
+        authService.email = "linus@example.com";
+
+        ProfileRepository.ProfileUpdate update = new ProfileRepository.ProfileUpdate(
+                "Linus",
+                null,
+                "CS",
+                null,
+                "Finland",
+                null,
+                "C, Linux",
+                null,
+                null,
+                null,
+                null
+        );
+
+        profileCloud.failNextSave = true;
+        final String[] warning = {null};
+        profileRepository.updateProfile("uid-2", 1000L, update,
+                new ProfileRepository.ProfileSaveCallback() {
+                    @Override
+                    public void onSuccess() {
+                    }
+
+                    @Override
+                    public void onSavedLocallySyncWarning(String message) {
+                        warning[0] = message;
+                    }
+
+                    @Override
+                    public void onError(String message) {
+                    }
+                });
+
+        assertEquals("Saved on this device. It will sync when you are online.", warning[0]);
+
+        // Retry without failure and verify map has no nulls
+        profileRepository.updateProfile("uid-2", 1000L, update,
+                new ProfileRepository.ProfileSaveCallback() {
+                    @Override
+                    public void onSuccess() {
+                    }
+
+                    @Override
+                    public void onSavedLocallySyncWarning(String message) {
+                    }
+
+                    @Override
+                    public void onError(String message) {
+                    }
+                });
+
+        Map<String, Object> saved = profileCloud.docs.get("uid-2");
         assertNotNull(saved);
-        assertEquals("Ada", saved.get("name"));
-        assertEquals("MIT", saved.get("college"));
+        assertEquals("Linus", saved.get("name"));
+        assertEquals("CS", saved.get("branch"));
+        assertEquals("", saved.get("college"));
         for (Object v : saved.values()) {
             assertNotNull(v);
         }
     }
 
     @Test
-    public void login_whenCloudDocumentPresent_updatesLocalRowWithoutTouchingPhotoPath() {
-        User local = new User("Old Name", "ada@example.com", "h", "s", 1234L);
-        local.setPhotoPath("/local/avatar.jpg");
-        int localId = (int) userDao.insert(local);
+    public void getUserByUid_registersListenerOnObserveAndRemovesOnRemoveObserver() {
+        User u = new User("uid-obs", "Ada", "ada@example.com", 500L);
+        profileCloud.docs.put("uid-obs", FirestoreProfileMapper.toMap(u, 500L));
 
-        authService.uid = "uid-1";
-        authService.email = "ada@example.com";
+        LiveData<User> live = authRepository.getUserByUid("uid-obs");
+        List<User> observed = new ArrayList<>();
+        Observer<User> observer = observed::add;
 
-        User cloudUser = new User("New Cloud Name", "ada@example.com", "x", "y", 1234L);
-        cloudUser.setCollege("Oxford");
-        cloudSource.docs.put("uid-1", FirestoreProfileMapper.toMap(cloudUser, 5000L));
+        assertEquals(0, profileCloud.activeListeners);
+        live.observeForever(observer);
+        assertEquals(1, profileCloud.activeListeners);
+        assertEquals(1, observed.size());
+        assertEquals("Ada", observed.get(0).getName());
 
-        authRepository.login("ada@example.com", "pass1234", new AuthRepository.AuthCallback() {
-            @Override
-            public void onSuccess(int userId) {
-            }
-
-            @Override
-            public void onError(String message) {
-            }
-        });
-
-        User updated = userDao.getByIdSync(localId);
-        assertEquals("New Cloud Name", updated.getName());
-        assertEquals("Oxford", updated.getCollege());
-        assertEquals("/local/avatar.jpg", updated.getPhotoPath());
+        live.removeObserver(observer);
+        assertEquals(0, profileCloud.activeListeners);
+        assertTrue(profileCloud.removedHandles > 0);
     }
 
-    @Test
-    public void editProfile_savesLocallyThenRemotely_andOfflineFailureKeepsLocalEdit() {
-        User local = new User("Ada", "ada@example.com", "h", "s", 1234L);
-        int localId = (int) userDao.insert(local);
-        authService.uid = "uid-1";
-        authService.email = "ada@example.com";
-
-        // 1. Remote succeeds
-        ProfileRepository.ProfileUpdate update1 = new ProfileRepository.ProfileUpdate(
-                "Ada Updated", "Cambridge", "CS", "4th year", "United Kingdom",
-                "+441234567", "Java, Go", "Bio", "/local/p.jpg",
-                "https://github.com/ada", "");
-        final boolean[] successCalled = {false};
-        profileRepository.updateProfile(localId, update1, new ProfileRepository.ProfileSaveCallback() {
-            @Override
-            public void onSuccess() {
-                successCalled[0] = true;
-            }
-
-            @Override
-            public void onSavedLocallySyncWarning(String message) {
-            }
-
-            @Override
-            public void onError(String message) {
-            }
-        });
-        assertTrue(successCalled[0]);
-        assertEquals("Cambridge", cloudSource.docs.get("uid-1").get("college"));
-
-        // 2. Remote fails -> local edit kept and offline message reported
-        cloudSource.failNextSave = true;
-        ProfileRepository.ProfileUpdate update2 = new ProfileRepository.ProfileUpdate(
-                "Ada Offline", "Stanford", "AI", "Postgraduate", "United States",
-                "", "", "", "/local/p.jpg", "", "");
-        final String[] offlineMsg = {null};
-        profileRepository.updateProfile(localId, update2, new ProfileRepository.ProfileSaveCallback() {
-            @Override
-            public void onSuccess() {
-            }
-
-            @Override
-            public void onSavedLocallySyncWarning(String message) {
-                offlineMsg[0] = message;
-            }
-
-            @Override
-            public void onError(String message) {
-            }
-        });
-        assertEquals("Saved on this device. It will sync when you are online.", offlineMsg[0]);
-        assertEquals("Ada Offline", userDao.getByIdSync(localId).getName());
-        assertEquals("Stanford", userDao.getByIdSync(localId).getCollege());
-    }
-
-    @Test
-    public void deleteAccount_executesCloudDeleteThenAuthDeleteThenLocalDelete() {
-        User local = new User("Ada", "ada@example.com", "h", "s", 1234L);
-        int localId = (int) userDao.insert(local);
-        authService.uid = "uid-1";
-        authService.email = "ada@example.com";
-        cloudSource.docs.put("uid-1", FirestoreProfileMapper.toMap(local, 1234L));
-        eventLog.clear();
-
-        final boolean[] deleted = {false};
-        profileRepository.deleteAccount(localId, "pass1234", new ProfileRepository.ActionCallback() {
-            @Override
-            public void onSuccess() {
-                deleted[0] = true;
-            }
-
-            @Override
-            public void onError(String message) {
-            }
-        });
-
-        assertTrue(deleted[0]);
-        assertEquals(Arrays.asList("reauth", "cloud_delete", "auth_delete", "local_cleanup"),
-                eventLog);
-    }
-
-    @Test
-    public void deleteAccount_whenCloudDeleteFails_doesNotDeleteAuthOrLocal() {
-        User local = new User("Ada", "ada@example.com", "h", "s", 1234L);
-        int localId = (int) userDao.insert(local);
-        authService.uid = "uid-1";
-        authService.email = "ada@example.com";
-        cloudSource.failNextDelete = true;
-        eventLog.clear();
-
-        final String[] err = {null};
-        profileRepository.deleteAccount(localId, "pass1234", new ProfileRepository.ActionCallback() {
-            @Override
-            public void onSuccess() {
-            }
-
-            @Override
-            public void onError(String message) {
-                err[0] = message;
-            }
-        });
-
-        assertNotNull(err[0]);
-        assertNotNull(userDao.getByIdSync(localId));
-        assertFalse(eventLog.contains("auth_delete"));
-        assertFalse(eventLog.contains("local_cleanup"));
-    }
-
-    private static class InMemoryUserDao implements UserDao {
-        private final Map<Integer, User> byId = new HashMap<>();
-        private int seq = 1;
-
-        @Override
-        public long insert(User user) {
-            int id = seq++;
-            user.setId(id);
-            byId.put(id, user);
-            return id;
-        }
-
-        @Override
-        public void update(User user) {
-            byId.put(user.getId(), user);
-        }
-
-        @Override
-        public void delete(User user) {
-            byId.remove(user.getId());
-        }
-
-        @Override
-        public User getByEmail(String email) {
-            for (User u : byId.values()) {
-                if (email.equals(u.getEmail())) {
-                    return u;
-                }
-            }
-            return null;
-        }
-
-        @Override
-        public LiveData<User> getById(int id) {
-            return new MutableLiveData<>(byId.get(id));
-        }
-
-        @Override
-        public User getByIdSync(int id) {
-            return byId.get(id);
-        }
-
-        @Override
-        public int countByEmail(String email) {
-            return getByEmail(email) != null ? 1 : 0;
-        }
-    }
-
-    private static class EmptyCertificateDao implements CertificateDao {
-        @Override
-        public long insert(Certificate certificate) {
-            return 0;
-        }
-
-        @Override
-        public LiveData<List<Certificate>> getCertificatesForUser(int userId) {
-            return new MutableLiveData<>(Collections.emptyList());
-        }
-
-        @Override
-        public List<Certificate> getCertificatesForUserSync(int userId) {
-            return Collections.emptyList();
-        }
-
-        @Override
-        public LiveData<Certificate> getByIdForUser(int certificateId, int userId) {
-            return new MutableLiveData<>(null);
-        }
-
-        @Override
-        public Certificate getByIdForUserSync(int certificateId, int userId) {
-            return null;
-        }
-    }
-
-    private static class FakeAuthService implements AuthService {
-        String uid;
-        String email;
-        String displayName;
+    private static final class FakeAuthService implements AuthService {
         private final List<String> log;
+        String uid = "uid-default";
+        String email = "user@example.com";
+        String displayName = "User";
 
         FakeAuthService(List<String> log) {
             this.log = log;
@@ -345,53 +246,52 @@ public class FirestoreProfileSyncTest {
         }
 
         @Override
-        public void signUp(String name, String email, String password, AuthResultCallback callback) {
-            this.email = email;
+        public void signUp(String name, String email, String password, AuthResultCallback cb) {
             this.displayName = name;
-            callback.onSuccess();
-        }
-
-        @Override
-        public void signIn(String email, String password, AuthResultCallback callback) {
             this.email = email;
-            callback.onSuccess();
+            cb.onSuccess();
         }
 
         @Override
-        public void sendPasswordReset(String email, AuthResultCallback callback) {
-            callback.onSuccess();
+        public void signIn(String email, String password, AuthResultCallback cb) {
+            this.email = email;
+            cb.onSuccess();
         }
 
         @Override
-        public void changePassword(String currentPassword, String newPassword,
-                                   AuthResultCallback callback) {
-            callback.onSuccess();
+        public void sendPasswordReset(String email, AuthResultCallback cb) {
+            cb.onSuccess();
         }
 
         @Override
-        public void reauthenticate(String password, AuthResultCallback callback) {
-            log.add("reauth");
-            callback.onSuccess();
+        public void changePassword(String cur, String next, AuthResultCallback cb) {
+            cb.onSuccess();
         }
 
         @Override
-        public void deleteCurrentUser(AuthResultCallback callback) {
+        public void reauthenticate(String password, AuthResultCallback cb) {
+            log.add("auth_reauth");
+            cb.onSuccess();
+        }
+
+        @Override
+        public void deleteCurrentUser(AuthResultCallback cb) {
             log.add("auth_delete");
-            uid = null;
-            callback.onSuccess();
+            cb.onSuccess();
         }
 
         @Override
         public void signOut() {
-            uid = null;
+            log.add("auth_signout");
         }
     }
 
-    private static class FakeProfileCloudSource implements ProfileCloudSource {
+    private static final class FakeProfileCloudSource implements ProfileCloudSource {
         final Map<String, Map<String, Object>> docs = new HashMap<>();
-        boolean failNextSave = false;
-        boolean failNextDelete = false;
-        private final List<String> log;
+        final List<String> log;
+        boolean failNextSave;
+        int activeListeners;
+        int removedHandles;
 
         FakeProfileCloudSource(List<String> log) {
             this.log = log;
@@ -403,7 +303,18 @@ public class FirestoreProfileSyncTest {
         }
 
         @Override
-        public void saveProfile(String uid, Map<String, Object> fields, OperationCallback callback) {
+        public CloudListenerHandle listenProfile(String uid, GetCallback callback) {
+            activeListeners++;
+            callback.onSuccess(docs.get(uid));
+            return () -> {
+                activeListeners = Math.max(0, activeListeners - 1);
+                removedHandles++;
+            };
+        }
+
+        @Override
+        public void saveProfile(String uid, Map<String, Object> fields,
+                                OperationCallback callback) {
             if (failNextSave) {
                 failNextSave = false;
                 callback.onError("offline");
@@ -415,14 +326,82 @@ public class FirestoreProfileSyncTest {
 
         @Override
         public void deleteProfile(String uid, OperationCallback callback) {
-            if (failNextDelete) {
-                failNextDelete = false;
-                callback.onError("offline");
-                return;
-            }
-            log.add("cloud_delete");
+            log.add("cloud_profile_delete");
             docs.remove(uid);
             callback.onSuccess();
+        }
+    }
+
+    private static final class FakeActivityCloudSource implements ActivityCloudSource {
+        private final List<String> log;
+
+        FakeActivityCloudSource(List<String> log) {
+            this.log = log;
+        }
+
+        @Override
+        public void fetchScores(String uid, FetchCallback cb) {
+            cb.onSuccess(new ArrayList<>());
+        }
+
+        @Override
+        public void fetchCertificates(String uid, FetchCallback cb) {
+            cb.onSuccess(new ArrayList<>());
+        }
+
+        @Override
+        public void fetchBadges(String uid, FetchCallback cb) {
+            cb.onSuccess(new ArrayList<>());
+        }
+
+        @Override
+        public CloudListenerHandle listenScores(String uid, FetchCallback cb) {
+            return () -> {
+            };
+        }
+
+        @Override
+        public CloudListenerHandle listenCertificates(String uid, FetchCallback cb) {
+            return () -> {
+            };
+        }
+
+        @Override
+        public CloudListenerHandle listenBadges(String uid, FetchCallback cb) {
+            return () -> {
+            };
+        }
+
+        @Override
+        public void saveScore(String uid, String docId, Map<String, Object> fields,
+                              OperationCallback cb) {
+            cb.onSuccess();
+        }
+
+        @Override
+        public void saveCertificate(String uid, String docId, Map<String, Object> fields,
+                                    OperationCallback cb) {
+            cb.onSuccess();
+        }
+
+        @Override
+        public void saveBadge(String uid, String badgeType, Map<String, Object> fields,
+                              OperationCallback cb) {
+            cb.onSuccess();
+        }
+
+        @Override
+        public void saveAll(String uid, Map<String, Map<String, Object>> scores,
+                            Map<String, Map<String, Object>> certs,
+                            Map<String, Map<String, Object>> badges,
+                            OperationCallback cb) {
+            cb.onSuccess();
+        }
+
+        @Override
+        public void deleteAll(String uid, OperationCallback cb) {
+            log.add("cloud_activity_delete");
+            cb.onSuccess();
         }
     }
 }

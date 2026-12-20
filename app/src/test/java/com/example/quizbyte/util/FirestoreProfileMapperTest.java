@@ -18,9 +18,7 @@ public class FirestoreProfileMapperTest {
 
     @Test
     public void toMap_containsExactFieldsWithNoNullValuesAndNoForbiddenFields() {
-        User user = new User("Ada Lovelace", "Ada@Example.com", "hash", "salt", 1700000000000L);
-        user.setId(7);
-        user.setPhotoPath("/data/user/0/com.example.quizbyte/files/profile/7.jpg");
+        User user = new User("uid-7", "Ada Lovelace", "Ada@Example.com", 1700000000000L);
         user.setCollege(null);
         user.setBranch("  CS  ");
         user.setInterests("Java, Python");
@@ -50,15 +48,15 @@ public class FirestoreProfileMapperTest {
         assertFalse(map.containsKey("passwordHash"));
         assertFalse(map.containsKey("salt"));
         assertFalse(map.containsKey("id"));
+        assertFalse(map.containsKey("uid"));
     }
 
     @Test
-    public void applyToUser_updatesProfileFieldsWithoutTouchingPhotoPath() {
-        User user = new User("Old Name", "old@example.com", "hash", "salt", 1000L);
-        user.setPhotoPath("/local/photo/1.jpg");
+    public void applyToUser_updatesProfileFields() {
+        User user = new User("uid-1", "Old Name", "old@example.com", 1000L);
 
         Map<String, Object> cloud = FirestoreProfileMapper.toMap(
-                new User("Grace Hopper", "grace@example.com", "x", "y", 2000L), 3000L);
+                new User("uid-2", "Grace Hopper", "grace@example.com", 2000L), 3000L);
         cloud.put("college", "Yale");
         cloud.put("branch", "");
         cloud.put("githubUrl", "https://github.com/grace");
@@ -70,7 +68,6 @@ public class FirestoreProfileMapperTest {
         assertEquals("Yale", user.getCollege());
         assertNull(user.getBranch());
         assertEquals("https://github.com/grace", user.getGithubUrl());
-        assertEquals("/local/photo/1.jpg", user.getPhotoPath());
         assertEquals(2000L, user.getCreatedAt());
     }
 }

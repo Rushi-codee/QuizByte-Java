@@ -21,6 +21,12 @@ public interface ActivityCloudSource {
 
     void fetchBadges(String uid, FetchCallback callback);
 
+    CloudListenerHandle listenScores(String uid, FetchCallback callback);
+
+    CloudListenerHandle listenCertificates(String uid, FetchCallback callback);
+
+    CloudListenerHandle listenBadges(String uid, FetchCallback callback);
+
     void saveScore(String uid, String docId, Map<String, Object> fields, OperationCallback callback);
 
     void saveCertificate(String uid, String docId, Map<String, Object> fields,

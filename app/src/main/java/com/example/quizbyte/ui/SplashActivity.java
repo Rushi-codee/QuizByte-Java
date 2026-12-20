@@ -64,11 +64,11 @@ public class SplashActivity extends AppCompatActivity {
         }
         authRepository.checkAutoLogin(new AuthRepository.AuthCallback() {
             @Override
-            public void onSuccess(int userId) {
+            public void onSuccess(String uid) {
                 if (isFinishing() || isDestroyed()) {
                     return;
                 }
-                sessionManager.saveUserId(userId);
+                sessionManager.saveUid(uid);
                 navigateTo(MainActivity.class);
             }
 

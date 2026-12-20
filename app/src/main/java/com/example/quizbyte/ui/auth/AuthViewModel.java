@@ -13,29 +13,29 @@ public class AuthViewModel extends AndroidViewModel {
 
     public static final class AuthResult {
         private final boolean success;
-        private final int userId;
+        private final String uid;
         private final String errorMessage;
 
-        private AuthResult(boolean success, int userId, String errorMessage) {
+        private AuthResult(boolean success, String uid, String errorMessage) {
             this.success = success;
-            this.userId = userId;
+            this.uid = uid;
             this.errorMessage = errorMessage;
         }
 
-        public static AuthResult success(int userId) {
-            return new AuthResult(true, userId, null);
+        public static AuthResult success(String uid) {
+            return new AuthResult(true, uid, null);
         }
 
         public static AuthResult error(String message) {
-            return new AuthResult(false, -1, message);
+            return new AuthResult(false, null, message);
         }
 
         public boolean isSuccess() {
             return success;
         }
 
-        public int getUserId() {
-            return userId;
+        public String getUid() {
+            return uid;
         }
 
         public String getErrorMessage() {
@@ -77,9 +77,9 @@ public class AuthViewModel extends AndroidViewModel {
         loading.setValue(true);
         authRepository.login(email, password, new AuthRepository.AuthCallback() {
             @Override
-            public void onSuccess(int userId) {
+            public void onSuccess(String uid) {
                 loading.setValue(false);
-                authResult.setValue(new Event<>(AuthResult.success(userId)));
+                authResult.setValue(new Event<>(AuthResult.success(uid)));
             }
 
             @Override
@@ -107,9 +107,9 @@ public class AuthViewModel extends AndroidViewModel {
         authRepository.register(name, email, password, college, yearOfStudy, country,
                 new AuthRepository.AuthCallback() {
                     @Override
-                    public void onSuccess(int userId) {
+                    public void onSuccess(String uid) {
                         loading.setValue(false);
-                        authResult.setValue(new Event<>(AuthResult.success(userId)));
+                        authResult.setValue(new Event<>(AuthResult.success(uid)));
                     }
 
                     @Override

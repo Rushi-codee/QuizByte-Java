@@ -15,12 +15,12 @@ import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
 import com.example.quizbyte.R;
-import com.example.quizbyte.data.AppDatabase;
 import com.example.quizbyte.data.entity.Certificate;
 import com.example.quizbyte.data.entity.User;
 import com.example.quizbyte.data.repository.AuthRepository;
 import com.example.quizbyte.data.repository.CertificateRepository;
 import com.example.quizbyte.databinding.ActivityCertificateDetailBinding;
+import com.example.quizbyte.util.AppExecutors;
 import com.example.quizbyte.util.CertificatePdfGenerator;
 import com.example.quizbyte.util.CertificateShareHelper;
 import com.example.quizbyte.util.SessionManager;
@@ -60,14 +60,14 @@ public class CertificateDetailActivity extends AppCompatActivity {
         binding.topAppBar.setNavigationOnClickListener(v -> finish());
 
         SessionManager sessionManager = new SessionManager(this);
-        int userId = sessionManager.getUserId();
-        if (userId == SessionManager.NO_USER_ID) {
+        String uid = sessionManager.getUid();
+        if (uid == null || uid.isEmpty()) {
             redirectToLogin(sessionManager);
             return;
         }
 
-        int certificateId = getIntent().getIntExtra(EXTRA_CERTIFICATE_ID, -1);
-        if (certificateId <= 0) {
+        String certificateId = getIntent().getStringExtra(EXTRA_CERTIFICATE_ID);
+        if (certificateId == null || certificateId.isEmpty()) {
             showError(R.string.certificate_not_found);
             return;
         }
@@ -75,7 +75,7 @@ public class CertificateDetailActivity extends AppCompatActivity {
         CertificateRepository certRepo = new CertificateRepository(this);
         AuthRepository authRepo = new AuthRepository(this);
 
-        certRepo.getCertificateByIdForUser(certificateId, userId).observe(this, certificate -> {
+        certRepo.getCertificateByIdForUser(certificateId, uid).observe(this, certificate -> {
             if (certificate == null) {
                 showError(R.string.certificate_not_found);
                 return;
@@ -84,7 +84,7 @@ public class CertificateDetailActivity extends AppCompatActivity {
             maybeGeneratePdf();
         });
 
-        authRepo.getUserById(userId).observe(this, user -> {
+        authRepo.getUserByUid(uid).observe(this, user -> {
             if (user == null) {
                 redirectToLogin(sessionManager);
                 return;
@@ -120,7 +120,7 @@ public class CertificateDetailActivity extends AppCompatActivity {
         final Certificate cert = loadedCertificate;
         final String userName = loadedUser.getName();
 
-        AppDatabase.databaseWriteExecutor.execute(() -> {
+        AppExecutors.diskIO.execute(() -> {
             try {
                 File pdfFile = CertificatePdfGenerator.generate(this, userName, cert);
                 Bitmap preview = renderFirstPage(pdfFile);
