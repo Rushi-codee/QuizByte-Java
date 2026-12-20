@@ -25,7 +25,7 @@ QuizByte is a native Android quiz app written in Java for students and programme
 
 | Home | Track Selection | Quiz |
 | :---: | :---: | :---: |
-| <img src="docs/screenshots/home" width="220"> | <img src="docs/screenshots/track_selection.jpeg" width="220"> | <img src="docs/screenshots/quiz.jpeg" width="220"> |
+| <img src="docs\screenshots\home.jpeg" width="220"> | <img src="docs/screenshots/track_selection.jpeg" width="220"> | <img src="docs/screenshots/quiz.jpeg" width="220"> |
 
 | Result | Certificate | Profile |
 | :---: | :---: | :---: |
