@@ -13,12 +13,15 @@ import androidx.test.platform.app.InstrumentationRegistry;
 
 import com.example.quizbyte.data.AppDatabase;
 import com.example.quizbyte.data.repository.AuthRepository;
+import com.example.quizbyte.data.repository.AuthService;
 
 import org.junit.After;
 import org.junit.Before;
 import org.junit.Test;
 import org.junit.runner.RunWith;
 
+import java.util.HashMap;
+import java.util.Map;
 import java.util.concurrent.CountDownLatch;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.atomic.AtomicBoolean;
@@ -37,7 +40,84 @@ public class AuthRepositoryTest {
         db = Room.inMemoryDatabaseBuilder(context, AppDatabase.class)
                 .allowMainThreadQueries()
                 .build();
-        authRepository = new AuthRepository(context, db.userDao());
+        authRepository = new AuthRepository(context, db.userDao(), new FakeAuthService());
+    }
+
+    private static final class FakeAuthService implements AuthService {
+        private final Map<String, String> accounts = new HashMap<>();
+        private final Map<String, String> displayNames = new HashMap<>();
+        private String currentEmail;
+
+        @Override
+        public boolean isSignedIn() {
+            return currentEmail != null;
+        }
+
+        @Override
+        public String getCurrentUserEmail() {
+            return currentEmail;
+        }
+
+        @Override
+        public String getCurrentUserDisplayName() {
+            return currentEmail != null ? displayNames.get(currentEmail) : null;
+        }
+
+        @Override
+        public void signUp(String name, String email, String password, AuthResultCallback callback) {
+            if (accounts.containsKey(email)) {
+                callback.onError(R.string.error_email_already_exists);
+                return;
+            }
+            accounts.put(email, password);
+            displayNames.put(email, name);
+            currentEmail = email;
+            callback.onSuccess();
+        }
+
+        @Override
+        public void signIn(String email, String password, AuthResultCallback callback) {
+            String stored = accounts.get(email);
+            if (stored == null || !stored.equals(password)) {
+                callback.onError(R.string.error_invalid_credentials);
+                return;
+            }
+            currentEmail = email;
+            callback.onSuccess();
+        }
+
+        @Override
+        public void sendPasswordReset(String email, AuthResultCallback callback) {
+            callback.onSuccess();
+        }
+
+        @Override
+        public void changePassword(String currentPassword, String newPassword,
+                                   AuthResultCallback callback) {
+            if (currentEmail == null || !currentPassword.equals(accounts.get(currentEmail))) {
+                callback.onError(R.string.error_current_password_incorrect);
+                return;
+            }
+            accounts.put(currentEmail, newPassword);
+            callback.onSuccess();
+        }
+
+        @Override
+        public void reauthenticateAndDelete(String password, AuthResultCallback callback) {
+            if (currentEmail == null || !password.equals(accounts.get(currentEmail))) {
+                callback.onError(R.string.error_account_password_incorrect);
+                return;
+            }
+            accounts.remove(currentEmail);
+            displayNames.remove(currentEmail);
+            currentEmail = null;
+            callback.onSuccess();
+        }
+
+        @Override
+        public void signOut() {
+            currentEmail = null;
+        }
     }
 
     @After

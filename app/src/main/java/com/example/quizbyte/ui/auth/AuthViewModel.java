@@ -46,6 +46,7 @@ public class AuthViewModel extends AndroidViewModel {
     private final AuthRepository authRepository;
     private final MutableLiveData<Boolean> loading = new MutableLiveData<>(false);
     private final MutableLiveData<Event<AuthResult>> authResult = new MutableLiveData<>();
+    private final MutableLiveData<Event<Boolean>> passwordResetSent = new MutableLiveData<>();
 
     public AuthViewModel(@NonNull Application application) {
         super(application);
@@ -58,6 +59,15 @@ public class AuthViewModel extends AndroidViewModel {
 
     public LiveData<Event<AuthResult>> getAuthResult() {
         return authResult;
+    }
+
+    public LiveData<Event<Boolean>> getPasswordResetSent() {
+        return passwordResetSent;
+    }
+
+    public void sendPasswordReset(String email) {
+        authRepository.sendPasswordReset(email,
+                () -> passwordResetSent.setValue(new Event<>(true)));
     }
 
     public void login(String email, String password) {

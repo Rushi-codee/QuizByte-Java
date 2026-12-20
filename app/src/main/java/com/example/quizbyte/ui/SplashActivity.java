@@ -62,23 +62,23 @@ public class SplashActivity extends AppCompatActivity {
         if (isFinishing() || isDestroyed()) {
             return;
         }
-        int userId = sessionManager.getUserId();
-        if (userId == SessionManager.NO_USER_ID) {
-            navigateTo(LoginActivity.class);
-            return;
-        }
-
-        LiveData<User> userLiveData = authRepository.getUserById(userId);
-        userLiveData.observe(this, new Observer<User>() {
+        authRepository.checkAutoLogin(new AuthRepository.AuthCallback() {
             @Override
-            public void onChanged(User user) {
-                userLiveData.removeObserver(this);
-                if (user != null) {
-                    navigateTo(MainActivity.class);
-                } else {
-                    sessionManager.clear();
-                    navigateTo(LoginActivity.class);
+            public void onSuccess(int userId) {
+                if (isFinishing() || isDestroyed()) {
+                    return;
                 }
+                sessionManager.saveUserId(userId);
+                navigateTo(MainActivity.class);
+            }
+
+            @Override
+            public void onError(String message) {
+                if (isFinishing() || isDestroyed()) {
+                    return;
+                }
+                sessionManager.clear();
+                navigateTo(LoginActivity.class);
             }
         });
     }

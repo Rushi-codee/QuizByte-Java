@@ -323,4 +323,14 @@
     <string name="cd_link_icon">External link</string>
     <string name="cd_lock_icon">Security lock</string>
     <string name="cd_search_icon">Search subjects</string>
+
+    <!-- Firebase Auth & Forgot Password -->
+    <string name="error_no_internet">No internet connection. Please check your network and try again.</string>
+    <string name="error_too_many_attempts">Too many attempts. Please wait a moment and try again.</string>
+    <string name="error_weak_password">Password is too weak. Choose a stronger password.</string>
+    <string name="action_forgot_password">Forgot password?</string>
+    <string name="forgot_password_title">Reset Password</string>
+    <string name="forgot_password_message">Enter your email address and we will send you a password reset link.</string>
+    <string name="forgot_password_send">Send Reset Link</string>
+    <string name="forgot_password_sent">If an account exists for this email, a reset link has been sent</string>
 </resources>
