@@ -1,0 +1,354 @@
+{
+  "questions": [
+    {
+      "id": "php-e-001",
+      "text": "Which tag opens a standard PHP code block?",
+      "options": ["<php>", "<?php", "<?script>", "<%php"],
+      "correctIndex": 1,
+      "explanation": "Standard PHP scripts begin with the <?php opening tag."
+    },
+    {
+      "id": "php-e-002",
+      "text": "Which character prefixes every variable name in PHP 8.x?",
+      "options": ["@", "#", "$", "&"],
+      "correctIndex": 2,
+      "explanation": "All PHP variable names start with a dollar sign ($)."
+    },
+    {
+      "id": "php-e-003",
+      "text": "Which operator concatenates two strings in PHP 8.x?",
+      "options": ["+", ".", "&", "::"],
+      "correctIndex": 1,
+      "explanation": "PHP uses the dot (.) operator to concatenate strings."
+    },
+    {
+      "id": "php-e-004",
+      "text": "Which statement outputs text in PHP?",
+      "options": ["echo", "console.log", "printf_line", "println"],
+      "correctIndex": 0,
+      "explanation": "echo outputs one or more strings to the response buffer."
+    },
+    {
+      "id": "php-e-005",
+      "text": "Which symbol terminates statements in PHP?",
+      "options": [":", ".", ";", ","],
+      "correctIndex": 2,
+      "explanation": "PHP statements end with a semicolon (;)."
+    },
+    {
+      "id": "php-e-006",
+      "text": "Which function returns the number of elements in a PHP array?",
+      "options": ["length()", "size()", "len()", "count()"],
+      "correctIndex": 3,
+      "explanation": "count() returns the number of elements in an array or Countable object."
+    },
+    {
+      "id": "php-e-007",
+      "text": "Which function returns the byte length of a string in PHP 8.x?",
+      "options": ["str_count()", "strlen()", "len()", "sizeof()"],
+      "correctIndex": 1,
+      "explanation": "strlen() returns the length of a string in bytes."
+    },
+    {
+      "id": "php-e-008",
+      "text": "Which keyword defines a function in PHP 8.x?",
+      "options": ["def", "func", "function", "fn_def"],
+      "correctIndex": 2,
+      "explanation": "Named functions in PHP are declared with the function keyword."
+    },
+    {
+      "id": "php-e-009",
+      "text": "Which operator checks strict equality (value AND type) in PHP 8.x?",
+      "options": ["==", "===", "=", "is"],
+      "correctIndex": 1,
+      "explanation": "=== compares both value and type without type juggling."
+    },
+    {
+      "id": "php-e-010",
+      "text": "Which keyword defines a named constant at compile time in a PHP class or namespace?",
+      "options": ["final", "const", "let", "static"],
+      "correctIndex": 1,
+      "explanation": "const defines compile-time constants in PHP."
+    },
+    {
+      "id": "php-e-011",
+      "text": "Which superglobal array holds HTTP GET query parameters in PHP 8.x?",
+      "options": ["$_QUERY", "$_GET", "$_URL", "$_PARAMS"],
+      "correctIndex": 1,
+      "explanation": "$_GET is an associative array of URL query string parameters."
+    },
+    {
+      "id": "php-e-012",
+      "text": "Which superglobal array holds HTTP POST form fields in PHP 8.x?",
+      "options": ["$_BODY", "$_FORM", "$_POST", "$_DATA"],
+      "correctIndex": 2,
+      "explanation": "$_POST contains variables passed via HTTP POST."
+    },
+    {
+      "id": "php-e-013",
+      "text": "Which superglobal holds server and execution environment information?",
+      "options": ["$_ENV_ONLY", "$_SERVER", "$_HOST", "$_SYSTEM"],
+      "correctIndex": 1,
+      "explanation": "$_SERVER provides headers, paths, and script locations."
+    },
+    {
+      "id": "php-e-014",
+      "text": "Which loop iterates over keys and values of an associative array in PHP?",
+      "options": ["for...in", "foreach", "each", "loop"],
+      "correctIndex": 1,
+      "explanation": "foreach ($arr as $key => $val) iterates over array entries."
+    },
+    {
+      "id": "php-e-015",
+      "text": "Which syntax creates an indexed array in modern PHP 8.x?",
+      "options": ["{1, 2, 3}", "[1, 2, 3]", "(1, 2, 3)", "<1, 2, 3>"],
+      "correctIndex": 1,
+      "explanation": "Square brackets [1, 2, 3] are the short array syntax in PHP."
+    },
+    {
+      "id": "php-e-016",
+      "text": "Which arrow separates keys from values in a PHP associative array?",
+      "options": ["->", "=>", "::", ":"],
+      "correctIndex": 1,
+      "explanation": "Associative arrays use =>, as in [\"name\" => \"Ada\"]."
+    },
+    {
+      "id": "php-e-017",
+      "text": "Which operator accesses a method or property on a PHP object instance?",
+      "options": [".", "->", "::", "=>"],
+      "correctIndex": 1,
+      "explanation": "$obj->method() uses the object operator ->."
+    },
+    {
+      "id": "php-e-018",
+      "text": "Which operator accesses static methods or class constants in PHP 8.x?",
+      "options": ["->", ".", "::", "=>"],
+      "correctIndex": 2,
+      "explanation": "The scope resolution operator :: accesses static members and constants."
+    },
+    {
+      "id": "php-e-019",
+      "text": "Which value represents no value / uninitialized in PHP?",
+      "options": ["undefined", "None", "null", "void"],
+      "correctIndex": 2,
+      "explanation": "null (case-insensitive) represents a variable with no value."
+    },
+    {
+      "id": "php-e-020",
+      "text": "Which function checks if a variable is set and is not null?",
+      "options": ["exists()", "isset()", "defined()", "has_value()"],
+      "correctIndex": 1,
+      "explanation": "isset($x) returns true if $x is declared and different from null."
+    },
+    {
+      "id": "php-e-021",
+      "text": "Which function checks if a variable is empty (such as \"\", 0, [], or null)?",
+      "options": ["is_blank()", "empty()", "null_or_zero()", "blank()"],
+      "correctIndex": 1,
+      "explanation": "empty() returns true if a variable does not exist or its value is falsy."
+    },
+    {
+      "id": "php-e-022",
+      "text": "Which operator in PHP 8.x returns its left operand if it exists and is not null, otherwise the right operand?",
+      "options": ["?:", "??", "?->", "||"],
+      "correctIndex": 1,
+      "explanation": "The null coalescing operator ?? falls back only when the left side is null or unset."
+    },
+    {
+      "id": "php-e-023",
+      "text": "How does require differ from include when a file is missing in PHP 8.x?",
+      "options": ["require emits a warning only", "require triggers a fatal Error and halts execution", "include halts execution", "They behave identically"],
+      "correctIndex": 1,
+      "explanation": "require stops script execution on failure, whereas include emits a warning and continues."
+    },
+    {
+      "id": "php-e-024",
+      "text": "Which statement includes a file at most once even if called multiple times?",
+      "options": ["include_single", "require_once", "import_once", "load_unique"],
+      "correctIndex": 1,
+      "explanation": "require_once (and include_once) skips loading if the file was already included."
+    },
+    {
+      "id": "php-e-025",
+      "text": "Which keyword defines a class in PHP 8.x?",
+      "options": ["struct", "type", "class", "object"],
+      "correctIndex": 2,
+      "explanation": "PHP classes are declared with the class keyword."
+    },
+    {
+      "id": "php-e-026",
+      "text": "What is the name of the constructor method in a PHP 8.x class?",
+      "options": ["constructor()", "__init__()", "__construct()", "init()"],
+      "correctIndex": 2,
+      "explanation": "PHP classes use __construct() as the constructor method."
+    },
+    {
+      "id": "php-e-027",
+      "text": "Which visibility keyword allows access only from within the declaring class itself?",
+      "options": ["public", "protected", "private", "internal"],
+      "correctIndex": 2,
+      "explanation": "private members are accessible only inside the class that defines them."
+    },
+    {
+      "id": "php-e-028",
+      "text": "Which visibility keyword allows access from the declaring class and its subclasses?",
+      "options": ["private", "protected", "public", "package"],
+      "correctIndex": 1,
+      "explanation": "protected members are accessible within the class and any inherited subclasses."
+    },
+    {
+      "id": "php-e-029",
+      "text": "Which keyword inherits from a parent class in PHP?",
+      "options": ["implements", "inherits", "extends", "uses"],
+      "correctIndex": 2,
+      "explanation": "PHP classes use extends for single inheritance."
+    },
+    {
+      "id": "php-e-030",
+      "text": "Which keyword implements an interface in a PHP class?",
+      "options": ["extends", "implements", "adopts", "uses"],
+      "correctIndex": 1,
+      "explanation": "A class adopts one or more interfaces with implements."
+    },
+    {
+      "id": "php-e-031",
+      "text": "Which function adds one or more elements to the end of an array in PHP?",
+      "options": ["array_add()", "array_push()", "array_append()", "array_insert()"],
+      "correctIndex": 1,
+      "explanation": "array_push($arr, $val) appends elements to the end of $arr."
+    },
+    {
+      "id": "php-e-032",
+      "text": "Which function checks if a value exists inside a PHP array?",
+      "options": ["array_has()", "in_array()", "array_contains()", "has_value()"],
+      "correctIndex": 1,
+      "explanation": "in_array($needle, $haystack) checks whether $needle is in the array."
+    },
+    {
+      "id": "php-e-033",
+      "text": "Which function checks if a key exists in an associative array?",
+      "options": ["has_key()", "array_key_exists()", "in_keys()", "key_isset()"],
+      "correctIndex": 1,
+      "explanation": "array_key_exists($key, $arr) returns true even if the value for $key is null."
+    },
+    {
+      "id": "php-e-034",
+      "text": "Which function splits a string by a separator into an array in PHP 8.x?",
+      "options": ["split()", "explode()", "str_split_by()", "tokenize()"],
+      "correctIndex": 1,
+      "explanation": "explode($delimiter, $string) splits a string into an array."
+    },
+    {
+      "id": "php-e-035",
+      "text": "Which function joins array elements into a string with a separator in PHP?",
+      "options": ["concat()", "implode()", "join_all()", "str_merge()"],
+      "correctIndex": 1,
+      "explanation": "implode($separator, $array) concatenates array elements into a string."
+    },
+    {
+      "id": "php-e-036",
+      "text": "Which function trims whitespace from both ends of a string in PHP?",
+      "options": ["strip()", "trim()", "clean()", "chop()"],
+      "correctIndex": 1,
+      "explanation": "trim() strips whitespace from the beginning and end of a string."
+    },
+    {
+      "id": "php-e-037",
+      "text": "Which function converts a string to lowercase in PHP?",
+      "options": ["lower()", "strtolower()", "toLower()", "str_lower()"],
+      "correctIndex": 1,
+      "explanation": "strtolower() returns a string with all ASCII alphabetic characters in lowercase."
+    },
+    {
+      "id": "php-e-038",
+      "text": "Which function encodes a PHP array or object as a JSON string?",
+      "options": ["json_stringify()", "json_encode()", "to_json()", "encode_json()"],
+      "correctIndex": 1,
+      "explanation": "json_encode() returns the JSON representation of a value."
+    },
+    {
+      "id": "php-e-039",
+      "text": "Which function parses a JSON string in PHP 8.x?",
+      "options": ["json_parse()", "json_decode()", "from_json()", "decode_json()"],
+      "correctIndex": 1,
+      "explanation": "json_decode() converts a JSON string into a PHP object or associative array."
+    },
+    {
+      "id": "php-e-040",
+      "text": "Which block catches exceptions in PHP?",
+      "options": ["except", "catch", "rescue", "trap"],
+      "correctIndex": 1,
+      "explanation": "PHP uses try { ... } catch (Exception $e) { ... }."
+    },
+    {
+      "id": "php-e-041",
+      "text": "In PHP double-quoted strings like \"Hi $name\", what happens to $name?",
+      "options": ["It is printed literally as $name", "It is interpolated with the value of $name", "Syntax error", "It throws Warning"],
+      "correctIndex": 1,
+      "explanation": "Double-quoted strings interpolate variables, unlike single-quoted strings."
+    },
+    {
+      "id": "php-e-042",
+      "text": "Which keyword declares an else-if branch in PHP?",
+      "options": ["elif", "elseif", "elsif", "when"],
+      "correctIndex": 1,
+      "explanation": "PHP supports elseif (as well as else if in brace syntax)."
+    },
+    {
+      "id": "php-e-043",
+      "text": "Which keyword exits a loop early in PHP?",
+      "options": ["stop", "break", "exit_loop", "leave"],
+      "correctIndex": 1,
+      "explanation": "break exits the current loop or switch structure."
+    },
+    {
+      "id": "php-e-044",
+      "text": "Which function outputs human-readable information about a variable including its type and value?",
+      "options": ["inspect()", "var_dump()", "debug_print()", "typeof()"],
+      "correctIndex": 1,
+      "explanation": "var_dump() displays structured type and value details for variables."
+    },
+    {
+      "id": "php-e-045",
+      "text": "Which keyword declares a namespace at the top of a PHP file?",
+      "options": ["package", "module", "namespace", "scope"],
+      "correctIndex": 2,
+      "explanation": "PHP uses namespace App\\Models; to organize symbols."
+    },
+    {
+      "id": "php-e-046",
+      "text": "Which keyword imports a class or namespace into the current PHP file?",
+      "options": ["import", "use", "require_class", "alias"],
+      "correctIndex": 1,
+      "explanation": "The use keyword aliases or imports classes, functions, and constants from namespaces."
+    },
+    {
+      "id": "php-e-047",
+      "text": "Which PHP 8.x function checks if a string contains a substring?",
+      "options": ["str_has()", "str_contains()", "strpos_bool()", "contains()"],
+      "correctIndex": 1,
+      "explanation": "PHP 8.0 introduced str_contains($haystack, $needle) returning a boolean."
+    },
+    {
+      "id": "php-e-048",
+      "text": "Which PHP 8.x function checks if a string starts with a given prefix?",
+      "options": ["starts_with()", "str_starts_with()", "str_prefix()", "begins_with()"],
+      "correctIndex": 1,
+      "explanation": "PHP 8.0 introduced str_starts_with($haystack, $needle)."
+    },
+    {
+      "id": "php-e-049",
+      "text": "Which symbol starts a single-line comment in PHP besides //?",
+      "options": ["--", "#", "/*", "'"],
+      "correctIndex": 1,
+      "explanation": "Both // and # start single-line comments in PHP."
+    },
+    {
+      "id": "php-e-050",
+      "text": "Which keyword inside a PHP method refers to the current object instance?",
+      "options": ["self", "$this", "me", "$current"],
+      "correctIndex": 1,
+      "explanation": "$this references the calling object inside instance methods."
+    }
+  ]
+}

@@ -1,0 +1,354 @@
+{
+  "questions": [
+    {
+      "id": "go-h-001",
+      "text": "What does:\nvar s []int\nfmt.Println(s == nil, len(s))\nprint in Go 1.21+?",
+      "options": ["false 0", "true 0", "true -1", "Compile error"],
+      "correctIndex": 1,
+      "explanation": "A nil slice equals nil and has length 0."
+    },
+    {
+      "id": "go-h-002",
+      "text": "What does:\ns := []int{}\nfmt.Println(s == nil, len(s))\nprint in Go 1.21+?",
+      "options": ["true 0", "false 0", "false 1", "Compile error"],
+      "correctIndex": 1,
+      "explanation": "An empty slice literal []int{} is non-nil with length 0."
+    },
+    {
+      "id": "go-h-003",
+      "text": "What is the famous typed-nil interface trap in Go:\nvar p *int = nil\nvar i any = p\nfmt.Println(i == nil)",
+      "options": ["true", "false", "Panics", "Compile error"],
+      "correctIndex": 1,
+      "explanation": "An interface holding a concrete type (*int) and nil pointer is non-nil because its type descriptor is non-nil."
+    },
+    {
+      "id": "go-h-004",
+      "text": "What happens when a select statement has only nil channels (and no default)?",
+      "options": ["Returns immediately", "Blocks forever (deadlocks if no other goroutine runs)", "Panics", "Selects first case"],
+      "correctIndex": 1,
+      "explanation": "Sending to or receiving from a nil channel blocks forever, and select ignores nil channel cases."
+    },
+    {
+      "id": "go-h-005",
+      "text": "What is printed by:\nfunc f() (r int) {\n  defer func() { r++ }()\n  return 1\n}",
+      "options": ["1", "2", "0", "Compile error"],
+      "correctIndex": 1,
+      "explanation": "return 1 assigns named result r = 1, then the deferred closure increments r to 2 before returning."
+    },
+    {
+      "id": "go-h-006",
+      "text": "What is printed by:\nfunc f() int {\n  r := 1\n  defer func() { r++ }()\n  return r\n}",
+      "options": ["2", "1", "0", "Compile error"],
+      "correctIndex": 1,
+      "explanation": "Unnamed return evaluates r (1) into the return slot before the deferred closure increments local r."
+    },
+    {
+      "id": "go-h-007",
+      "text": "What is printed by:\nx := 1\ndefer fmt.Print(x)\nx = 2",
+      "options": ["2", "1", "0", "Compile error"],
+      "correctIndex": 1,
+      "explanation": "Arguments to defer are evaluated immediately when defer is executed (capturing x = 1)."
+    },
+    {
+      "id": "go-h-008",
+      "text": "What happens on:\na := []int{1, 2, 3}\nb := a[:2]\nb = append(b, 99)\nfmt.Println(a[2])",
+      "options": ["3", "99", "0", "Panics"],
+      "correctIndex": 1,
+      "explanation": "Since b has cap 3 > len 2, append(b, 99) overwrites a[2] in the shared backing array."
+    },
+    {
+      "id": "go-h-009",
+      "text": "How do you prevent append(b, 99) from mutating a's backing array in b := a[:2]?",
+      "options": ["Use b := a[:2:2]", "Use b := a[0:2]", "Use cap(b)", "Impossible in Go"],
+      "correctIndex": 0,
+      "explanation": "Full slice expression a[:2:2] sets b's capacity to 2, forcing append to allocate a new array."
+    },
+    {
+      "id": "go-h-010",
+      "text": "In Go 1.21, what did `for _, v := range []int{1, 2, 3}` capture in closures before Go 1.22?",
+      "options": ["Each value separately", "A single loop variable reused across iterations", "A copy on the heap per step", "Nothing"],
+      "correctIndex": 1,
+      "explanation": "In Go 1.21 and earlier, for-loop variables were per-loop rather than per-iteration (changed in Go 1.22)."
+    },
+    {
+      "id": "go-h-011",
+      "text": "What happens if you close an already closed channel in Go?",
+      "options": ["No-op", "Returns false", "Panics at runtime", "Compile error"],
+      "correctIndex": 2,
+      "explanation": "Closing a closed channel (or a nil channel) causes a runtime panic."
+    },
+    {
+      "id": "go-h-012",
+      "text": "Can you compare two slices s1 == s2 in Go 1.21+?",
+      "options": ["Yes, compares elements", "No, slices can only be compared to nil (compile error)", "Yes, compares pointers", "Only if len matches"],
+      "correctIndex": 1,
+      "explanation": "Slices (and maps/funcs) are not comparable with == except against nil; use slices.Equal(s1, s2)."
+    },
+    {
+      "id": "go-h-013",
+      "text": "Can a struct containing a slice field be used as a Go map key?",
+      "options": ["Yes", "No, structs with slice/map/func fields are not comparable (compile error)", "Yes, if len is 0", "Only with comparable"],
+      "correctIndex": 1,
+      "explanation": "Map keys must be comparable; any struct containing a non-comparable field is also non-comparable."
+    },
+    {
+      "id": "go-h-014",
+      "text": "What does:\na := [2]int{1, 2}\nb := a\nb[0] = 9\nfmt.Println(a[0])",
+      "options": ["9", "1", "0", "Compile error"],
+      "correctIndex": 1,
+      "explanation": "[2]int is a fixed-size array value type, so b := a copies all elements."
+    },
+    {
+      "id": "go-h-015",
+      "text": "What does:\nvar m map[string]int\nfmt.Println(m[\"k\"])\noutput?",
+      "options": ["Panics", "0", "nil", "Compile error"],
+      "correctIndex": 1,
+      "explanation": "Reading from a nil map is safe and returns the value type's zero value (0)."
+    },
+    {
+      "id": "go-h-016",
+      "text": "What is the result of comparing two zero-sized structs var a, b struct{}; fmt.Println(&a == &b) in Go?",
+      "options": ["Always false", "Implementation-defined (may be true or false in Go)", "Always true", "Compile error"],
+      "correctIndex": 1,
+      "explanation": "The Go spec explicitly notes that pointers to distinct zero-size variables may or may not compare equal."
+    },
+    {
+      "id": "go-h-017",
+      "text": "If type T struct{} defines func (t *T) Foo(), can a non-addressable value T{} satisfy an interface requiring Foo()?",
+      "options": ["Yes", "No, only *T has Foo() in its method set when T is not addressable", "Yes, always", "Only in Go 1.22"],
+      "correctIndex": 1,
+      "explanation": "Pointer-receiver methods are in *T's method set, not T's, so non-addressable T values cannot satisfy the interface."
+    },
+    {
+      "id": "go-h-018",
+      "text": "What does json.Marshal(struct{ X []int }{}) produce for a nil slice vs empty slice []int{}?",
+      "options": ["Both produce []", "nil slice marshals to null; empty []int{} marshals to []", "Both produce null", "Compile error"],
+      "correctIndex": 1,
+      "explanation": "encoding/json serializes a nil slice as JSON null and an initialized empty slice as []."
+    },
+    {
+      "id": "go-h-019",
+      "text": "What happens in Go if you take the address of a map element: p := &m[\"key\"]?",
+      "options": ["Returns *int", "Compile error: cannot take address of map element", "Panics at runtime", "Returns nil"],
+      "correctIndex": 1,
+      "explanation": "Map buckets can relocate during growth, so Go forbids taking the address of a map element."
+    },
+    {
+      "id": "go-h-020",
+      "text": "What happens when a goroutine panics and does NOT recover() inside that goroutine?",
+      "options": ["Only that goroutine exits silently", "The entire Go process crashes", "main() catches it automatically", "A channel receives the panic"],
+      "correctIndex": 1,
+      "explanation": "An unrecovered panic in any goroutine terminates the whole Go program."
+    },
+    {
+      "id": "go-h-021",
+      "text": "Why does recover() fail if called inside a helper function invoked by a deferred function: defer func() { myHelper() }()?",
+      "options": ["Helper functions cannot run in defer", "recover() only catches a panic when called directly inside the deferred function", "myHelper runs too early", "It works the same"],
+      "correctIndex": 1,
+      "explanation": "Per the Go spec, recover() returns nil unless called directly by a deferred function."
+    },
+    {
+      "id": "go-h-022",
+      "text": "What is a goroutine leak in Go?",
+      "options": ["A memory page fault", "A goroutine blocked forever (e.g., on an unbuffered channel with no sender/receiver) that GC cannot collect", "A closed channel", "A deferred call"],
+      "correctIndex": 1,
+      "explanation": "Blocked goroutines are never garbage-collected until they unblock or the process exits."
+    },
+    {
+      "id": "go-h-023",
+      "text": "What does runtime.GOMAXPROCS(n) control in Go?",
+      "options": ["Maximum number of goroutines", "Maximum number of OS threads executing user-level Go code simultaneously", "Heap size in MB", "Channel buffer size"],
+      "correctIndex": 1,
+      "explanation": "GOMAXPROCS sets the number of logical processors (P) that can execute Go code in parallel."
+    },
+    {
+      "id": "go-h-024",
+      "text": "What does atomic.Int64 (added in Go 1.19) guarantee when copied by value?",
+      "options": ["Safe to copy anytime", "Must not be copied after first use (noCopy vet warning)", "Deep copies atomically", "Compile error always"],
+      "correctIndex": 1,
+      "explanation": "Synchronization primitives (Mutex, WaitGroup, atomic types) must not be copied after first use."
+    },
+    {
+      "id": "go-h-025",
+      "text": "What does sync.Pool primarily optimize in Go?",
+      "options": ["Database connections only", "Reusing temporary objects across allocations to reduce GC pressure", "Thread-safe maps", "File locking"],
+      "correctIndex": 1,
+      "explanation": "sync.Pool caches temporary objects for reuse, though the GC may clear pooled items at any cycle."
+    },
+    {
+      "id": "go-h-026",
+      "text": "In Go, what does:\nconst (\n  A = iota\n  _\n  B\n)\nassign to B?",
+      "options": ["1", "2", "3", "0"],
+      "correctIndex": 1,
+      "explanation": "iota increments on every const spec line including _, so A=0, _=1, B=2."
+    },
+    {
+      "id": "go-h-027",
+      "text": "What does var err error = (*MyErr)(nil); return err cause for callers checking if err != nil?",
+      "options": ["err == nil is true", "err != nil is true even though the underlying pointer is nil", "Panics", "Compile error"],
+      "correctIndex": 1,
+      "explanation": "Returning a typed nil pointer as an error interface produces a non-nil error interface."
+    },
+    {
+      "id": "go-h-028",
+      "text": "What does `utf8.RuneCountInString(\"🚀\")` return vs `len(\"🚀\")`?",
+      "options": ["Both return 1", "RuneCount returns 1; len returns 4", "RuneCount returns 4; len returns 1", "Both return 2"],
+      "correctIndex": 1,
+      "explanation": "A 4-byte UTF-8 emoji has 1 rune and byte length 4."
+    },
+    {
+      "id": "go-h-029",
+      "text": "What does `string(65)` evaluate to in Go?",
+      "options": ["\"65\"", "\"A\"", "Compile error", "\"0\""],
+      "correctIndex": 1,
+      "explanation": "Converting an integer 65 to string yields the UTF-8 encoding of Unicode code point U+0041 (\"A\"); use strconv.Itoa(65) for \"65\"."
+    },
+    {
+      "id": "go-h-030",
+      "text": "What does `strconv.Itoa(65)` return in Go?",
+      "options": ["\"A\"", "\"65\"", "65", "Error"],
+      "correctIndex": 1,
+      "explanation": "strconv.Itoa converts integer 65 to decimal string \"65\"."
+    },
+    {
+      "id": "go-h-031",
+      "text": "What happens if a struct embeds two types that both define a method Foo(), and you call outer.Foo()?",
+      "options": ["Calls the first one", "Compile error: ambiguous selector outer.Foo", "Calls both", "Panics"],
+      "correctIndex": 1,
+      "explanation": "Ambiguous promoted methods at the same depth must be disambiguated via outer.A.Foo()."
+    },
+    {
+      "id": "go-h-032",
+      "text": "What does `slices.SortFunc` in Go 1.21+ expect the comparison function `cmp(a, b)` to return?",
+      "options": ["bool (a < b)", "int: negative when a < b, 0 when equal, positive when a > b", "error", "uint"],
+      "correctIndex": 1,
+      "explanation": "slices.SortFunc uses a three-way comparison int (-1, 0, +1), matching cmp.Compare."
+    },
+    {
+      "id": "go-h-033",
+      "text": "In Go 1.21+, what does `maps.Clone(m)` return if `m` is nil?",
+      "options": ["Empty non-nil map", "nil", "Panics", "Compile error"],
+      "correctIndex": 1,
+      "explanation": "maps.Clone preserves nilness: cloning a nil map returns nil."
+    },
+    {
+      "id": "go-h-034",
+      "text": "What does `context.WithoutCancel(ctx)` added in Go 1.21 do?",
+      "options": ["Cancels ctx immediately", "Returns a child context that keeps ctx's values but is not canceled when ctx is canceled", "Removes values from ctx", "Sets an infinite timeout"],
+      "correctIndex": 1,
+      "explanation": "Go 1.21's context.WithoutCancel detaches cancellation propagation while preserving context values."
+    },
+    {
+      "id": "go-h-035",
+      "text": "What does `context.WithDeadlineCause` (Go 1.20+) / `WithTimeoutCause` (Go 1.21+) let you inspect?",
+      "options": ["Goroutine count", "The custom cause error via context.Cause(ctx) when canceled/timed out", "Memory usage", "Channel capacity"],
+      "correctIndex": 1,
+      "explanation": "context.Cause(ctx) returns the specific cause error passed at cancellation or timeout."
+    },
+    {
+      "id": "go-h-036",
+      "text": "What does `defer wg.Done()` inside a goroutine risk if `wg.Add(1)` was called INSIDE the goroutine instead of before `go func()`?",
+      "options": ["Nothing", "Race condition: wg.Wait() may return before wg.Add(1) executes", "Compile error", "Deadlock always"],
+      "correctIndex": 1,
+      "explanation": "wg.Add(1) must always be called in the spawning goroutine before the `go` statement."
+    },
+    {
+      "id": "go-h-037",
+      "text": "What is the output of:\ns := []int{1, 2, 3}\ns = s[:0]\nfmt.Println(len(s), cap(s))",
+      "options": ["0 0", "0 3", "3 3", "Panics"],
+      "correctIndex": 1,
+      "explanation": "Reslicing s[:0] sets length to 0 while retaining the original capacity 3."
+    },
+    {
+      "id": "go-h-038",
+      "text": "In Go, what does `x := 1; if x := 2; x > 1 { ... }; fmt.Println(x)` print?",
+      "options": ["2", "1", "0", "Compile error"],
+      "correctIndex": 1,
+      "explanation": "The inner x := 2 shadows outer x only inside the if/else block."
+    },
+    {
+      "id": "go-h-039",
+      "text": "What does `~int` mean in a Go generic type constraint: `type Integer interface { ~int | ~int64 }`?",
+      "options": ["Pointer to int", "int, int64, and any defined type whose underlying type is int or int64", "Negated int", "Nullable int"],
+      "correctIndex": 1,
+      "explanation": "The ~ tilde token matches types with the specified underlying type."
+    },
+    {
+      "id": "go-h-040",
+      "text": "What does `http.Client{}` without a `Timeout` field default to in Go's `net/http`?",
+      "options": ["30 seconds", "No overall request timeout (0 = infinite)", "5 seconds", "60 seconds"],
+      "correctIndex": 1,
+      "explanation": "http.DefaultClient and zero-value http.Client{} have Timeout == 0 (no timeout)."
+    },
+    {
+      "id": "go-h-041",
+      "text": "In Go, if you do NOT close `resp.Body` after `http.Get`, what happens?",
+      "options": ["Nothing", "Underlying TCP connections cannot be reused and may leak file descriptors", "Compile error", "Body is auto-closed on return"],
+      "correctIndex": 1,
+      "explanation": "Always defer resp.Body.Close() (and drain if reusing connections) to avoid resource leaks."
+    },
+    {
+      "id": "go-h-042",
+      "text": "What does `reflect.DeepEqual([]int{}, []int(nil))` return in Go?",
+      "options": ["true", "false", "Panics", "Compile error"],
+      "correctIndex": 1,
+      "explanation": "reflect.DeepEqual distinguishes a nil slice from an allocated empty slice and returns false."
+    },
+    {
+      "id": "go-h-043",
+      "text": "What does `panic(nil)` do in Go 1.21+?",
+      "options": ["recover() returns nil", "recover() returns *runtime.PanicNilError (non-nil) so recovery can detect the panic", "Ignored as a no-op", "Compile error"],
+      "correctIndex": 1,
+      "explanation": "Go 1.21 changed panic(nil) so recover() returns a non-nil *runtime.PanicNilError."
+    },
+    {
+      "id": "go-h-044",
+      "text": "What does `switch` with no expression (`switch { case a > 0: ... }`) mean in Go?",
+      "options": ["Syntax error", "Equivalent to switch true, evaluating boolean case conditions top to bottom", "Loops forever", "Matches types"],
+      "correctIndex": 1,
+      "explanation": "Tagless switch is a clean alternative to long if-else-if chains."
+    },
+    {
+      "id": "go-h-045",
+      "text": "What does `copy(dst, src)` return?",
+      "options": ["The dst slice", "The number of elements copied (min(len(dst), len(src)))", "An error", "A bool"],
+      "correctIndex": 1,
+      "explanation": "copy() returns the integer count of elements copied."
+    },
+    {
+      "id": "go-h-046",
+      "text": "In Go, what happens if you index a string `s[0]` where `s := \"hello\"`?",
+      "options": ["Returns rune 'h'", "Returns byte (uint8) 104", "Returns string \"h\"", "Compile error"],
+      "correctIndex": 1,
+      "explanation": "Indexing a Go string accesses the raw byte at that offset, not a rune or substring."
+    },
+    {
+      "id": "go-h-047",
+      "text": "What does `var _ io.Reader = (*MyReader)(nil)` at package level accomplish?",
+      "options": ["Allocates a MyReader", "A compile-time check verifying *MyReader implements io.Reader", "Panics at init", "Creates an unused variable error"],
+      "correctIndex": 1,
+      "explanation": "This zero-cost idiom fails compilation if *MyReader stops satisfying io.Reader."
+    },
+    {
+      "id": "go-h-048",
+      "text": "What happens when `json.Unmarshal` decodes a JSON number into `any` (interface{})?",
+      "options": ["int64", "float64", "string", "int"],
+      "correctIndex": 1,
+      "explanation": "By default, encoding/json decodes JSON numbers into float64 when targeting any/interface{}."
+    },
+    {
+      "id": "go-h-049",
+      "text": "What does `sync.Map` optimize compared to `map + sync.RWMutex`?",
+      "options": ["Always faster for write-heavy maps", "Disjoint-key writes or write-once / read-mostly workloads with minimal cache-line contention", "Typed keys without casting", "Ordered iteration"],
+      "correctIndex": 1,
+      "explanation": "sync.Map is specialized for read-mostly caches or disjoint-key concurrent writes."
+    },
+    {
+      "id": "go-h-050",
+      "text": "What does `go vet` check in a Go project?",
+      "options": ["Code formatting only", "Suspicious constructs like printf format mismatches, unreachable code, and lock copying", "Runtime race conditions", "Network latency"],
+      "correctIndex": 1,
+      "explanation": "go vet performs static analysis to catch likely bugs that still compile."
+    }
+  ]
+}

@@ -1,0 +1,354 @@
+{
+  "questions": [
+    {
+      "id": "html-h-001",
+      "text": "Which CSS selector has higher specificity: #nav .item a or div#nav ul li a?",
+      "options": ["div#nav ul li a", "#nav .item a", "Equal specificity", "Whichever appears first"],
+      "correctIndex": 1,
+      "explanation": "#nav .item a has specificity (1, 1, 1), beating (1, 0, 4) due to the class column."
+    },
+    {
+      "id": "html-h-002",
+      "text": "What is the specificity of the :where(#app, .card) pseudo-class in CSS?",
+      "options": ["(1, 0, 0)", "(0, 1, 0)", "(0, 0, 0)", "(1, 1, 0)"],
+      "correctIndex": 2,
+      "explanation": ":where() always contributes zero specificity regardless of its inner selectors."
+    },
+    {
+      "id": "html-h-003",
+      "text": "How does :is(#app, .card) calculate its specificity?",
+      "options": ["Always (0, 0, 0)", "Sum of all arguments", "Takes the specificity of its most specific argument (#app)", "Takes the least specific argument"],
+      "correctIndex": 2,
+      "explanation": ":is() adopts the specificity of the highest-specificity selector in its list."
+    },
+    {
+      "id": "html-h-004",
+      "text": "If an element has inline style=\"color: red\" and a stylesheet rule #id { color: blue !important; }, which color wins?",
+      "options": ["red", "blue", "inherit", "Depends on source order"],
+      "correctIndex": 1,
+      "explanation": "An !important author declaration overrides normal inline styles."
+    },
+    {
+      "id": "html-h-005",
+      "text": "In the CSS cascade, which takes precedence: @layer base { #id { color: red; } } or unlayered p { color: blue; }?",
+      "options": ["#id in @layer base", "Unlayered p { color: blue; }", "Whichever has higher specificity", "Whichever comes first"],
+      "correctIndex": 1,
+      "explanation": "Unlayered author styles always override styles inside @layer regardless of specificity."
+    },
+    {
+      "id": "html-h-006",
+      "text": "When two adjacent vertical block siblings have margin-bottom: 30px and margin-top: 20px, what is the collapsed gap?",
+      "options": ["50px", "30px", "20px", "10px"],
+      "correctIndex": 1,
+      "explanation": "Adjacent positive vertical margins collapse to the larger of the two values (30px)."
+    },
+    {
+      "id": "html-h-007",
+      "text": "When do vertical margins between a parent and its first child NOT collapse?",
+      "options": ["When both have margin-top", "When the parent has border, padding, or establishes a BFC (e.g., overflow: hidden)", "When the child is a <p>", "When the parent has width: 100%"],
+      "correctIndex": 1,
+      "explanation": "A non-zero padding, border, or Block Formatting Context separates parent and child margins."
+    },
+    {
+      "id": "html-h-008",
+      "text": "Do vertical margins collapse between flex items inside a display: flex container?",
+      "options": ["Yes, always", "No, flex items never collapse margins", "Only in flex-direction: column", "Only for negative margins"],
+      "correctIndex": 1,
+      "explanation": "Flex (and grid) containers establish formatting contexts where item margins do not collapse."
+    },
+    {
+      "id": "html-h-009",
+      "text": "Which property creates a new stacking context even on a non-positioned (static) element?",
+      "options": ["color: red", "opacity: 0.99", "padding: 10px", "margin: 0"],
+      "correctIndex": 1,
+      "explanation": "An opacity value less than 1 creates a new stacking context."
+    },
+    {
+      "id": "html-h-010",
+      "text": "If parent A has z-index: 1 (positioned) and child B inside A has z-index: 9999, can B appear above sibling C with z-index: 2?",
+      "options": ["Yes, 9999 > 2", "No, B is trapped inside A's stacking context (z-index: 1)", "Only if B is position: fixed", "Only in CSS Grid"],
+      "correctIndex": 1,
+      "explanation": "A child's z-index only orders it within its parent's stacking context, not outside it."
+    },
+    {
+      "id": "html-h-011",
+      "text": "What unexpected effect does transform: translateZ(0) on an ancestor have on a position: fixed descendant?",
+      "options": ["No effect", "The ancestor becomes the fixed element's containing block instead of the viewport", "The fixed element disappears", "z-index stops working"],
+      "correctIndex": 1,
+      "explanation": "Any ancestor with transform, filter, or perspective != none acts as the containing block for fixed descendants."
+    },
+    {
+      "id": "html-h-012",
+      "text": "Why might position: sticky; top: 0; fail to stick inside a parent?",
+      "options": ["Missing z-index", "An ancestor has overflow: hidden, auto, or scroll", "Sticky only works on <div>", "top: 0 is invalid for sticky"],
+      "correctIndex": 1,
+      "explanation": "overflow other than visible on an ancestor traps sticky positioning to that scrollport (or prevents sticking if no scroll)."
+    },
+    {
+      "id": "html-h-013",
+      "text": "What is the specificity of the universal selector * and combinators (+, >, ~)?",
+      "options": ["(0, 0, 1)", "(0, 0, 0)", "(0, 1, 0)", "(1, 0, 0)"],
+      "correctIndex": 1,
+      "explanation": "The universal selector and combinators contribute 0 to specificity."
+    },
+    {
+      "id": "html-h-014",
+      "text": "What is the specificity of a pseudo-class like :hover compared to a pseudo-element like ::before?",
+      "options": ["Both are (0, 1, 0)", ":hover is (0, 1, 0); ::before is (0, 0, 1)", ":hover is (0, 0, 1); ::before is (0, 1, 0)", "Both are (0, 0, 1)"],
+      "correctIndex": 1,
+      "explanation": "Pseudo-classes count in the class column (0,1,0), while pseudo-elements count in the type column (0,0,1)."
+    },
+    {
+      "id": "html-h-015",
+      "text": "Which CSS property is NOT inherited by default from parent to child?",
+      "options": ["color", "font-family", "border", "line-height"],
+      "correctIndex": 2,
+      "explanation": "Box-model properties like border, margin, and padding do not inherit by default."
+    },
+    {
+      "id": "html-h-016",
+      "text": "What is the difference between inherit and initial on a CSS property?",
+      "options": ["They are identical", "inherit uses the parent's computed value; initial resets to the CSS spec default", "initial uses the parent's value", "inherit resets to browser user-agent styles"],
+      "correctIndex": 1,
+      "explanation": "initial sets the property to its specification-defined initial value, not the user-agent stylesheet value."
+    },
+    {
+      "id": "html-h-017",
+      "text": "What does all: unset; do on an element?",
+      "options": ["Removes all HTML attributes", "Acts like inherit for inherited properties and initial for non-inherited ones", "Always sets every property to initial", "Restores browser default styles via revert"],
+      "correctIndex": 1,
+      "explanation": "unset behaves as inherit on inherited properties and initial on non-inherited properties."
+    },
+    {
+      "id": "html-h-018",
+      "text": "What does display: contents; do to a wrapper element?",
+      "options": ["Hides the wrapper and its children", "Removes the wrapper's own box while its children participate directly in the parent's layout", "Centers all text", "Converts the wrapper to inline-block"],
+      "correctIndex": 1,
+      "explanation": "display: contents causes the element's children to behave as direct children of its parent in layout."
+    },
+    {
+      "id": "html-h-019",
+      "text": "Why does a flex item with a long unbreakable word sometimes refuse to shrink below its content width?",
+      "options": ["flex-shrink defaults to 0", "min-width defaults to auto on flex items", "flex-grow overrides width", "overflow: visible blocks shrinking"],
+      "correctIndex": 1,
+      "explanation": "Flex items default to min-width: auto, which can be overridden with min-width: 0."
+    },
+    {
+      "id": "html-h-020",
+      "text": "In CSS Grid, what is the minimum track size of 1fr?",
+      "options": ["0", "auto (min-content)", "100px", "10%"],
+      "correctIndex": 1,
+      "explanation": "1fr is shorthand for minmax(auto, 1fr), whereas minmax(0, 1fr) allows shrinking to 0."
+    },
+    {
+      "id": "html-h-021",
+      "text": "What happens when margin-top: auto and margin-bottom: auto are set on a single flex item?",
+      "options": ["Ignored", "Centers the flex item vertically inside the flex container", "Collapses both margins to 0", "Pushes the item to the bottom"],
+      "correctIndex": 1,
+      "explanation": "Auto margins on flex items absorb free space along both main and cross axes."
+    },
+    {
+      "id": "html-h-022",
+      "text": "What happens when percentage padding-top: 50% is applied to a block element?",
+      "options": ["50% of the parent's height", "50% of the containing block's width", "50% of the element's font-size", "Ignored if parent height is auto"],
+      "correctIndex": 1,
+      "explanation": "Percentage padding (even top and bottom) resolves against the containing block's inline width."
+    },
+    {
+      "id": "html-h-023",
+      "text": "Why is there a small gap below an <img> inside a <div> by default?",
+      "options": ["<img> has default margin-bottom: 4px", "<img> is inline and sits on the text baseline, leaving descender space", "<div> adds default padding", "Browser bug only in tables"],
+      "correctIndex": 1,
+      "explanation": "Inline replaced elements align to the text baseline unless display: block or vertical-align: middle is set."
+    },
+    {
+      "id": "html-h-024",
+      "text": "Which CSS property controls whether width/height apply to an inline element like <span>?",
+      "options": ["width works on display: inline", "width/height are ignored on display: inline (use inline-block or block)", "Only height works on inline", "Only padding-top pushes inline lines"],
+      "correctIndex": 1,
+      "explanation": "Non-replaced inline elements ignore width and height properties."
+    },
+    {
+      "id": "html-h-025",
+      "text": "What does :has(> img) in CSS Selectors Level 4 allow?",
+      "options": ["Selecting the <img> inside a parent", "Selecting a parent element based on whether it has a direct <img> child", "Validating image loading", "Inserting an <img> via CSS"],
+      "correctIndex": 1,
+      "explanation": "The relational :has() pseudo-class lets you match a parent based on its descendants or siblings."
+    },
+    {
+      "id": "html-h-026",
+      "text": "What is the difference between :nth-child(2) and :nth-of-type(2) on p:nth-child(2)?",
+      "options": ["They are identical", "p:nth-child(2) matches only if the 2nd child of the parent is a <p>; p:nth-of-type(2) matches the 2nd <p>", "nth-of-type counts classes", "nth-child ignores non-element nodes"],
+      "correctIndex": 1,
+      "explanation": "nth-child checks the element's position among all element siblings, while nth-of-type counts only siblings of that tag."
+    },
+    {
+      "id": "html-h-027",
+      "text": "In CSS, when does z-index have no effect on an element?",
+      "options": ["When position: relative is set", "When position: static is set (outside flex/grid containers)", "When opacity is 0.5", "When display: grid is on parent"],
+      "correctIndex": 1,
+      "explanation": "z-index is ignored on non-positioned (static) elements unless they are flex or grid items."
+    },
+    {
+      "id": "html-h-028",
+      "text": "What happens when two sibling elements have negative margin-top: -10px and margin-bottom: -20px?",
+      "options": ["They collapse to -10px", "They collapse to the most negative value (-20px)", "They add to -30px", "Negative margins never collapse"],
+      "correctIndex": 1,
+      "explanation": "Collapsed negative margins take the most negative value (-20px)."
+    },
+    {
+      "id": "html-h-029",
+      "text": "When a positive margin (30px) and a negative margin (-10px) collapse, what is the result?",
+      "options": ["30px", "20px", "-10px", "40px"],
+      "correctIndex": 1,
+      "explanation": "Mixed-sign collapsed margins sum the largest positive and most negative values: 30 + (-10) = 20px."
+    },
+    {
+      "id": "html-h-030",
+      "text": "Why does an inline-block element with whitespace between HTML tags show a ~4px horizontal gap?",
+      "options": ["Default margin on inline-block", "Newlines/spaces in HTML collapse into a single space character", "Border-box calculation", "Flex gap fallback"],
+      "correctIndex": 1,
+      "explanation": "Inline-level boxes render whitespace tokens between tags as a space character."
+    },
+    {
+      "id": "html-h-031",
+      "text": "What does isolation: isolate; do on a container?",
+      "options": ["Hides child elements", "Creates a new stacking context without needing opacity or transform", "Prevents CSS inheritance", "Removes the element from tab order"],
+      "correctIndex": 1,
+      "explanation": "isolation: isolate explicitly creates a new stacking context for its descendants."
+    },
+    {
+      "id": "html-h-032",
+      "text": "What is the purpose of the HTML inert attribute?",
+      "options": ["Disables CSS animations only", "Makes a subtree non-interactive, unfocusable, and hidden from assistive tech", "Freezes form values as readonly", "Prevents script execution"],
+      "correctIndex": 1,
+      "explanation": "inert prevents pointer events, keyboard focus, find-in-page, and accessibility tree exposure for a subtree."
+    },
+    {
+      "id": "html-h-033",
+      "text": "What does dialog.showModal() do natively compared to dialog.show()?",
+      "options": ["Nothing different", "Opens the <dialog> in the top layer with a ::backdrop and traps focus", "Submits the page form", "Navigates to a new URL"],
+      "correctIndex": 1,
+      "explanation": "showModal() places the <dialog> in the browser's top layer above all z-index values and blocks outside interaction."
+    },
+    {
+      "id": "html-h-034",
+      "text": "What happens to a CSS custom property value like --size: 20px; if used in border: var(--size) solid; vs invalid var(--unknown)?",
+      "options": ["Invalid var() falls back to the previous declaration in the cascade", "Invalid var() makes the declaration 'invalid at computed-value time' and falls back to inherit/initial", "Invalid var() crashes the stylesheet", "Invalid var() evaluates to 0"],
+      "correctIndex": 1,
+      "explanation": "Because var() is resolved at computed-value time, earlier cascaded declarations have already been discarded."
+    },
+    {
+      "id": "html-h-035",
+      "text": "What is the difference between aria-labelledby and aria-describedby?",
+      "options": ["They are aliases", "aria-labelledby provides the primary accessible name; aria-describedby provides supplementary description", "aria-describedby overrides the label", "aria-labelledby only works on headings"],
+      "correctIndex": 1,
+      "explanation": "Screen readers announce the accessible name (aria-labelledby) first and supplementary hints (aria-describedby) afterward."
+    },
+    {
+      "id": "html-h-036",
+      "text": "What does tabindex=\"0\" vs tabindex=\"-1\" do on a non-interactive <div>?",
+      "options": ["0 removes it from tab order; -1 adds it", "0 puts it in natural Tab order; -1 makes it focusable via script only", "Both disable focus", "-1 focuses it on page load"],
+      "correctIndex": 1,
+      "explanation": "tabindex=\"0\" inserts an element into sequential keyboard navigation, whereas tabindex=\"-1\" allows programmatic focus() only."
+    },
+    {
+      "id": "html-h-037",
+      "text": "Which CSS rule order is recommended for link states (LoVe-HAte) to prevent overrides?",
+      "options": [":hover, :active, :link, :visited", ":link, :visited, :hover, :active", ":active, :hover, :visited, :link", ":visited, :hover, :link, :active"],
+      "correctIndex": 1,
+      "explanation": "Ordering :link, :visited, :hover, :active ensures :hover and :active are not overridden by :visited."
+    },
+    {
+      "id": "html-h-038",
+      "text": "What does box-sizing: content-box (the default) mean for width: 100%; padding: 16px;?",
+      "options": ["Total width is 100%", "Total width is 100% + 32px, causing horizontal overflow", "Padding is subtracted from 100%", "Padding becomes 0"],
+      "correctIndex": 1,
+      "explanation": "Under content-box, padding and border are added outside the specified 100% content width."
+    },
+    {
+      "id": "html-h-039",
+      "text": "In CSS Grid, what is the difference between auto-fill and auto-fit in repeat(..., minmax(150px, 1fr)) when few items exist?",
+      "options": ["No difference", "auto-fill keeps empty tracks; auto-fit collapses empty tracks to 0 so items stretch", "auto-fit creates extra rows", "auto-fill ignores minmax"],
+      "correctIndex": 1,
+      "explanation": "auto-fit collapses unused tracks so existing grid items expand to fill the container."
+    },
+    {
+      "id": "html-h-040",
+      "text": "What does overscroll-behavior: contain; prevent inside a scrollable modal?",
+      "options": ["Scrolling inside the modal", "Scroll chaining from the modal to the outer page behind it", "Touch events", "Text selection"],
+      "correctIndex": 1,
+      "explanation": "overscroll-behavior: contain stops scroll boundaries from propagating to ancestor scroll containers."
+    },
+    {
+      "id": "html-h-041",
+      "text": "Why should outline: none; never be used on :focus without an alternative indicator?",
+      "options": ["It breaks Flexbox", "Keyboard users lose visibility of which control is focused", "It disables form submission", "It increases specificity"],
+      "correctIndex": 1,
+      "explanation": "Removing the focus ring without a visible replacement harms keyboard accessibility (WCAG)."
+    },
+    {
+      "id": "html-h-042",
+      "text": "What does @media (prefers-reduced-motion: reduce) detect?",
+      "options": ["Low battery mode", "User's OS/browser preference for minimal animations and motion", "Slow network speed", "Small screen size"],
+      "correctIndex": 1,
+      "explanation": "prefers-reduced-motion lets stylesheets tone down or disable animations for motion-sensitive users."
+    },
+    {
+      "id": "html-h-043",
+      "text": "What does contain: layout; tell the browser's rendering engine?",
+      "options": ["Hide overflowing content", "Nothing outside the element affects its internal layout and vice versa", "Lock aspect ratio", "Enable CSS Grid"],
+      "correctIndex": 1,
+      "explanation": "Layout containment isolates an element's subtree layout to optimize reflow performance."
+    },
+    {
+      "id": "html-h-044",
+      "text": "What does <button disabled> differ from <button aria-disabled=\"true\"> in?",
+      "options": ["disabled removes the button from Tab order and blocks clicks; aria-disabled=\"true\" only signals disabled state to AT", "They are identical", "aria-disabled blocks form submission automatically", "disabled hides the button visually"],
+      "correctIndex": 0,
+      "explanation": "Native disabled removes focusability and events, whereas aria-disabled=\"true\" keeps it focusable for discoverability."
+    },
+    {
+      "id": "html-h-045",
+      "text": "What does flex-basis: 0; vs flex-basis: auto; change when flex-grow: 1 is set on items with different text lengths?",
+      "options": ["No difference", "flex-basis: 0 distributes total width equally; flex-basis: auto distributes only leftover space", "flex-basis: auto makes all items equal", "flex-basis: 0 hides text"],
+      "correctIndex": 1,
+      "explanation": "With flex-basis: 0, items start at zero width and grow equally, ignoring content length differences."
+    },
+    {
+      "id": "html-h-046",
+      "text": "What happens when an HTML <input> has both readonly and disabled?",
+      "options": ["Both values are submitted with the form", "readonly is submitted with the form; disabled is omitted from form submission", "Neither is submitted", "disabled allows editing"],
+      "correctIndex": 1,
+      "explanation": "Disabled form controls are excluded from form submission, whereas readonly controls are included."
+    },
+    {
+      "id": "html-h-047",
+      "text": "Which CSS property controls whether a border-image or background extends under the element's border?",
+      "options": ["background-origin", "background-clip", "box-decoration-break", "overflow-clip-margin"],
+      "correctIndex": 1,
+      "explanation": "background-clip (border-box, padding-box, content-box) defines how far the background paints."
+    },
+    {
+      "id": "html-h-048",
+      "text": "What does font-display: swap; do in an @font-face rule?",
+      "options": ["Blocks text rendering until the custom font loads", "Shows fallback font immediately and swaps in the web font once loaded", "Deletes system fonts", "Forces italic rendering"],
+      "correctIndex": 1,
+      "explanation": "font-display: swap avoids invisible text (FOIT) by rendering fallback text immediately."
+    },
+    {
+      "id": "html-h-049",
+      "text": "In CSS Grid, what does grid-column: 1 / -1; do?",
+      "options": ["Hides the item", "Spans the item across all explicit grid columns from start to end", "Places the item in column 1 only", "Moves the item to the last row"],
+      "correctIndex": 1,
+      "explanation": "Negative line -1 refers to the last line of the explicit grid, so 1 / -1 spans the full row."
+    },
+    {
+      "id": "html-h-050",
+      "text": "What does * { box-sizing: border-box; } fail to style unless explicitly included?",
+      "options": ["<div> elements", "::before and ::after pseudo-elements", "<input> elements", "<table> elements"],
+      "correctIndex": 1,
+      "explanation": "The universal selector * does not match pseudo-elements like ::before and ::after."
+    }
+  ]
+}

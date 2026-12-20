@@ -1,0 +1,354 @@
+{
+  "questions": [
+    {
+      "id": "rust-m-001",
+      "text": "What happens in:\nlet s1 = String::from(\"hi\");\nlet s2 = s1;\nprintln!(\"{s1}\");",
+      "options": ["Prints hi", "Compile error: value borrowed after move (s1 was moved into s2)", "Prints empty string", "Panics at runtime"],
+      "correctIndex": 1,
+      "explanation": "String does not implement Copy, so assigning s1 to s2 moves ownership and invalidates s1."
+    },
+    {
+      "id": "rust-m-002",
+      "text": "Why does:\nlet x = 5;\nlet y = x;\nprintln!(\"{x}\");\ncompile and print 5 in Rust?",
+      "options": ["i32 is reference-counted", "i32 implements the Copy trait, so x is bitwise copied instead of moved", "println! clones x", "Integers are static"],
+      "correctIndex": 1,
+      "explanation": "Types implementing Copy (like i32, bool, char) are copied on assignment rather than moved."
+    },
+    {
+      "id": "rust-m-003",
+      "text": "What is Rust's core aliasing rule for references at any given point in time?",
+      "options": ["Unlimited &mut T references", "Either any number of immutable &T references OR exactly one mutable &mut T reference", "At most one &T reference", "References must be static"],
+      "correctIndex": 1,
+      "explanation": "The borrow checker enforces XOR mutability: shared immutable borrows or one exclusive mutable borrow."
+    },
+    {
+      "id": "rust-m-004",
+      "text": "What is the difference between vec.iter(), vec.iter_mut(), and vec.into_iter()?",
+      "options": ["No difference", "iter yields &T, iter_mut yields &mut T, and into_iter consumes vec yielding owned T", "into_iter borrows mutably", "iter consumes vec"],
+      "correctIndex": 1,
+      "explanation": "iter() borrows immutably, iter_mut() borrows mutably, and into_iter() takes ownership."
+    },
+    {
+      "id": "rust-m-005",
+      "text": "What does Some(5).map(|x| x * 2) return in Rust 2021?",
+      "options": ["10", "Some(10)", "None", "Ok(10)"],
+      "correctIndex": 1,
+      "explanation": "Option::map transforms the inner value when Some and leaves None unchanged."
+    },
+    {
+      "id": "rust-m-006",
+      "text": "What does opt.unwrap_or(0) do when opt is None?",
+      "options": ["Panics", "Returns 0", "Returns None", "Compile error"],
+      "correctIndex": 1,
+      "explanation": "unwrap_or(default) returns the inner value if Some, or the provided default if None."
+    },
+    {
+      "id": "rust-m-007",
+      "text": "What is the difference between unwrap_or(expensive()) and unwrap_or_else(|| expensive())?",
+      "options": ["No difference", "unwrap_or always evaluates expensive() eagerly; unwrap_or_else calls the closure lazily only on None/Err", "unwrap_or_else panics", "unwrap_or is lazy"],
+      "correctIndex": 1,
+      "explanation": "unwrap_or_else defers computing the fallback unless the Option/Result is None/Err."
+    },
+    {
+      "id": "rust-m-008",
+      "text": "What does v.iter().filter(|&&x| x > 2).collect::<Vec<_>>() produce for v = vec![1, 2, 3, 4]?",
+      "options": ["Vec<i32> [3, 4]", "Vec<&i32> [&3, &4]", "[1, 2]", "Compile error"],
+      "correctIndex": 1,
+      "explanation": "v.iter() yields &i32, so collecting produces Vec<&i32> unless .copied() is used."
+    },
+    {
+      "id": "rust-m-009",
+      "text": "What does .copied() on an Iterator<Item = &T> do when T: Copy?",
+      "options": ["Clones heap strings", "Converts &T items into owned T items by copying", "Filters duplicates", "Reverses the iterator"],
+      "correctIndex": 1,
+      "explanation": "Iterator::copied transforms an iterator over &T into an iterator over owned T."
+    },
+    {
+      "id": "rust-m-010",
+      "text": "What does fn longest<'a>(x: &'a str, y: &'a str) -> &'a str tell the Rust compiler?",
+      "options": ["x and y must live forever", "The returned reference is valid at least as long as the shorter of x and y's lifetimes", "x and y are copied", "x is static"],
+      "correctIndex": 1,
+      "explanation": "Lifetime 'a ties the output reference's validity to the overlap of both input lifetimes."
+    },
+    {
+      "id": "rust-m-011",
+      "text": "What does the 'static lifetime on &'static str mean?",
+      "options": ["The variable is mutable", "The referenced data lives for the entire duration of the running program", "The string is on the heap", "The string is 0 bytes"],
+      "correctIndex": 1,
+      "explanation": "String literals have type &'static str because they are embedded in the binary."
+    },
+    {
+      "id": "rust-m-012",
+      "text": "What is the difference between Rc<T> and Arc<T> in Rust?",
+      "options": ["Arc<T> is single-threaded; Rc<T> is thread-safe", "Rc<T> uses non-atomic reference counting (single-thread); Arc<T> uses atomic reference counting (thread-safe)", "Both are mutable without RefCell/Mutex", "Rc<T> lives on the stack"],
+      "correctIndex": 1,
+      "explanation": "Arc<T> (Atomically Reference Counted) implements Send/Sync when T: Send + Sync, whereas Rc<T> does not."
+    },
+    {
+      "id": "rust-m-013",
+      "text": "What does RefCell<T> enable when combined with Rc<RefCell<T>>?",
+      "options": ["Compile-time borrow checking only", "Interior mutability with borrow rules checked at runtime", "Multi-threaded locking", "Zero-cost raw pointers"],
+      "correctIndex": 1,
+      "explanation": "RefCell<T> enforces borrowing rules dynamically at runtime (panicking on violation)."
+    },
+    {
+      "id": "rust-m-014",
+      "text": "What does the From<T> trait automatically provide in Rust?",
+      "options": ["Clone", "The reciprocal Into<U> implementation", "Debug", "Default"],
+      "correctIndex": 1,
+      "explanation": "Implementing From<T> for U automatically gives T: Into<U> via a blanket implementation."
+    },
+    {
+      "id": "rust-m-015",
+      "text": "How does the ? operator convert error types when a function returns Result<T, AppError>?",
+      "options": ["Calls ToString", "Automatically converts the inner error using From::from", "Casts raw pointers", "Uses Debug"],
+      "correctIndex": 1,
+      "explanation": "The ? operator invokes From::from on Err(e) to convert it into the function's return error type."
+    },
+    {
+      "id": "rust-m-016",
+      "text": "What does impl Trait in parameter position (fn notify(item: &impl Summary)) mean?",
+      "options": ["Dynamic dispatch", "Static dispatch shorthand for a generic type parameter <T: Summary>", "Heap allocation", "Trait object"],
+      "correctIndex": 1,
+      "explanation": "&impl Summary is syntactic sugar for a monomorphized generic parameter."
+    },
+    {
+      "id": "rust-m-017",
+      "text": "What does Box<dyn Draw> use in Rust?",
+      "options": ["Static dispatch", "Dynamic dispatch via a trait object vtable", "Macro expansion", "Inline assembly"],
+      "correctIndex": 1,
+      "explanation": "dyn Trait creates a fat pointer (data + vtable) for runtime polymorphism."
+    },
+    {
+      "id": "rust-m-018",
+      "text": "What does the Drop trait's drop(&mut self) method do?",
+      "options": ["Clones the value", "Runs custom cleanup automatically when a value goes out of scope (RAII)", "Moves ownership", "Prevents allocation"],
+      "correctIndex": 1,
+      "explanation": "Rust calls Drop::drop deterministically when an owned value leaves scope."
+    },
+    {
+      "id": "rust-m-019",
+      "text": "Can you call x.drop() directly on a value in Rust?",
+      "options": ["Yes", "No (compile error); use std::mem::drop(x) instead", "Only in unsafe blocks", "Only on Copy types"],
+      "correctIndex": 1,
+      "explanation": "Direct calls to Drop::drop are forbidden to avoid double-free; std::mem::drop(x) takes ownership and drops x."
+    },
+    {
+      "id": "rust-m-020",
+      "text": "What does a match guard look like in Rust?",
+      "options": ["Some(x) && x > 0 =>", "Some(x) if x > 0 =>", "Some(x) when x > 0 =>", "Some(x) where x > 0 =>"],
+      "correctIndex": 1,
+      "explanation": "Match arms support extra conditions using `if condition` after the pattern."
+    },
+    {
+      "id": "rust-m-021",
+      "text": "What does `let Some(x) = opt else { return; };` (let-else in Rust 1.65+) require of the else block?",
+      "options": ["It must return Option", "The else block must diverge (e.g., return, break, continue, or panic!)", "It must be empty", "It must evaluate to x"],
+      "correctIndex": 1,
+      "explanation": "let-else binds variables in the outer scope, so the else branch must diverge."
+    },
+    {
+      "id": "rust-m-022",
+      "text": "What does `s.get(0..2)` return on a `&str` compared to `&s[0..2]`?",
+      "options": ["Panics on invalid UTF-8 boundary", "Returns Option<&str> (None if out of bounds or not on a char boundary)", "Returns String", "Returns bytes"],
+      "correctIndex": 1,
+      "explanation": "str::get returns None safely instead of panicking on out-of-bounds or mid-codepoint slices."
+    },
+    {
+      "id": "rust-m-023",
+      "text": "Why does `&\"café\"[0..4]` work while `&\"café\"[0..3]` panics at runtime?",
+      "options": ["Index 3 is out of range", "Byte index 3 falls inside the 2-byte UTF-8 sequence for 'é'", "Strings cannot be sliced", "Index 0 is invalid"],
+      "correctIndex": 1,
+      "explanation": "String slicing in Rust operates on byte indices and panics if a slice boundary splits a multi-byte UTF-8 char."
+    },
+    {
+      "id": "rust-m-024",
+      "text": "What does `map.entry(key).or_insert(0)` do on a `HashMap`?",
+      "options": ["Always overwrites key with 0", "Inserts 0 only if key is absent and returns &mut V to the entry", "Removes key", "Returns Option<V>"],
+      "correctIndex": 1,
+      "explanation": "The Entry API avoids double lookups by inserting the default if vacant and returning a mutable reference."
+    },
+    {
+      "id": "rust-m-025",
+      "text": "What does `..Default::default()` in struct update syntax `User { name: \"Ada\".into(), ..Default::default() }` do?",
+      "options": ["Copies from a global variable", "Fills remaining fields using User::default()", "Mutates Default", "Leaves fields uninitialized"],
+      "correctIndex": 1,
+      "explanation": "Struct update syntax fills unspecified fields from the trailing struct expression."
+    },
+    {
+      "id": "rust-m-026",
+      "text": "What does `v.windows(2)` on a slice `[1, 2, 3, 4]` yield?",
+      "options": ["[1, 2], [3, 4]", "Overlapping slices [1, 2], [2, 3], [3, 4]", "[4, 3, 2, 1]", "Single elements"],
+      "correctIndex": 1,
+      "explanation": "slice::windows(n) yields overlapping contiguous sub-slices of length n."
+    },
+    {
+      "id": "rust-m-027",
+      "text": "What does `v.chunks(2)` on `[1, 2, 3, 4, 5]` yield?",
+      "options": ["Overlapping pairs", "Non-overlapping slices [1, 2], [3, 4], [5]", "Drops 5", "Panics"],
+      "correctIndex": 1,
+      "explanation": "slice::chunks(n) yields non-overlapping slices, with the final chunk potentially shorter."
+    },
+    {
+      "id": "rust-m-028",
+      "text": "What does `enum Message { Quit, Move { x: i32, y: i32 }, Write(String) }` demonstrate?",
+      "options": ["Inheritance", "Enum variants with unit, struct-like, and tuple-like payloads", "Dynamic typing", "Traits"],
+      "correctIndex": 1,
+      "explanation": "Rust enums can embed heterogeneous data directly inside each variant."
+    },
+    {
+      "id": "rust-m-029",
+      "text": "What does `move |x| x + n` do on a closure?",
+      "options": ["Runs on another thread", "Forces the closure to take ownership of captured environment variables like n", "Prevents Copy", "Makes n mutable"],
+      "correctIndex": 1,
+      "explanation": "The move keyword transfers ownership of captured variables into the closure (common for threads)."
+    },
+    {
+      "id": "rust-m-030",
+      "text": "What is the difference between `Fn`, `FnMut`, and `FnOnce` closure traits?",
+      "options": ["No difference", "FnOnce consumes captures (callable once), FnMut mutates captures, Fn borrows captures immutably", "Fn runs once only", "FnMut is thread-safe only"],
+      "correctIndex": 1,
+      "explanation": "Every closure implements FnOnce; those that don't move captures also implement FnMut, and non-mutating ones implement Fn."
+    },
+    {
+      "id": "rust-m-031",
+      "text": "What does `ok_or(\"missing\")` do on an `Option<T>`?",
+      "options": ["Panics on None", "Converts Some(v) to Ok(v) and None to Err(\"missing\")", "Converts Result to Option", "Returns T"],
+      "correctIndex": 1,
+      "explanation": "Option::ok_or converts Option<T> into Result<T, E>."
+    },
+    {
+      "id": "rust-m-032",
+      "text": "What does `res.ok()` do on a `Result<T, E>`?",
+      "options": ["Panics on Err", "Converts Ok(v) to Some(v) and Err(_) to None", "Returns bool", "Unwraps v"],
+      "correctIndex": 1,
+      "explanation": "Result::ok discards the error and converts Result<T, E> into Option<T>."
+    },
+    {
+      "id": "rust-m-033",
+      "text": "What does `#[must_use]` on a function or type like `Result` cause?",
+      "options": ["Runtime error", "A compiler warning if the returned value is unused", "Automatic unwrap", "Inline optimization"],
+      "correctIndex": 1,
+      "explanation": "#[must_use] warns callers when they ignore an important return value such as Result."
+    },
+    {
+      "id": "rust-m-034",
+      "text": "What does `Cow<'a, str>` (Clone on Write) allow?",
+      "options": ["Garbage collection", "Storing either a borrowed &'a str or an owned String, cloning only when mutation is needed", "Multi-threaded locks", "Raw C pointers"],
+      "correctIndex": 1,
+      "explanation": "Cow avoids allocating an owned String unless modification is required."
+    },
+    {
+      "id": "rust-m-035",
+      "text": "What does `std::thread::spawn` return?",
+      "options": ["ThreadId", "JoinHandle<T> which waits for the thread and returns Result<T, ...> via .join()", "Option<T>", "()"],
+      "correctIndex": 1,
+      "explanation": "thread::spawn returns a JoinHandle<T> whose .join() waits for completion."
+    },
+    {
+      "id": "rust-m-036",
+      "text": "What do the `Send` and `Sync` marker traits represent in Rust?",
+      "options": ["Async I/O", "Send = safe to transfer ownership across threads; Sync = safe to share &T references across threads", "Serialization", "Network sockets"],
+      "correctIndex": 1,
+      "explanation": "Send and Sync enforce thread-safety guarantees at compile time."
+    },
+    {
+      "id": "rust-m-037",
+      "text": "Why does `std::mem::swap(&mut a, &mut b)` work safely without `unsafe` at the call site?",
+      "options": ["Uses Copy", "Swaps the underlying bytes of two non-overlapping mutable references safely", "Clones both", "Uses Arc"],
+      "correctIndex": 1,
+      "explanation": "Borrow rules guarantee &mut a and &mut b do not alias, allowing safe swapping."
+    },
+    {
+      "id": "rust-m-038",
+      "text": "What does `Option::take(&mut opt)` do?",
+      "options": ["Clones the value", "Replaces opt with None and returns the previous Option value", "Panics if None", "Borrows opt"],
+      "correctIndex": 1,
+      "explanation": "Option::take() moves the value out of a mutable Option, leaving None in its place."
+    },
+    {
+      "id": "rust-m-039",
+      "text": "What does `filter_map` on an Iterator do?",
+      "options": ["Maps then panics on None", "Applies a closure returning Option<U> and yields only the U values from Some(U)", "Filters before mapping", "Collects into HashMap"],
+      "correctIndex": 1,
+      "explanation": "filter_map combines filtering and mapping in one pass by keeping Some results."
+    },
+    {
+      "id": "rust-m-040",
+      "text": "What does `enumerate()` on a Rust iterator yield?",
+      "options": ["Sorted items", "(usize, Item) pairs of 0-based index and item", "Only indices", "Reversed items"],
+      "correctIndex": 1,
+      "explanation": "Iterator::enumerate yields (index, element) tuples."
+    },
+    {
+      "id": "rust-m-041",
+      "text": "What is the orphan rule in Rust trait implementations?",
+      "options": ["Traits cannot have default methods", "You can implement a trait for a type only if either the trait OR the type is local to your crate", "Traits cannot be generic", "All traits must be pub"],
+      "correctIndex": 1,
+      "explanation": "The orphan rule prevents conflicting trait implementations across crates."
+    },
+    {
+      "id": "rust-m-042",
+      "text": "What is the newtype pattern `struct Meters(f64);` commonly used for in Rust?",
+      "options": ["Heap allocation", "Strong type safety and implementing external traits on wrapped types", "Dynamic dispatch", "Reflection"],
+      "correctIndex": 1,
+      "explanation": "A zero-cost tuple struct wrapper creates a distinct type at compile time."
+    },
+    {
+      "id": "rust-m-043",
+      "text": "What does `dbg!(expr)` return in Rust?",
+      "options": ["()", "Prints file/line/expression/value to stderr and returns ownership of expr", "A String", "bool"],
+      "correctIndex": 1,
+      "explanation": "dbg! moves and returns the expression's value, making it easy to wrap subexpressions."
+    },
+    {
+      "id": "rust-m-044",
+      "text": "What does `#[cfg(test)]` on a `mod tests` block do?",
+      "options": ["Runs tests in release binary", "Compiles the module only when running tests (cargo test)", "Benchmarks the module", "Generates docs"],
+      "correctIndex": 1,
+      "explanation": "#[cfg(test)] excludes test code from normal builds."
+    },
+    {
+      "id": "rust-m-045",
+      "text": "What does `match x { 1 | 2 => true, _ => false }` use `|` for?",
+      "options": ["Bitwise OR on integers", "Or-pattern matching either 1 or 2", "Closure syntax", "Logical OR"],
+      "correctIndex": 1,
+      "explanation": "In match patterns, | combines multiple alternative patterns."
+    },
+    {
+      "id": "rust-m-046",
+      "text": "What does `s.trim()` return when called on a `String`?",
+      "options": ["A new String", "A borrowed &str slice pointing into s", "Mutates s in place", "Option<&str>"],
+      "correctIndex": 1,
+      "explanation": "str::trim() returns a &str subslice without allocating."
+    },
+    {
+      "id": "rust-m-047",
+      "text": "What does `vec.retain(|&x| x > 0)` do?",
+      "options": ["Returns a new Vec", "Removes elements not matching the predicate in place", "Sorts the Vec", "Clones matching elements"],
+      "correctIndex": 1,
+      "explanation": "Vec::retain modifies the vector in place, keeping only elements where the closure returns true."
+    },
+    {
+      "id": "rust-m-048",
+      "text": "What does `and_then` on `Option` or `Result` do (monadic flatMap)?",
+      "options": ["Always returns None", "Calls a closure returning Option/Result only on Some/Ok, flattening the result", "Converts Err to Ok", "Panics on None"],
+      "correctIndex": 1,
+      "explanation": "and_then chains fallible computations without nesting Option<Option<T>> or Result<Result<T, E>, E>."
+    },
+    {
+      "id": "rust-m-049",
+      "text": "What does `Deref` coercion allow in Rust?",
+      "options": ["Unsafe pointer casts", "Passing &String where &str is expected (or &Box<T> where &T is expected)", "Implicit int-to-float conversion", "Multiple inheritance"],
+      "correctIndex": 1,
+      "explanation": "Rust automatically inserts Deref::deref calls on references in function/method arguments."
+    },
+    {
+      "id": "rust-m-050",
+      "text": "What does `for _ in 0..3 { ... }` do?",
+      "options": ["Runs 4 times", "Runs 3 times (0, 1, 2) without binding a loop variable", "Compile error", "Runs 2 times"],
+      "correctIndex": 1,
+      "explanation": "0..3 yields 0, 1, 2, and _ ignores each value."
+    }
+  ]
+}

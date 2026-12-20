@@ -1,0 +1,354 @@
+{
+  "questions": [
+    {
+      "id": "swift-m-001",
+      "text": "In Swift 5.9+, how does assigning a struct instance (`var b = a`) differ from assigning a class instance?",
+      "options": ["Both share the same instance", "Struct assignment copies the value independently; class assignment copies the reference", "Class assignment copies the value", "Structs cannot be assigned to var"],
+      "correctIndex": 1,
+      "explanation": "Structs have value semantics (each variable owns an independent copy), whereas classes have reference semantics."
+    },
+    {
+      "id": "swift-m-002",
+      "text": "What does Swift's Copy-on-Write (CoW) optimization do for standard collections like Array and Dictionary?",
+      "options": ["Always copies immediately on assignment", "Shares underlying storage until one copy is mutated, then copies before mutating", "Disables mutation", "Stores arrays on the stack only"],
+      "correctIndex": 1,
+      "explanation": "Swift standard collections defer copying their internal buffer until a mutation occurs on a shared buffer."
+    },
+    {
+      "id": "swift-m-003",
+      "text": "What does `if let name { print(name) }` introduced in Swift 5.7+ allow?",
+      "options": ["Implicitly force-unwraps name", "Shorthand optional binding shadowing `name` without writing `= name`", "Creates a mutable copy", "Only works on Strings"],
+      "correctIndex": 1,
+      "explanation": "Swift 5.7+ supports `if let x` and `guard let x` shorthand for `if let x = x`."
+    },
+    {
+      "id": "swift-m-004",
+      "text": "What does `try?` do when calling a throwing function in Swift?",
+      "options": ["Crashes on error", "Converts the result to an Optional, returning nil if an error is thrown", "Retries once", "Ignores the return value"],
+      "correctIndex": 1,
+      "explanation": "try? turns a throwing expression into an Optional, evaluating to nil on error."
+    },
+    {
+      "id": "swift-m-005",
+      "text": "What happens if a call marked `try!` throws an error at runtime in Swift?",
+      "options": ["Returns nil", "Triggers a fatal runtime crash", "Returns false", "Caught by do-catch automatically"],
+      "correctIndex": 1,
+      "explanation": "try! disables error propagation and crashes if an error is actually thrown."
+    },
+    {
+      "id": "swift-m-006",
+      "text": "What does `[1, 2, 3].map { $0 * 2 }` return in Swift 5.9+?",
+      "options": ["[1, 2, 3]", "[2, 4, 6]", "6", "Set([2, 4, 6])"],
+      "correctIndex": 1,
+      "explanation": "map transforms each element using the trailing closure and returns a new Array."
+    },
+    {
+      "id": "swift-m-007",
+      "text": "What does `[\"1\", \"a\", \"3\"].compactMap { Int($0) }` return in Swift?",
+      "options": ["[1, nil, 3]", "[1, 3]", "[Optional(1), Optional(3)]", "Throws"],
+      "correctIndex": 1,
+      "explanation": "compactMap transforms elements and filters out nil results, returning [Int] = [1, 3]."
+    },
+    {
+      "id": "swift-m-008",
+      "text": "What does `[[1, 2], [3, 4]].flatMap { $0 }` return in Swift?",
+      "options": ["[[1, 2], [3, 4]]", "[1, 2, 3, 4]", "[4, 6]", "10"],
+      "correctIndex": 1,
+      "explanation": "flatMap concatenates the sequences produced by the closure into a single Array."
+    },
+    {
+      "id": "swift-m-009",
+      "text": "What does `[1, 2, 3].reduce(10, +)` return in Swift?",
+      "options": ["6", "16", "10", "13"],
+      "correctIndex": 1,
+      "explanation": "reduce starts with initial value 10 and applies + across 1, 2, 3 to yield 16."
+    },
+    {
+      "id": "swift-m-010",
+      "text": "What does `associatedtype Item` inside a Swift protocol declare?",
+      "options": ["A concrete Int type", "A placeholder type specified by each conforming type", "A static property", "An optional field"],
+      "correctIndex": 1,
+      "explanation": "associatedtype lets a protocol remain generic until a concrete type adopts it."
+    },
+    {
+      "id": "swift-m-011",
+      "text": "What does a protocol extension (`extension Drawable { func draw() { ... } }`) provide in Swift?",
+      "options": ["Stored properties", "A default implementation of draw() for all conforming types", "Class inheritance", "Private fields"],
+      "correctIndex": 1,
+      "explanation": "Protocol extensions supply default method and computed property implementations."
+    },
+    {
+      "id": "swift-m-012",
+      "text": "What does `enum Result { case success(Int); case failure(String) }` demonstrate in Swift?",
+      "options": ["Raw values", "Associated values attached directly to enum cases", "Class inheritance", "Tuples only"],
+      "correctIndex": 1,
+      "explanation": "Swift enums can store per-case associated values of any type."
+    },
+    {
+      "id": "swift-m-013",
+      "text": "What does `CaseIterable` conformance on a Swift enum without associated values synthesize?",
+      "options": ["Codable", "An `allCases` static collection of all enum cases", "Equatable only", "RawValue"],
+      "correctIndex": 1,
+      "explanation": "CaseIterable automatically provides EnumType.allCases."
+    },
+    {
+      "id": "swift-m-014",
+      "text": "How does Swift manage memory for class instances?",
+      "options": ["Tracing Garbage Collector", "Automatic Reference Counting (ARC)", "Manual malloc/free", "Borrow checker only"],
+      "correctIndex": 1,
+      "explanation": "Swift uses ARC to track strong references and deallocate instances when their count hits 0."
+    },
+    {
+      "id": "swift-m-015",
+      "text": "What problem do `weak` and `unowned` references solve in Swift ARC?",
+      "options": ["Slow sorting", "Strong reference cycles (retain cycles) that prevent deallocation", "Optionals being nil", "Struct copying"],
+      "correctIndex": 1,
+      "explanation": "Breaking strong cycles with weak or unowned allows ARC to deallocate mutually referencing objects."
+    },
+    {
+      "id": "swift-m-016",
+      "text": "What is the key difference between `weak` and `unowned` references in Swift?",
+      "options": ["unowned is always Optional", "weak is always Optional and becomes nil on deallocation; unowned is non-Optional and crashes if accessed after deallocation", "weak crashes on deallocation", "They are identical"],
+      "correctIndex": 1,
+      "explanation": "weak references zero out to nil safely, while unowned assumes the target outlives the reference."
+    },
+    {
+      "id": "swift-m-017",
+      "text": "Why does `[weak self]` appear in Swift closure capture lists?",
+      "options": ["Makes self mutable", "Prevents a retain cycle when an object stores a closure that references self", "Copies self by value", "Runs the closure on background thread"],
+      "correctIndex": 1,
+      "explanation": "Capturing self weakly avoids a strong reference cycle between self and the stored closure."
+    },
+    {
+      "id": "swift-m-018",
+      "text": "What does `@escaping` on a closure parameter mean in Swift?",
+      "options": ["The closure throws errors", "The closure may be stored or executed after the function returns", "The closure runs synchronously only", "The closure cannot capture variables"],
+      "correctIndex": 1,
+      "explanation": "Closures that outlive the function call (e.g., async callbacks) must be marked @escaping."
+    },
+    {
+      "id": "swift-m-019",
+      "text": "What does `willSet` and `didSet` on a Swift stored property do?",
+      "options": ["Validate JSON", "Observe and react just before and immediately after a new value is assigned", "Make the property computed", "Prevent mutation"],
+      "correctIndex": 1,
+      "explanation": "Property observers willSet and didSet run around property writes (except inside init)."
+    },
+    {
+      "id": "swift-m-020",
+      "text": "What does `lazy var data = load()` do on a Swift struct or class?",
+      "options": ["Loads on a background thread", "Delays computing the initial value until `data` is first accessed", "Never caches the result", "Makes `data` constant"],
+      "correctIndex": 1,
+      "explanation": "A lazy stored property is initialized only on its first read."
+    },
+    {
+      "id": "swift-m-021",
+      "text": "What does `deinit` in a Swift class do?",
+      "options": ["Initializes properties", "Runs right before a class instance is deallocated by ARC", "Resets a struct", "Throws an error"],
+      "correctIndex": 1,
+      "explanation": "Classes (not structs) can define deinit for cleanup before deallocation."
+    },
+    {
+      "id": "swift-m-022",
+      "text": "What does `protocol Logger: AnyObject` restrict?",
+      "options": ["Structs only", "Only class (reference) types can conform to Logger", "Enums only", "Global functions"],
+      "correctIndex": 1,
+      "explanation": "Inheriting from AnyObject makes a class-only protocol (allowing weak references to it)."
+    },
+    {
+      "id": "swift-m-023",
+      "text": "What does `Codable` represent in Swift's standard library?",
+      "options": ["A single protocol for hashing", "A typealias combining Encodable and Decodable", "A UI layout protocol", "A concurrency actor"],
+      "correctIndex": 1,
+      "explanation": "typealias Codable = Decodable & Encodable enables JSON/plist serialization."
+    },
+    {
+      "id": "swift-m-024",
+      "text": "What does `Result<Success, Failure>` in Swift represent?",
+      "options": ["An Optional", "An enum with cases .success(Success) and .failure(Failure) where Failure: Error", "A struct with two fields", "A Future"],
+      "correctIndex": 1,
+      "explanation": "Result models either a success value or a typed Error failure."
+    },
+    {
+      "id": "swift-m-025",
+      "text": "What does `inout` on a Swift function parameter (`func inc(_ x: inout Int)`) allow?",
+      "options": ["Passing a constant literal", "Modifying the caller's variable (passed with &x) using copy-in copy-out semantics", "Async execution", "Returning nil"],
+      "correctIndex": 1,
+      "explanation": "inout lets a function mutate the caller's variable passed with &."
+    },
+    {
+      "id": "swift-m-026",
+      "text": "What does `some Equatable` as a function return type (`func make() -> some Equatable`) represent in Swift?",
+      "options": ["An existential box (any Equatable)", "An opaque return type: a single concrete type known to the compiler but hidden from callers", "An Optional", "A tuple"],
+      "correctIndex": 1,
+      "explanation": "Opaque types (`some Protocol`) preserve static type identity and avoid existential boxing."
+    },
+    {
+      "id": "swift-m-027",
+      "text": "What does `any Animal` (introduced in Swift 5.6+) represent compared to `some Animal`?",
+      "options": ["Same as some Animal", "An existential type container that can hold any concrete type conforming to Animal at runtime", "A generic parameter", "An array of Animals"],
+      "correctIndex": 1,
+      "explanation": "`any Protocol` denotes a heterogeneous existential box, whereas `some Protocol` is a fixed opaque type."
+    },
+    {
+      "id": "swift-m-028",
+      "text": "What does Swift's `actor` type guarantee for its mutable isolated state?",
+      "options": ["Global variables only", "Data-race safety by serializing access to its state across concurrent tasks", "No async calls allowed", "Value semantics like struct"],
+      "correctIndex": 1,
+      "explanation": "Actors are reference types that protect their mutable state via actor isolation (requiring await from outside)."
+    },
+    {
+      "id": "swift-m-029",
+      "text": "What does `async let a = fetchA(); async let b = fetchB()` do in Swift structured concurrency?",
+      "options": ["Runs fetchA then fetchB sequentially", "Starts both child tasks concurrently and awaits them together later", "Blocks the thread", "Creates a retain cycle"],
+      "correctIndex": 1,
+      "explanation": "async let spawns concurrent child tasks within the current task scope."
+    },
+    {
+      "id": "swift-m-030",
+      "text": "What does `if case .success(let val) = result` do in Swift?",
+      "options": ["Throws on failure", "Matches a single enum case with its associated value without needing a full switch", "Creates a Result", "Force-unwraps"],
+      "correctIndex": 1,
+      "explanation": "if case pattern matching extracts associated values for one specific enum case."
+    },
+    {
+      "id": "swift-m-031",
+      "text": "What does `Equatable` conformance on a struct synthesize automatically in Swift when all stored properties are Equatable?",
+      "options": ["Hashable", "The == and != operators comparing all stored properties", "Comparable", "Codable"],
+      "correctIndex": 1,
+      "explanation": "Swift synthesizes == automatically for structs and enums whose stored/associated values are Equatable."
+    },
+    {
+      "id": "swift-m-032",
+      "text": "What does `Comparable` require you to implement (at minimum) on a custom type?",
+      "options": ["only ==", "static func < (lhs: Self, rhs: Self) -> Bool (plus Equatable)", "hash(into:)", "description"],
+      "correctIndex": 1,
+      "explanation": "Implementing < (and Equatable) gives >, <=, >= automatically."
+    },
+    {
+      "id": "swift-m-033",
+      "text": "What does `dict[\"k\", default: 0] += 1` do in Swift?",
+      "options": ["Crashes if \"k\" is missing", "Uses 0 if \"k\" is absent, adds 1, and stores 1 back into dict[\"k\"]", "Returns Optional<Int>", "Does not mutate dict"],
+      "correctIndex": 1,
+      "explanation": "Dictionary's default subscript provides a mutable default value for missing keys."
+    },
+    {
+      "id": "swift-m-034",
+      "text": "What does `zip([1, 2], [\"a\", \"b\", \"c\"])` produce when converted to Array in Swift?",
+      "options": ["[(1, \"a\"), (2, \"b\"), (nil, \"c\")]", "[(1, \"a\"), (2, \"b\")]", "Compile error", "[\"1a\", \"2b\"]"],
+      "correctIndex": 1,
+      "explanation": "zip(_:_:) pairs elements up to the length of the shorter sequence."
+    },
+    {
+      "id": "swift-m-035",
+      "text": "What does `defer` order look like when multiple `defer` blocks appear in the same scope in Swift?",
+      "options": ["First declared runs first", "Last declared runs first (LIFO)", "Random", "Only the last defer runs"],
+      "correctIndex": 1,
+      "explanation": "Multiple defer blocks in the same scope execute in reverse order of appearance."
+    },
+    {
+      "id": "swift-m-036",
+      "text": "What does `typealias Handler = (Bool) -> Void` do in Swift?",
+      "options": ["Creates a new distinct type", "Creates an alias name for an existing function/closure type", "Defines a protocol", "Creates a class"],
+      "correctIndex": 1,
+      "explanation": "typealias introduces an alternative name for an existing type."
+    },
+    {
+      "id": "swift-m-037",
+      "text": "What does `stride(from: 0, to: 10, by: 2)` yield in Swift?",
+      "options": ["0, 2, 4, 6, 8, 10", "0, 2, 4, 6, 8", "2, 4, 6, 8, 10", "0, 1, 2"],
+      "correctIndex": 1,
+      "explanation": "stride(from:to:by:) excludes the end value (use through: to include it)."
+    },
+    {
+      "id": "swift-m-038",
+      "text": "What does `if #available(iOS 17, *)` check in Swift?",
+      "options": ["Compile-time OS version only", "Runtime platform/OS version availability before calling newer APIs", "App Store rating", "Network availability"],
+      "correctIndex": 1,
+      "explanation": "#available checks the runtime OS version safely so older OS targets still compile."
+    },
+    {
+      "id": "swift-m-039",
+      "text": "What does `@Sendable` on a closure or type signify in Swift 5.9+ concurrency?",
+      "options": ["Can be serialized to JSON", "Safe to share or pass across concurrency domains (threads/actors) without data races", "Runs on MainActor", "Is a struct only"],
+      "correctIndex": 1,
+      "explanation": "Sendable marks types and closures safe to transfer across actor/task boundaries."
+    },
+    {
+      "id": "swift-m-040",
+      "text": "What does `static` vs `class` method on a Swift class differ in?",
+      "options": ["No difference", "static methods cannot be overridden by subclasses; class methods can be overridden", "class methods work on structs", "static methods require an instance"],
+      "correctIndex": 1,
+      "explanation": "class func allows subclass overrides, while static func is implicitly final."
+    },
+    {
+      "id": "swift-m-041",
+      "text": "What does `private` vs `fileprivate` restrict in Swift?",
+      "options": ["No difference", "private restricts to the enclosing declaration (and same-file extensions); fileprivate restricts to the entire source file", "fileprivate is public across module", "private is internal"],
+      "correctIndex": 1,
+      "explanation": "fileprivate exposes a symbol to all declarations within the same .swift file."
+    },
+    {
+      "id": "swift-m-042",
+      "text": "What does `required init(...)` on a Swift class enforce?",
+      "options": ["Only one init allowed", "Every subclass must implement that initializer", "The class cannot be subclassed", "Parameters cannot have defaults"],
+      "correctIndex": 1,
+      "explanation": "required forces all subclasses to provide an implementation of that initializer."
+    },
+    {
+      "id": "swift-m-043",
+      "text": "What does `convenience init` in a Swift class do?",
+      "options": ["Replaces stored properties", "A secondary initializer that must delegate to a designated initializer on self", "Calls super.init directly", "Creates a struct"],
+      "correctIndex": 1,
+      "explanation": "Convenience initializers delegate across to a designated initializer in the same class."
+    },
+    {
+      "id": "swift-m-044",
+      "text": "What does `init?` (failable initializer) return if initialization fails?",
+      "options": ["Throws an Error", "Returns nil", "Crashes", "Returns default instance"],
+      "correctIndex": 1,
+      "explanation": "A failable initializer `init?` returns nil when initialization cannot succeed."
+    },
+    {
+      "id": "swift-m-045",
+      "text": "What does `String` indexing in Swift require instead of `str[0]`?",
+      "options": ["str.charAt(0)", "String.Index (e.g., str[str.startIndex]) because Swift Characters are variable-width grapheme clusters", "str.byte(0)", "Int subscript is supported"],
+      "correctIndex": 1,
+      "explanation": "Swift Strings store variable-length extended grapheme clusters, so O(1) integer indexing is disallowed."
+    },
+    {
+      "id": "swift-m-046",
+      "text": "What does `\"café\".count` return in Swift?",
+      "options": ["5", "4", "6", "3"],
+      "correctIndex": 1,
+      "explanation": "Swift String.count counts extended grapheme clusters (human-perceived characters), which is 4."
+    },
+    {
+      "id": "swift-m-047",
+      "text": "What does `OptionSet` protocol in Swift model cleanly?",
+      "options": ["Nullable values", "Bitmask option flags with set-like syntax ([.read, .write])", "Dropdown menus", "Dictionary keys"],
+      "correctIndex": 1,
+      "explanation": "OptionSet represents bit-field flags supporting contains, union, and array-literal syntax."
+    },
+    {
+      "id": "swift-m-048",
+      "text": "What does `rethrows` on a Swift higher-order function like `map` indicate?",
+      "options": ["Always throws", "Throws an error ONLY if its closure argument throws", "Never throws", "Retries twice"],
+      "correctIndex": 1,
+      "explanation": "rethrows lets callers omit `try` when passing a non-throwing closure."
+    },
+    {
+      "id": "swift-m-049",
+      "text": "What does `if/switch` expressions introduced in Swift 5.9 allow?",
+      "options": ["Fallthrough without keyword", "Using if or switch directly as an expression to assign or return a value", "Omitting else in expressions", "Dynamic types"],
+      "correctIndex": 1,
+      "explanation": "Swift 5.9 allows single-expression branches in if and switch to return values directly."
+    },
+    {
+      "id": "swift-m-050",
+      "text": "What does `@discardableResult` on a Swift function suppress?",
+      "options": ["Runtime errors", "The compiler warning when a caller ignores the function's return value", "ARC retains", "Throwing errors"],
+      "correctIndex": 1,
+      "explanation": "Swift warns on unused return values by default unless @discardableResult is present."
+    }
+  ]
+}

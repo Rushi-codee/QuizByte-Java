@@ -1,0 +1,354 @@
+{
+  "questions": [
+    {
+      "id": "js-h-001",
+      "text": "What does typeof null evaluate to in JavaScript?",
+      "options": ["\"null\"", "\"undefined\"", "\"object\"", "\"boolean\""],
+      "correctIndex": 2,
+      "explanation": "Due to a legacy JS representation tag, typeof null returns \"object\"."
+    },
+    {
+      "id": "js-h-002",
+      "text": "What does [] == ![] evaluate to?",
+      "options": ["false", "true", "TypeError", "NaN"],
+      "correctIndex": 1,
+      "explanation": "![] is false (0), and [] coerces to \"\" then 0, so 0 == 0 is true."
+    },
+    {
+      "id": "js-h-003",
+      "text": "What does [] + [] evaluate to?",
+      "options": ["\"\"", "0", "[]", "NaN"],
+      "correctIndex": 0,
+      "explanation": "Both empty arrays coerce to \"\", so concatenation produces \"\"."
+    },
+    {
+      "id": "js-h-004",
+      "text": "What does [10, 2, 1].sort() return?",
+      "options": ["[1, 2, 10]", "[1, 10, 2]", "[10, 2, 1]", "[2, 1, 10]"],
+      "correctIndex": 1,
+      "explanation": "Without a comparator, Array.prototype.sort() sorts elements as UTF-16 strings."
+    },
+    {
+      "id": "js-h-005",
+      "text": "What does [\"1\", \"2\", \"3\"].map(parseInt) return?",
+      "options": ["[1, 2, 3]", "[1, NaN, NaN]", "[1, 2, NaN]", "[NaN, NaN, NaN]"],
+      "correctIndex": 1,
+      "explanation": "map passes (value, index) to parseInt, so radix 1 and radix 2 on \"3\" produce NaN."
+    },
+    {
+      "id": "js-h-006",
+      "text": "What does Object.is(+0, -0) return?",
+      "options": ["true", "false", "0", "NaN"],
+      "correctIndex": 1,
+      "explanation": "Unlike ===, Object.is distinguishes +0 from -0 and returns false."
+    },
+    {
+      "id": "js-h-007",
+      "text": "What does +0 === -0 evaluate to?",
+      "options": ["false", "true", "NaN", "TypeError"],
+      "correctIndex": 1,
+      "explanation": "Strict equality treats +0 and -0 as equal."
+    },
+    {
+      "id": "js-h-008",
+      "text": "What does NaN === NaN evaluate to?",
+      "options": ["true", "false", "NaN", "undefined"],
+      "correctIndex": 1,
+      "explanation": "Per IEEE 754, NaN is not equal to any value, including itself."
+    },
+    {
+      "id": "js-h-009",
+      "text": "What is logged by:\nfor (var i = 0; i < 3; i++) {}\nconsole.log(i);",
+      "options": ["2", "3", "undefined", "ReferenceError"],
+      "correctIndex": 1,
+      "explanation": "var is function/global-scoped, so i remains accessible with final value 3."
+    },
+    {
+      "id": "js-h-010",
+      "text": "What is logged by:\nconsole.log(typeof undeclaredVar);",
+      "options": ["ReferenceError", "\"undefined\"", "\"null\"", "\"object\""],
+      "correctIndex": 1,
+      "explanation": "typeof returns \"undefined\" for undeclared identifiers without throwing."
+    },
+    {
+      "id": "js-h-011",
+      "text": "Which queue runs first after the current synchronous call stack clears?",
+      "options": ["Macrotask queue", "Microtask queue", "Timer queue", "I/O queue"],
+      "correctIndex": 1,
+      "explanation": "All pending microtasks (such as Promise callbacks) drain before the next macrotask."
+    },
+    {
+      "id": "js-h-012",
+      "text": "What is logged first by:\nsetTimeout(() => console.log(1), 0);\nPromise.resolve().then(() => console.log(2));\nconsole.log(3);",
+      "options": ["1", "2", "3", "Undefined"],
+      "correctIndex": 2,
+      "explanation": "Synchronous code (3) runs first, followed by microtasks (2), then timers (1)."
+    },
+    {
+      "id": "js-h-013",
+      "text": "What is the output order of:\nsetTimeout(() => console.log(1), 0);\nPromise.resolve().then(() => console.log(2));\nconsole.log(3);",
+      "options": ["1, 2, 3", "3, 2, 1", "3, 1, 2", "2, 3, 1"],
+      "correctIndex": 1,
+      "explanation": "Synchronous 3 executes first, Promise microtask 2 next, and macrotask 1 last."
+    },
+    {
+      "id": "js-h-014",
+      "text": "What does typeof (() => {}) return?",
+      "options": ["\"object\"", "\"arrow\"", "\"function\"", "\"undefined\""],
+      "correctIndex": 2,
+      "explanation": "Arrow functions are callable functions, so typeof returns \"function\"."
+    },
+    {
+      "id": "js-h-015",
+      "text": "What happens when you call new (() => {})()?",
+      "options": ["Returns {}", "Throws TypeError", "Returns undefined", "Returns null"],
+      "correctIndex": 1,
+      "explanation": "Arrow functions have no [[Construct]] internal method and throw TypeError with new."
+    },
+    {
+      "id": "js-h-016",
+      "text": "What does true + true evaluate to?",
+      "options": ["\"truetrue\"", "2", "1", "NaN"],
+      "correctIndex": 1,
+      "explanation": "Numeric addition coerces true to 1, yielding 1 + 1 = 2."
+    },
+    {
+      "id": "js-h-017",
+      "text": "What does \"5\" - - \"3\" evaluate to?",
+      "options": ["\"53\"", "8", "2", "NaN"],
+      "correctIndex": 1,
+      "explanation": "Unary - coerces \"3\" to -3, and 5 - (-3) equals 8."
+    },
+    {
+      "id": "js-h-018",
+      "text": "What does null == undefined evaluate to?",
+      "options": ["false", "true", "TypeError", "NaN"],
+      "correctIndex": 1,
+      "explanation": "Abstract equality == treats null and undefined as equal to each other and nothing else."
+    },
+    {
+      "id": "js-h-019",
+      "text": "What does null == 0 evaluate to?",
+      "options": ["true", "false", "NaN", "TypeError"],
+      "correctIndex": 1,
+      "explanation": "Under == rules, null is only equal to null and undefined, never to 0."
+    },
+    {
+      "id": "js-h-020",
+      "text": "What does null >= 0 evaluate to?",
+      "options": ["false", "true", "NaN", "TypeError"],
+      "correctIndex": 1,
+      "explanation": "Relational >= coerces null to +0, and 0 >= 0 is true."
+    },
+    {
+      "id": "js-h-021",
+      "text": "What does \"b\" + \"a\" + + \"a\" + \"a\" evaluate to?",
+      "options": ["\"baaa\"", "\"baNaNa\"", "\"baundefined\"", "NaN"],
+      "correctIndex": 1,
+      "explanation": "Unary +\"a\" evaluates to NaN, which concatenates into \"baNaNa\"."
+    },
+    {
+      "id": "js-h-022",
+      "text": "What does [1, 2, 3].length = 1 leave in the array?",
+      "options": ["[1, 2, 3]", "[1]", "[1, undefined, undefined]", "TypeError"],
+      "correctIndex": 1,
+      "explanation": "Setting array.length to a smaller integer truncates the array to [1]."
+    },
+    {
+      "id": "js-h-023",
+      "text": "What does [,,,].length evaluate to?",
+      "options": ["0", "3", "4", "SyntaxError"],
+      "correctIndex": 1,
+      "explanation": "Three commas create a sparse array of length 3 (trailing comma is ignored)."
+    },
+    {
+      "id": "js-h-024",
+      "text": "What does delete arr[1] on const arr = [10, 20, 30] leave in arr.length?",
+      "options": ["2", "3", "1", "TypeError"],
+      "correctIndex": 1,
+      "explanation": "delete removes the property at index 1, leaving a sparse hole and length 3."
+    },
+    {
+      "id": "js-h-025",
+      "text": "What does typeof Symbol() return?",
+      "options": ["\"object\"", "\"symbol\"", "\"string\"", "\"function\""],
+      "correctIndex": 1,
+      "explanation": "Symbols are primitive values with typeof \"symbol\"."
+    },
+    {
+      "id": "js-h-026",
+      "text": "What does JSON.stringify({ a: undefined, b: 1 }) return?",
+      "options": ["\"{\\\"a\\\":null,\\\"b\\\":1}\"", "\"{\\\"b\\\":1}\"", "\"{\\\"a\\\":undefined,\\\"b\\\":1}\"", "TypeError"],
+      "correctIndex": 1,
+      "explanation": "JSON.stringify omits object properties whose values are undefined."
+    },
+    {
+      "id": "js-h-027",
+      "text": "What does JSON.stringify([1, undefined, 2]) return?",
+      "options": ["\"[1,2]\"", "\"[1,null,2]\"", "\"[1,undefined,2]\"", "TypeError"],
+      "correctIndex": 1,
+      "explanation": "Inside arrays, undefined values are serialized as null by JSON.stringify."
+    },
+    {
+      "id": "js-h-028",
+      "text": "What does 1n == 1 evaluate to?",
+      "options": ["false", "true", "TypeError", "NaN"],
+      "correctIndex": 1,
+      "explanation": "BigInt 1n and Number 1 are loosely equal (==) but not strictly equal (===)."
+    },
+    {
+      "id": "js-h-029",
+      "text": "What happens when you compute 1n + 1 in JavaScript?",
+      "options": ["2n", "2", "Throws TypeError", "NaN"],
+      "correctIndex": 2,
+      "explanation": "BigInt and Number cannot be mixed directly in arithmetic and throw TypeError."
+    },
+    {
+      "id": "js-h-030",
+      "text": "What does Object.getPrototypeOf(Object.prototype) return?",
+      "options": ["Object", "null", "undefined", "Function.prototype"],
+      "correctIndex": 1,
+      "explanation": "Object.prototype sits at the top of the prototype chain with prototype null."
+    },
+    {
+      "id": "js-h-031",
+      "text": "What does 0.1 + 0.2 === 0.3 evaluate to?",
+      "options": ["true", "false", "NaN", "TypeError"],
+      "correctIndex": 1,
+      "explanation": "IEEE 754 binary floating-point rounding makes 0.1 + 0.2 equal 0.30000000000000004."
+    },
+    {
+      "id": "js-h-032",
+      "text": "What does Math.max() with no arguments return?",
+      "options": ["0", "NaN", "-Infinity", "Infinity"],
+      "correctIndex": 2,
+      "explanation": "Math.max() with zero arguments returns -Infinity (identity element of max)."
+    },
+    {
+      "id": "js-h-033",
+      "text": "What does Math.min() with no arguments return?",
+      "options": ["0", "NaN", "-Infinity", "Infinity"],
+      "correctIndex": 3,
+      "explanation": "Math.min() with zero arguments returns Infinity."
+    },
+    {
+      "id": "js-h-034",
+      "text": "What does (() => { try { return 1; } finally { return 2; } })() return?",
+      "options": ["1", "2", "undefined", "Throws Error"],
+      "correctIndex": 1,
+      "explanation": "A return statement in a finally block overrides any return from try."
+    },
+    {
+      "id": "js-h-035",
+      "text": "What does const a = {}; const b = {}; a[b] = 1; set as the property key on a?",
+      "options": ["\"b\"", "\"[object Object]\"", "\"{}\"", "TypeError"],
+      "correctIndex": 1,
+      "explanation": "Plain object keys coerce to strings, turning b into \"[object Object]\"."
+    },
+    {
+      "id": "js-h-036",
+      "text": "What does new Number(5) === 5 evaluate to?",
+      "options": ["true", "false", "NaN", "TypeError"],
+      "correctIndex": 1,
+      "explanation": "new Number(5) creates a wrapper object, which is not strictly equal to primitive 5."
+    },
+    {
+      "id": "js-h-037",
+      "text": "What does Boolean(new Boolean(false)) evaluate to?",
+      "options": ["false", "true", "null", "TypeError"],
+      "correctIndex": 1,
+      "explanation": "Every object in JavaScript, including a Boolean wrapper object, is truthy."
+    },
+    {
+      "id": "js-h-038",
+      "text": "What does \"2\" > \"10\" evaluate to?",
+      "options": ["false", "true", "NaN", "TypeError"],
+      "correctIndex": 1,
+      "explanation": "Comparing two strings uses lexicographical order, where \"2\" > \"1\"."
+    },
+    {
+      "id": "js-h-039",
+      "text": "What does \"2\" > 10 evaluate to?",
+      "options": ["true", "false", "NaN", "TypeError"],
+      "correctIndex": 1,
+      "explanation": "Comparing a string with a number coerces \"2\" to 2, and 2 > 10 is false."
+    },
+    {
+      "id": "js-h-040",
+      "text": "What happens if you mix ?? and || without parentheses: null ?? true || false?",
+      "options": ["true", "false", "SyntaxError", "null"],
+      "correctIndex": 2,
+      "explanation": "JavaScript forbids chaining ?? directly with && or || without explicit parentheses."
+    },
+    {
+      "id": "js-h-041",
+      "text": "What does let x = 1; { let x = 2; } console.log(x); log?",
+      "options": ["2", "1", "undefined", "SyntaxError"],
+      "correctIndex": 1,
+      "explanation": "The inner let x shadows the outer x only inside the block."
+    },
+    {
+      "id": "js-h-042",
+      "text": "What does Number.isFinite(\"42\") return?",
+      "options": ["true", "false", "NaN", "TypeError"],
+      "correctIndex": 1,
+      "explanation": "Unlike global isFinite(), Number.isFinite() does not coerce strings and returns false."
+    },
+    {
+      "id": "js-h-043",
+      "text": "What does Object.keys([\"a\", , \"c\"]).length return?",
+      "options": ["3", "2", "1", "0"],
+      "correctIndex": 1,
+      "explanation": "Sparse array holes have no own keys, so Object.keys returns [\"0\", \"2\"] of length 2."
+    },
+    {
+      "id": "js-h-044",
+      "text": "What does Promise.resolve(1).then(() => { throw 2; }).catch(x => x + 1) resolve to?",
+      "options": ["1", "2", "3", "Rejects with 2"],
+      "correctIndex": 2,
+      "explanation": "The thrown 2 is caught by catch(), which returns 2 + 1 = 3."
+    },
+    {
+      "id": "js-h-045",
+      "text": "What does \"a\" in [\"a\", \"b\"] evaluate to?",
+      "options": ["true", "false", "0", "TypeError"],
+      "correctIndex": 1,
+      "explanation": "The in operator checks property keys (indices \"0\", \"1\"), not array values."
+    },
+    {
+      "id": "js-h-046",
+      "text": "What does 0 in [10, 20] evaluate to?",
+      "options": ["false", "true", "10", "TypeError"],
+      "correctIndex": 1,
+      "explanation": "Index \"0\" is an own property key on [10, 20], so 0 in [10, 20] is true."
+    },
+    {
+      "id": "js-h-047",
+      "text": "What does typeof class C {} return?",
+      "options": ["\"class\"", "\"object\"", "\"function\"", "\"undefined\""],
+      "correctIndex": 2,
+      "explanation": "ES6 classes are constructor functions under the hood, so typeof returns \"function\"."
+    },
+    {
+      "id": "js-h-048",
+      "text": "What does [1, 2].push(3) return?",
+      "options": ["[1, 2, 3]", "3", "undefined", "true"],
+      "correctIndex": 1,
+      "explanation": "Array.prototype.push() returns the new length of the array, which is 3."
+    },
+    {
+      "id": "js-h-049",
+      "text": "What does const a = 1; const b = a++ ; leave in b?",
+      "options": ["1", "2", "Throws TypeError", "undefined"],
+      "correctIndex": 2,
+      "explanation": "Applying ++ to a const binding throws TypeError at runtime."
+    },
+    {
+      "id": "js-h-050",
+      "text": "What does (0, eval)(\"1 + 1\") vs direct eval(\"1 + 1\") differ in?",
+      "options": ["Return value", "Indirect eval executes in the global scope", "Syntax", "Direct eval returns a Promise"],
+      "correctIndex": 1,
+      "explanation": "Indirect eval evaluates code in the global scope rather than the local lexical scope."
+    }
+  ]
+}

@@ -1,0 +1,354 @@
+{
+  "questions": [
+    {
+      "id": "sql-e-001",
+      "text": "Which SQL statement retrieves data from a database table?",
+      "options": ["FETCH", "SELECT", "READ", "GET"],
+      "correctIndex": 1,
+      "explanation": "SELECT queries and returns rows from one or more tables."
+    },
+    {
+      "id": "sql-e-002",
+      "text": "Which SQL clause filters rows based on a condition before grouping?",
+      "options": ["HAVING", "WHERE", "FILTER", "GROUP BY"],
+      "correctIndex": 1,
+      "explanation": "WHERE filters individual rows that satisfy a specified predicate."
+    },
+    {
+      "id": "sql-e-003",
+      "text": "Which SQL clause sorts the result set?",
+      "options": ["SORT BY", "ORDER BY", "ARRANGE BY", "GROUP BY"],
+      "correctIndex": 1,
+      "explanation": "ORDER BY sorts query results in ascending or descending order."
+    },
+    {
+      "id": "sql-e-004",
+      "text": "What is the default sort direction of ORDER BY when ASC or DESC is omitted?",
+      "options": ["DESC", "ASC", "Random", "Insertion order"],
+      "correctIndex": 1,
+      "explanation": "ORDER BY sorts in ascending (ASC) order by default."
+    },
+    {
+      "id": "sql-e-005",
+      "text": "Which SQL keyword removes duplicate rows from a SELECT result?",
+      "options": ["UNIQUE", "DISTINCT", "SINGLE", "FILTER"],
+      "correctIndex": 1,
+      "explanation": "SELECT DISTINCT eliminates duplicate rows from the output."
+    },
+    {
+      "id": "sql-e-006",
+      "text": "Which SQL statement adds new rows into a table?",
+      "options": ["ADD INTO", "INSERT INTO", "CREATE ROW", "APPEND"],
+      "correctIndex": 1,
+      "explanation": "INSERT INTO inserts new records into a table."
+    },
+    {
+      "id": "sql-e-007",
+      "text": "Which SQL statement modifies existing rows in a table?",
+      "options": ["MODIFY", "UPDATE", "CHANGE", "ALTER"],
+      "correctIndex": 1,
+      "explanation": "UPDATE changes column values in existing rows."
+    },
+    {
+      "id": "sql-e-008",
+      "text": "Which SQL statement removes rows from a table?",
+      "options": ["REMOVE", "DELETE", "DROP", "ERASE"],
+      "correctIndex": 1,
+      "explanation": "DELETE removes matching rows from a table."
+    },
+    {
+      "id": "sql-e-009",
+      "text": "Which SQL statement removes an entire table definition and its data?",
+      "options": ["DELETE TABLE", "DROP TABLE", "CLEAR TABLE", "REMOVE TABLE"],
+      "correctIndex": 1,
+      "explanation": "DROP TABLE permanently deletes the table structure and all its rows."
+    },
+    {
+      "id": "sql-e-010",
+      "text": "Which SQL statement creates a new table in a database?",
+      "options": ["NEW TABLE", "CREATE TABLE", "MAKE TABLE", "DEFINE TABLE"],
+      "correctIndex": 1,
+      "explanation": "CREATE TABLE defines a new table and its columns."
+    },
+    {
+      "id": "sql-e-011",
+      "text": "Which aggregate function returns the number of rows?",
+      "options": ["SUM()", "COUNT()", "TOTAL()", "LEN()"],
+      "correctIndex": 1,
+      "explanation": "COUNT() counts rows or non-NULL values."
+    },
+    {
+      "id": "sql-e-012",
+      "text": "Which aggregate function calculates the total of a numeric column?",
+      "options": ["COUNT()", "SUM()", "AVG()", "ADD()"],
+      "correctIndex": 1,
+      "explanation": "SUM() adds all non-NULL numeric values in a column."
+    },
+    {
+      "id": "sql-e-013",
+      "text": "Which aggregate function calculates the arithmetic mean of a numeric column?",
+      "options": ["MEAN()", "AVG()", "MEDIAN()", "SUM()"],
+      "correctIndex": 1,
+      "explanation": "AVG() computes the average of non-NULL values."
+    },
+    {
+      "id": "sql-e-014",
+      "text": "Which aggregate function returns the largest value in a column?",
+      "options": ["TOP()", "MAX()", "HIGH()", "GREATEST()"],
+      "correctIndex": 1,
+      "explanation": "MAX() returns the maximum value in a column."
+    },
+    {
+      "id": "sql-e-015",
+      "text": "Which aggregate function returns the smallest value in a column?",
+      "options": ["LOW()", "MIN()", "LEAST()", "BOTTOM()"],
+      "correctIndex": 1,
+      "explanation": "MIN() returns the minimum value in a column."
+    },
+    {
+      "id": "sql-e-016",
+      "text": "Which SQL operator matches a pattern using wildcards % and _?",
+      "options": ["MATCH", "LIKE", "SIMILAR", "EQUALS"],
+      "correctIndex": 1,
+      "explanation": "LIKE performs pattern matching with % (zero or more chars) and _ (single char)."
+    },
+    {
+      "id": "sql-e-017",
+      "text": "In a LIKE pattern, what does the % wildcard match?",
+      "options": ["Exactly one character", "Zero or more characters", "Only digits", "Only spaces"],
+      "correctIndex": 1,
+      "explanation": "% matches any sequence of zero or more characters."
+    },
+    {
+      "id": "sql-e-018",
+      "text": "In a LIKE pattern, what does the _ (underscore) wildcard match?",
+      "options": ["Zero or more characters", "Exactly one character", "Only letters", "Line breaks"],
+      "correctIndex": 1,
+      "explanation": "The underscore _ matches any single character."
+    },
+    {
+      "id": "sql-e-019",
+      "text": "Which SQL operator tests whether a value falls within an inclusive range?",
+      "options": ["IN", "BETWEEN", "RANGE", "WITHIN"],
+      "correctIndex": 1,
+      "explanation": "BETWEEN low AND high checks whether a value is inclusively within [low, high]."
+    },
+    {
+      "id": "sql-e-020",
+      "text": "Which SQL operator tests whether a value matches any item in a list?",
+      "options": ["ANYOF", "IN", "HAS", "CONTAINS"],
+      "correctIndex": 1,
+      "explanation": "IN (v1, v2, ...) returns true if the value equals any listed item."
+    },
+    {
+      "id": "sql-e-021",
+      "text": "Which SQL condition checks whether a column contains NULL?",
+      "options": ["= NULL", "== NULL", "IS NULL", "EQUALS NULL"],
+      "correctIndex": 2,
+      "explanation": "IS NULL (or IS NOT NULL) must be used because = NULL evaluates to UNKNOWN."
+    },
+    {
+      "id": "sql-e-022",
+      "text": "Which constraint uniquely identifies each row in a table and disallows NULL?",
+      "options": ["FOREIGN KEY", "PRIMARY KEY", "CHECK", "DEFAULT"],
+      "correctIndex": 1,
+      "explanation": "A PRIMARY KEY enforces uniqueness and non-nullability for each row."
+    },
+    {
+      "id": "sql-e-023",
+      "text": "Which constraint links a column in one table to a PRIMARY KEY or UNIQUE key in another table?",
+      "options": ["LINK KEY", "FOREIGN KEY", "INDEX KEY", "JOIN KEY"],
+      "correctIndex": 1,
+      "explanation": "A FOREIGN KEY enforces referential integrity between tables."
+    },
+    {
+      "id": "sql-e-024",
+      "text": "Which constraint ensures a column cannot store NULL values?",
+      "options": ["UNIQUE", "NOT NULL", "CHECK", "REQUIRED"],
+      "correctIndex": 1,
+      "explanation": "NOT NULL rejects NULL values on insert or update."
+    },
+    {
+      "id": "sql-e-025",
+      "text": "Which constraint ensures all non-NULL values in a column are distinct?",
+      "options": ["PRIMARY", "UNIQUE", "DISTINCT", "CHECK"],
+      "correctIndex": 1,
+      "explanation": "UNIQUE prevents duplicate values in the constrained column(s)."
+    },
+    {
+      "id": "sql-e-026",
+      "text": "Which keyword assigns a temporary alias to a column or table in a query?",
+      "options": ["ALIAS", "AS", "NAME", "TO"],
+      "correctIndex": 1,
+      "explanation": "AS assigns an alias name in SELECT or FROM clauses."
+    },
+    {
+      "id": "sql-e-027",
+      "text": "Which SQL clause groups rows that share the same values for aggregate calculations?",
+      "options": ["ORDER BY", "GROUP BY", "CLUSTER BY", "COLLECT BY"],
+      "correctIndex": 1,
+      "explanation": "GROUP BY combines rows with identical grouping column values."
+    },
+    {
+      "id": "sql-e-028",
+      "text": "Which SQL clause filters groups created by GROUP BY?",
+      "options": ["WHERE", "HAVING", "FILTER", "WHEN"],
+      "correctIndex": 1,
+      "explanation": "HAVING filters grouped rows after aggregation."
+    },
+    {
+      "id": "sql-e-029",
+      "text": "Which join returns only rows that have matching keys in both tables?",
+      "options": ["LEFT JOIN", "INNER JOIN", "RIGHT JOIN", "FULL JOIN"],
+      "correctIndex": 1,
+      "explanation": "INNER JOIN returns only rows where the join condition matches in both tables."
+    },
+    {
+      "id": "sql-e-030",
+      "text": "Which join returns all rows from the left table and matching rows from the right table?",
+      "options": ["INNER JOIN", "LEFT JOIN", "RIGHT JOIN", "CROSS JOIN"],
+      "correctIndex": 1,
+      "explanation": "LEFT JOIN keeps every row from the left table, filling unmatched right columns with NULL."
+    },
+    {
+      "id": "sql-e-031",
+      "text": "Which join returns all rows from the right table and matching rows from the left table?",
+      "options": ["LEFT JOIN", "RIGHT JOIN", "INNER JOIN", "SELF JOIN"],
+      "correctIndex": 1,
+      "explanation": "RIGHT JOIN keeps every row from the right table."
+    },
+    {
+      "id": "sql-e-032",
+      "text": "Which SQL statement modifies the structure of an existing table (e.g., adding a column)?",
+      "options": ["UPDATE TABLE", "ALTER TABLE", "MODIFY TABLE", "CHANGE TABLE"],
+      "correctIndex": 1,
+      "explanation": "ALTER TABLE adds, drops, or modifies columns and constraints on an existing table."
+    },
+    {
+      "id": "sql-e-033",
+      "text": "Which SQL command removes all rows from a table quickly without dropping the table itself?",
+      "options": ["DROP TABLE", "TRUNCATE TABLE", "REMOVE TABLE", "CLEAR TABLE"],
+      "correctIndex": 1,
+      "explanation": "TRUNCATE TABLE empties a table while preserving its schema."
+    },
+    {
+      "id": "sql-e-034",
+      "text": "Which logical operator requires both conditions in a WHERE clause to be true?",
+      "options": ["OR", "AND", "NOT", "XOR"],
+      "correctIndex": 1,
+      "explanation": "AND returns true only when both boolean conditions are true."
+    },
+    {
+      "id": "sql-e-035",
+      "text": "Which logical operator succeeds if either condition in a WHERE clause is true?",
+      "options": ["AND", "OR", "NOT", "BOTH"],
+      "correctIndex": 1,
+      "explanation": "OR returns true when at least one condition evaluates to true."
+    },
+    {
+      "id": "sql-e-036",
+      "text": "Which SQL keyword limits the number of rows returned in MySQL and PostgreSQL?",
+      "options": ["TOP", "LIMIT", "MAXROWS", "TAKE"],
+      "correctIndex": 1,
+      "explanation": "Both MySQL and PostgreSQL use LIMIT n to cap returned rows."
+    },
+    {
+      "id": "sql-e-037",
+      "text": "Which SQL operator combines the result sets of two SELECT queries and removes duplicates?",
+      "options": ["JOIN", "UNION", "MERGE", "CONCAT"],
+      "correctIndex": 1,
+      "explanation": "UNION combines compatible result sets and eliminates duplicate rows."
+    },
+    {
+      "id": "sql-e-038",
+      "text": "Which SQL operator combines two SELECT results while keeping all duplicate rows?",
+      "options": ["UNION", "UNION ALL", "INTERSECT", "APPEND"],
+      "correctIndex": 1,
+      "explanation": "UNION ALL concatenates both result sets without deduplicating."
+    },
+    {
+      "id": "sql-e-039",
+      "text": "Which SQL object is a saved virtual table defined by a SELECT query?",
+      "options": ["INDEX", "VIEW", "TRIGGER", "SEQUENCE"],
+      "correctIndex": 1,
+      "explanation": "A VIEW stores a named query that can be queried like a table."
+    },
+    {
+      "id": "sql-e-040",
+      "text": "Which SQL statement creates an index to speed up lookups on a column?",
+      "options": ["ADD INDEX", "CREATE INDEX", "MAKE INDEX", "SET INDEX"],
+      "correctIndex": 1,
+      "explanation": "CREATE INDEX builds an index structure on one or more table columns."
+    },
+    {
+      "id": "sql-e-041",
+      "text": "Which transaction command permanently saves all changes made in the current transaction?",
+      "options": ["SAVE", "COMMIT", "END", "FLUSH"],
+      "correctIndex": 1,
+      "explanation": "COMMIT persists all changes made within the active transaction."
+    },
+    {
+      "id": "sql-e-042",
+      "text": "Which transaction command undoes all changes made in the current transaction?",
+      "options": ["UNDO", "ROLLBACK", "REVERT", "CANCEL"],
+      "correctIndex": 1,
+      "explanation": "ROLLBACK reverts the database to the state before the transaction began."
+    },
+    {
+      "id": "sql-e-043",
+      "text": "Which SQL keyword defines a default value for a column when none is provided on INSERT?",
+      "options": ["INITIAL", "DEFAULT", "FALLBACK", "VALUE"],
+      "correctIndex": 1,
+      "explanation": "DEFAULT supplies a column value automatically when omitted in INSERT."
+    },
+    {
+      "id": "sql-e-044",
+      "text": "Which SQL constraint enforces a condition on column values (e.g., age >= 0)?",
+      "options": ["ASSERT", "CHECK", "VERIFY", "RULE"],
+      "correctIndex": 1,
+      "explanation": "CHECK validates that inserted or updated values satisfy a boolean expression."
+    },
+    {
+      "id": "sql-e-045",
+      "text": "Which comment syntax begins a single-line comment in standard SQL?",
+      "options": ["//", "--", "#", "/*"],
+      "correctIndex": 1,
+      "explanation": "Standard SQL uses -- for single-line comments."
+    },
+    {
+      "id": "sql-e-046",
+      "text": "Which SQL function returns the first non-NULL argument from a list?",
+      "options": ["FIRST()", "COALESCE()", "IF()", "NVL_ALL()"],
+      "correctIndex": 1,
+      "explanation": "COALESCE(a, b, ...) returns the first expression that is not NULL."
+    },
+    {
+      "id": "sql-e-047",
+      "text": "Which SQL expression provides conditional if-then-else logic inside a query?",
+      "options": ["IF...ELSE", "CASE ... WHEN ... THEN ... END", "SWITCH ... CASE", "TERNARY()"],
+      "correctIndex": 1,
+      "explanation": "Standard SQL uses CASE WHEN ... THEN ... ELSE ... END expressions."
+    },
+    {
+      "id": "sql-e-048",
+      "text": "What happens if you run UPDATE users SET active = 0; without a WHERE clause?",
+      "options": ["Syntax error", "Every row in users is updated to active = 0", "Only the first row is updated", "No rows are updated"],
+      "correctIndex": 1,
+      "explanation": "Omitting WHERE in UPDATE applies the change to every row in the table."
+    },
+    {
+      "id": "sql-e-049",
+      "text": "Which symbol in SELECT * FROM users; selects all columns?",
+      "options": ["ALL", "*", "%", "#"],
+      "correctIndex": 1,
+      "explanation": "The asterisk * is shorthand for all columns of the queried table(s)."
+    },
+    {
+      "id": "sql-e-050",
+      "text": "Which data type stores variable-length character strings in standard SQL?",
+      "options": ["INT", "VARCHAR", "BOOLEAN", "DATE"],
+      "correctIndex": 1,
+      "explanation": "VARCHAR(n) stores variable-length text strings up to length n."
+    }
+  ]
+}

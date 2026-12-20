@@ -1,0 +1,354 @@
+{
+  "questions": [
+    {
+      "id": "sql-m-001",
+      "text": "What is the key difference between WHERE and HAVING in a SQL query?",
+      "options": ["WHERE filters groups; HAVING filters rows", "WHERE filters rows before grouping; HAVING filters groups after GROUP BY", "HAVING cannot use aggregate functions", "They are interchangeable in all queries"],
+      "correctIndex": 1,
+      "explanation": "WHERE filters rows prior to aggregation, whereas HAVING filters aggregated groups."
+    },
+    {
+      "id": "sql-m-002",
+      "text": "What is the logical execution order of clauses in a standard SQL SELECT query?",
+      "options": ["SELECT -> FROM -> WHERE -> GROUP BY", "FROM -> WHERE -> GROUP BY -> HAVING -> SELECT -> ORDER BY", "WHERE -> FROM -> SELECT -> ORDER BY", "FROM -> SELECT -> WHERE -> GROUP BY"],
+      "correctIndex": 1,
+      "explanation": "SQL logically evaluates FROM/JOIN, then WHERE, GROUP BY, HAVING, SELECT, and finally ORDER BY."
+    },
+    {
+      "id": "sql-m-003",
+      "text": "What does COUNT(*) count compared to COUNT(column_name)?",
+      "options": ["COUNT(*) skips rows with any NULL; COUNT(col) counts all rows", "COUNT(*) counts all rows including NULLs; COUNT(col) counts only non-NULL values in col", "Both ignore NULLs identically", "COUNT(col) counts distinct values only"],
+      "correctIndex": 1,
+      "explanation": "COUNT(*) counts every row, whereas COUNT(col) excludes rows where col is NULL."
+    },
+    {
+      "id": "sql-m-004",
+      "text": "What does COUNT(DISTINCT department_id) return?",
+      "options": ["Total number of rows", "Number of unique non-NULL department_id values", "Number of NULL values", "Sum of department_ids"],
+      "correctIndex": 1,
+      "explanation": "COUNT(DISTINCT col) counts unique non-NULL values."
+    },
+    {
+      "id": "sql-m-005",
+      "text": "In a self-join on an employees table (id, name, manager_id), why are table aliases required?",
+      "options": ["To speed up disk I/O", "To distinguish columns from the two references to the same table", "Because SQL forbids joins without AS", "To convert INNER JOIN to LEFT JOIN"],
+      "correctIndex": 1,
+      "explanation": "Self-joins require distinct aliases (e.g., e and m) to disambiguate columns."
+    },
+    {
+      "id": "sql-m-006",
+      "text": "What does a CROSS JOIN between a 4-row table and a 5-row table produce?",
+      "options": ["4 rows", "5 rows", "9 rows", "20 rows"],
+      "correctIndex": 3,
+      "explanation": "CROSS JOIN produces the Cartesian product: 4 * 5 = 20 rows."
+    },
+    {
+      "id": "sql-m-007",
+      "text": "Which query finds customers who have placed NO orders using a LEFT JOIN?",
+      "options": ["LEFT JOIN orders ON ... WHERE orders.id IS NOT NULL", "LEFT JOIN orders ON ... WHERE orders.id IS NULL", "INNER JOIN orders ON ... WHERE orders.id IS NULL", "RIGHT JOIN orders ON ... WHERE customers.id IS NULL"],
+      "correctIndex": 1,
+      "explanation": "An unmatched LEFT JOIN produces NULL for right-table columns, so WHERE orders.id IS NULL isolates non-matching rows."
+    },
+    {
+      "id": "sql-m-008",
+      "text": "What does EXISTS (SELECT 1 FROM orders o WHERE o.user_id = u.id) return?",
+      "options": ["The count of orders", "TRUE if the correlated subquery produces at least one row", "The first order id", "A list of order ids"],
+      "correctIndex": 1,
+      "explanation": "EXISTS evaluates to TRUE as soon as the subquery finds one matching row."
+    },
+    {
+      "id": "sql-m-009",
+      "text": "What is a correlated subquery?",
+      "options": ["A subquery that runs once independently", "A subquery that references columns from the outer query and runs per outer row", "A subquery inside a CREATE TABLE", "A query with two UNIONs"],
+      "correctIndex": 1,
+      "explanation": "A correlated subquery depends on values from the current row of the outer query."
+    },
+    {
+      "id": "sql-m-010",
+      "text": "In First Normal Form (1NF), what must be true of every table column?",
+      "options": ["No foreign keys allowed", "Every column holds atomic (indivisible) values with no repeating groups", "Every non-key column depends on half of the primary key", "All tables must have surrogate integer keys"],
+      "correctIndex": 1,
+      "explanation": "1NF requires atomic column values and no multi-valued or repeating groups."
+    },
+    {
+      "id": "sql-m-011",
+      "text": "What does Third Normal Form (3NF) eliminate?",
+      "options": ["Primary keys", "Transitive dependencies of non-key attributes on the primary key", "All foreign keys", "Composite indexes"],
+      "correctIndex": 1,
+      "explanation": "3NF requires non-key columns to depend directly on the key, eliminating transitive dependencies."
+    },
+    {
+      "id": "sql-m-012",
+      "text": "What does ON DELETE CASCADE do on a FOREIGN KEY constraint?",
+      "options": ["Prevents deleting the parent row", "Automatically deletes child rows when the referenced parent row is deleted", "Sets child foreign key columns to NULL", "Drops the child table"],
+      "correctIndex": 1,
+      "explanation": "ON DELETE CASCADE propagates parent row deletions to referencing child rows."
+    },
+    {
+      "id": "sql-m-013",
+      "text": "What does ON DELETE SET NULL do when a parent row is deleted?",
+      "options": ["Deletes child rows", "Sets the referencing foreign key column in child rows to NULL", "Blocks the delete", "Deletes the parent table"],
+      "correctIndex": 1,
+      "explanation": "ON DELETE SET NULL keeps child rows and sets their foreign key column to NULL."
+    },
+    {
+      "id": "sql-m-014",
+      "text": "What is the main trade-off of adding many indexes to a write-heavy table?",
+      "options": ["SELECT queries become slower", "INSERT, UPDATE, and DELETE become slower because indexes must also be updated", "Primary keys stop working", "Disk usage decreases"],
+      "correctIndex": 1,
+      "explanation": "Indexes speed up reads but add overhead to writes and consume extra storage."
+    },
+    {
+      "id": "sql-m-015",
+      "text": "For a composite B-tree index on (last_name, first_name), which query benefits most from the index?",
+      "options": ["WHERE first_name = 'Ada'", "WHERE last_name = 'Lovelace' AND first_name = 'Ada'", "WHERE LOWER(last_name) = 'lovelace'", "WHERE first_name LIKE '%da'"],
+      "correctIndex": 1,
+      "explanation": "Composite B-tree indexes use the leftmost prefix (last_name, then first_name)."
+    },
+    {
+      "id": "sql-m-016",
+      "text": "What does the 'A' in ACID transactions stand for?",
+      "options": ["Availability", "Atomicity", "Authorization", "Aggregation"],
+      "correctIndex": 1,
+      "explanation": "Atomicity guarantees a transaction succeeds completely or rolls back completely."
+    },
+    {
+      "id": "sql-m-017",
+      "text": "What does a SAVEPOINT inside a SQL transaction allow?",
+      "options": ["Permanently committing half a transaction", "Rolling back part of a transaction to a named point without aborting the whole transaction", "Bypassing locks", "Creating a backup file"],
+      "correctIndex": 1,
+      "explanation": "ROLLBACK TO SAVEPOINT undoes work back to that marker within the open transaction."
+    },
+    {
+      "id": "sql-m-018",
+      "text": "What does OFFSET 20 LIMIT 10 (PostgreSQL/MySQL) return?",
+      "options": ["Rows 1 to 20", "10 rows starting after skipping the first 20 rows", "20 rows skipping 10", "Only row 20"],
+      "correctIndex": 1,
+      "explanation": "OFFSET 20 skips the first 20 rows, and LIMIT 10 returns the next 10."
+    },
+    {
+      "id": "sql-m-019",
+      "text": "In standard SQL, what happens when you compare col = NULL in a WHERE clause?",
+      "options": ["Matches NULL rows", "Evaluates to UNKNOWN, so no rows match", "Raises a syntax error", "Matches empty strings"],
+      "correctIndex": 1,
+      "explanation": "Any comparison with NULL using = produces UNKNOWN rather than TRUE."
+    },
+    {
+      "id": "sql-m-020",
+      "text": "What does SELECT 10 + NULL evaluate to in standard SQL?",
+      "options": ["10", "0", "NULL", "Error"],
+      "correctIndex": 2,
+      "explanation": "Arithmetic operations involving NULL propagate NULL."
+    },
+    {
+      "id": "sql-m-021",
+      "text": "What does AVG(score) return if scores are [80, NULL, 100]?",
+      "options": ["60", "90", "NULL", "180"],
+      "correctIndex": 1,
+      "explanation": "Aggregate functions like AVG ignore NULLs, so (80 + 100) / 2 = 90."
+    },
+    {
+      "id": "sql-m-022",
+      "text": "What does COALESCE(NULL, NULL, 'N/A', 'Other') return?",
+      "options": ["NULL", "'N/A'", "'Other'", "False"],
+      "correctIndex": 1,
+      "explanation": "COALESCE returns the first non-NULL expression in the argument list."
+    },
+    {
+      "id": "sql-m-023",
+      "text": "What does NULLIF(a, b) return when a equals b?",
+      "options": ["a", "b", "NULL", "0"],
+      "correctIndex": 2,
+      "explanation": "NULLIF(a, b) returns NULL if a = b, otherwise it returns a."
+    },
+    {
+      "id": "sql-m-024",
+      "text": "Why is NULLIF(divisor, 0) commonly used in SQL division: total / NULLIF(count, 0)?",
+      "options": ["To round to nearest integer", "To turn 0 into NULL and avoid division-by-zero errors", "To convert NULL to 1", "To speed up division"],
+      "correctIndex": 1,
+      "explanation": "Dividing by NULL yields NULL instead of throwing a division-by-zero error."
+    },
+    {
+      "id": "sql-m-025",
+      "text": "What does a CTE (WITH cte AS (...)) improve in SQL queries?",
+      "options": ["Bypassing permissions", "Readability and reuse of named temporary result sets within one statement", "Permanent disk storage", "Replacing indexes"],
+      "correctIndex": 1,
+      "explanation": "A Common Table Expression defines a temporary named result set scoped to a single query."
+    },
+    {
+      "id": "sql-m-026",
+      "text": "What is the difference between CHAR(10) and VARCHAR(10)?",
+      "options": ["CHAR(10) is variable-length; VARCHAR(10) is fixed", "CHAR(10) is fixed-length (padded); VARCHAR(10) stores variable lengths up to 10", "VARCHAR(10) only stores digits", "There is no difference"],
+      "correctIndex": 1,
+      "explanation": "CHAR(n) pads shorter strings to fixed length n, whereas VARCHAR(n) stores only the actual characters."
+    },
+    {
+      "id": "sql-m-027",
+      "text": "In PostgreSQL, which data type creates an auto-incrementing integer column?",
+      "options": ["AUTO_INCREMENT", "SERIAL (or GENERATED AS IDENTITY)", "IDENTITY_INT", "COUNTER"],
+      "correctIndex": 1,
+      "explanation": "PostgreSQL uses SERIAL or standard GENERATED ALWAYS AS IDENTITY, whereas MySQL uses AUTO_INCREMENT."
+    },
+    {
+      "id": "sql-m-028",
+      "text": "What does UNION require of the two SELECT statements it combines?",
+      "options": ["Identical table names", "The same number of columns with compatible data types", "At least one JOIN", "Identical WHERE clauses"],
+      "correctIndex": 1,
+      "explanation": "UNION requires matching column counts and compatible column types in order."
+    },
+    {
+      "id": "sql-m-029",
+      "text": "What does INTERSECT return when applied between two SELECT queries?",
+      "options": ["Rows in the first query only", "Rows that appear in both query results", "All rows from both queries", "Only NULL rows"],
+      "correctIndex": 1,
+      "explanation": "INTERSECT returns distinct rows present in both SELECT result sets."
+    },
+    {
+      "id": "sql-m-030",
+      "text": "What does EXCEPT (in PostgreSQL) return between query A and query B?",
+      "options": ["Rows in both A and B", "Rows in A that are not in B", "Rows in B that are not in A", "Cartesian product"],
+      "correctIndex": 1,
+      "explanation": "EXCEPT returns distinct rows from the first query that do not appear in the second."
+    },
+    {
+      "id": "sql-m-031",
+      "text": "When using GROUP BY department_id, what rule applies to non-aggregated columns in SELECT?",
+      "options": ["Any column can be selected freely", "Non-aggregated columns in SELECT must appear in GROUP BY (or be functionally dependent)", "Only numeric columns may appear", "ORDER BY is forbidden"],
+      "correctIndex": 1,
+      "explanation": "Standard SQL requires every non-aggregated SELECT column to be in the GROUP BY clause."
+    },
+    {
+      "id": "sql-m-032",
+      "text": "Can you reference a column alias defined in SELECT inside the WHERE clause of the same query?",
+      "options": ["Yes, always", "No, because WHERE is evaluated before SELECT", "Only in MySQL", "Only with GROUP BY"],
+      "correctIndex": 1,
+      "explanation": "WHERE runs before SELECT, so SELECT aliases are not yet in scope in WHERE (unlike ORDER BY)."
+    },
+    {
+      "id": "sql-m-033",
+      "text": "What does EXPLAIN (or EXPLAIN ANALYZE in PostgreSQL) show?",
+      "options": ["Table schema definitions", "The query execution plan chosen by the optimizer", "Database user passwords", "Transaction logs"],
+      "correctIndex": 1,
+      "explanation": "EXPLAIN displays how the database plans to scan tables, use indexes, and join rows."
+    },
+    {
+      "id": "sql-m-034",
+      "text": "What does SELECT * FROM orders WHERE created_at >= '2026-01-01' AND created_at < '2026-02-01' avoid compared to YEAR(created_at) = 2026?",
+      "options": ["Syntax errors", "Wrapping the indexed column in a function, which can prevent index usage", "NULL values", "Sorting"],
+      "correctIndex": 1,
+      "explanation": "Range predicates on the raw column remain sargable so B-tree indexes can be used."
+    },
+    {
+      "id": "sql-m-035",
+      "text": "What is a composite primary key?",
+      "options": ["Two separate primary keys on one table", "A single PRIMARY KEY constraint spanning two or more columns", "A primary key that allows NULL", "A foreign key with an index"],
+      "correctIndex": 1,
+      "explanation": "A composite primary key combines multiple columns to uniquely identify each row."
+    },
+    {
+      "id": "sql-m-036",
+      "text": "What does FULL OUTER JOIN return?",
+      "options": ["Only matching rows", "All rows from both tables, with NULLs where no match exists on either side", "Only unmatched rows", "Cartesian product"],
+      "correctIndex": 1,
+      "explanation": "FULL OUTER JOIN preserves unmatched rows from both the left and right tables."
+    },
+    {
+      "id": "sql-m-037",
+      "text": "What is the difference between DELETE FROM items and TRUNCATE TABLE items regarding transactions and triggers?",
+      "options": ["No difference", "DELETE removes rows one-by-one and fires row triggers; TRUNCATE deallocates/empties the table without per-row triggers", "TRUNCATE uses a WHERE clause", "DELETE drops the table"],
+      "correctIndex": 1,
+      "explanation": "DELETE supports WHERE and fires row-level DELETE triggers, whereas TRUNCATE empties the whole table directly."
+    },
+    {
+      "id": "sql-m-038",
+      "text": "In SQL, what does UPPER(name) = 'ALICE' do?",
+      "options": ["Mutates the stored name", "Performs a case-insensitive comparison by uppercasing name", "Sorts names", "Counts characters"],
+      "correctIndex": 1,
+      "explanation": "UPPER() converts the expression to uppercase in the query result/predicate without modifying stored data."
+    },
+    {
+      "id": "sql-m-039",
+      "text": "What does a UNIQUE index allow regarding NULLs in PostgreSQL and MySQL?",
+      "options": ["Only one NULL row is allowed", "Multiple NULL rows are allowed (unless NULLS NOT DISTINCT is specified)", "NULLs are converted to empty strings", "NULLs cause a syntax error"],
+      "correctIndex": 1,
+      "explanation": "Because NULL != NULL in SQL, standard UNIQUE constraints allow multiple NULLs by default."
+    },
+    {
+      "id": "sql-m-040",
+      "text": "What does CASE WHEN score >= 60 THEN 'Pass' ELSE 'Fail' END return if score is NULL?",
+      "options": ["'Pass'", "'Fail'", "NULL", "Error"],
+      "correctIndex": 1,
+      "explanation": "NULL >= 60 is UNKNOWN (not TRUE), so execution falls through to the ELSE branch ('Fail')."
+    },
+    {
+      "id": "sql-m-041",
+      "text": "What does ANY in x > ANY (SELECT y FROM t) mean?",
+      "options": ["x is greater than all values of y", "x is greater than at least one value of y", "x equals every y", "x is NULL"],
+      "correctIndex": 1,
+      "explanation": "x > ANY (...) is true if x is greater than at least one row returned by the subquery."
+    },
+    {
+      "id": "sql-m-042",
+      "text": "What does ALL in x > ALL (SELECT y FROM t) mean?",
+      "options": ["x is greater than at least one y", "x is greater than every value returned by the subquery", "x is less than y", "Subquery must return 1 row"],
+      "correctIndex": 1,
+      "explanation": "x > ALL (...) requires x to exceed every single value returned by the subquery."
+    },
+    {
+      "id": "sql-m-043",
+      "text": "What does a database trigger do?",
+      "options": ["Runs only when manually called", "Automatically executes a stored action in response to INSERT, UPDATE, or DELETE events", "Replaces all foreign keys", "Compresses table data"],
+      "correctIndex": 1,
+      "explanation": "Triggers fire automatically before or after specified DML events on a table."
+    },
+    {
+      "id": "sql-m-044",
+      "text": "Why are parameterized queries (prepared statements) essential for SQL in applications?",
+      "options": ["They make tables smaller", "They separate SQL code from user data to prevent SQL injection", "They disable transactions", "They remove the need for indexes"],
+      "correctIndex": 1,
+      "explanation": "Bind parameters ensure user input is treated strictly as data, preventing SQL injection."
+    },
+    {
+      "id": "sql-m-045",
+      "text": "What does a covering index enable the database to do?",
+      "options": ["Encrypt all columns", "Satisfy a query solely from the index without reading the main table heap", "Skip PRIMARY KEY checks", "Allow duplicate primary keys"],
+      "correctIndex": 1,
+      "explanation": "When all requested columns are in the index, an index-only scan avoids table lookups."
+    },
+    {
+      "id": "sql-m-046",
+      "text": "What does SELECT CONCAT(first_name, ' ', last_name) return in MySQL if last_name is NULL?",
+      "options": ["'Alice '", "NULL", "'Alice NULL'", "Error"],
+      "correctIndex": 1,
+      "explanation": "In MySQL, CONCAT() returns NULL if any argument is NULL."
+    },
+    {
+      "id": "sql-m-047",
+      "text": "What does PostgreSQL's ILIKE operator do compared to LIKE?",
+      "options": ["Matches integers only", "Performs case-insensitive pattern matching", "Uses regular expressions", "Matches exact strings only"],
+      "correctIndex": 1,
+      "explanation": "ILIKE is PostgreSQL's case-insensitive counterpart to LIKE."
+    },
+    {
+      "id": "sql-m-048",
+      "text": "What does INSERT INTO archive SELECT * FROM logs WHERE year = 2024; do?",
+      "options": ["Creates a new table", "Inserts all matching rows from logs into existing table archive", "Deletes rows from logs", "Updates existing rows in archive"],
+      "correctIndex": 1,
+      "explanation": "INSERT INTO ... SELECT copies rows returned by a query into an existing target table."
+    },
+    {
+      "id": "sql-m-049",
+      "text": "What does Second Normal Form (2NF) require beyond 1NF?",
+      "options": ["No NULL values", "Every non-key attribute must depend on the entire primary key (no partial dependencies)", "No foreign keys", "Only one column per table"],
+      "correctIndex": 1,
+      "explanation": "2NF eliminates partial dependencies on a subset of a composite primary key."
+    },
+    {
+      "id": "sql-m-050",
+      "text": "What does ORDER BY score DESC, name ASC do when two rows have the same score?",
+      "options": ["Drops duplicates", "Breaks ties by sorting those rows alphabetically by name ascending", "Orders ties randomly", "Raises an error"],
+      "correctIndex": 1,
+      "explanation": "Secondary sort columns in ORDER BY break ties when earlier columns are equal."
+    }
+  ]
+}

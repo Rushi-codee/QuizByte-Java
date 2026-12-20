@@ -1,0 +1,354 @@
+{
+  "questions": [
+    {
+      "id": "go-m-001",
+      "text": "How does an array [3]int differ from a slice []int in Go 1.21+?",
+      "options": ["Arrays are reference types; slices are value types", "An array has fixed length and is copied by value; a slice is a 3-word header pointing to a backing array", "Slices cannot grow", "Arrays use make()"],
+      "correctIndex": 1,
+      "explanation": "Slices are lightweight descriptors (pointer, len, cap) over an underlying array, whereas [3]int is a fixed-size value."
+    },
+    {
+      "id": "go-m-002",
+      "text": "What does v, ok := m[\"key\"] return in Go when \"key\" is NOT in map m (map[string]int)?",
+      "options": ["Panics", "v = 0, ok = false", "v = nil, ok = false", "v = -1, ok = false"],
+      "correctIndex": 1,
+      "explanation": "Reading a missing key from a map returns the value type's zero value (0) and ok = false."
+    },
+    {
+      "id": "go-m-003",
+      "text": "What happens if you write to a nil map in Go: var m map[string]int; m[\"a\"] = 1?",
+      "options": ["Auto-initializes m", "Panics at runtime (assignment to entry in nil map)", "No-op", "Compile error"],
+      "correctIndex": 1,
+      "explanation": "Reading from a nil map is safe, but writing to a nil map panics unless initialized with make or a literal."
+    },
+    {
+      "id": "go-m-004",
+      "text": "Can you safely append to a nil slice in Go: var s []int; s = append(s, 1)?",
+      "options": ["No, it panics", "Yes, append allocates a new backing array and returns [1]", "Compile error", "Returns nil"],
+      "correctIndex": 1,
+      "explanation": "A nil slice has len 0 and cap 0 and works seamlessly with len, cap, range, and append."
+    },
+    {
+      "id": "go-m-005",
+      "text": "In what order do multiple deferred calls execute when a Go function returns?",
+      "options": ["FIFO (first deferred, first run)", "LIFO (last deferred, first run)", "Random order", "Parallel goroutines"],
+      "correctIndex": 1,
+      "explanation": "Deferred calls are pushed onto a stack and execute in Last-In, First-Out order."
+    },
+    {
+      "id": "go-m-006",
+      "text": "When are arguments to a deferred function call evaluated in Go?",
+      "options": ["When the surrounding function returns", "Immediately when the defer statement is executed", "After panic recovery", "At compile time"],
+      "correctIndex": 1,
+      "explanation": "defer evaluates the function value and its arguments at the moment the defer statement runs."
+    },
+    {
+      "id": "go-m-007",
+      "text": "How does a type satisfy an interface in Go 1.21+?",
+      "options": ["With an implements keyword", "Implicitly, by implementing all methods in the interface", "By embedding the interface", "Via go.mod registration"],
+      "correctIndex": 1,
+      "explanation": "Go interfaces are satisfied implicitly (duck typing at compile time) without explicit declarations."
+    },
+    {
+      "id": "go-m-008",
+      "text": "When should a method use a pointer receiver func (u *User) SetName(...) instead of a value receiver?",
+      "options": ["Never", "When the method needs to mutate the receiver or avoid copying a large struct", "Only for primitive types", "Only for exported methods"],
+      "correctIndex": 1,
+      "explanation": "Value receivers operate on a copy of the struct, whereas pointer receivers can mutate the original."
+    },
+    {
+      "id": "go-m-009",
+      "text": "What does fmt.Errorf(\"read config: %w\", err) allow callers to do in Go 1.21+?",
+      "options": ["Ignore errors", "Inspect wrapped errors using errors.Is and errors.As", "Convert errors to strings only", "Auto-retry"],
+      "correctIndex": 1,
+      "explanation": "The %w verb wraps the underlying error so errors.Is and errors.As can unwrap and match it."
+    },
+    {
+      "id": "go-m-010",
+      "text": "What is the difference between errors.Is(err, target) and err == target in Go?",
+      "options": ["No difference", "errors.Is unwraps wrapped error chains; == only compares the top-level error", "errors.Is only compares strings", "== unwraps %w errors"],
+      "correctIndex": 1,
+      "explanation": "errors.Is traverses the Unwrap() chain to check if any wrapped error matches target."
+    },
+    {
+      "id": "go-m-011",
+      "text": "What is the difference between an unbuffered channel make(chan int) and a buffered channel make(chan int, 2)?",
+      "options": ["Unbuffered channels never block", "Unbuffered sends block until a receiver is ready; buffered sends block only when the buffer is full", "Buffered channels cannot be closed", "Unbuffered channels drop values"],
+      "correctIndex": 1,
+      "explanation": "Unbuffered channels synchronize sender and receiver directly, while buffered channels queue up to capacity."
+    },
+    {
+      "id": "go-m-012",
+      "text": "What happens when you receive from a closed channel that has no remaining buffered values?",
+      "options": ["Blocks forever", "Panics", "Immediately returns the zero value and ok = false", "Returns an error"],
+      "correctIndex": 2,
+      "explanation": "Receiving from an empty closed channel never blocks and yields (zeroValue, false)."
+    },
+    {
+      "id": "go-m-013",
+      "text": "What happens when you send a value to an already closed channel in Go?",
+      "options": ["Returns false", "Blocks forever", "Panics at runtime", "Reopens the channel"],
+      "correctIndex": 2,
+      "explanation": "Sending on a closed channel always panics in Go."
+    },
+    {
+      "id": "go-m-014",
+      "text": "What does for v := range ch do on a channel ch?",
+      "options": ["Reads one value and stops", "Receives values until ch is closed", "Panics when ch is closed", "Copies ch"],
+      "correctIndex": 1,
+      "explanation": "for range on a channel loops until the channel is closed and drained."
+    },
+    {
+      "id": "go-m-015",
+      "text": "What does a select statement with a default case do if no channel is ready?",
+      "options": ["Blocks until one is ready", "Executes the default case immediately without blocking", "Panics", "Closes all channels"],
+      "correctIndex": 1,
+      "explanation": "Adding a default branch makes select non-blocking."
+    },
+    {
+      "id": "go-m-016",
+      "text": "What does the any type in Go 1.21+ represent?",
+      "options": ["A generic constraint for numbers", "An alias for interface{} (the empty interface)", "A void return type", "A pointer to anything"],
+      "correctIndex": 1,
+      "explanation": "Go 1.18+ defines type any = interface{}."
+    },
+    {
+      "id": "go-m-017",
+      "text": "What does v, ok := x.(string) perform in Go?",
+      "options": ["String formatting", "A safe type assertion checking if interface x holds a string", "Type conversion from int", "Reflection"],
+      "correctIndex": 1,
+      "explanation": "The comma-ok type assertion avoids panicking if x does not hold a string."
+    },
+    {
+      "id": "go-m-018",
+      "text": "What does the built-in clear(m) function added in Go 1.21 do on a map m?",
+      "options": ["Sets m to nil", "Deletes all entries from m, leaving an empty non-nil map", "Frees OS memory immediately", "Only clears zero values"],
+      "correctIndex": 1,
+      "explanation": "clear(m) removes all keys from a map while keeping m initialized."
+    },
+    {
+      "id": "go-m-019",
+      "text": "What does clear(s) added in Go 1.21 do on a slice s?",
+      "options": ["Sets len(s) to 0", "Zeroes all elements of s up to len(s), keeping len(s) unchanged", "Sets s to nil", "Shrinks cap(s) to 0"],
+      "correctIndex": 1,
+      "explanation": "clear(s) sets each element in s[0:len(s)] to its zero value without changing len(s)."
+    },
+    {
+      "id": "go-m-020",
+      "text": "What does len(\"café\") return in Go?",
+      "options": ["4", "5", "6", "3"],
+      "correctIndex": 1,
+      "explanation": "Go strings are UTF-8 byte slices, and 'é' takes 2 bytes, so len(\"café\") is 5."
+    },
+    {
+      "id": "go-m-021",
+      "text": "What does for i, r := range \"café\" iterate over?",
+      "options": ["Individual bytes", "UTF-8 decoded runes (code points) with their starting byte index", "Words", "Lines"],
+      "correctIndex": 1,
+      "explanation": "Ranging over a Go string decodes one UTF-8 rune per iteration."
+    },
+    {
+      "id": "go-m-022",
+      "text": "How does Go handle map iteration order in for k, v := range m?",
+      "options": ["Sorted by key", "Insertion order", "Intentionally randomized across runs", "Reverse insertion order"],
+      "correctIndex": 2,
+      "explanation": "Go randomizes map iteration starting order so code cannot rely on map ordering."
+    },
+    {
+      "id": "go-m-023",
+      "text": "What does context.WithTimeout(parent, 5*time.Second) provide?",
+      "options": ["A mutex", "A Context that automatically cancels after 5 seconds and a cancel func to release resources early", "A goroutine pool", "A sleep timer"],
+      "correctIndex": 1,
+      "explanation": "context.WithTimeout returns a derived context and a CancelFunc that should always be deferred."
+    },
+    {
+      "id": "go-m-024",
+      "text": "What does embedding struct Engine inside struct Car (without a field name) give Car?",
+      "options": ["Class inheritance", "Promoted fields and methods of Engine directly on Car", "Automatic JSON ignoring", "Private access to unexported Engine fields in other packages"],
+      "correctIndex": 1,
+      "explanation": "Struct embedding promotes the embedded struct's fields and methods to the outer struct."
+    },
+    {
+      "id": "go-m-025",
+      "text": "In Go 1.21+, what does `json:\"user_name,omitempty\"` struct tag do during json.Marshal?",
+      "options": ["Renames field to UserName", "Serializes key as user_name and omits the field if it has its zero value", "Makes field required", "Encrypts the field"],
+      "correctIndex": 1,
+      "explanation": "The json struct tag sets the JSON key name, and omitempty skips zero-valued fields."
+    },
+    {
+      "id": "go-m-026",
+      "text": "Why must struct fields be exported (Uppercase) for encoding/json to marshal them?",
+      "options": ["JSON only allows uppercase keys", "The reflection-based json package can only access exported fields", "Unexported fields are always nil", "Go forbids tagging unexported fields"],
+      "correctIndex": 1,
+      "explanation": "encoding/json uses reflect, which only reads exported struct fields."
+    },
+    {
+      "id": "go-m-027",
+      "text": "What does s[1:3:3] (full slice expression) control on slice s?",
+      "options": ["Step size", "Both the new slice's length (3-1=2) and capacity (3-1=2)", "Sort order", "Element type"],
+      "correctIndex": 1,
+      "explanation": "The third index in s[low:high:max] caps the resulting slice's capacity at max - low."
+    },
+    {
+      "id": "go-m-028",
+      "text": "What does sync.Once.Do(fn) guarantee even under concurrent goroutines?",
+      "options": ["fn runs once per goroutine", "fn executes exactly once across the lifetime of that sync.Once, with callers waiting until it completes", "fn runs asynchronously", "fn panics on second call"],
+      "correctIndex": 1,
+      "explanation": "sync.Once ensures thread-safe one-time initialization."
+    },
+    {
+      "id": "go-m-029",
+      "text": "What does go test -race enable in Go?",
+      "options": ["Benchmarking", "The runtime data race detector", "Code coverage", "Static linting"],
+      "correctIndex": 1,
+      "explanation": "The -race flag instruments memory accesses to detect concurrent unsynchronized data races."
+    },
+    {
+      "id": "go-m-030",
+      "text": "What does func Max[T cmp.Ordered](a, b T) T use in Go 1.21+?",
+      "options": ["Reflection", "Type parameters (generics) constrained to cmp.Ordered", "Interface{}", "Code generation macros"],
+      "correctIndex": 1,
+      "explanation": "Go 1.21's cmp.Ordered constraint covers all types supporting <, <=, >, >=."
+    },
+    {
+      "id": "go-m-031",
+      "text": "What does slices.Contains(s, val) in Go 1.21+ require of element type E?",
+      "options": ["any", "comparable", "cmp.Ordered", "fmt.Stringer"],
+      "correctIndex": 1,
+      "explanation": "slices.Contains uses ==, so the type parameter must satisfy comparable."
+    },
+    {
+      "id": "go-m-032",
+      "text": "What does init() function inside a Go package do?",
+      "options": ["Must be called from main()", "Runs automatically once when the package is initialized before main()", "Runs for every goroutine", "Replaces constructors"],
+      "correctIndex": 1,
+      "explanation": "Package init() functions run automatically after package-level variable initialization."
+    },
+    {
+      "id": "go-m-033",
+      "text": "What is the difference between new(T) and make(T) in Go?",
+      "options": ["No difference", "new(T) allocates zeroed memory and returns *T; make(T) initializes slice/map/chan and returns T", "make(T) returns *T", "new(T) only works for slices"],
+      "correctIndex": 1,
+      "explanation": "new(T) returns a pointer *T to zeroed storage, whereas make initializes internal headers for slices, maps, and channels."
+    },
+    {
+      "id": "go-m-034",
+      "text": "What does var ch chan<- int declare?",
+      "options": ["Receive-only channel", "Send-only channel", "Bidirectional channel", "Buffered channel"],
+      "correctIndex": 1,
+      "explanation": "chan<- int is a send-only channel direction type."
+    },
+    {
+      "id": "go-m-035",
+      "text": "What does var ch <-chan int declare?",
+      "options": ["Send-only channel", "Receive-only channel", "Closed channel", "Nil channel"],
+      "correctIndex": 1,
+      "explanation": "<-chan int is a receive-only channel direction type."
+    },
+    {
+      "id": "go-m-036",
+      "text": "What happens if a map is accessed concurrently by one writing goroutine and one reading goroutine without synchronization?",
+      "options": ["Go locks the map automatically", "Fatal runtime error (concurrent map read and map write)", "Reads stale values safely", "Compile error"],
+      "correctIndex": 1,
+      "explanation": "Built-in Go maps are not safe for concurrent writes and trigger a fatal runtime crash."
+    },
+    {
+      "id": "go-m-037",
+      "text": "What does strings.Builder avoid when concatenating many strings in Go?",
+      "options": ["UTF-8 encoding", "Repeatedly allocating and copying new immutable strings on each +", "Slice bounds checks", "Garbage collection completely"],
+      "correctIndex": 1,
+      "explanation": "strings.Builder writes into an internal byte slice buffer, avoiding quadratic copying."
+    },
+    {
+      "id": "go-m-038",
+      "text": "What does fmt.Sprintf(\"%v\", err) vs fmt.Sprintf(\"%+v\", x) show for structs?",
+      "options": ["Nothing different", "%+v includes struct field names along with values", "%+v prints memory addresses", "%v skips unexported fields"],
+      "correctIndex": 1,
+      "explanation": "%+v adds field names when formatting struct values."
+    },
+    {
+      "id": "go-m-039",
+      "text": "Can a Go function have named return parameters like func split(sum int) (x, y int)?",
+      "options": ["No", "Yes, they act as local variables initialized to zero values and work with naked return", "Only for errors", "Only in interfaces"],
+      "correctIndex": 1,
+      "explanation": "Named result parameters are declared as local variables at function entry."
+    },
+    {
+      "id": "go-m-040",
+      "text": "What does slog.Info(...) introduced in Go 1.21's log/slog package provide?",
+      "options": ["Binary serialization", "Structured, leveled logging in the standard library", "HTTP routing", "SQL queries"],
+      "correctIndex": 1,
+      "explanation": "Go 1.21 added log/slog for structured logging with key-value attributes."
+    },
+    {
+      "id": "go-m-041",
+      "text": "What happens when you take a pointer to a local variable and return it from a Go function?",
+      "options": ["Undefined behavior (dangling pointer)", "Safe: Go's escape analysis allocates the variable on the heap", "Compile error", "Panics at return"],
+      "correctIndex": 1,
+      "explanation": "Go's compiler automatically moves escaping local variables to the heap."
+    },
+    {
+      "id": "go-m-042",
+      "text": "What does errors.As(err, &target) do in Go?",
+      "options": ["Converts error to string", "Finds the first error in err's unwrap chain assignable to target's type and sets target", "Creates a new error", "Checks string equality"],
+      "correctIndex": 1,
+      "explanation": "errors.As extracts a typed error from a wrapped error chain."
+    },
+    {
+      "id": "go-m-043",
+      "text": "What does sync.RWMutex allow compared to sync.Mutex?",
+      "options": ["Lock-free writes", "Multiple concurrent readers OR one exclusive writer", "Recursive locking by the same goroutine", "Cross-process locking"],
+      "correctIndex": 1,
+      "explanation": "RWMutex allows any number of simultaneous RLock() readers while excluding writers."
+    },
+    {
+      "id": "go-m-044",
+      "text": "What happens if a goroutine calls Lock() twice on the same sync.Mutex without Unlock() in between?",
+      "options": ["Succeeds reentrantly", "Deadlocks the goroutine", "Panics immediately", "Unlocks automatically"],
+      "correctIndex": 1,
+      "explanation": "Go's sync.Mutex is not reentrant, so locking twice on the same goroutine deadlocks."
+    },
+    {
+      "id": "go-m-045",
+      "text": "What does io.ReadAll(r) do?",
+      "options": ["Reads one byte", "Reads from r until EOF and returns all bytes as []byte", "Closes r automatically", "Reads only 4KB"],
+      "correctIndex": 1,
+      "explanation": "io.ReadAll reads until EOF (or error) and returns the accumulated byte slice."
+    },
+    {
+      "id": "go-m-046",
+      "text": "What does type MyInt int create compared to type MyInt = int?",
+      "options": ["Both are identical aliases", "type MyInt int creates a distinct defined type; type MyInt = int creates a type alias", "type MyInt = int is invalid", "type MyInt int is a pointer"],
+      "correctIndex": 1,
+      "explanation": "A defined type cannot be assigned to int without an explicit conversion, unlike a type alias."
+    },
+    {
+      "id": "go-m-047",
+      "text": "Which Go statement switches on the dynamic type stored in an interface?",
+      "options": ["switch typeof(x)", "switch v := x.(type)", "match x.(type)", "select x.(type)"],
+      "correctIndex": 1,
+      "explanation": "A type switch uses switch v := x.(type) to branch on the concrete type in an interface."
+    },
+    {
+      "id": "go-m-048",
+      "text": "What does time.After(d) return in Go?",
+      "options": ["A bool", "A receive-only channel <-chan time.Time that sends the current time after duration d", "A goroutine ID", "An error"],
+      "correctIndex": 1,
+      "explanation": "time.After(d) is commonly used in select statements for timeouts."
+    },
+    {
+      "id": "go-m-049",
+      "text": "What does Go's errors.Join(err1, err2) (added in Go 1.20) do?",
+      "options": ["Concatenates strings only", "Combines multiple non-nil errors into one error supporting errors.Is/As on all of them", "Returns err1 only", "Panics if err2 is nil"],
+      "correctIndex": 1,
+      "explanation": "errors.Join wraps multiple errors in a single error implementing Unwrap() []error."
+    },
+    {
+      "id": "go-m-050",
+      "text": "What does `go.work` enable in modern Go (1.18+)?",
+      "options": ["GUI rendering", "Multi-module workspaces for developing multiple local Go modules together", "CGO linking", "Static binary compression"],
+      "correctIndex": 1,
+      "explanation": "go.work lets you work across multiple local Go modules without editing go.mod replace directives."
+    }
+  ]
+}

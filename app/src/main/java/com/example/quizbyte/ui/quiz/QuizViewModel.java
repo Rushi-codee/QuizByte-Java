@@ -43,6 +43,7 @@ public class QuizViewModel extends AndroidViewModel {
     private final MutableLiveData<Integer> unansweredCount = new MutableLiveData<>(0);
     private final MutableLiveData<Integer> remainingSeconds = new MutableLiveData<>(0);
     private final MutableLiveData<Integer> totalTimerSeconds = new MutableLiveData<>(0);
+    private final MutableLiveData<Boolean> timerWarning = new MutableLiveData<>(false);
     private final MutableLiveData<Boolean> timedOut = new MutableLiveData<>(false);
     private final MutableLiveData<Boolean> quizFinished = new MutableLiveData<>(false);
 
@@ -103,6 +104,10 @@ public class QuizViewModel extends AndroidViewModel {
         return totalTimerSeconds;
     }
 
+    public LiveData<Boolean> getTimerWarning() {
+        return timerWarning;
+    }
+
     public LiveData<Boolean> getTimedOut() {
         return timedOut;
     }
@@ -138,6 +143,7 @@ public class QuizViewModel extends AndroidViewModel {
         quizFinished.setValue(false);
         totalTimerSeconds.setValue(activeDifficulty.getTimerSeconds());
         remainingSeconds.setValue(activeDifficulty.getTimerSeconds());
+        timerWarning.setValue(false);
 
         questionRepository.getQuestions(subjectId, activeDifficulty, DEFAULT_QUESTION_COUNT,
                 new QuestionSource.Callback() {
@@ -215,6 +221,7 @@ public class QuizViewModel extends AndroidViewModel {
         timerState.resume();
         if (timerState.isRunning()) {
             remainingSeconds.setValue(timerState.getRemainingSeconds());
+            timerWarning.setValue(timerState.isWarning(activeDifficulty.getWarningThresholdSeconds()));
             tickScheduler.cancel(tickRunnable);
             tickScheduler.schedule(tickRunnable, TICK_INTERVAL_MS);
         }
@@ -228,12 +235,14 @@ public class QuizViewModel extends AndroidViewModel {
         if (timerState.checkExpired()) {
             tickScheduler.cancel(tickRunnable);
             remainingSeconds.setValue(0);
+            timerWarning.setValue(true);
             selectedOptionIndex.setValue(TIMED_OUT);
             timedOut.setValue(true);
             int prevUnanswered = unansweredCount.getValue() != null ? unansweredCount.getValue() : 0;
             unansweredCount.setValue(prevUnanswered + 1);
         } else {
             remainingSeconds.setValue(timerState.getRemainingSeconds());
+            timerWarning.setValue(timerState.isWarning(activeDifficulty.getWarningThresholdSeconds()));
             tickScheduler.schedule(tickRunnable, TICK_INTERVAL_MS);
         }
     }
@@ -243,6 +252,7 @@ public class QuizViewModel extends AndroidViewModel {
         totalTimerSeconds.setValue(seconds);
         remainingSeconds.setValue(seconds);
         timerState.start(seconds);
+        timerWarning.setValue(timerState.isWarning(activeDifficulty.getWarningThresholdSeconds()));
         tickScheduler.cancel(tickRunnable);
         tickScheduler.schedule(tickRunnable, TICK_INTERVAL_MS);
     }

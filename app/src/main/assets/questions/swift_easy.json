@@ -1,0 +1,354 @@
+{
+  "questions": [
+    {
+      "id": "swift-e-001",
+      "text": "Which keyword declares an immutable constant in Swift 5.9+?",
+      "options": ["var", "let", "const", "val"],
+      "correctIndex": 1,
+      "explanation": "let declares a constant whose value cannot be reassigned."
+    },
+    {
+      "id": "swift-e-002",
+      "text": "Which keyword declares a mutable variable in Swift 5.9+?",
+      "options": ["let", "mut", "var", "val"],
+      "correctIndex": 2,
+      "explanation": "var declares a variable whose value can change."
+    },
+    {
+      "id": "swift-e-003",
+      "text": "Which keyword defines a function in Swift?",
+      "options": ["fn", "def", "func", "function"],
+      "correctIndex": 2,
+      "explanation": "Swift functions are declared with func."
+    },
+    {
+      "id": "swift-e-004",
+      "text": "Which function prints values to standard output in Swift?",
+      "options": ["echo()", "println()", "print()", "console.log()"],
+      "correctIndex": 2,
+      "explanation": "Swift uses print() to output text followed by a newline."
+    },
+    {
+      "id": "swift-e-005",
+      "text": "Which syntax performs string interpolation inside a Swift string literal?",
+      "options": ["${name}", "\\(name)", "#{name}", "%(name)"],
+      "correctIndex": 1,
+      "explanation": "Swift embeds expressions inside strings using \\(expression)."
+    },
+    {
+      "id": "swift-e-006",
+      "text": "What does appending ? to a type (e.g., Int?) declare in Swift?",
+      "options": ["A pointer", "An Optional that can hold an Int or nil", "A nullable array", "A generic type"],
+      "correctIndex": 1,
+      "explanation": "Int? is shorthand for Optional<Int>, holding either a value or nil."
+    },
+    {
+      "id": "swift-e-007",
+      "text": "Which value represents the absence of a value in a Swift Optional?",
+      "options": ["null", "None", "nil", "void"],
+      "correctIndex": 2,
+      "explanation": "Swift uses nil to represent an empty Optional."
+    },
+    {
+      "id": "swift-e-008",
+      "text": "Which operator provides a fallback value when an Optional is nil (e.g., name ?? \"Guest\")?",
+      "options": ["?:", "??", "||", "!!"],
+      "correctIndex": 1,
+      "explanation": "The nil-coalescing operator ?? unwraps the optional or returns the default value."
+    },
+    {
+      "id": "swift-e-009",
+      "text": "Which keyword defines a value-type structure in Swift 5.9+?",
+      "options": ["class", "struct", "record", "type"],
+      "correctIndex": 1,
+      "explanation": "struct defines a value type in Swift."
+    },
+    {
+      "id": "swift-e-010",
+      "text": "Which keyword defines a reference-type class in Swift?",
+      "options": ["struct", "class", "object", "ref"],
+      "correctIndex": 1,
+      "explanation": "class defines a reference type supporting inheritance."
+    },
+    {
+      "id": "swift-e-011",
+      "text": "Which keyword defines a blueprint of methods and properties that types can adopt in Swift?",
+      "options": ["interface", "trait", "protocol", "contract"],
+      "correctIndex": 2,
+      "explanation": "Swift protocols specify requirements that classes, structs, and enums can conform to."
+    },
+    {
+      "id": "swift-e-012",
+      "text": "Which keyword defines an enumeration in Swift?",
+      "options": ["enum", "choice", "variant", "union"],
+      "correctIndex": 0,
+      "explanation": "enum defines a type with a finite set of cases."
+    },
+    {
+      "id": "swift-e-013",
+      "text": "Which statement safely unwraps an optional and exits the current scope early if it is nil?",
+      "options": ["if let", "guard let", "switch let", "try let"],
+      "correctIndex": 1,
+      "explanation": "guard let requires an else branch that exits the enclosing scope on failure."
+    },
+    {
+      "id": "swift-e-014",
+      "text": "Which statement safely unwraps an optional inside a conditional branch?",
+      "options": ["if let", "while let", "for let", "when let"],
+      "correctIndex": 0,
+      "explanation": "if let binds the unwrapped value inside the if block."
+    },
+    {
+      "id": "swift-e-015",
+      "text": "Which property returns the number of elements in a Swift Array or Dictionary?",
+      "options": ["length", "size", "count", "len"],
+      "correctIndex": 2,
+      "explanation": "Swift collections expose the count property."
+    },
+    {
+      "id": "swift-e-016",
+      "text": "Which property checks whether a Swift Array or String has no elements?",
+      "options": ["isNull", "isEmpty", "empty", "isBlank"],
+      "correctIndex": 1,
+      "explanation": "isEmpty returns true when count == 0."
+    },
+    {
+      "id": "swift-e-017",
+      "text": "Which method adds a new element to the end of a mutable Swift Array?",
+      "options": ["push()", "add()", "append()", "insertEnd()"],
+      "correctIndex": 2,
+      "explanation": "Array.append(_:) adds an element to the end of the array."
+    },
+    {
+      "id": "swift-e-018",
+      "text": "Which syntax creates an empty Dictionary mapping String keys to Int values in Swift?",
+      "options": ["Map<String, Int>()", "[String: Int]()", "{String: Int}()", "Dict<String, Int>()"],
+      "correctIndex": 1,
+      "explanation": "[String: Int]() (or [:]) creates a Swift Dictionary."
+    },
+    {
+      "id": "swift-e-019",
+      "text": "Which range operator includes both the start and end values (e.g., 1 to 5 inclusive)?",
+      "options": ["1..<5", "1...5", "1..5", "1..=5"],
+      "correctIndex": 1,
+      "explanation": "The closed range operator ... includes both bounds, whereas ..< excludes the upper bound."
+    },
+    {
+      "id": "swift-e-020",
+      "text": "Which range operator excludes the upper bound (e.g., 0 to 4 for 0..<5)?",
+      "options": ["0...5", "0..<5", "0..5", "0->5"],
+      "correctIndex": 1,
+      "explanation": "..< creates a half-open range up to, but not including, the upper bound."
+    },
+    {
+      "id": "swift-e-021",
+      "text": "Which keyword skips the remaining body of the current loop iteration in Swift?",
+      "options": ["skip", "next", "continue", "pass"],
+      "correctIndex": 2,
+      "explanation": "continue jumps to the next iteration of the enclosing loop."
+    },
+    {
+      "id": "swift-e-022",
+      "text": "Which keyword exits a loop or switch statement early in Swift?",
+      "options": ["stop", "break", "exit", "return"],
+      "correctIndex": 1,
+      "explanation": "break exits the innermost loop or switch statement."
+    },
+    {
+      "id": "swift-e-023",
+      "text": "Do Swift switch cases fall through to the next case by default?",
+      "options": ["Yes, break is required", "No, Swift switch cases do not fall through implicitly", "Only for integers", "Only in Swift 5.9"],
+      "correctIndex": 1,
+      "explanation": "Swift switch cases finish automatically after the matching case unless fallthrough is explicit."
+    },
+    {
+      "id": "swift-e-024",
+      "text": "Which keyword marks a function that can throw an error in Swift?",
+      "options": ["throwable", "throws", "raises", "error"],
+      "correctIndex": 1,
+      "explanation": "Functions that propagate errors include throws before the return arrow ->."
+    },
+    {
+      "id": "swift-e-025",
+      "text": "Which keyword precedes a call to a throwing function inside a do-catch block?",
+      "options": ["await", "try", "catch", "check"],
+      "correctIndex": 1,
+      "explanation": "Calling a throwing function requires the try keyword."
+    },
+    {
+      "id": "swift-e-026",
+      "text": "Which keyword handles errors thrown inside a do { ... } block in Swift?",
+      "options": ["except", "catch", "rescue", "handle"],
+      "correctIndex": 1,
+      "explanation": "Swift uses do { try ... } catch { ... } for error handling."
+    },
+    {
+      "id": "swift-e-027",
+      "text": "Which keyword adds new methods or computed properties to an existing type in Swift?",
+      "options": ["impl", "category", "extension", "augment"],
+      "correctIndex": 2,
+      "explanation": "extension adds functionality to existing classes, structs, enums, or protocols."
+    },
+    {
+      "id": "swift-e-028",
+      "text": "Which keyword inside a Swift class or struct refers to the current instance?",
+      "options": ["this", "self", "me", "current"],
+      "correctIndex": 1,
+      "explanation": "Swift uses self to refer to the current instance."
+    },
+    {
+      "id": "swift-e-029",
+      "text": "What is the name of the initializer keyword in Swift classes and structs?",
+      "options": ["constructor", "init", "__init__", "new"],
+      "correctIndex": 1,
+      "explanation": "Swift initializers are declared with init(...)."
+    },
+    {
+      "id": "swift-e-030",
+      "text": "Which keyword schedules cleanup statements to run just before the current scope exits in Swift?",
+      "options": ["finally", "defer", "ensure", "after"],
+      "correctIndex": 1,
+      "explanation": "defer executes its block when control leaves the current scope."
+    },
+    {
+      "id": "swift-e-031",
+      "text": "Which boolean type name does Swift use?",
+      "options": ["bool", "Boolean", "Bool", "bit"],
+      "correctIndex": 2,
+      "explanation": "Swift's boolean type is capitalized: Bool (true / false)."
+    },
+    {
+      "id": "swift-e-032",
+      "text": "Which standard collection stores unordered unique values in Swift?",
+      "options": ["Array", "Set", "UniqueList", "Bag"],
+      "correctIndex": 1,
+      "explanation": "Set<Element> stores distinct hashable values."
+    },
+    {
+      "id": "swift-e-033",
+      "text": "Which access level is the default in Swift when no access modifier is written?",
+      "options": ["public", "private", "internal", "fileprivate"],
+      "correctIndex": 2,
+      "explanation": "Swift entities default to internal access (visible within the same module)."
+    },
+    {
+      "id": "swift-e-034",
+      "text": "Which keyword prevents a class or method from being subclassed or overridden in Swift?",
+      "options": ["sealed", "final", "closed", "static"],
+      "correctIndex": 1,
+      "explanation": "final prevents subclassing a class or overriding a method/property."
+    },
+    {
+      "id": "swift-e-035",
+      "text": "Which symbol separates a parameter's external argument label from its internal parameter name?",
+      "options": ["->", "Space (e.g., func greet(to name: String))", ":", "="],
+      "correctIndex": 1,
+      "explanation": "Swift writes `argumentLabel parameterName: Type` separated by a space."
+    },
+    {
+      "id": "swift-e-036",
+      "text": "Which symbol omits an external argument label so callers pass the argument unlabeled?",
+      "options": ["*", "_", "~", "?"],
+      "correctIndex": 1,
+      "explanation": "Writing _ as the argument label omits the label at call sites."
+    },
+    {
+      "id": "swift-e-037",
+      "text": "Which arrow indicates a function's return type in Swift?",
+      "options": ["=>", "->", ":", "::"],
+      "correctIndex": 1,
+      "explanation": "Swift uses -> before the return type, e.g. func add(a: Int, b: Int) -> Int."
+    },
+    {
+      "id": "swift-e-038",
+      "text": "Which symbol begins a single-line comment in Swift?",
+      "options": ["#", "//", "--", "/*"],
+      "correctIndex": 1,
+      "explanation": "// starts a single-line comment in Swift."
+    },
+    {
+      "id": "swift-e-039",
+      "text": "What is the file extension for Swift source files?",
+      "options": [".sw", ".swift", ".sft", ".swft"],
+      "correctIndex": 1,
+      "explanation": "Swift source files use the .swift extension."
+    },
+    {
+      "id": "swift-e-040",
+      "text": "Which type represents an empty tuple (no meaningful return value) in Swift?",
+      "options": ["None", "Void (alias for ())", "Null", "Unit"],
+      "correctIndex": 1,
+      "explanation": "Void in Swift is a typealias for the empty tuple ()."
+    },
+    {
+      "id": "swift-e-041",
+      "text": "Which keyword in a Swift closure separates parameters and return type from the body?",
+      "options": ["=>", "in", "->", "do"],
+      "correctIndex": 1,
+      "explanation": "Swift closures use `{ (params) -> ReturnType in body }`."
+    },
+    {
+      "id": "swift-e-042",
+      "text": "Which keyword allows a struct method to modify properties of self?",
+      "options": ["mut", "mutating", "var", "inout"],
+      "correctIndex": 1,
+      "explanation": "Value-type methods must be marked mutating to modify self or its properties."
+    },
+    {
+      "id": "swift-e-043",
+      "text": "Which operator safely accesses properties/methods on an Optional without crashing if nil (e.g., user?.name)?",
+      "options": ["!.", "?.", "??", "->"],
+      "correctIndex": 1,
+      "explanation": "Optional chaining ?. returns nil if any link in the chain is nil."
+    },
+    {
+      "id": "swift-e-044",
+      "text": "What happens if you force-unwrap a nil Optional with ! in Swift?",
+      "options": ["Returns nil", "Triggers a fatal runtime crash", "Returns 0", "Compile error"],
+      "correctIndex": 1,
+      "explanation": "Force-unwrapping nil with ! causes a fatal runtime error."
+    },
+    {
+      "id": "swift-e-045",
+      "text": "Which keyword casts a value conditionally and returns an Optional (nil if the cast fails)?",
+      "options": ["as!", "as?", "is", "cast"],
+      "correctIndex": 1,
+      "explanation": "as? performs a safe conditional downcast returning an Optional."
+    },
+    {
+      "id": "swift-e-046",
+      "text": "Which keyword checks whether an instance is of a certain type, returning a Bool?",
+      "options": ["typeof", "is", "instanceof", "as?"],
+      "correctIndex": 1,
+      "explanation": "The is type-check operator returns true if the instance matches the type."
+    },
+    {
+      "id": "swift-e-047",
+      "text": "Which keyword imports a framework or module like Foundation in Swift?",
+      "options": ["using", "include", "import", "require"],
+      "correctIndex": 2,
+      "explanation": "import Foundation brings the module's public symbols into scope."
+    },
+    {
+      "id": "swift-e-048",
+      "text": "Which keyword marks a class method that overrides a superclass method?",
+      "options": ["virtual", "override", "super", "open"],
+      "correctIndex": 1,
+      "explanation": "Subclasses must mark overridden methods/properties with override."
+    },
+    {
+      "id": "swift-e-049",
+      "text": "Which keyword calls a superclass implementation from an overriding method?",
+      "options": ["base", "parent", "super", "this"],
+      "correctIndex": 2,
+      "explanation": "super accesses the superclass's method or initializer."
+    },
+    {
+      "id": "swift-e-050",
+      "text": "Which shorthand syntax refers to the first argument inside a Swift closure?",
+      "options": ["it", "$0", "#1", "_0"],
+      "correctIndex": 1,
+      "explanation": "Swift provides shorthand argument names $0, $1, $2, ... inside closures."
+    }
+  ]
+}
