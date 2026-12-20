@@ -54,6 +54,11 @@ public class AuthRepositoryTest {
         }
 
         @Override
+        public String getCurrentUserUid() {
+            return currentEmail != null ? "uid-" + currentEmail.hashCode() : null;
+        }
+
+        @Override
         public String getCurrentUserEmail() {
             return currentEmail;
         }
@@ -103,9 +108,18 @@ public class AuthRepositoryTest {
         }
 
         @Override
-        public void reauthenticateAndDelete(String password, AuthResultCallback callback) {
+        public void reauthenticate(String password, AuthResultCallback callback) {
             if (currentEmail == null || !password.equals(accounts.get(currentEmail))) {
                 callback.onError(R.string.error_account_password_incorrect);
+                return;
+            }
+            callback.onSuccess();
+        }
+
+        @Override
+        public void deleteCurrentUser(AuthResultCallback callback) {
+            if (currentEmail == null) {
+                callback.onError(R.string.error_account_delete_failed);
                 return;
             }
             accounts.remove(currentEmail);

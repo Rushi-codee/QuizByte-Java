@@ -284,21 +284,29 @@ public class EditProfileActivity extends AppCompatActivity {
                 name, college, branch, year, country, phone,
                 interests, bio, currentPhotoPath, github, linkedin
         );
-        profileRepository.updateProfile(userId, update, new ProfileRepository.ActionCallback() {
-            @Override
-            public void onSuccess() {
-                setSaving(false);
-                Toast.makeText(EditProfileActivity.this, R.string.edit_profile_saved,
-                        Toast.LENGTH_SHORT).show();
-                finish();
-            }
+        profileRepository.updateProfile(userId, update,
+                new ProfileRepository.ProfileSaveCallback() {
+                    @Override
+                    public void onSuccess() {
+                        setSaving(false);
+                        Toast.makeText(EditProfileActivity.this, R.string.edit_profile_saved,
+                                Toast.LENGTH_SHORT).show();
+                        finish();
+                    }
 
-            @Override
-            public void onError(String message) {
-                setSaving(false);
-                Toast.makeText(EditProfileActivity.this, message, Toast.LENGTH_LONG).show();
-            }
-        });
+                    @Override
+                    public void onSavedLocallySyncWarning(String message) {
+                        setSaving(false);
+                        Toast.makeText(EditProfileActivity.this, message, Toast.LENGTH_LONG).show();
+                        finish();
+                    }
+
+                    @Override
+                    public void onError(String message) {
+                        setSaving(false);
+                        Toast.makeText(EditProfileActivity.this, message, Toast.LENGTH_LONG).show();
+                    }
+                });
     }
 
     private void setSaving(boolean saving) {

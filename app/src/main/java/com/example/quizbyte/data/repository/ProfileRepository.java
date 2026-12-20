@@ -12,18 +12,31 @@ import com.example.quizbyte.data.entity.Certificate;
 import com.example.quizbyte.data.entity.User;
 import com.example.quizbyte.data.question.SeenQuestionStore;
 import com.example.quizbyte.util.CertificateRules;
+import com.example.quizbyte.util.FirestoreProfileMapper;
 import com.example.quizbyte.util.ProfilePhotoHelper;
 import com.example.quizbyte.util.SessionManager;
 import com.example.quizbyte.util.Validator;
 
 import java.io.File;
 import java.util.List;
+import java.util.Map;
+import java.util.concurrent.Executor;
 
 public class ProfileRepository {
 
     public interface ActionCallback {
         void onSuccess();
         void onError(String message);
+    }
+
+    public interface ProfileSaveCallback {
+        void onSuccess();
+        void onSavedLocallySyncWarning(String message);
+        void onError(String message);
+    }
+
+    public interface LocalSessionCleanup {
+        void clear(int userId, String photoPath, List<Certificate> certificates);
     }
 
     public static class ProfileUpdate {
@@ -64,13 +77,14 @@ public class ProfileRepository {
         }
     }
 
-    private final Context appContext;
     private final UserDao userDao;
     private final CertificateDao certificateDao;
-    private final SessionManager sessionManager;
-    private final SeenQuestionStore seenQuestionStore;
     private final AuthService authService;
-    private final Handler mainHandler;
+    private final ProfileCloudSource profileCloudSource;
+    private final Executor ioExecutor;
+    private final Executor mainExecutor;
+    private final AuthRepository.StringResolver strings;
+    private final LocalSessionCleanup localCleanup;
 
     public ProfileRepository(Context context) {
         this(
@@ -79,7 +93,8 @@ public class ProfileRepository {
                 AppDatabase.getInstance(context).certificateDao(),
                 new SessionManager(context),
                 new SeenQuestionStore(context),
-                new FirebaseAuthService()
+                new FirebaseAuthService(),
+                new FirestoreProfileSource()
         );
     }
 
@@ -88,28 +103,70 @@ public class ProfileRepository {
                              CertificateDao certificateDao,
                              SessionManager sessionManager,
                              SeenQuestionStore seenQuestionStore,
-                             AuthService authService) {
-        this.appContext = context.getApplicationContext();
-        this.userDao = userDao;
-        this.certificateDao = certificateDao;
-        this.sessionManager = sessionManager;
-        this.seenQuestionStore = seenQuestionStore;
-        this.authService = authService;
-        this.mainHandler = new Handler(Looper.getMainLooper());
+                             AuthService authService,
+                             ProfileCloudSource profileCloudSource) {
+        this(
+                userDao,
+                certificateDao,
+                authService,
+                profileCloudSource,
+                AppDatabase.databaseWriteExecutor,
+                new Handler(Looper.getMainLooper())::post,
+                context.getApplicationContext()::getString,
+                (userId, photoPath, certificates) -> {
+                    Context appCtx = context.getApplicationContext();
+                    ProfilePhotoHelper.deletePhoto(appCtx, userId, photoPath);
+                    if (certificates != null) {
+                        File certDir = new File(appCtx.getFilesDir(), "certificates");
+                        for (Certificate cert : certificates) {
+                            File pdf = new File(certDir,
+                                    CertificateRules.formatCertificateId(cert.getId()) + ".pdf");
+                            if (pdf.exists()) {
+                                //noinspection ResultOfMethodCallIgnored
+                                pdf.delete();
+                            }
+                        }
+                    }
+                    sessionManager.clear();
+                    seenQuestionStore.clearForUser(userId);
+                }
+        );
     }
 
-    public void updateProfile(int userId, ProfileUpdate update, ActionCallback callback) {
-        AppDatabase.databaseWriteExecutor.execute(() -> {
+    public ProfileRepository(UserDao userDao,
+                             CertificateDao certificateDao,
+                             AuthService authService,
+                             ProfileCloudSource profileCloudSource,
+                             Executor ioExecutor,
+                             Executor mainExecutor,
+                             AuthRepository.StringResolver strings,
+                             LocalSessionCleanup localCleanup) {
+        this.userDao = userDao;
+        this.certificateDao = certificateDao;
+        this.authService = authService;
+        this.profileCloudSource = profileCloudSource;
+        this.ioExecutor = ioExecutor;
+        this.mainExecutor = mainExecutor;
+        this.strings = strings;
+        this.localCleanup = localCleanup;
+    }
+
+    public void updateProfile(int userId, ProfileUpdate update, ProfileSaveCallback callback) {
+        ioExecutor.execute(() -> {
             try {
                 User user = userDao.getByIdSync(userId);
                 if (user == null || update == null) {
-                    postError(callback,
-                            appContext.getString(R.string.error_profile_update_failed));
+                    mainExecutor.execute(() -> callback.onError(
+                            strings.get(R.string.error_profile_update_failed)));
                     return;
                 }
                 String trimmedName = update.name != null ? update.name.trim() : "";
                 if (!trimmedName.isEmpty()) {
                     user.setName(trimmedName);
+                }
+                String firebaseEmail = authService.getCurrentUserEmail();
+                if (firebaseEmail != null && !firebaseEmail.trim().isEmpty()) {
+                    user.setEmail(Validator.normalizeEmail(firebaseEmail));
                 }
                 user.setCollege(Validator.trimToNull(update.college));
                 user.setBranch(Validator.trimToNull(update.branch));
@@ -123,9 +180,32 @@ public class ProfileRepository {
                 user.setLinkedinUrl(Validator.trimToNull(update.linkedinUrl));
 
                 userDao.update(user);
-                postSuccess(callback);
+
+                String uid = authService.getCurrentUserUid();
+                if (uid == null || profileCloudSource == null) {
+                    mainExecutor.execute(() -> callback.onSavedLocallySyncWarning(
+                            strings.get(R.string.profile_saved_offline_sync)));
+                    return;
+                }
+
+                Map<String, Object> fields =
+                        FirestoreProfileMapper.toMap(user, System.currentTimeMillis());
+                profileCloudSource.saveProfile(uid, fields,
+                        new ProfileCloudSource.OperationCallback() {
+                            @Override
+                            public void onSuccess() {
+                                mainExecutor.execute(callback::onSuccess);
+                            }
+
+                            @Override
+                            public void onError(String message) {
+                                mainExecutor.execute(() -> callback.onSavedLocallySyncWarning(
+                                        strings.get(R.string.profile_saved_offline_sync)));
+                            }
+                        });
             } catch (Exception e) {
-                postError(callback, appContext.getString(R.string.error_profile_update_failed));
+                mainExecutor.execute(() -> callback.onError(
+                        strings.get(R.string.error_profile_update_failed)));
             }
         });
     }
@@ -135,10 +215,10 @@ public class ProfileRepository {
                                String newPassword,
                                ActionCallback callback) {
         if (currentPassword == null || currentPassword.isEmpty()) {
-            postError(callback, appContext.getString(R.string.error_current_password_required));
+            postError(callback, strings.get(R.string.error_current_password_required));
             return;
         }
-        String passwordError = Validator.validatePassword(appContext, newPassword);
+        String passwordError = Validator.validatePassword(null, newPassword);
         if (passwordError != null) {
             postError(callback, passwordError);
             return;
@@ -153,70 +233,88 @@ public class ProfileRepository {
 
                     @Override
                     public void onError(int messageRes) {
-                        postError(callback, appContext.getString(messageRes));
+                        postError(callback, strings.get(messageRes));
                     }
                 });
     }
 
     public void deleteAccount(int userId, String password, ActionCallback callback) {
         if (password == null || password.isEmpty()) {
-            postError(callback, appContext.getString(R.string.error_account_password_incorrect));
+            postError(callback, strings.get(R.string.error_account_password_incorrect));
+            return;
+        }
+        String uid = authService.getCurrentUserUid();
+        if (uid == null) {
+            postError(callback, strings.get(R.string.error_account_delete_failed));
             return;
         }
 
-        authService.reauthenticateAndDelete(password, new AuthService.AuthResultCallback() {
+        // 1. Re-authenticate with password
+        authService.reauthenticate(password, new AuthService.AuthResultCallback() {
             @Override
             public void onSuccess() {
-                AppDatabase.databaseWriteExecutor.execute(() -> {
-                    try {
-                        User user = userDao.getByIdSync(userId);
-                        if (user != null) {
-                            String photoPath = user.getPhotoPath();
-                            List<Certificate> certificates =
-                                    certificateDao.getCertificatesForUserSync(userId);
-
-                            userDao.delete(user);
-
-                            ProfilePhotoHelper.deletePhoto(appContext, userId, photoPath);
-                            if (certificates != null) {
-                                File certDir = new File(appContext.getFilesDir(), "certificates");
-                                for (Certificate cert : certificates) {
-                                    File pdf = new File(certDir,
-                                            CertificateRules.formatCertificateId(cert.getId())
-                                                    + ".pdf");
-                                    if (pdf.exists()) {
-                                        //noinspection ResultOfMethodCallIgnored
-                                        pdf.delete();
-                                    }
-                                }
+                // 2. Delete Firestore document FIRST (rules require a signed-in user)
+                profileCloudSource.deleteProfile(uid, new ProfileCloudSource.OperationCallback() {
+                    @Override
+                    public void onSuccess() {
+                        // 3. Delete Firebase user
+                        authService.deleteCurrentUser(new AuthService.AuthResultCallback() {
+                            @Override
+                            public void onSuccess() {
+                                // 4. Delete local Room data and files
+                                deleteLocalUserData(userId, callback);
                             }
-                        }
-                        sessionManager.clear();
-                        seenQuestionStore.clearForUser(userId);
-                        postSuccess(callback);
-                    } catch (Exception e) {
-                        postError(callback,
-                                appContext.getString(R.string.error_account_delete_failed));
+
+                            @Override
+                            public void onError(int messageRes) {
+                                postError(callback, strings.get(messageRes));
+                            }
+                        });
+                    }
+
+                    @Override
+                    public void onError(String message) {
+                        postError(callback, strings.get(R.string.error_cloud_delete_failed));
                     }
                 });
             }
 
             @Override
             public void onError(int messageRes) {
-                postError(callback, appContext.getString(messageRes));
+                postError(callback, strings.get(messageRes));
+            }
+        });
+    }
+
+    private void deleteLocalUserData(int userId, ActionCallback callback) {
+        ioExecutor.execute(() -> {
+            try {
+                User user = userDao.getByIdSync(userId);
+                String photoPath = user != null ? user.getPhotoPath() : null;
+                List<Certificate> certificates =
+                        certificateDao.getCertificatesForUserSync(userId);
+                if (user != null) {
+                    userDao.delete(user);
+                }
+                if (localCleanup != null) {
+                    localCleanup.clear(userId, photoPath, certificates);
+                }
+                postSuccess(callback);
+            } catch (Exception e) {
+                postError(callback, strings.get(R.string.error_account_delete_failed));
             }
         });
     }
 
     private void postSuccess(ActionCallback callback) {
         if (callback != null) {
-            mainHandler.post(callback::onSuccess);
+            mainExecutor.execute(callback::onSuccess);
         }
     }
 
     private void postError(ActionCallback callback, String message) {
         if (callback != null) {
-            mainHandler.post(() -> callback.onError(message));
+            mainExecutor.execute(() -> callback.onError(message));
         }
     }
 }

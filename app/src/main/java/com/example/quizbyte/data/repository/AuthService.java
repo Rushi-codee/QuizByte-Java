@@ -11,6 +11,8 @@ public interface AuthService {
 
     boolean isSignedIn();
 
+    String getCurrentUserUid();
+
     String getCurrentUserEmail();
 
     String getCurrentUserDisplayName();
@@ -23,7 +25,9 @@ public interface AuthService {
 
     void changePassword(String currentPassword, String newPassword, AuthResultCallback callback);
 
-    void reauthenticateAndDelete(String password, AuthResultCallback callback);
+    void reauthenticate(String password, AuthResultCallback callback);
+
+    void deleteCurrentUser(AuthResultCallback callback);
 
     void signOut();
 }
